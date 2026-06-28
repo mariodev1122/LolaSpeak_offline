@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="achievements.plural.streak.freezes">
+        <item quantity="one">+%s congelamento contínuo</item>
+        <item quantity="other">+%s congelamentos consecutivos</item>
+    </plurals>
+    <plurals name="common.plural.days">
+        <item quantity="one">%s dia</item>
+        <item quantity="other">%s dias</item>
+    </plurals>
+    <plurals name="common.plural.days.capitalized">
+        <item quantity="one">%s Dia</item>
+        <item quantity="other">%s Dias</item>
+    </plurals>
+    <plurals name="common.plural.days.left">
+        <item quantity="one">%s Dia Restante</item>
+        <item quantity="other">%s Dias Restantes</item>
+    </plurals>
+    <plurals name="common.plural.days.without.digit.capitalized">
+        <item quantity="one">Dia</item>
+        <item quantity="other">Dias</item>
+    </plurals>
+    <plurals name="common.plural.hours.left">
+        <item quantity="one">%s Hora Restante</item>
+        <item quantity="other">%s Horas Restantes</item>
+    </plurals>
+    <plurals name="common.plural.lessons">
+        <item quantity="one">%s lição</item>
+        <item quantity="other">%s aulas</item>
+    </plurals>
+    <plurals name="common.plural.minutes">
+        <item quantity="one">%s minuto</item>
+        <item quantity="other">%s minutos</item>
+    </plurals>
+    <plurals name="common.plural.minutes.left">
+        <item quantity="one">%s Minuto Restante</item>
+        <item quantity="other">Faltam %s minutos</item>
+    </plurals>
+    <plurals name="common.plural.minutes.of.speaking.without.digits">
+        <item quantity="one">minuto de fala</item>
+        <item quantity="other">minutos de fala</item>
+    </plurals>
+    <plurals name="common.plural.months">
+        <item quantity="one">%s mês</item>
+        <item quantity="other">%s meses</item>
+    </plurals>
+    <plurals name="common.plural.months.of.premium">
+        <item quantity="one">%s Mês de Premium</item>
+        <item quantity="other">%s Meses de Premium</item>
+    </plurals>
+    <plurals name="common.plural.months.without.digits">
+        <item quantity="one">mês</item>
+        <item quantity="other">meses</item>
+    </plurals>
+    <plurals name="common.plural.new.phrases.without.digits">
+        <item quantity="one">nova frase</item>
+        <item quantity="other">novas frases</item>
+    </plurals>
+    <plurals name="common.plural.new.words">
+        <item quantity="one">%s novo</item>
+        <item quantity="other">%s novo</item>
+    </plurals>
+    <plurals name="common.plural.new.words.without.digits">
+        <item quantity="one">nova palavra</item>
+        <item quantity="other">novas palavras</item>
+    </plurals>
+    <plurals name="common.plural.phrases">
+        <item quantity="one">%s frase</item>
+        <item quantity="other">%s frases</item>
+    </plurals>
+    <plurals name="common.plural.questions">
+        <item quantity="one">%s pergunta</item>
+        <item quantity="other">%s perguntas</item>
+    </plurals>
+    <plurals name="common.plural.seconds.without.digits">
+        <item quantity="one">segundo</item>
+        <item quantity="other">segundos</item>
+    </plurals>
+    <plurals name="common.plural.unique.words">
+        <item quantity="one">%s palavra exclusiva</item>
+        <item quantity="other">%s palavras exclusivas</item>
+    </plurals>
+    <plurals name="common.plural.weeks">
+        <item quantity="one">%s semana</item>
+        <item quantity="other">%s semanas</item>
+    </plurals>
+    <plurals name="common.plural.weeks.without.digits">
+        <item quantity="one">semana</item>
+        <item quantity="other">semanas</item>
+    </plurals>
+    <plurals name="common.plural.words">
+        <item quantity="one">%s palavra</item>
+        <item quantity="other">%s palavras</item>
+    </plurals>
+    <plurals name="common.plural.words.daily">
+        <item quantity="one">%s palavra diariamente</item>
+        <item quantity="other">%s palavras diariamente</item>
+    </plurals>
+    <plurals name="common.plural.words.learned">
+        <item quantity="one">%s palavra aprendida</item>
+        <item quantity="other">%s palavras aprendidas</item>
+    </plurals>
+    <plurals name="common.plural.years">
+        <item quantity="one">%s ano</item>
+        <item quantity="other">%s anos</item>
+    </plurals>
+    <plurals name="common.plural.years.without.digits">
+        <item quantity="one">ano</item>
+        <item quantity="other">anos</item>
+    </plurals>
+    <plurals name="episode.reward.oscar.success.higlighted">
+        <item quantity="one">%1$d/%2$d episódio</item>
+        <item quantity="other">%1$d/%2$d episódios</item>
+    </plurals>
+    <plurals name="practice.goal.minutes">
+        <item quantity="one">%d minuto por dia</item>
+        <item quantity="other">%d minutos por dia</item>
+    </plurals>
+    <plurals name="screen.courses.row.episodes">
+        <item quantity="one">episódio</item>
+        <item quantity="other">episódios</item>
+    </plurals>
+    <plurals name="screen.pronunciation.row.phrases">
+        <item quantity="one">frase</item>
+        <item quantity="other">frases</item>
+    </plurals>
+</resources>

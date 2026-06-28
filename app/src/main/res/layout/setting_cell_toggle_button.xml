@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <androidx.appcompat.widget.SwitchCompat android:theme="@style/SwitchCompact" android:textSize="16.0dp" android:textColor="@color/text_label01" android:id="@id/buttonSwitch" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56.0dp" android:text="@string/screen.setting.toggle.notification.label" android:fontFamily="sans-serif" app:switchMinWidth="50.0dp" />
+    <ImageView android:layout_width="match_parent" android:layout_height="1.0dp" android:src="@drawable/words_category_top_line" android:scaleType="fitXY" />
+</LinearLayout>

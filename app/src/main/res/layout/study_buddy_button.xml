@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="88.0dp" android:layoutDirection="ltr" app:cardBackgroundColor="@color/transparent" app:cardCornerRadius="24.0dp" app:cardElevation="0.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:background="@drawable/study_buddy_button_bg" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ImageView android:layout_gravity="end" android:layout_width="180.0dp" android:layout_height="88.0dp" android:src="@drawable/study_buddy_button_arrow" android:scaleType="fitCenter" />
+    <ImageView android:layout_gravity="start|center" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/study_buddy_button_mic" android:scaleType="fitCenter" android:layout_marginStart="24.0dp" />
+    <ImageView android:layout_gravity="start|center" android:layout_width="133.0dp" android:layout_height="44.0dp" android:src="@drawable/study_buddy_button_text" android:scaleType="fitCenter" android:layout_marginStart="67.0dp" />
+    <com.lolaspeak.lolaspeak.components.GradientBorderView android:layout_width="match_parent" android:layout_height="match_parent" android:foreground="@drawable/ripple_effect_24" app:cornerRadius="24.0dp" app:gradientBitmap="@drawable/gradient_border_glass" app:strokeWidth="1.0dp" />
+</androidx.cardview.widget.CardView>

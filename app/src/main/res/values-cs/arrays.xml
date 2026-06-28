@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="episode.info.oscar.failure">
+        <item>Tak blízko! Zkuste to znovu pro Loscar</item>
+        <item>Téměř! Opakování pro Loscar</item>
+        <item>Velký potenciál! Předělat na Loscar</item>
+    </string-array>
+    <string-array name="episode.info.oscar.success">
+        <item>Hodné Loscaru!</item>
+        <item>Ovace ve stoje!</item>
+        <item>Výkon na úrovni Loscar!</item>
+        <item>Jsi hvězda!</item>
+        <item>Úžasný výkon!</item>
+    </string-array>
+    <string-array name="episode.info.practice.failure">
+        <item>Dobrá snaha</item>
+        <item>Není to špatné</item>
+        <item>Máte velký potenciál</item>
+    </string-array>
+    <string-array name="episode.info.practice.success">
+        <item>Bravo!</item>
+        <item>Jste skvělí!</item>
+        <item>Překonali jste se!</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.text">
+        <item>Další díl \"%s\" na vás čeká!</item>
+        <item>Váš další díl \"%s\" je připraven ;)</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.title">
+        <item>☕️ Připraveni na angličtinu?</item>
+        <item>💪 Čas na angličtinu!</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.text">
+        <item>…pro procvičování angličtiny? To zvládnete! 💃</item>
+        <item>…se neprocvičí! 🤪 Máš chvilku?</item>
+        <item>Jste připraveni na 5 minut procvičování angličtiny? 💃</item>
+        <item>Mluvíte jím? Můžete, právě teď! 💃</item>
+        <item>Už je to nějaká doba! Máte 5 minut na angličtinu? 💃</item>
+        <item>…jsou pěkné! Máte 5 minut na angličtinu? 💃</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.title">
+        <item>Máte 5 minut?</item>
+        <item>👉 Angličtina</item>
+        <item>Čas letí! ✈️</item>
+        <item>Angličtina 👇</item>
+        <item>👉 Páni!</item>
+        <item>Dlouhý prolomí…</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.text">
+        <item>🎤 Cvičte, než to bude pryč: %s</item>
+        <item>🎤 Vyslovte, než to zmizí: %s</item>
+        <item>🎤 Umíte vyslovit: %s</item>
+        <item>🎤 Umíte vyslovit: %s</item>
+        <item>🎤 Můžete získat 100 %: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.title">
+        <item>💬 Nová fráze</item>
+        <item>🤓 Nová fráze</item>
+        <item>🔓 Fráze odemčena</item>
+        <item>🏁 Minutová výzva</item>
+        <item>😝 Rychlá výzva</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.text">
+        <item>Nové odemčené video: %s</item>
+        <item>Podívejte se, než bude pryč: %s</item>
+        <item>Podívejte se na nové video: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.title">
+        <item>🎥 Anglický čas</item>
+        <item>🎥 Nové video</item>
+        <item>🎥 Nový tip</item>
+    </string-array>
+    <string-array name="notifications.lose.streak.title">
+        <item>Váš pruh je v ohrožení 😱</item>
+        <item>Neztrácejte svůj pruh ⚠️</item>
+        <item>Zachraňte si svou sérii! 🆘</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.subtitle">
+        <item>Zmrazení pruhu bylo použito k uložení pruhu</item>
+        <item>Vaše zmrazení pruhů bylo použito!</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.title">
+        <item>Zmrazení pruhů ❄️</item>
+        <item>Zachráněný pruh 🥶</item>
+        <item>Pokračování série ❄️</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_1">
+        <item>Jen tak dál!</item>
+        <item>Dobrá snaha!</item>
+        <item>Věděl jsem, že to dokážeš!</item>
+        <item>To není špatné!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_2">
+        <item>Bravo!</item>
+        <item>Dobrý</item>
+        <item>Jste skvělí!</item>
+        <item>To je dobře!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_3">
+        <item>Překonali jste se!</item>
+        <item>Měli byste být hrdí!</item>
+        <item>Hodné Loscaru!</item>
+        <item>Je to mistrovské dílo!</item>
+    </string-array>
+</resources>

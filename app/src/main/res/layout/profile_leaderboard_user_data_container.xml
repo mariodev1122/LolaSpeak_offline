@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="56.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/userAvatarView" android:padding="12.0dp" android:layout_width="56.0dp" android:layout_height="56.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <TextView android:textColor="@color/text_label01" android:id="@id/usernameView" android:layout_width="0.0dp" android:layout_height="wrap_content" android:textAlignment="textStart" android:layout_marginHorizontal="16.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/editUserDataView" app:layout_constraintStart_toEndOf="@id/userAvatarView" app:layout_constraintTop_toTopOf="parent" style="@style/heading03" />
+    <ImageView android:id="@id/editUserDataView" android:padding="16.0dp" android:layout_width="56.0dp" android:layout_height="56.0dp" android:src="@drawable/ic_edit_glassy_24" android:scaleType="centerInside" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

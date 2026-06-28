@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="episode.info.oscar.failure">
+        <item>Çok yaklaştınız! Loscar için tekrar deneyin</item>
+        <item>Neredeyse! Loscar için tekrar deneyin</item>
+        <item>Büyük potansiyelin var! Loscar için yeniden deneyin</item>
+    </string-array>
+    <string-array name="episode.info.oscar.success">
+        <item>"Loscar'a layık!"</item>
+        <item>Ayakta alkışlanısı!</item>
+        <item>Loscar seviyesinde performans!</item>
+        <item>Sen bir yıldızsın!</item>
+        <item>İnanılmaz bir performans!</item>
+    </string-array>
+    <string-array name="episode.info.practice.failure">
+        <item>İyi çabaladın</item>
+        <item>Fena değil</item>
+        <item>Büyük bir potansiyeliniz var</item>
+    </string-array>
+    <string-array name="episode.info.practice.success">
+        <item>Bravo!</item>
+        <item>Harikasın!</item>
+        <item>Kendini aştın!</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.text">
+        <item>Bir sonraki bölüm \"%s\" sizleri bekliyor!</item>
+        <item>Bir sonraki bölümünüz \"%s\" hazır ;)</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.title">
+        <item>☕️ İngilizce pratiğine hazır mısınız?</item>
+        <item>💪 İngilizce zamanı!</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.text">
+        <item>…İngilizce pratiği için mi? Yapabilirsin! 💃</item>
+        <item>…kendi kendine çalışmaz! 🤪 Bir dakikan var mı?</item>
+        <item>5 dakikalık İngilizce pratiğine hazır mısınız? 💃</item>
+        <item>Konuşabiliyor musunuz? Hemen şimdi başlamaya ne dersin! 💃</item>
+        <item>Uzun zaman oldu! İngilizce için 5 dakikan var mı? 💃</item>
+        <item>…güzel! İngilizce için 5 dakikan var mı? 💃</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.title">
+        <item>5 dakikanız var mı?</item>
+        <item>👉 İngilizce</item>
+        <item>Zaman Uçup Gidiyor! ✈️</item>
+        <item>İngilizce 👇</item>
+        <item>👉 Vay canına!</item>
+        <item>Uzun molalar...</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.text">
+        <item>🎤 Bitmeden önce pratik yapın: %s</item>
+        <item>🎤 Bitmeden önce telaffuz edin: %s</item>
+        <item>🎤 Telaffuz edebilir misiniz: %s</item>
+        <item>🎤 Telaffuz edebilir misiniz: %s</item>
+        <item>🎤 100%% skor elde edebilir misin? %s</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.title">
+        <item>💬 Yeni İfade</item>
+        <item>🤓 Yeni İfade</item>
+        <item>🔓 İfade Kilidi Açıldı</item>
+        <item>🏁 1 Dakikalık Meydan Okuma</item>
+        <item>😝 Hızlı Meydan Okuma</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.text">
+        <item>Yeni videonun kilidi açıldı: %s</item>
+        <item>Bitmeden önce göz atın: %s</item>
+        <item>Bu yeni videoya göz atın: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.title">
+        <item>🎥 İngilizce Saati</item>
+        <item>🎥 Yeni Video</item>
+        <item>🎥 Yeni İpucu</item>
+    </string-array>
+    <string-array name="notifications.lose.streak.title">
+        <item>Seriniz bozulmak üzere 😱</item>
+        <item>Serinizi bozmayın ⚠️</item>
+        <item>Serinizi kaydedin! 🆘</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.subtitle">
+        <item>Seri dondurma uygulandı ve serinizi korudu</item>
+        <item>Seri dondurmanız uygulandı!</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.title">
+        <item>Seri donduruldu ❄️</item>
+        <item>Seri kaydedildi 🥶</item>
+        <item>Seri devam ediyor ❄️</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_1">
+        <item>Devam edin!</item>
+        <item>İyi çabaladın!</item>
+        <item>Yapabileceğini biliyordum!</item>
+        <item>Fena değil!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_2">
+        <item>Bravo!</item>
+        <item>Çok iyi</item>
+        <item>Harikasın!</item>
+        <item>Aferin sana!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_3">
+        <item>Kendini aştın!</item>
+        <item>Gurur duymalısın!</item>
+        <item>"Loscar'a layık!"</item>
+        <item>Bir başyapıt!</item>
+    </string-array>
+</resources>

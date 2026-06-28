@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="episode.info.oscar.failure">
+        <item>好险啊!再试一次Loscar</item>
+        <item>快了！快了重覆洛斯卡的情况</item>
+        <item>潜力巨大!为Loscar重做</item>
+    </string-array>
+    <string-array name="episode.info.oscar.success">
+        <item>不愧是Loscar!</item>
+        <item>起立鼓掌!</item>
+        <item>Loscar级别的性能!</item>
+        <item>你是个明星!</item>
+        <item>惊人的表现!</item>
+    </string-array>
+    <string-array name="episode.info.practice.failure">
+        <item>良好的努力</item>
+        <item>不错</item>
+        <item>你有很大的潜力</item>
+    </string-array>
+    <string-array name="episode.info.practice.success">
+        <item>好样的!</item>
+        <item>你真了不起!</item>
+        <item>你已经超越了自己!</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.text">
+        <item>下集 \"%s\" 等着你！</item>
+        <item>你的下一集 \"%s\" 已经准备好了;)</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.title">
+        <item>☕️ 准备好学习英语了吗？</item>
+        <item>💪 英语时间!</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.text">
+        <item>…练习英语？你可以这样做!💃</item>
+        <item>…不会自己练习!🤪 有时间吗？</item>
+        <item>准备好进行5分钟的英语练习了吗？💃</item>
+        <item>你会说吗？你可以的，现在就可以!💃</item>
+        <item>好久不见!有5分钟的英语课吗？💃</item>
+        <item>…很好!有5分钟的英语课吗？💃</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.title">
+        <item>有5分钟吗？</item>
+        <item>👉英语</item>
+        <item>时光飞逝!✈️</item>
+        <item>英语👇</item>
+        <item>哇哦！！！！\"！</item>
+        <item>龙永图打破了…</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.text">
+        <item>🎤 趁早练习: %s</item>
+        <item>🎤 趁早练习: %s</item>
+        <item>🎤 你能读出: %s</item>
+        <item>🎤 你能读出: %s</item>
+        <item>🎤你能得到100%%的： %s</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.title">
+        <item>💬 新句子</item>
+        <item>🤓 新句子</item>
+        <item>🔓 句式解锁</item>
+        <item>🏁 1分钟挑战</item>
+        <item>😝 快速挑战</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.text">
+        <item>新视频解锁： %s</item>
+        <item>在它消失之前查看： %s</item>
+        <item>请看这个新视频： %s</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.title">
+        <item>🎥 英语时间</item>
+        <item>🎥 新视频</item>
+        <item>🎥 新提示</item>
+    </string-array>
+    <string-array name="notifications.lose.streak.title">
+        <item>你的连胜纪录岌岌可危 😱</item>
+        <item>不要失去你的连胜 ⚠️</item>
+        <item>拯救你的连胜🆘</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.subtitle">
+        <item>您的连胜冻结已被应用，以保存您的连胜纪录</item>
+        <item>您的冻结条纹已被应用！</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.title">
+        <item>条纹冷冻 ❄️</item>
+        <item>连击得救 🥶</item>
+        <item>连胜继续 ❄️</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_1">
+        <item>继续努力吧!</item>
+        <item>良好的努力!</item>
+        <item>我就知道你能做到!</item>
+        <item>还不错!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_2">
+        <item>好样的!</item>
+        <item>良好</item>
+        <item>你真了不起!</item>
+        <item>对你有好处!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_3">
+        <item>你已经超越了自己!</item>
+        <item>你应该感到自豪!</item>
+        <item>不愧是Loscar!</item>
+        <item>这是个杰作!</item>
+    </string-array>
+</resources>

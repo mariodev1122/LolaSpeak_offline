@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="episode.info.oscar.failure">
+        <item>Niin lähellä! Yritä uudelleen Loscarille</item>
+        <item>Melkein! Toista Loscarille</item>
+        <item>Suuri potentiaali! Redo varten Loscar</item>
+    </string-array>
+    <string-array name="episode.info.oscar.success">
+        <item>Loscarin arvoinen!</item>
+        <item>Seisovat aplodit!</item>
+        <item>Loscar-tason suorituskyky!</item>
+        <item>Olet tähti!</item>
+        <item>Uskomaton esitys!</item>
+    </string-array>
+    <string-array name="episode.info.practice.failure">
+        <item>Hyvä yritys</item>
+        <item>Ei hassumpaa</item>
+        <item>Sinussa on paljon potentiaalia</item>
+    </string-array>
+    <string-array name="episode.info.practice.success">
+        <item>Bravo!</item>
+        <item>Sinä rokkaat!</item>
+        <item>Olet ylittänyt itsesi!</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.text">
+        <item>Seuraava jakso \"%s\" odottaa sinua!</item>
+        <item>Seuraava jakso \"%s\" on valmis ;)</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.title">
+        <item>☕️ Valmiina englantia varten?</item>
+        <item>💪 Englannin aika!</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.text">
+        <item>…englannin kielen harjoitteluun? Voit tehdä sen! 💃</item>
+        <item>…ei harjoittele itseään! 🤪 Onko sinulla hetki aikaa?</item>
+        <item>Oletko valmis 5 minuutin englannin harjoitteluun? 💃</item>
+        <item>Puhutko sitä? Sinä voit, juuri nyt! 💃</item>
+        <item>Siitä on aikaa! Onko sinulla 5 minuuttia aikaa englannille? 💃</item>
+        <item>…ovat mukavia! Onko sinulla 5 minuuttia aikaa englannille? 💃</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.title">
+        <item>Onko sinulla 5 minuuttia aikaa?</item>
+        <item>👉 Englanti</item>
+        <item>Aika lentää! ✈️</item>
+        <item>Englanti 👇</item>
+        <item>👉 Vau!</item>
+        <item>Pitkät tauot...</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.text">
+        <item>🎤 Harjoittele ennen kuin se on mennyttä: %s</item>
+        <item>🎤 Lausu ennen kuin se katoaa: %s</item>
+        <item>🎤 Osaatko lausua: %s</item>
+        <item>🎤 Osaatko lausua: %s</item>
+        <item>🎤 Voitko saada 100 %: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.title">
+        <item>💬 Uusi lause</item>
+        <item>🤓 Uusi lause</item>
+        <item>🔓 Lause avattu lukitsematta</item>
+        <item>🏁 1 minuutin haaste</item>
+        <item>😝 Nopea haaste</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.text">
+        <item>Uusi video avattu: %s</item>
+        <item>Tarkista ennen kuin se on poissa: %s</item>
+        <item>Katso tämä uusi video: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.title">
+        <item>🎥 Englannin aika</item>
+        <item>🎥 Uusi video</item>
+        <item>🎥 Uusi vinkki</item>
+    </string-array>
+    <string-array name="notifications.lose.streak.title">
+        <item>Sinun sarjasi on vaarassa 😱</item>
+        <item>Älä menetä juoksuasi ⚠️</item>
+        <item>Pelasta sarjasi! 🆘</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.subtitle">
+        <item>Putken jäädyttäminen on otettu käyttöön putkisi tallentamiseksi</item>
+        <item>Sarjojesi jäädytys on otettu käyttöön!</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.title">
+        <item>Sarjan jäädytys ❄️</item>
+        <item>Viiva tallennettu 🥶</item>
+        <item>Putki jatkui ❄️</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_1">
+        <item>Jatkakaa samaan malliin!</item>
+        <item>Hyvä yritys!</item>
+        <item>Tiesin, että pystyt siihen!</item>
+        <item>Ei hassumpaa!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_2">
+        <item>Bravo!</item>
+        <item>Hyvä</item>
+        <item>Sinä rokkaat!</item>
+        <item>Hyvä sinulle!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_3">
+        <item>Olet ylittänyt itsesi!</item>
+        <item>Sinun pitäisi olla ylpeä!</item>
+        <item>Loscarin arvoinen!</item>
+        <item>Se on mestariteos!</item>
+    </string-array>
+</resources>

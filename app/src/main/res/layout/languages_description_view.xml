@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="-16.0dp" android:layout_marginBottom="48.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/descriptionTextView" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/screen.language.select.title" android:textAlignment="gravity" android:breakStrategy="balanced" style="@style/body01" />
+</FrameLayout>

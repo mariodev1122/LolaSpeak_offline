@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="achievements.plural.streak.freezes">
+        <item quantity="other">+%s 連続フリーズ</item>
+    </plurals>
+    <plurals name="common.plural.days">
+        <item quantity="other">%s 日</item>
+    </plurals>
+    <plurals name="common.plural.days.capitalized">
+        <item quantity="other">%s 日</item>
+    </plurals>
+    <plurals name="common.plural.days.left">
+        <item quantity="other">残り日数 %s</item>
+    </plurals>
+    <plurals name="common.plural.days.without.digit.capitalized">
+        <item quantity="other">日数</item>
+    </plurals>
+    <plurals name="common.plural.hours.left">
+        <item quantity="other">残り時間 %s</item>
+    </plurals>
+    <plurals name="common.plural.lessons">
+        <item quantity="other">%s レッスン</item>
+    </plurals>
+    <plurals name="common.plural.minutes">
+        <item quantity="other">%s 分</item>
+    </plurals>
+    <plurals name="common.plural.minutes.left">
+        <item quantity="other">残り時間 %s 分</item>
+    </plurals>
+    <plurals name="common.plural.minutes.of.speaking.without.digits">
+        <item quantity="other">スピーチの分数</item>
+    </plurals>
+    <plurals name="common.plural.months">
+        <item quantity="other">%s つき</item>
+    </plurals>
+    <plurals name="common.plural.months.of.premium">
+        <item quantity="other">%s プレミアムの月数</item>
+    </plurals>
+    <plurals name="common.plural.months.without.digits">
+        <item quantity="other">月</item>
+    </plurals>
+    <plurals name="common.plural.new.phrases.without.digits">
+        <item quantity="other">新フレーズ</item>
+    </plurals>
+    <plurals name="common.plural.new.words">
+        <item quantity="other">%s 新規</item>
+    </plurals>
+    <plurals name="common.plural.new.words.without.digits">
+        <item quantity="other">新しい言葉</item>
+    </plurals>
+    <plurals name="common.plural.phrases">
+        <item quantity="other">%s 語句</item>
+    </plurals>
+    <plurals name="common.plural.questions">
+        <item quantity="other">%s の質問</item>
+    </plurals>
+    <plurals name="common.plural.seconds.without.digits">
+        <item quantity="other">秒</item>
+    </plurals>
+    <plurals name="common.plural.unique.words">
+        <item quantity="other">%s 独特な言語</item>
+    </plurals>
+    <plurals name="common.plural.weeks">
+        <item quantity="other">%s 週間</item>
+    </plurals>
+    <plurals name="common.plural.weeks.without.digits">
+        <item quantity="other">週間</item>
+    </plurals>
+    <plurals name="common.plural.words">
+        <item quantity="other">%s 単語</item>
+    </plurals>
+    <plurals name="common.plural.words.daily">
+        <item quantity="other">毎日 %s 語</item>
+    </plurals>
+    <plurals name="common.plural.words.learned">
+        <item quantity="other">学習した単語数 %s</item>
+    </plurals>
+    <plurals name="common.plural.years">
+        <item quantity="other">%s 年</item>
+    </plurals>
+    <plurals name="common.plural.years.without.digits">
+        <item quantity="other">年</item>
+    </plurals>
+    <plurals name="episode.reward.oscar.success.higlighted">
+        <item quantity="other">%1$d/%2$d エピソード</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d 件の新しい通知</item>
+        <item quantity="other">%d 件の新しい通知</item>
+    </plurals>
+    <plurals name="practice.goal.minutes">
+        <item quantity="other">%d 1日あたりの分数</item>
+    </plurals>
+    <plurals name="screen.courses.row.episodes">
+        <item quantity="other">エピソード</item>
+    </plurals>
+    <plurals name="screen.pronunciation.row.phrases">
+        <item quantity="other">語句</item>
+    </plurals>
+</resources>

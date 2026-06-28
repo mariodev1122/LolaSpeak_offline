@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="112.0dp" android:width="112.0dp" android:viewportWidth="112.0" android:viewportHeight="112.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="#00000000" android:pathData="M32,1L80,1A31,31 0,0 1,111 32L111,80A31,31 0,0 1,80 111L32,111A31,31 0,0 1,1 80L1,32A31,31 0,0 1,32 1z" android:strokeColor="@drawable/list_item_gradient_border_square_112__0" android:strokeWidth="2.0" android:strokeLineCap="round" />
+</vector>

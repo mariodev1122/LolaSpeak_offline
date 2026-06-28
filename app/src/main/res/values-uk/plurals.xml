@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="achievements.plural.streak.freezes">
+        <item quantity="one">+%s заморожування смуги</item>
+        <item quantity="few">+%s заморожування смуги</item>
+        <item quantity="many">+%s заморожування смуги</item>
+        <item quantity="other">%s смуга зависає</item>
+    </plurals>
+    <plurals name="common.plural.days">
+        <item quantity="one">%s день</item>
+        <item quantity="few">%s дні</item>
+        <item quantity="many">%s днів</item>
+        <item quantity="other">%s днів</item>
+    </plurals>
+    <plurals name="common.plural.days.capitalized">
+        <item quantity="one">%s День</item>
+        <item quantity="few">%s Дні</item>
+        <item quantity="many">%s Днів</item>
+        <item quantity="other">%s Днів</item>
+    </plurals>
+    <plurals name="common.plural.days.left">
+        <item quantity="one">%s Залишився день</item>
+        <item quantity="few">%s Залишився день</item>
+        <item quantity="many">%s Залишився день</item>
+        <item quantity="other">%s Залишилося днів</item>
+    </plurals>
+    <plurals name="common.plural.days.without.digit.capitalized">
+        <item quantity="one">День</item>
+        <item quantity="few">Дні</item>
+        <item quantity="many">Днів</item>
+        <item quantity="other">Днів</item>
+    </plurals>
+    <plurals name="common.plural.hours.left">
+        <item quantity="one">%s Залишилася година</item>
+        <item quantity="few">%s Залишилася година</item>
+        <item quantity="many">%s Залишилася година</item>
+        <item quantity="other">Залишилося %s годин</item>
+    </plurals>
+    <plurals name="common.plural.lessons">
+        <item quantity="one">%s урок</item>
+        <item quantity="few">%s урок</item>
+        <item quantity="many">%s уроків</item>
+        <item quantity="other">%s уроків</item>
+    </plurals>
+    <plurals name="common.plural.minutes">
+        <item quantity="one">%s хвилина</item>
+        <item quantity="few">%s хвилини</item>
+        <item quantity="many">%s хвилин</item>
+        <item quantity="other">%s хвилин</item>
+    </plurals>
+    <plurals name="common.plural.minutes.left">
+        <item quantity="one">%s Залишилася хвилина</item>
+        <item quantity="few">%s Залишилася хвилина</item>
+        <item quantity="many">%s Залишилася хвилина</item>
+        <item quantity="other">%s Залишилося хвилин</item>
+    </plurals>
+    <plurals name="common.plural.minutes.of.speaking.without.digits">
+        <item quantity="one">хвилина виступу</item>
+        <item quantity="few">хвилина виступу</item>
+        <item quantity="many">хвилина виступу</item>
+        <item quantity="other">хвилина виступу</item>
+    </plurals>
+    <plurals name="common.plural.months">
+        <item quantity="one">%s місяць</item>
+        <item quantity="few">%s місяці</item>
+        <item quantity="many">%s місяців</item>
+        <item quantity="other">%s місяців</item>
+    </plurals>
+    <plurals name="common.plural.months.of.premium">
+        <item quantity="one">%s Місяць преміум-класу</item>
+        <item quantity="few">%s Місяць преміум-класу</item>
+        <item quantity="many">%s Місяць преміум-класу</item>
+        <item quantity="other">%s Місяців преміум-класу</item>
+    </plurals>
+    <plurals name="common.plural.months.without.digits">
+        <item quantity="one">місяць</item>
+        <item quantity="few">місяців</item>
+        <item quantity="many">місяців</item>
+        <item quantity="other">місяців</item>
+    </plurals>
+    <plurals name="common.plural.new.phrases.without.digits">
+        <item quantity="one">нова фраза</item>
+        <item quantity="few">нова фраза</item>
+        <item quantity="many">нові фрази</item>
+        <item quantity="other">нові фрази</item>
+    </plurals>
+    <plurals name="common.plural.new.words">
+        <item quantity="one">%s новий</item>
+        <item quantity="few">%s новий</item>
+        <item quantity="many">%s новий</item>
+        <item quantity="other">%s новий</item>
+    </plurals>
+    <plurals name="common.plural.new.words.without.digits">
+        <item quantity="one">нове слово</item>
+        <item quantity="few">нове слово</item>
+        <item quantity="many">нове слово</item>
+        <item quantity="other">нові слова</item>
+    </plurals>
+    <plurals name="common.plural.phrases">
+        <item quantity="one">%s фраза</item>
+        <item quantity="few">%s фрази</item>
+        <item quantity="many">%s фраз</item>
+        <item quantity="other">%s фраз</item>
+    </plurals>
+    <plurals name="common.plural.questions">
+        <item quantity="one">%s питання</item>
+        <item quantity="few">%s питання</item>
+        <item quantity="many">%s питань</item>
+        <item quantity="other">%s питань</item>
+    </plurals>
+    <plurals name="common.plural.seconds.without.digits">
+        <item quantity="one">секунда</item>
+        <item quantity="few">секунди</item>
+        <item quantity="many">секунд</item>
+        <item quantity="other">секунд</item>
+    </plurals>
+    <plurals name="common.plural.unique.words">
+        <item quantity="one">%s унікальне слово</item>
+        <item quantity="few">%s унікальні слова</item>
+        <item quantity="many">%s унікальних слів</item>
+        <item quantity="other">%s унікальних слів</item>
+    </plurals>
+    <plurals name="common.plural.weeks">
+        <item quantity="one">%s тиждень</item>
+        <item quantity="few">%s тиждень</item>
+        <item quantity="many">%s тижнів</item>
+        <item quantity="other">%s тижнів</item>
+    </plurals>
+    <plurals name="common.plural.weeks.without.digits">
+        <item quantity="one">тиждень</item>
+        <item quantity="few">тиждень</item>
+        <item quantity="many">тиждень</item>
+        <item quantity="other">тижнів</item>
+    </plurals>
+    <plurals name="common.plural.words">
+        <item quantity="one">%s слово</item>
+        <item quantity="few">%s слова</item>
+        <item quantity="many">%s слів</item>
+        <item quantity="other">%s слова</item>
+    </plurals>
+    <plurals name="common.plural.words.daily">
+        <item quantity="one">%s слово щодня</item>
+        <item quantity="few">%s слово щодня</item>
+        <item quantity="many">%s слово щодня</item>
+        <item quantity="other">%s слів щодня</item>
+    </plurals>
+    <plurals name="common.plural.words.learned">
+        <item quantity="one">%s вивчене слово</item>
+        <item quantity="few">%s вивчене слово</item>
+        <item quantity="many">%s вивчене слово</item>
+        <item quantity="other">%s вивчених слів</item>
+    </plurals>
+    <plurals name="common.plural.years">
+        <item quantity="one">%s рік</item>
+        <item quantity="few">%s рік</item>
+        <item quantity="many">%s років</item>
+        <item quantity="other">%s років</item>
+    </plurals>
+    <plurals name="common.plural.years.without.digits">
+        <item quantity="one">рік</item>
+        <item quantity="few">рік</item>
+        <item quantity="many">рік</item>
+        <item quantity="other">рік</item>
+    </plurals>
+    <plurals name="episode.reward.oscar.success.higlighted">
+        <item quantity="one">%1$d/%2$d епізод</item>
+        <item quantity="few">%1$d/%2$d епізоди</item>
+        <item quantity="many">%1$d/%2$d епізодів</item>
+        <item quantity="other">%1$d/%2$d епізодів</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d нове сповіщення</item>
+        <item quantity="few">%d нові сповіщення</item>
+        <item quantity="many">%d нових сповіщень</item>
+        <item quantity="other">%d нового сповіщення</item>
+    </plurals>
+    <plurals name="practice.goal.minutes">
+        <item quantity="one">%d хвилин на день</item>
+        <item quantity="few">%d хвилин на день</item>
+        <item quantity="many">%d хвилин на день</item>
+        <item quantity="other">%d хвилин на день</item>
+    </plurals>
+    <plurals name="screen.courses.row.episodes">
+        <item quantity="one">епізод</item>
+        <item quantity="few">епізодів</item>
+        <item quantity="many">епізодів</item>
+        <item quantity="other">епізодів</item>
+    </plurals>
+    <plurals name="screen.pronunciation.row.phrases">
+        <item quantity="one">фраза</item>
+        <item quantity="few">фрази</item>
+        <item quantity="many">фраз</item>
+        <item quantity="other">фрази</item>
+    </plurals>
+</resources>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="achievements.plural.streak.freezes">
+        <item quantity="one">+%s streak frysning</item>
+        <item quantity="other">+%s streak fryser</item>
+    </plurals>
+    <plurals name="common.plural.days">
+        <item quantity="one">%s dag</item>
+        <item quantity="other">%s dagar</item>
+    </plurals>
+    <plurals name="common.plural.days.capitalized">
+        <item quantity="one">%s Dag</item>
+        <item quantity="other">%s Dagar</item>
+    </plurals>
+    <plurals name="common.plural.days.left">
+        <item quantity="one">%s Dag kvar</item>
+        <item quantity="other">%s Dagar kvar</item>
+    </plurals>
+    <plurals name="common.plural.days.without.digit.capitalized">
+        <item quantity="one">Dag</item>
+        <item quantity="other">Dagar</item>
+    </plurals>
+    <plurals name="common.plural.hours.left">
+        <item quantity="one">%s Timme kvar</item>
+        <item quantity="other">%s Timmar kvar</item>
+    </plurals>
+    <plurals name="common.plural.lessons">
+        <item quantity="one">%s lektion</item>
+        <item quantity="other">%s lektioner</item>
+    </plurals>
+    <plurals name="common.plural.minutes">
+        <item quantity="one">%s minut</item>
+        <item quantity="other">%s minuter</item>
+    </plurals>
+    <plurals name="common.plural.minutes.left">
+        <item quantity="one">%s Minut kvar</item>
+        <item quantity="other">%s Minuter kvar</item>
+    </plurals>
+    <plurals name="common.plural.minutes.of.speaking.without.digits">
+        <item quantity="one">minuts tal</item>
+        <item quantity="other">talarminuter</item>
+    </plurals>
+    <plurals name="common.plural.months">
+        <item quantity="one">%s månad</item>
+        <item quantity="other">%s månader</item>
+    </plurals>
+    <plurals name="common.plural.months.of.premium">
+        <item quantity="one">%s Premium-månad</item>
+        <item quantity="other">%s Premium-månader</item>
+    </plurals>
+    <plurals name="common.plural.months.without.digits">
+        <item quantity="one">månad</item>
+        <item quantity="other">månader</item>
+    </plurals>
+    <plurals name="common.plural.new.phrases.without.digits">
+        <item quantity="one">ny fras</item>
+        <item quantity="other">nya fraser</item>
+    </plurals>
+    <plurals name="common.plural.new.words">
+        <item quantity="one">%s ny</item>
+        <item quantity="other">%s ny</item>
+    </plurals>
+    <plurals name="common.plural.new.words.without.digits">
+        <item quantity="one">nytt ord</item>
+        <item quantity="other">nya ord</item>
+    </plurals>
+    <plurals name="common.plural.phrases">
+        <item quantity="one">%s fras</item>
+        <item quantity="other">%s fraser</item>
+    </plurals>
+    <plurals name="common.plural.questions">
+        <item quantity="one">%s fråga</item>
+        <item quantity="other">%s frågor</item>
+    </plurals>
+    <plurals name="common.plural.seconds.without.digits">
+        <item quantity="one">sekund</item>
+        <item quantity="other">sekunder</item>
+    </plurals>
+    <plurals name="common.plural.unique.words">
+        <item quantity="one">%s unikt ord</item>
+        <item quantity="other">%s unika ord</item>
+    </plurals>
+    <plurals name="common.plural.weeks">
+        <item quantity="one">%s vecka</item>
+        <item quantity="other">%s veckor</item>
+    </plurals>
+    <plurals name="common.plural.weeks.without.digits">
+        <item quantity="one">vecka</item>
+        <item quantity="other">veckor</item>
+    </plurals>
+    <plurals name="common.plural.words">
+        <item quantity="one">%s ord</item>
+        <item quantity="other">%s ord</item>
+    </plurals>
+    <plurals name="common.plural.words.daily">
+        <item quantity="one">%s ord dagligen</item>
+        <item quantity="other">%s ord dagligen</item>
+    </plurals>
+    <plurals name="common.plural.words.learned">
+        <item quantity="one">%s ord lärt sig</item>
+        <item quantity="other">%s ord inlärda</item>
+    </plurals>
+    <plurals name="common.plural.years">
+        <item quantity="one">%s år</item>
+        <item quantity="other">%s år</item>
+    </plurals>
+    <plurals name="common.plural.years.without.digits">
+        <item quantity="one">år</item>
+        <item quantity="other">år</item>
+    </plurals>
+    <plurals name="episode.reward.oscar.success.higlighted">
+        <item quantity="one">%1$d/%2$d avsnitt</item>
+        <item quantity="other">%1$d/%2$d avsnitt</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d ny avisering</item>
+        <item quantity="other">%d nya aviseringar</item>
+    </plurals>
+    <plurals name="practice.goal.minutes">
+        <item quantity="one">%d minut per dag</item>
+        <item quantity="other">%d minuter per dag</item>
+    </plurals>
+    <plurals name="screen.courses.row.episodes">
+        <item quantity="one">avsnitt</item>
+        <item quantity="other">avsnitt</item>
+    </plurals>
+    <plurals name="screen.pronunciation.row.phrases">
+        <item quantity="one">fras</item>
+        <item quantity="other">fraser</item>
+    </plurals>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="60.0dp" android:layout_weight="1.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/tabIcon" android:visibility="visible" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_nav_journey" android:scaleType="centerInside" />
+    <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/tabTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1.0dp" android:text="@string/screen.speak.search.ai.chat" android:maxLines="1" app:autoSizeMaxTextSize="10.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" style="@style/caption02" />
+</LinearLayout>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="achievements.plural.streak.freezes">
+        <item quantity="one">+%s zmrazení pruhu</item>
+        <item quantity="few">+%s zmrazení pruhu</item>
+        <item quantity="many">+%s zmrazení pruhů</item>
+        <item quantity="other">+%s zmrazení pruhů</item>
+    </plurals>
+    <plurals name="common.plural.days">
+        <item quantity="one">%s den</item>
+        <item quantity="few">%s den</item>
+        <item quantity="many">%s den</item>
+        <item quantity="other">%s dny</item>
+    </plurals>
+    <plurals name="common.plural.days.capitalized">
+        <item quantity="one">%s Den</item>
+        <item quantity="few">%s Den</item>
+        <item quantity="many">%s Den</item>
+        <item quantity="other">%s Dny</item>
+    </plurals>
+    <plurals name="common.plural.days.left">
+        <item quantity="one">%s Zbývá den</item>
+        <item quantity="few">%s Zbývá den</item>
+        <item quantity="many">%s Zbývá den</item>
+        <item quantity="other">Zbývá %s dní</item>
+    </plurals>
+    <plurals name="common.plural.days.without.digit.capitalized">
+        <item quantity="one">Den</item>
+        <item quantity="few">Den</item>
+        <item quantity="many">Den</item>
+        <item quantity="other">Dny</item>
+    </plurals>
+    <plurals name="common.plural.hours.left">
+        <item quantity="one">Zbývá %s hodina</item>
+        <item quantity="few">Zbývá %s hodina</item>
+        <item quantity="many">Zbývá %s hodina</item>
+        <item quantity="other">Zbývá %s hodin</item>
+    </plurals>
+    <plurals name="common.plural.lessons">
+        <item quantity="one">%s lekce</item>
+        <item quantity="few">%s lekce</item>
+        <item quantity="many">%s lekcí</item>
+        <item quantity="other">%s lekcí</item>
+    </plurals>
+    <plurals name="common.plural.minutes">
+        <item quantity="one">%s minuta</item>
+        <item quantity="few">%s minuta</item>
+        <item quantity="many">%s minuta</item>
+        <item quantity="other">%s minuty</item>
+    </plurals>
+    <plurals name="common.plural.minutes.left">
+        <item quantity="one">%s Zbývá minuta</item>
+        <item quantity="few">%s Zbývá minuta</item>
+        <item quantity="many">%s Zbývá minuta</item>
+        <item quantity="other">Zbývá %s minut</item>
+    </plurals>
+    <plurals name="common.plural.minutes.of.speaking.without.digits">
+        <item quantity="one">minutu mluvení</item>
+        <item quantity="few">minutu mluvení</item>
+        <item quantity="many">minutu mluvení</item>
+        <item quantity="other">minut mluvení</item>
+    </plurals>
+    <plurals name="common.plural.months">
+        <item quantity="one">%s měsíc</item>
+        <item quantity="few">%s měsíc</item>
+        <item quantity="many">%s měsíce</item>
+        <item quantity="other">%s měsíce</item>
+    </plurals>
+    <plurals name="common.plural.months.of.premium">
+        <item quantity="one">%s Měsíc prémie</item>
+        <item quantity="few">%s Měsíc prémie</item>
+        <item quantity="many">%s Měsíc prémie</item>
+        <item quantity="other">%s Měsíce prémie</item>
+    </plurals>
+    <plurals name="common.plural.months.without.digits">
+        <item quantity="one">měsíc</item>
+        <item quantity="few">měsíce</item>
+        <item quantity="many">měsíc</item>
+        <item quantity="other">měsíc</item>
+    </plurals>
+    <plurals name="common.plural.new.phrases.without.digits">
+        <item quantity="one">nová fráze</item>
+        <item quantity="few">nová fráze</item>
+        <item quantity="many">nová fráze</item>
+        <item quantity="other">nové fráze</item>
+    </plurals>
+    <plurals name="common.plural.new.words">
+        <item quantity="one">%s nový</item>
+        <item quantity="few">%s nový</item>
+        <item quantity="many">%s nový</item>
+        <item quantity="other">%s nový</item>
+    </plurals>
+    <plurals name="common.plural.new.words.without.digits">
+        <item quantity="one">nové slovo</item>
+        <item quantity="few">nové slovo</item>
+        <item quantity="many">nové slovo</item>
+        <item quantity="other">nová slova</item>
+    </plurals>
+    <plurals name="common.plural.phrases">
+        <item quantity="one">%s fráze</item>
+        <item quantity="few">%s fráze</item>
+        <item quantity="many">%s fráze</item>
+        <item quantity="other">%s fráze</item>
+    </plurals>
+    <plurals name="common.plural.questions">
+        <item quantity="one">%s otázka</item>
+        <item quantity="few">%s otázka</item>
+        <item quantity="many">%s otázka</item>
+        <item quantity="other">%s otázek</item>
+    </plurals>
+    <plurals name="common.plural.seconds.without.digits">
+        <item quantity="one">sekunda</item>
+        <item quantity="few">sekundy</item>
+        <item quantity="many">sekund</item>
+        <item quantity="other">sekund</item>
+    </plurals>
+    <plurals name="common.plural.unique.words">
+        <item quantity="one">%s jedinečné slovo</item>
+        <item quantity="few">%s jedinečné slovo</item>
+        <item quantity="many">%s jedinečné slovo</item>
+        <item quantity="other">%s jedinečná slova</item>
+    </plurals>
+    <plurals name="common.plural.weeks">
+        <item quantity="one">%s týden</item>
+        <item quantity="few">%s týden</item>
+        <item quantity="many">%s týdnů</item>
+        <item quantity="other">%s týdnů</item>
+    </plurals>
+    <plurals name="common.plural.weeks.without.digits">
+        <item quantity="one">týden</item>
+        <item quantity="few">týden</item>
+        <item quantity="many">týden</item>
+        <item quantity="other">týdnů</item>
+    </plurals>
+    <plurals name="common.plural.words">
+        <item quantity="one">%s slovo</item>
+        <item quantity="few">%s slovo</item>
+        <item quantity="many">%s slov</item>
+        <item quantity="other">%s slov</item>
+    </plurals>
+    <plurals name="common.plural.words.daily">
+        <item quantity="one">%s slovo denně</item>
+        <item quantity="few">%s slovo denně</item>
+        <item quantity="many">%s slov denně</item>
+        <item quantity="other">%s slov denně</item>
+    </plurals>
+    <plurals name="common.plural.words.learned">
+        <item quantity="one">%s slovo naučené</item>
+        <item quantity="few">%s slovo naučené</item>
+        <item quantity="many">%s slovo naučené</item>
+        <item quantity="other">%s naučených slov</item>
+    </plurals>
+    <plurals name="common.plural.years">
+        <item quantity="one">%s rok</item>
+        <item quantity="few">%s rok</item>
+        <item quantity="many">%s let</item>
+        <item quantity="other">%s let</item>
+    </plurals>
+    <plurals name="common.plural.years.without.digits">
+        <item quantity="one">rok</item>
+        <item quantity="few">rok</item>
+        <item quantity="many">rok</item>
+        <item quantity="other">let</item>
+    </plurals>
+    <plurals name="episode.reward.oscar.success.higlighted">
+        <item quantity="one">%1$d/%2$d epizoda</item>
+        <item quantity="few">%1$d/%2$d epizoda</item>
+        <item quantity="many">%1$d/%2$d epizoda</item>
+        <item quantity="other">%1$d/%2$d epizody</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d nové oznámení</item>
+        <item quantity="few">%d nová oznámení</item>
+        <item quantity="many">%d nového oznámení</item>
+        <item quantity="other">%d nových oznámení</item>
+    </plurals>
+    <plurals name="practice.goal.minutes">
+        <item quantity="one">%d minutu denně</item>
+        <item quantity="few">%d minutu denně</item>
+        <item quantity="many">%d minutu denně</item>
+        <item quantity="other">%d minut denně</item>
+    </plurals>
+    <plurals name="screen.courses.row.episodes">
+        <item quantity="one">epizoda</item>
+        <item quantity="few">epizoda</item>
+        <item quantity="many">epizoda</item>
+        <item quantity="other">epizody</item>
+    </plurals>
+    <plurals name="screen.pronunciation.row.phrases">
+        <item quantity="one">fráze</item>
+        <item quantity="few">fráze</item>
+        <item quantity="many">fráze</item>
+        <item quantity="other">fráze</item>
+    </plurals>
+</resources>

@@ -1,0 +1,204 @@
+{
+  "availableForFree": false,
+  "backgroundImage": "",
+  "courseId": "IKd9Etlh1QntDTUCDRbA",
+  "description": "",
+  "description_localized_strings": {
+    "de": "",
+    "fi": "",
+    "sv": "",
+    "pt": "",
+    "ko": "",
+    "bg": "",
+    "el": "",
+    "it": "",
+    "fr": "",
+    "es": "",
+    "zh": "",
+    "cs": "",
+    "nb": "",
+    "uk": "",
+    "ja": "",
+    "id": "",
+    "pl": "",
+    "ro": "",
+    "nl": "",
+    "tr": ""
+  },
+  "duration": 20.267,
+  "episodeCoverImage_80_124": "",
+  "id": "FqWLqdCd7t8xOYhkIuRb",
+  "name": "Onboarding 2 NEW APRIL 24 - Practice And Review",
+  "nativeVideo": "",
+  "nextEpisodeImage": "",
+  "originalSoundTrack": "",
+  "originalSoundtrackWithoutNative": "https://firebasestorage.googleapis.com/v0/b/cdn-eu.lolaenglish.com/o/episodes%2FFqWLqdCd7t8xOYhkIuRb%2FOnboarding1m10secPart1main16823376908631-1683103207155.mp3?alt\u003dmedia\u0026token\u003dedcb0d65-cf32-426a-9e86-bd37186c4983",
+  "pronunciationPassed": false,
+  "pronunciationScore": 0,
+  "timeline": [
+    {
+      "endMillis": 0,
+      "endTime": "00:00:02,414",
+      "hiddenWords": "",
+      "id": "2796254c-12cf-45b5-a812-2a5977074609",
+      "listenAndSpeak": "",
+      "recognition": false,
+      "startMillis": 0,
+      "startTime": "00:00:00,000",
+      "subtitleAudio": "",
+      "subtitlesSource": "Try saying, \"Let\u0027s go!\"",
+      "subtitlesTarget": "",
+      "wizardID": ""
+    },
+    {
+      "endMillis": 0,
+      "endTime": "00:00:06,476",
+      "hiddenWords": "",
+      "id": "e9e6b984-7dc8-4f95-9e47-8ffd7a9a5be2",
+      "listenAndSpeak": "",
+      "recognition": true,
+      "startMillis": 0,
+      "startTime": "00:00:02,789",
+      "subtitleAudio": "https://firebasestorage.googleapis.com/v0/b/cdn-eu.lolaenglish.com/o/episodes%2FFqWLqdCd7t8xOYhkIuRb%2Fletsgo1668519471506-1682341330174.wav?alt\u003dmedia\u0026token\u003d84cd1fb8-a8a4-422f-9167-8ba76dc3132b",
+      "subtitlesSource": "Let\u0027s go!",
+      "subtitlesTarget": "",
+      "wizardID": ""
+    },
+    {
+      "endMillis": 0,
+      "endTime": "00:00:13,326",
+      "hiddenWords": "",
+      "id": "2c9ca379-8627-4ab4-a5b6-a583ad369f6d",
+      "listenAndSpeak": "",
+      "recognition": false,
+      "startMillis": 0,
+      "startTime": "00:00:11,579",
+      "subtitleAudio": "",
+      "subtitlesSource": "It\u0027s your turn!",
+      "subtitlesTarget": "",
+      "wizardID": ""
+    }
+  ],
+  "timeline_localized_strings": {
+    "ar": [
+      "حاول أن تقول: لنذهب!",
+      "Let\u0027s go!",
+      "إنه دورك!"
+    ],
+    "de": [
+      "Versuche zu sagen: \"Let’s go!\"",
+      "Let\u0027s go!",
+      "Jetzt bist du dran!"
+    ],
+    "fi": [
+      "Yritä sanoa: \"Let\u0027s go!\"",
+      "Let\u0027s go!",
+      "Nyt on sinun vuorosi!"
+    ],
+    "sv": [
+      "Försök att säga: \"Let\u0027s go!\"",
+      "Let\u0027s go!",
+      "Det är din tur!"
+    ],
+    "ru": [
+      "Попробуй сказать: \"Let\u0027s go!\"",
+      "Let\u0027s go!",
+      "Теперь твоя очередь!"
+    ],
+    "ko": [
+      "\"Let\u0027s go!\"고 말해 보세요",
+      "Let\u0027s go!",
+      "이제 여러분의 차례입니다!"
+    ],
+    "pt": [
+      "Tente dizer: \"Let\u0027s go!\"",
+      "Let\u0027s go!",
+      "Sua vez!"
+    ],
+    "pt-BR": [
+      "Tente dizer: \"Let\u0027s go!\"",
+      "Let\u0027s go!",
+      "É a sua vez!"
+    ],
+    "bg": [
+      "Опитайте се да кажете: \"Let\u0027s go!\"",
+      "Let\u0027s go!",
+      "Ваш ред е!"
+    ],
+    "el": [
+      "Δοκιμάστε να πείτε: \"Let\u0027s go!\"",
+      "Let\u0027s go!",
+      "Είναι η σειρά σας!"
+    ],
+    "it": [
+      "Provate a dire: \"Let\u0027s go!\".",
+      "Let\u0027s go!",
+      "Ora tocca a voi!"
+    ],
+    "fr": [
+      "Essaie de dire : «Let\u0027s go! ».",
+      "Let\u0027s go!",
+      "À toi de jouer !"
+    ],
+    "es": [
+      "Intenta decir: \"Let\u0027s go!\".",
+      "Let\u0027s go!",
+      "Te toca a ti."
+    ],
+    "zh": [
+      "试着说：\"Let\u0027s go！\"",
+      "Let\u0027s go!",
+      "轮到你了!"
+    ],
+    "cs": [
+      "Zkuste říct: \"Let\u0027s go!\"",
+      "Let\u0027s go!",
+      "Teď je řada na vás!"
+    ],
+    "nb": [
+      "Prøv å si: \"La oss gå!\"",
+      "Kom igjen!",
+      "Nå er det din tur!"
+    ],
+    "uk": [
+      "Гаразд, спробуй сказати: \"Let\u0027s go!\"",
+      "Let\u0027s go!",
+      "Тепер твоя черга!"
+    ],
+    "ja": [
+      "\"Let\u0027s go！\"と言ってみてください。",
+      "Let\u0027s go!",
+      "あなたの番です！"
+    ],
+    "id": [
+      "Coba katakan, \"Let\u0027s go!\"",
+      "Let\u0027s go!",
+      "Sekarang giliran Anda!"
+    ],
+    "pl": [
+      "Spróbuj powiedzieć: “Let’s go!”",
+      "Let\u0027s go!",
+      "Teraz Twoja kolej!"
+    ],
+    "ro": [
+      "Încearcă să spui: \"Să mergem!\"",
+      "Să mergem!",
+      "Este rândul tău!"
+    ],
+    "nl": [
+      "Probeer te zeggen, \"Laten we gaan!\"",
+      "Laten we gaan!",
+      "Het is jouw beurt!"
+    ],
+    "tr": [
+      "\"Let\u0027s go!\" demeyi dene.",
+      "Let\u0027s go!",
+      "Sıra sende!"
+    ]
+  },
+  "tipsCount": 0,
+  "tipsWithProgress": 0,
+  "todayImageCover": "",
+  "video": "https://firebasestorage.googleapis.com/v0/b/cdn-eu.lolaenglish.com/o/episodes%2FFqWLqdCd7t8xOYhkIuRb%2FOnboarding1m10secPart2-1682337892731.mp4?alt\u003dmedia\u0026token\u003dcaec766d-a805-4c57-8b9a-93204e2ff039",
+  "videoCover": ""
+}

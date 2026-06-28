@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="72.0dp" android:width="104.0dp" android:viewportWidth="104.0" android:viewportHeight="72.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="@drawable/ai_tab_layout_indicator_bg__0" android:pathData="M0,0h104v72h-104z" />
+    <path android:fillColor="@drawable/ai_tab_layout_indicator_bg__1" android:pathData="M0,0h104v72h-104z" />
+</vector>

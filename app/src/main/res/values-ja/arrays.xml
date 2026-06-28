@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="episode.info.oscar.failure">
+        <item>惜しいことをした！Loscarに再挑戦</item>
+        <item>もう少し！Loscarーのリピート</item>
+        <item>素晴らしいポテンシャル！Loscarーのリピート</item>
+    </string-array>
+    <string-array name="episode.info.oscar.success">
+        <item>Loscarーの価値あり</item>
+        <item>スタンディングオベーションだ！</item>
+        <item>Loscarーレベルの性能！</item>
+        <item>あなたはスターだ！</item>
+        <item>驚きの性能！</item>
+    </string-array>
+    <string-array name="episode.info.practice.failure">
+        <item>頑張ったね！</item>
+        <item>悪くない</item>
+        <item>あなたには大きな可能性がある</item>
+    </string-array>
+    <string-array name="episode.info.practice.success">
+        <item>素晴らしい！</item>
+        <item>すごい！</item>
+        <item>今までで一番良い！</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.text">
+        <item>次回のエピソードは \"%s\" だよ！</item>
+        <item>次回のエピソード \"%s\" に行こう。</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.title">
+        <item>☕️ 英語の準備はできている？</item>
+        <item>💪 英語の時間だよ！</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.text">
+        <item>…英語の練習のために？あなたならできる！💃</item>
+        <item>…は自分で練習しない！🤪 ちょっといい？</item>
+        <item>5分間の英語練習の準備はできている？💃</item>
+        <item>話せる？きっとできる、今すぐにでも！💃</item>
+        <item>久しぶり！英語を話すのに５分大丈夫？💃</item>
+        <item>…はいいね！英語に５分大丈夫？💃</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.title">
+        <item>5分ある？</item>
+        <item>👉 英語</item>
+        <item>光陰矢の如し✈️</item>
+        <item>英語 👇</item>
+        <item>👉すごい！</item>
+        <item>長時間の休憩</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.text">
+        <item>🎤 消える前に練習する %s</item>
+        <item>🎤 消える前に発音する：%s</item>
+        <item>🎤 発音できる？： %s</item>
+        <item>🎤 発音できる？： %s</item>
+        <item>🎤 100%%取れるか？： %s</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.title">
+        <item>💬 新しいフレーズ</item>
+        <item>🤓 新しいフレーズ</item>
+        <item>🔓 フレーズのロックが解除された</item>
+        <item>1分間チャレンジ」 🏁 1分間チャレンジ</item>
+        <item>😝 クイックチャレンジ</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.text">
+        <item>解除された新しいビデオ： %s</item>
+        <item>消える前にチェック！%s</item>
+        <item>この新しい映像をチェックしてみて：%s</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.title">
+        <item>🎥 英語時間</item>
+        <item>🎥 新作ビデオ</item>
+        <item>🎥 新しいヒント</item>
+    </string-array>
+    <string-array name="notifications.lose.streak.title">
+        <item>連勝が危うい😱。</item>
+        <item>連勝を失うな ⚠️</item>
+        <item>連勝を守れ🆘</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.subtitle">
+        <item>連続凍結が適用され、連続を保存しました</item>
+        <item>連続凍結が適用されました！</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.title">
+        <item>連続が凍結 ❄️</item>
+        <item>連続が保存されました 🥶</item>
+        <item>連続が続いています ❄️</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_1">
+        <item>この調子で！</item>
+        <item>よく頑張ったね！</item>
+        <item>さすが、君ならできると思ったよ！</item>
+        <item>悪くないね！</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_2">
+        <item>素晴らしい！</item>
+        <item>よかった！</item>
+        <item>すごい！</item>
+        <item>よかったね！やったね！</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_3">
+        <item>今までで一番良い！</item>
+        <item>誇りに思え！</item>
+        <item>Loscarーの価値あり</item>
+        <item>それは傑作ね！</item>
+    </string-array>
+</resources>

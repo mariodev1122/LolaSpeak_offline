@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="184.0dp" android:width="128.0dp" android:viewportWidth="128.0" android:viewportHeight="184.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="@drawable/free_speaking_speak_list_item_bg_2__0" android:pathData="M128,0l-128,0l-0,184l128,0z" />
+    <path android:fillColor="@drawable/free_speaking_speak_list_item_bg_2__1" android:pathData="M128,0l-128,0l-0,184l128,0z" />
+</vector>

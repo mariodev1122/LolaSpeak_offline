@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="animateExpansion" format="boolean" />
+    <attr name="anti_aliasing" format="boolean" />
+    <attr name="appWidgetRadius" format="dimension" />
+    <attr name="arc_angle" format="float" />
+    <attr name="arc_bottom_text" format="string" />
+    <attr name="arc_bottom_text_size" format="dimension" />
+    <attr name="arc_finished_color" format="color" />
+    <attr name="arc_finished_gradient_center" format="color" />
+    <attr name="arc_finished_gradient_end" format="color" />
+    <attr name="arc_finished_gradient_start" format="color" />
+    <attr name="arc_max" format="integer" />
+    <attr name="arc_progress" format="integer" />
+    <attr name="arc_stroke_width" format="dimension" />
+    <attr name="arc_suffix_text" format="string" />
+    <attr name="arc_suffix_text_font" format="reference" />
+    <attr name="arc_suffix_text_padding" format="dimension" />
+    <attr name="arc_suffix_text_size" format="dimension" />
+    <attr name="arc_text_color" format="color" />
+    <attr name="arc_text_size" format="dimension" />
+    <attr name="arc_unfinished_color" format="color" />
+    <attr name="autoClose" format="boolean" />
+    <attr name="autoPlay" format="boolean" />
+    <attr name="autoScroll" format="boolean" />
+    <attr name="autoScrollingDrawable" format="reference" />
+    <attr name="bgDashWidth" format="dimension" />
+    <attr name="bgGradientEndColor" format="color" />
+    <attr name="bgGradientStartColor" format="color" />
+    <attr name="bitmapShaderDrawable" format="reference" />
+    <attr name="bottomGradientSize" format="dimension">
+        <enum name="system_inset" value="-1" />
+    </attr>
+    <attr name="buttonText" format="string" />
+    <attr name="chunkHeight" format="dimension" />
+    <attr name="chunkRadius" format="dimension" />
+    <attr name="chunkSpacing" format="dimension" />
+    <attr name="chunkWidth" format="dimension" />
+    <attr name="circleLayout" format="reference" />
+    <attr name="completed" format="integer" />
+    <attr name="cornerRadius" format="dimension" />
+    <attr name="dapIcon" format="reference" />
+    <attr name="dapLabel" format="string" />
+    <attr name="dapValue" format="integer" />
+    <attr name="dashCount" format="integer" />
+    <attr name="description" format="string" />
+    <attr name="descriptionText" format="string" />
+    <attr name="designer" format="string" />
+    <attr name="displayMode">
+        <enum name="profile" value="0" />
+        <enum name="achievement" value="1" />
+    </attr>
+    <attr name="duration" format="integer" />
+    <attr name="emptyDrawable" format="reference" />
+    <attr name="endGradientSize" format="dimension">
+        <enum name="system_inset" value="-1" />
+    </attr>
+    <attr name="fallbackImageResId" format="reference" />
+    <attr name="filledDrawable" format="reference" />
+    <attr name="gapLength" format="dimension" />
+    <attr name="gpBackgroundColor" format="color" />
+    <attr name="gpProgress" format="float" />
+    <attr name="gpRadius" format="float" />
+    <attr name="gradientBitmap" format="reference" />
+    <attr name="gradientDrawable" format="reference" />
+    <attr name="gtvEndColor" format="color" />
+    <attr name="gtvStartColor" format="color" />
+    <attr name="headerText" format="string" />
+    <attr name="imageMargin" format="dimension" />
+    <attr name="imageSize" format="dimension" />
+    <attr name="indicatorDrawable" format="reference" />
+    <attr name="insetsMode">
+        <flag name="all" value="15" />
+        <flag name="top" value="1" />
+        <flag name="right" value="2" />
+        <flag name="bottom" value="4" />
+        <flag name="left" value="8" />
+    </attr>
+    <attr name="isInfinite" format="boolean" />
+    <attr name="itemLabel" format="string" />
+    <attr name="itemProgressDrawable" format="reference" />
+    <attr name="label" format="string" />
+    <attr name="layout_constraintBottom_toBottomOf" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="layout_constraintBottom_toTopOf" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="layout_constraintEnd_toEndOf" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="layout_constraintStart_toStartOf" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="layout_constraintTop_toBottomOf" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="layout_constraintTop_toTopOf" format="reference">
+        <enum name="parent" value="0" />
+    </attr>
+    <attr name="mask" format="reference" />
+    <attr name="minChunkHeight" format="dimension" />
+    <attr name="minCircleSize" format="dimension" />
+    <attr name="minTextSize" format="dimension" />
+    <attr name="porterduffxfermode">
+        <enum name="ADD" value="0" />
+        <enum name="CLEAR" value="1" />
+        <enum name="DARKEN" value="2" />
+        <enum name="DST" value="3" />
+        <enum name="DST_ATOP" value="4" />
+        <enum name="DST_IN" value="5" />
+        <enum name="DST_OUT" value="6" />
+        <enum name="DST_OVER" value="7" />
+        <enum name="LIGHTEN" value="8" />
+        <enum name="MULTIPLY" value="9" />
+        <enum name="OVERLAY" value="10" />
+        <enum name="SCREEN" value="11" />
+        <enum name="SRC" value="12" />
+        <enum name="SRC_ATOP" value="13" />
+        <enum name="SRC_IN" value="14" />
+        <enum name="SRC_OUT" value="15" />
+        <enum name="SRC_OVER" value="16" />
+        <enum name="XOR" value="17" />
+    </attr>
+    <attr name="preview">
+        <enum name="none" value="0" />
+        <enum name="left" value="1" />
+        <enum name="right" value="2" />
+        <enum name="start" value="3" />
+        <enum name="end" value="4" />
+    </attr>
+    <attr name="progress" format="float" />
+    <attr name="progressDashWidth" format="dimension" />
+    <attr name="progressDescription" format="string" />
+    <attr name="progressDrawable" format="reference" />
+    <attr name="progressGradientEndColor" format="color" />
+    <attr name="progressGradientStartColor" format="color" />
+    <attr name="scrollInterval" format="integer" />
+    <attr name="segmentSpacing" format="dimension" />
+    <attr name="sendButtonSize" format="dimension" />
+    <attr name="shimmer_autoStart" format="boolean" />
+    <attr name="shimmer_baseColor" format="color" />
+    <attr name="shimmer_cornerRadius" format="dimension" />
+    <attr name="shimmer_highlightAlpha" format="float" />
+    <attr name="shimmer_placeholder" format="boolean" />
+    <attr name="shimmer_speed" format="float" />
+    <attr name="shimmer_tiltDegrees" format="float" />
+    <attr name="sizeDifference" format="dimension" />
+    <attr name="spMax" format="integer" />
+    <attr name="spProgress" format="integer" />
+    <attr name="spProgressColor" format="color" />
+    <attr name="spProgressGradientCenter" format="color" />
+    <attr name="spProgressGradientEnd" format="color" />
+    <attr name="spProgressGradientStart" format="color" />
+    <attr name="spStrokeWidth" format="dimension" />
+    <attr name="spTrackColor" format="color" />
+    <attr name="spacing" format="dimension" />
+    <attr name="speakPracticeType">
+        <enum name="freeSpeaking" value="0" />
+        <enum name="readingChats" value="1" />
+        <enum name="experiences" value="2" />
+        <enum name="pronunciation" value="3" />
+    </attr>
+    <attr name="startGradientSize" format="dimension">
+        <enum name="system_inset" value="-1" />
+    </attr>
+    <attr name="strokeWidth" format="dimension" />
+    <attr name="tabAlphaNormal" format="float" />
+    <attr name="tabAlphaSelected" format="float" />
+    <attr name="tabIconNormal" format="reference" />
+    <attr name="tabIconSelected" format="reference" />
+    <attr name="tabIndicatorLayout" format="reference" />
+    <attr name="tabItemLayout" format="reference" />
+    <attr name="tabTag" format="string" />
+    <attr name="tabText" format="string" />
+    <attr name="textStyle">
+        <enum name="BIG" value="0" />
+        <enum name="SMALL" value="1" />
+    </attr>
+    <attr name="topElement">
+        <enum name="dash" value="0" />
+        <enum name="gap" value="1" />
+    </attr>
+    <attr name="topGradientSize" format="dimension">
+        <enum name="system_inset" value="-1" />
+    </attr>
+    <attr name="total" format="integer" />
+    <attr name="touchable" format="boolean" />
+    <attr name="videoRawResId" format="reference" />
+    <attr name="waveColor" format="color" />
+    <declare-styleable name="AdaptiveTextView">
+        <attr name="minTextSize" />
+    </declare-styleable>
+    <declare-styleable name="AlphaGradientConstraintLayout">
+        <attr name="bottomGradientSize" />
+        <attr name="endGradientSize" />
+        <attr name="startGradientSize" />
+        <attr name="topGradientSize" />
+    </declare-styleable>
+    <declare-styleable name="ArcProgress">
+        <attr name="arc_angle" />
+        <attr name="arc_bottom_text" />
+        <attr name="arc_bottom_text_size" />
+        <attr name="arc_finished_color" />
+        <attr name="arc_finished_gradient_center" />
+        <attr name="arc_finished_gradient_end" />
+        <attr name="arc_finished_gradient_start" />
+        <attr name="arc_max" />
+        <attr name="arc_progress" />
+        <attr name="arc_stroke_width" />
+        <attr name="arc_suffix_text" />
+        <attr name="arc_suffix_text_font" />
+        <attr name="arc_suffix_text_padding" />
+        <attr name="arc_suffix_text_size" />
+        <attr name="arc_text_color" />
+        <attr name="arc_text_size" />
+        <attr name="arc_unfinished_color" />
+    </declare-styleable>
+    <declare-styleable name="AutoScrollingImageView">
+        <attr name="autoPlay" />
+        <attr name="autoScrollingDrawable" />
+        <attr name="duration" />
+        <attr name="spacing" />
+    </declare-styleable>
+    <declare-styleable name="BitmapShaderTextView">
+        <attr name="bitmapShaderDrawable" />
+    </declare-styleable>
+    <declare-styleable name="ChatAnswerComponent">
+        <attr name="sendButtonSize" />
+    </declare-styleable>
+    <declare-styleable name="CustomTabItem">
+        <attr name="tabAlphaNormal" />
+        <attr name="tabAlphaSelected" />
+        <attr name="tabIconNormal" />
+        <attr name="tabIconSelected" />
+        <attr name="tabTag" />
+        <attr name="tabText" />
+    </declare-styleable>
+    <declare-styleable name="CustomTabLayout">
+        <attr name="tabIndicatorLayout" />
+        <attr name="tabItemLayout" />
+    </declare-styleable>
+    <declare-styleable name="DashedCircularProgressView">
+        <attr name="bgDashWidth" />
+        <attr name="bgGradientEndColor" />
+        <attr name="bgGradientStartColor" />
+        <attr name="dashCount" />
+        <attr name="gapLength" />
+        <attr name="progressDashWidth" />
+        <attr name="progressGradientEndColor" />
+        <attr name="progressGradientStartColor" />
+        <attr name="topElement" />
+    </declare-styleable>
+    <declare-styleable name="DiscreteArcProgress">
+        <attr name="dapIcon" />
+        <attr name="dapLabel" />
+        <attr name="dapValue" />
+    </declare-styleable>
+    <declare-styleable name="EdgeToEdgeConstraintLayout">
+        <attr name="insetsMode" />
+    </declare-styleable>
+    <declare-styleable name="GradientBorderView">
+        <attr name="cornerRadius" />
+        <attr name="gradientBitmap" />
+        <attr name="strokeWidth" />
+    </declare-styleable>
+    <declare-styleable name="GradientProgress">
+        <attr name="gpBackgroundColor" />
+        <attr name="gpProgress" />
+        <attr name="gpRadius" />
+        <attr name="gradientDrawable" />
+    </declare-styleable>
+    <declare-styleable name="GradientTextView">
+        <attr name="gtvEndColor" />
+        <attr name="gtvStartColor" />
+    </declare-styleable>
+    <declare-styleable name="HallOfFameAchievementsContainer">
+        <attr name="descriptionText" />
+        <attr name="headerText" />
+    </declare-styleable>
+    <declare-styleable name="ImageViewProgressComponent">
+        <attr name="completed" />
+        <attr name="emptyDrawable" />
+        <attr name="filledDrawable" />
+        <attr name="imageMargin" />
+        <attr name="imageSize" />
+        <attr name="total" />
+    </declare-styleable>
+    <declare-styleable name="IntonationPlayer">
+        <attr name="indicatorDrawable" />
+    </declare-styleable>
+    <declare-styleable name="LabeledContainer">
+        <attr name="label" />
+    </declare-styleable>
+    <declare-styleable name="MaskableLayout">
+        <attr name="anti_aliasing" />
+        <attr name="mask" />
+        <attr name="porterduffxfermode" />
+    </declare-styleable>
+    <declare-styleable name="ProfilePalmComponent">
+        <attr name="description" />
+    </declare-styleable>
+    <declare-styleable name="RewardProgress">
+        <attr name="progressDescription" />
+        <attr name="progressDrawable" />
+    </declare-styleable>
+    <declare-styleable name="ScalingAmplitudeCirclesView">
+        <attr name="circleLayout" />
+        <attr name="minCircleSize" />
+        <attr name="sizeDifference" />
+    </declare-styleable>
+    <declare-styleable name="ScalingHeaderView">
+        <attr name="textStyle" />
+    </declare-styleable>
+    <declare-styleable name="SegmentedProgressBar">
+        <attr name="segmentSpacing" />
+    </declare-styleable>
+    <declare-styleable name="SemicircleProgress">
+        <attr name="spMax" />
+        <attr name="spProgress" />
+        <attr name="spProgressColor" />
+        <attr name="spProgressGradientCenter" />
+        <attr name="spProgressGradientEnd" />
+        <attr name="spProgressGradientStart" />
+        <attr name="spStrokeWidth" />
+        <attr name="spTrackColor" />
+    </declare-styleable>
+    <declare-styleable name="ShimmerLayout">
+        <attr name="shimmer_autoStart" />
+        <attr name="shimmer_baseColor" />
+        <attr name="shimmer_highlightAlpha" />
+        <attr name="shimmer_speed" />
+        <attr name="shimmer_tiltDegrees" />
+    </declare-styleable>
+    <declare-styleable name="ShimmerLayout_Layout">
+        <attr name="shimmer_cornerRadius" />
+        <attr name="shimmer_placeholder" />
+    </declare-styleable>
+    <declare-styleable name="SpeakSectionComponent">
+        <attr name="speakPracticeType" />
+    </declare-styleable>
+    <declare-styleable name="UniqueWordsSpokenItem">
+        <attr name="itemLabel" />
+        <attr name="itemProgressDrawable" />
+    </declare-styleable>
+    <declare-styleable name="UsersStreakComponent">
+        <attr name="displayMode" />
+    </declare-styleable>
+    <declare-styleable name="VideoButtonView">
+        <attr name="buttonText" />
+        <attr name="fallbackImageResId" />
+        <attr name="videoRawResId" />
+    </declare-styleable>
+</resources>

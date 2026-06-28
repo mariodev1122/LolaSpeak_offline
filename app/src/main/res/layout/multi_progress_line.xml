@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.flexbox.FlexboxLayout android:orientation="horizontal" android:id="@id/multiplyProgressContainer" android:layout_width="match_parent" android:layout_height="match_parent" app:alignContent="stretch" app:alignItems="stretch" app:flexDirection="row" app:flexWrap="nowrap" app:flow_horizontalGap="8.0dp" app:flow_verticalGap="8.0dp" app:justifyContent="space_between"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" />

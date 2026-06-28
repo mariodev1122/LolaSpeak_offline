@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/itemIcon" android:layout_width="36.0dp" android:layout_height="wrap_content" android:scaleType="centerInside" android:adjustViewBounds="true" android:layout_marginStart="14.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <TextView android:textColor="@color/text_label01" android:gravity="start|center" android:id="@id/itemTitle" android:layout_width="0.0dp" android:layout_height="72.0dp" android:text="sdf asdfasdfas" android:textAlignment="viewStart" android:layout_marginStart="14.0dp" android:layout_marginEnd="16.0dp" android:textFontWeight="400" app:layout_constraintBottom_toTopOf="@id/bottomLine" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/itemIcon" app:layout_constraintTop_toTopOf="parent" style="@style/heading03" />
+    <View android:id="@id/bottomLine" android:background="#29353b" android:layout_width="0.0dp" android:layout_height="1.0dp" android:alpha="0.7" android:layout_marginHorizontal="1.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

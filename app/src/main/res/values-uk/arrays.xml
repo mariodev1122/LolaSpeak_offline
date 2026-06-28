@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="episode.info.oscar.failure">
+        <item>Ти був (була) так близько! Спробуй ще раз</item>
+        <item>Майже! Повтори спробу</item>
+        <item>Серйозний потенціал! Зроби ще раз – і Лоскар твій</item>
+    </string-array>
+    <string-array name="episode.info.oscar.success">
+        <item>Заслуговує на Лоскар!</item>
+        <item>Аплодуємо стоячи!</item>
+        <item>Робота рівня Лоскара!</item>
+        <item>Ти зірка!</item>
+        <item>Шикарна робота!</item>
+    </string-array>
+    <string-array name="episode.info.practice.failure">
+        <item>Гарна спроба</item>
+        <item>Непогано</item>
+        <item>У тебе чудовий потенціал</item>
+    </string-array>
+    <string-array name="episode.info.practice.success">
+        <item>Браво!</item>
+        <item>Ти молодець!</item>
+        <item>Ти перевершив(-вершила) сам(а) себе!</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.text">
+        <item>Наступний епізод \"%s\" вже тут!</item>
+        <item>Наступний епізод \"%s\" вже тут!</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.title">
+        <item>☕️ Готові до англійської?</item>
+        <item>💪 Англійський час!</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.text">
+        <item>…для практики англійської? Ми в тебе віримо! 💃</item>
+        <item>... сама себе не попрактикує! 🤪 Маєш хвилинку?</item>
+        <item>Готовий попрактикувати англійську 5 хвилин? 💃</item>
+        <item>Ти говориш нею? Можеш зробити це прямо зараз! 💃</item>
+        <item>Давно тебе не бачили! Маєш 5 хвилин для англійської? 💃</item>
+        <item>... це добре! Маєш 5 хвилин для англійської? 💃</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.title">
+        <item>Маєш 5 хвилин?</item>
+        <item>👉 Англійська</item>
+        <item>Час летить! ✈️</item>
+        <item>Англійська 👇</item>
+        <item>👉 Ого!</item>
+        <item>До-овгі перерви...</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.text">
+        <item>🎤 Потренуйся, поки вона не зникла: %s</item>
+        <item>🎤 Вимовляй, поки вона не зникла: %s</item>
+        <item>🎤 Можеш вимовити: %s</item>
+        <item>🎤 Можеш вимовити: %s</item>
+        <item>🎤 Зможеш набрати 100%%: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.title">
+        <item>💬 Нова фраза</item>
+        <item>🤓 Нова фраза</item>
+        <item>🔓 Фраза розблокована</item>
+        <item>🏁 Челендж на хвилину</item>
+        <item>😝 Швидкий челендж</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.text">
+        <item>Відкрите нове відео: %s</item>
+        <item>Переглянь, поки вононе зникло: %s</item>
+        <item>Переглянь нове відео: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.title">
+        <item>🎥 Час для англійської</item>
+        <item>🎥Нове відео</item>
+        <item>🎥 Нова підказка</item>
+    </string-array>
+    <string-array name="notifications.lose.streak.title">
+        <item>Ваша серія під загрозою 😱</item>
+        <item>Не втрать свій прогрес ⚠️</item>
+        <item>Збережіть свою серію! 🆘</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.subtitle">
+        <item>Для збереження вашої серії було застосовано замороження</item>
+        <item>Замороження серії застосовано!</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.title">
+        <item>Серія заморожена ❄️</item>
+        <item>Серія збережена 🥶</item>
+        <item>Серія триває ❄️</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_1">
+        <item>Так тримати!</item>
+        <item>Гарна робота!</item>
+        <item>Ми знали, що в тебе вийде!</item>
+        <item>Непогано!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_2">
+        <item>Браво!</item>
+        <item>Дуже добре</item>
+        <item>Ти молодець!</item>
+        <item>Молодець!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_3">
+        <item>Ти перевершив сам себе!</item>
+        <item>Ти можеш пишатися собою!</item>
+        <item>Заслуговує на Лоскар!</item>
+        <item>Це – шедевр!</item>
+    </string-array>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextureView android:id="@id/playerTextureView" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ImageView android:id="@id/coverImage" android:clickable="false" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" />
+    <com.airbnb.lottie.LottieAnimationView android:id="@id/audioAnimation" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <FrameLayout android:id="@id/pauseOverlay" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="10.0">
+        <FrameLayout android:id="@id/pauseOverlayBackground" android:background="#4d000000" android:layout_width="match_parent" android:layout_height="match_parent" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:foreground="@drawable/ic_play_48" android:foregroundGravity="center" />
+    </FrameLayout>
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <com.google.android.material.progressindicator.CircularProgressIndicator android:id="@id/playerProgress" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="4.0dp" android:max="10000" app:indicatorColor="@color/m_white_08" app:trackThickness="2.0dp" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</merge>

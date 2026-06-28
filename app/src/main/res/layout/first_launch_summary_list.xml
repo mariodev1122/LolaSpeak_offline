@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textColor="@color/text_label01" android:gravity="center_vertical" android:id="@id/listLabel" android:layout_width="0.0dp" android:layout_height="72.0dp" android:layout_marginTop="8.0dp" android:text="@string/onboarding.summary.struggles.header" android:textAlignment="gravity" android:layout_marginHorizontal="8.0dp" android:paddingHorizontal="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading03" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@id/listView" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never" app:layout_constraintTop_toBottomOf="@id/listLabel" />
+</androidx.constraintlayout.widget.ConstraintLayout>

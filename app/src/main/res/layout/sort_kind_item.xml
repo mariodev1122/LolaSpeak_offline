@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:orientation="vertical" android:clickable="true" android:layout_width="match_parent" android:layout_height="70.0dp" android:foreground="?android:selectableItemBackground"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <ImageView android:id="@id/bottomLineView" android:layout_width="match_parent" android:layout_height="2.0dp" android:src="@drawable/words_category_top_line" android:scaleType="fitXY" app:layout_constraintBottom_toBottomOf="parent" />
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0.0dp" android:paddingStart="24.0dp" android:paddingEnd="16.0dp" app:layout_constraintBottom_toTopOf="@id/bottomLineView" app:layout_constraintTop_toTopOf="parent">
+        <ImageView android:id="@id/sortIcon" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_sort_az_glassy" android:scaleType="centerInside" />
+        <TextView android:textColor="@color/text_label01" android:id="@id/sortTitle" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/screen.favorites.sort.letter.asc" android:layout_weight="1.0" android:textAlignment="textStart" android:layout_marginHorizontal="12.0dp" style="@style/body01" />
+        <ImageView android:id="@id/isSelectedTick" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/list_icon_selected_24" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

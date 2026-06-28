@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="episode.info.oscar.failure">
+        <item>Così vicino! Riprovate per un Loscar</item>
+        <item>Quasi! Ripetere per un Loscar</item>
+        <item>Grande potenziale! Rifacimento per un Loscar</item>
+    </string-array>
+    <string-array name="episode.info.oscar.success">
+        <item>Meritate un Loscar!</item>
+        <item>Standing ovation!</item>
+        <item>Prestazioni di livello Loscar!</item>
+        <item>Superstar!</item>
+        <item>Una performance straordinaria!</item>
+    </string-array>
+    <string-array name="episode.info.practice.failure">
+        <item>Buon impegno</item>
+        <item>Non male</item>
+        <item>Avete un grande potenziale</item>
+    </string-array>
+    <string-array name="episode.info.practice.success">
+        <item>Complimenti!</item>
+        <item>Grande!</item>
+        <item>Vi siete superati!</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.text">
+        <item>Il prossimo episodio \"%s\" vi aspetta!</item>
+        <item>Il prossimo episodio \"%s\" è pronto ;)</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.title">
+        <item>"☕️ Siete pronti per l'inglese?"</item>
+        <item>"💪 Tempo per l' inglese!"</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.text">
+        <item>"…per esercitarsi con l'inglese? Potete farlo! 💃"</item>
+        <item>…non si esercita da solo! 🤪 Avete un minuto?</item>
+        <item>"Pronti per 5 minuti di pratica dell'inglese? 💃"</item>
+        <item>Lo parlate? Puoi farlo, proprio ora! 💃</item>
+        <item>"È passato un po' di tempo! Hai 5 minuti per l'inglese? 💃"</item>
+        <item>"...sono speciali! Hai 5 minuti per l'inglese? 💃"</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.title">
+        <item>Avete 5 minuti?</item>
+        <item>👉 Inglese</item>
+        <item>Il tempo vola! ✈️</item>
+        <item>Inglese 👇</item>
+        <item>👉 Wow!</item>
+        <item>Pause lunghe…</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.text">
+        <item>🎤 Esercitarsi prima che sia finita: %s</item>
+        <item>🎤 Pronunciare prima che sia finita: %s</item>
+        <item>🎤 Potete pronunciare: %s</item>
+        <item>🎤 Potete pronunciare: %s</item>
+        <item>🎤 Potete ottenere il 100%%: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.title">
+        <item>💬 Nuova frase</item>
+        <item>🤓 Nuova frase</item>
+        <item>🔓 Frase Sbloccata</item>
+        <item>🏁 Sfida di 1 minuto</item>
+        <item>😝 Sfida rapida</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.text">
+        <item>Nuovo video sbloccato: %s</item>
+        <item>Controllate prima che finisca: %s</item>
+        <item>Guardate questo nuovo video: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.title">
+        <item>"🎥 Tempo per l'inglese"</item>
+        <item>🎥 Nuovo video</item>
+        <item>🎥 Nuovo consiglio</item>
+    </string-array>
+    <string-array name="notifications.lose.streak.title">
+        <item>La tua serie è a rischio 😱</item>
+        <item>Non perdere la tua serie ⚠️</item>
+        <item>Salva la tua serie! 🆘</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.subtitle">
+        <item>Il tuo freeze della serie è stato applicato per salvare la tua serie</item>
+        <item>Il tuo freeze della serie è stato applicato!</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.title">
+        <item>Serie congelata ❄️</item>
+        <item>Serie salvata 🥶</item>
+        <item>Serie continuata ❄️</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_1">
+        <item>Continuate così!</item>
+        <item>Complimenti!</item>
+        <item>"Sapevo che ce l'avreste fatta!"</item>
+        <item>Non male!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_2">
+        <item>Complimenti!</item>
+        <item>Bene!</item>
+        <item>Grande!</item>
+        <item>Avanti così!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_3">
+        <item>Vi siete superati!</item>
+        <item>Quanti progressi!</item>
+        <item>Meritate un Loscar!</item>
+        <item>Che capolavoro!</item>
+    </string-array>
+</resources>

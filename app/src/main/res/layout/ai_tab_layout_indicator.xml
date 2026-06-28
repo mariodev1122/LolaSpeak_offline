@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" app:cardBackgroundColor="@color/transparent" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:background="@drawable/ai_tab_layout_indicator_bg" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.lolaspeak.lolaspeak.components.GradientBorderView android:layout_width="match_parent" android:layout_height="match_parent" app:cornerRadius="16.0dp" app:gradientBitmap="@drawable/gradient_border_glass" app:strokeWidth="1.0dp" />
+</androidx.cardview.widget.CardView>

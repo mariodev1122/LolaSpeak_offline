@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:layout_gravity="center" android:background="@drawable/bg_amplitude_visualiser_circle" android:layout_width="72.0dp" android:layout_height="72.0dp" android:backgroundTint="#1a181f" />
+    <View android:layout_gravity="center" android:background="@drawable/bg_amplitude_visualiser_circle" android:layout_width="72.0dp" android:layout_height="72.0dp" android:backgroundTint="#1f1d2a" />
+    <View android:layout_gravity="center" android:background="@drawable/bg_amplitude_visualiser_circle" android:layout_width="72.0dp" android:layout_height="72.0dp" android:backgroundTint="#232335" />
+    <View android:layout_gravity="center" android:background="@drawable/bg_amplitude_visualiser_circle" android:layout_width="72.0dp" android:layout_height="72.0dp" android:backgroundTint="#252b3f" />
+    <View android:layout_gravity="center" android:background="@drawable/bg_amplitude_visualiser_circle" android:layout_width="72.0dp" android:layout_height="72.0dp" android:backgroundTint="#283348" />
+    <View android:layout_gravity="center" android:background="@drawable/bg_amplitude_visualiser_circle" android:layout_width="72.0dp" android:layout_height="72.0dp" android:backgroundTint="#2e3d51" />
+</merge>

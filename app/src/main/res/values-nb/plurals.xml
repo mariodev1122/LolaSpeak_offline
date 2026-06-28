@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="achievements.plural.streak.freezes">
+        <item quantity="one">+%s streak freeze</item>
+        <item quantity="other">+%s streak freezes</item>
+    </plurals>
+    <plurals name="common.plural.days">
+        <item quantity="one">%s day</item>
+        <item quantity="other">%s days</item>
+    </plurals>
+    <plurals name="common.plural.days.capitalized">
+        <item quantity="one">%s Day</item>
+        <item quantity="other">%s Days</item>
+    </plurals>
+    <plurals name="common.plural.days.left">
+        <item quantity="one">%s Day Left</item>
+        <item quantity="other">%s Days Left</item>
+    </plurals>
+    <plurals name="common.plural.days.without.digit.capitalized">
+        <item quantity="one">Dag</item>
+        <item quantity="other">Dager</item>
+    </plurals>
+    <plurals name="common.plural.hours.left">
+        <item quantity="one">%s Hour Left</item>
+        <item quantity="other">%s Hours Left</item>
+    </plurals>
+    <plurals name="common.plural.lessons">
+        <item quantity="one">%s lesson</item>
+        <item quantity="other">%s lessons</item>
+    </plurals>
+    <plurals name="common.plural.minutes">
+        <item quantity="one">%s minute</item>
+        <item quantity="other">%s minutes</item>
+    </plurals>
+    <plurals name="common.plural.minutes.left">
+        <item quantity="one">%s Minute Left</item>
+        <item quantity="other">%s Minutes Left</item>
+    </plurals>
+    <plurals name="common.plural.minutes.of.speaking.without.digits">
+        <item quantity="one">minute of speaking</item>
+        <item quantity="other">minutes of speaking</item>
+    </plurals>
+    <plurals name="common.plural.months">
+        <item quantity="one">%s month</item>
+        <item quantity="other">%s months</item>
+    </plurals>
+    <plurals name="common.plural.months.of.premium">
+        <item quantity="one">%s Month of Premium</item>
+        <item quantity="other">%s Months of Premium</item>
+    </plurals>
+    <plurals name="common.plural.months.without.digits">
+        <item quantity="one">month</item>
+        <item quantity="other">months</item>
+    </plurals>
+    <plurals name="common.plural.new.phrases.without.digits">
+        <item quantity="one">new phrase</item>
+        <item quantity="other">new phrases</item>
+    </plurals>
+    <plurals name="common.plural.new.words">
+        <item quantity="one">%s new</item>
+        <item quantity="other">%s new</item>
+    </plurals>
+    <plurals name="common.plural.new.words.without.digits">
+        <item quantity="one">new word</item>
+        <item quantity="other">new words</item>
+    </plurals>
+    <plurals name="common.plural.phrases">
+        <item quantity="one">%s phrase</item>
+        <item quantity="other">%s phrases</item>
+    </plurals>
+    <plurals name="common.plural.questions">
+        <item quantity="one">%s question</item>
+        <item quantity="other">%s questions</item>
+    </plurals>
+    <plurals name="common.plural.seconds.without.digits">
+        <item quantity="one">second</item>
+        <item quantity="other">seconds</item>
+    </plurals>
+    <plurals name="common.plural.unique.words">
+        <item quantity="one">%s unique word</item>
+        <item quantity="other">%s unique words</item>
+    </plurals>
+    <plurals name="common.plural.weeks">
+        <item quantity="one">%s week</item>
+        <item quantity="other">%s weeks</item>
+    </plurals>
+    <plurals name="common.plural.weeks.without.digits">
+        <item quantity="one">week</item>
+        <item quantity="other">weeks</item>
+    </plurals>
+    <plurals name="common.plural.words">
+        <item quantity="one">%s word</item>
+        <item quantity="other">%s words</item>
+    </plurals>
+    <plurals name="common.plural.words.daily">
+        <item quantity="one">%s word daily</item>
+        <item quantity="other">%s words daily</item>
+    </plurals>
+    <plurals name="common.plural.words.learned">
+        <item quantity="one">%s word learned</item>
+        <item quantity="other">%s words learned</item>
+    </plurals>
+    <plurals name="common.plural.years">
+        <item quantity="one">%s year</item>
+        <item quantity="other">%s years</item>
+    </plurals>
+    <plurals name="common.plural.years.without.digits">
+        <item quantity="one">år</item>
+        <item quantity="other">år</item>
+    </plurals>
+    <plurals name="episode.reward.oscar.success.higlighted">
+        <item quantity="one">%1$d/%2$d episode</item>
+        <item quantity="other">%1$d/%2$d episodes</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d nytt varsel</item>
+        <item quantity="other">%d nye varsler</item>
+    </plurals>
+    <plurals name="practice.goal.minutes">
+        <item quantity="one">%d minute per day</item>
+        <item quantity="other">%d minutes per day</item>
+    </plurals>
+    <plurals name="screen.courses.row.episodes">
+        <item quantity="one">episode</item>
+        <item quantity="other">episoder</item>
+    </plurals>
+    <plurals name="screen.pronunciation.row.phrases">
+        <item quantity="one">setning</item>
+        <item quantity="other">setninger</item>
+    </plurals>
+</resources>

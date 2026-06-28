@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/container" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/fallbackImageView" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:scaleX="1.03" android:scaleY="1.03" />
+    <TextureView android:id="@id/textureView" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleX="1.03" android:scaleY="1.03" />
+    <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/textView" android:layout_width="match_parent" android:layout_height="match_parent" android:shadowColor="@color/text_label03" android:shadowRadius="4.0" android:lineHeight="16.0dp" android:textFontWeight="600" style="@style/body02" />
+</FrameLayout>

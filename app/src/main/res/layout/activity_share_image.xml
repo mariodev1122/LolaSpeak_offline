@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/words_background" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" app:insetsMode="top|bottom">
+        <ImageButton android:id="@id/closeButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_close_glassy" android:scaleType="centerInside" android:layout_marginEnd="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+        <TextView android:textColor="@color/interface_int03" android:gravity="center" android:id="@id/titleLabel" android:layout_width="0.0dp" android:layout_height="wrap_content" android:minHeight="56.0dp" android:text="@string/common.share" android:textAlignment="gravity" android:layout_marginHorizontal="80.0dp" android:layout_marginVertical="20.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading02" />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginTop="80.0dp" android:layout_marginHorizontal="24.0dp" app:layout_constraintDimensionRatio="1:1" app:layout_constraintTop_toBottomOf="@id/closeButton">
+            <com.google.android.material.imageview.ShapeableImageView android:id="@id/shareImageView" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="0.5dp" android:scaleType="fitXY" app:shapeAppearanceOverlay="@style/ShareImageRoundedCorners12" />
+            <com.lolaspeak.lolaspeak.components.GradientBorderView android:layout_width="match_parent" android:layout_height="match_parent" app:cornerRadius="12.0dp" app:gradientBitmap="@drawable/gradient_border_green_purple" app:strokeWidth="1.0dp" />
+        </FrameLayout>
+        <Button android:id="@id/continueButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="20.0dp" android:text="@string/common.continue" android:layout_marginHorizontal="32.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/PrimaryButtonStyle" />
+    </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
+    <LinearLayout android:gravity="center" android:id="@id/loader" android:background="@color/bg_ui04" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:elevation="10.0dp">
+        <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_width="40.0dp" android:layout_height="40.0dp" android:indeterminate="true" android:minWidth="40.0dp" android:minHeight="40.0dp" android:progressTint="@color/text_label01" app:indicatorColor="#074572" app:trackCornerRadius="2.0dp" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/thank_you" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:elevation="5.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.legacy.widget.Space android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+        <TextView android:textColor="@color/text_label01" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/screen.paywall.purchase.modal.title" android:layout_marginHorizontal="32.0dp" style="@style/display01" />
+        <TextView android:textColor="@color/text_label01" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="@string/screen.paywall.purchase.modal.subtitle" android:layout_marginHorizontal="32.0dp" style="@style/body01" />
+        <androidx.legacy.widget.Space android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
+    </LinearLayout>
+    <SurfaceView android:id="@id/successVideoView" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:insetsMode="bottom" app:layout_constraintBottom_toBottomOf="parent">
+        <Button android:layout_gravity="bottom" android:id="@id/startButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginTop="20.0dp" android:layout_marginBottom="32.0dp" android:text="@string/screen.paywall.purchase.modal.button.label" android:layout_marginHorizontal="32.0dp" app:layout_constraintBottom_toBottomOf="parent" style="@style/PrimaryButtonStyle" />
+    </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
+    <FrameLayout android:id="@id/successLoader" android:background="@color/bg_ui04" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:elevation="10.0dp">
+        <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_gravity="center" android:id="@id/successLoaderProgress" android:layout_width="40.0dp" android:layout_height="40.0dp" android:indeterminate="true" android:minWidth="40.0dp" android:minHeight="40.0dp" android:progressTint="@color/text_label01" app:indicatorColor="#074572" app:trackCornerRadius="2.0dp" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

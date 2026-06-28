@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@drawable/bg_labeled_container" android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.lolaspeak.lolaspeak.components.BitmapShaderTextView android:layout_gravity="center" android:id="@id/label" android:background="@color/bg_ui02" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAllCaps="true" android:fontFamily="sans-serif-medium" android:paddingHorizontal="12.0dp" app:bitmapShaderDrawable="@drawable/gradient_yellow_blue_purple" style="@style/body02" />
+    <FrameLayout android:id="@id/content" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="10.0dp" android:layout_marginHorizontal="10.0dp" />
+</LinearLayout>

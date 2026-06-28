@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="24.0dp" android:width="24.0dp" android:viewportWidth="24.0" android:viewportHeight="24.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="@drawable/ic_wave_progress__0" android:pathData="M9.645,2.6C10.083,2.598 10.471,2.882 10.603,3.3L14.737,16.462L15.81,11.392C15.908,10.93 16.316,10.599 16.788,10.599H21.6C22.152,10.599 22.6,11.047 22.6,11.599C22.6,12.152 22.152,12.599 21.6,12.599H17.599L15.904,20.607C15.81,21.052 15.428,21.377 14.974,21.399C14.52,21.421 14.108,21.133 13.972,20.7L9.661,6.976L8.156,11.892C8.028,12.312 7.64,12.599 7.2,12.599H2.4C1.848,12.599 1.4,12.152 1.4,11.599C1.4,11.047 1.848,10.599 2.4,10.599H6.46L8.692,3.307C8.821,2.888 9.207,2.602 9.645,2.6Z" android:fillType="evenOdd" />
+</vector>

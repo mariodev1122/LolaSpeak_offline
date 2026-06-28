@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ChatTopicImageRoundedCorners">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeBottomLeft">0.0dp</item>
+        <item name="cornerSizeBottomRight">23.0dp</item>
+        <item name="cornerSizeTopLeft">0.0dp</item>
+        <item name="cornerSizeTopRight">23.0dp</item>
+    </style>
+    <style name="ChatWatchVideoCoverCorners">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeBottomLeft">17.0dp</item>
+        <item name="cornerSizeBottomRight">0.0dp</item>
+        <item name="cornerSizeTopLeft">16.0dp</item>
+        <item name="cornerSizeTopRight">16.0dp</item>
+    </style>
+    <style name="GrammarDetailsHeaderTextGradientRoundedCorners">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeBottomLeft">23.0dp</item>
+        <item name="cornerSizeBottomRight">0.0dp</item>
+        <item name="cornerSizeTopLeft">23.0dp</item>
+        <item name="cornerSizeTopRight">0.0dp</item>
+    </style>
+</resources>

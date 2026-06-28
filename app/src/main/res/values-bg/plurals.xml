@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="achievements.plural.streak.freezes">
+        <item quantity="one">+%s замразяване на ивици</item>
+        <item quantity="other">+%s серия замръзва</item>
+    </plurals>
+    <plurals name="common.plural.days">
+        <item quantity="one">%s ден</item>
+        <item quantity="other">%s дни</item>
+    </plurals>
+    <plurals name="common.plural.days.capitalized">
+        <item quantity="one">%s Ден</item>
+        <item quantity="other">%s Дни</item>
+    </plurals>
+    <plurals name="common.plural.days.left">
+        <item quantity="one">%s Остава ден</item>
+        <item quantity="other">%s Остават дни</item>
+    </plurals>
+    <plurals name="common.plural.days.without.digit.capitalized">
+        <item quantity="one">Ден</item>
+        <item quantity="other">Дни</item>
+    </plurals>
+    <plurals name="common.plural.hours.left">
+        <item quantity="one">%s Остава час</item>
+        <item quantity="other">%s Остават часове</item>
+    </plurals>
+    <plurals name="common.plural.lessons">
+        <item quantity="one">%s урок</item>
+        <item quantity="other">%s уроци</item>
+    </plurals>
+    <plurals name="common.plural.minutes">
+        <item quantity="one">%s минута</item>
+        <item quantity="other">%s минути</item>
+    </plurals>
+    <plurals name="common.plural.minutes.left">
+        <item quantity="one">%s Остава минута</item>
+        <item quantity="other">%s Остават минути</item>
+    </plurals>
+    <plurals name="common.plural.minutes.of.speaking.without.digits">
+        <item quantity="one">минута говорене</item>
+        <item quantity="other">минути за изказване</item>
+    </plurals>
+    <plurals name="common.plural.months">
+        <item quantity="one">%s месец</item>
+        <item quantity="other">%s месеци</item>
+    </plurals>
+    <plurals name="common.plural.months.of.premium">
+        <item quantity="one">%s Месец Premium</item>
+        <item quantity="other">%s Месеци премиум</item>
+    </plurals>
+    <plurals name="common.plural.months.without.digits">
+        <item quantity="one">месец</item>
+        <item quantity="other">месеци</item>
+    </plurals>
+    <plurals name="common.plural.new.phrases.without.digits">
+        <item quantity="one">нова фраза</item>
+        <item quantity="other">нови фрази</item>
+    </plurals>
+    <plurals name="common.plural.new.words">
+        <item quantity="one">%s нов</item>
+        <item quantity="other">%s нов</item>
+    </plurals>
+    <plurals name="common.plural.new.words.without.digits">
+        <item quantity="one">нова дума</item>
+        <item quantity="other">нови думи</item>
+    </plurals>
+    <plurals name="common.plural.phrases">
+        <item quantity="one">%s фраза</item>
+        <item quantity="other">%s фрази</item>
+    </plurals>
+    <plurals name="common.plural.questions">
+        <item quantity="one">%s въпрос</item>
+        <item quantity="other">%s въпроси</item>
+    </plurals>
+    <plurals name="common.plural.seconds.without.digits">
+        <item quantity="one">секунда</item>
+        <item quantity="other">секунди</item>
+    </plurals>
+    <plurals name="common.plural.unique.words">
+        <item quantity="one">%s уникална дума</item>
+        <item quantity="other">%s уникални думи</item>
+    </plurals>
+    <plurals name="common.plural.weeks">
+        <item quantity="one">%s седмица</item>
+        <item quantity="other">%s седмици</item>
+    </plurals>
+    <plurals name="common.plural.weeks.without.digits">
+        <item quantity="one">седмица</item>
+        <item quantity="other">седмици</item>
+    </plurals>
+    <plurals name="common.plural.words">
+        <item quantity="one">%s дума</item>
+        <item quantity="other">%s думи</item>
+    </plurals>
+    <plurals name="common.plural.words.daily">
+        <item quantity="one">%s дума всеки ден</item>
+        <item quantity="other">%s думи дневно</item>
+    </plurals>
+    <plurals name="common.plural.words.learned">
+        <item quantity="one">%s научена дума</item>
+        <item quantity="other">%s научени думи</item>
+    </plurals>
+    <plurals name="common.plural.years">
+        <item quantity="one">%s година</item>
+        <item quantity="other">%s години</item>
+    </plurals>
+    <plurals name="common.plural.years.without.digits">
+        <item quantity="one">година</item>
+        <item quantity="other">години</item>
+    </plurals>
+    <plurals name="episode.reward.oscar.success.higlighted">
+        <item quantity="one">%1$d/%2$d епизод</item>
+        <item quantity="other">%1$d/%2$d епизоди</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d ново известие</item>
+        <item quantity="other">%d нови известия</item>
+    </plurals>
+    <plurals name="practice.goal.minutes">
+        <item quantity="one">%d минута на ден</item>
+        <item quantity="other">%d минути на ден</item>
+    </plurals>
+    <plurals name="screen.courses.row.episodes">
+        <item quantity="one">епизод</item>
+        <item quantity="other">епизоди</item>
+    </plurals>
+    <plurals name="screen.pronunciation.row.phrases">
+        <item quantity="one">фраза</item>
+        <item quantity="other">фрази</item>
+    </plurals>
+</resources>

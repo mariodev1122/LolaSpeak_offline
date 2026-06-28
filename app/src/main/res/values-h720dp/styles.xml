@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="body03">
+        <item name="android:textSize">26.0dp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:lineHeight">36.0dp</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="body04">
+        <item name="android:textSize">24.0dp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:lineHeight">40.0dp</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/background_radial_gradient_bottom_right_black" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.lolaspeak.lolaspeak.components.StaticViewPager android:id="@id/viewPager" android:layout_width="match_parent" android:layout_height="match_parent">
+        <include android:id="@id/correct_words_screen" layout="@layout/activity_reward_correct_words_screen" />
+        <include android:id="@id/smoothness_intonation_screen" layout="@layout/activity_reward_smoothness_and_intonation_screen" />
+        <include android:id="@id/pronunciation_score_screen" layout="@layout/activity_reward_pronunciation_score" />
+    </com.lolaspeak.lolaspeak.components.StaticViewPager>
+    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:insetsMode="top" app:layout_constraintTop_toTopOf="parent">
+        <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/tryAgain" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/common.try.again" android:paddingEnd="10.0dp" android:layout_marginStart="16.0dp" app:drawableStartCompat="@drawable/ic_try_again_button" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/body02" />
+        <ImageButton android:id="@id/closeButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_close" android:layout_marginEnd="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

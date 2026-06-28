@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="248.0dp" android:width="405.0dp" android:viewportWidth="405.0" android:viewportHeight="248.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="#121212" android:pathData="M405,248l-405,-0l-0,-248l405,-0z" />
+    <path android:fillColor="@drawable/user_login_modal_background__0" android:pathData="M405,248l-405,-0l-0,-248l405,-0z" />
+</vector>

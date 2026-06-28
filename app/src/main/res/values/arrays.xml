@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="category_names">
+        <item>@string/emoji_category_emotions</item>
+        <item>@string/emoji_category_people</item>
+        <item>@string/emoji_category_animals_nature</item>
+        <item>@string/emoji_category_food_drink</item>
+        <item>@string/emoji_category_travel_places</item>
+        <item>@string/emoji_category_activity</item>
+        <item>@string/emoji_category_objects</item>
+        <item>@string/emoji_category_symbols</item>
+        <item>@string/emoji_category_flags</item>
+    </string-array>
+    <array name="emoji_by_category_raw_resources">
+        <item>@raw/emoji_category_emotions</item>
+        <item>@raw/emoji_category_people</item>
+        <item>@raw/emoji_category_animals_nature</item>
+        <item>@raw/emoji_category_food_drink</item>
+        <item>@raw/emoji_category_travel_places</item>
+        <item>@raw/emoji_category_activity</item>
+        <item>@raw/emoji_category_objects</item>
+        <item>@raw/emoji_category_symbols</item>
+        <item>@raw/emoji_category_flags</item>
+    </array>
+    <array name="emoji_by_category_raw_resources_gender_inclusive">
+        <item>@raw/emoji_category_emotions</item>
+        <item>@raw/emoji_category_people_gender_inclusive</item>
+        <item>@raw/emoji_category_animals_nature</item>
+        <item>@raw/emoji_category_food_drink</item>
+        <item>@raw/emoji_category_travel_places</item>
+        <item>@raw/emoji_category_activity</item>
+        <item>@raw/emoji_category_objects</item>
+        <item>@raw/emoji_category_symbols</item>
+        <item>@raw/emoji_category_flags</item>
+    </array>
+    <array name="emoji_categories_icons">
+        <item>@drawable/gm_filled_emoji_emotions_vd_theme_24</item>
+        <item>@drawable/gm_filled_emoji_people_vd_theme_24</item>
+        <item>@drawable/gm_filled_emoji_nature_vd_theme_24</item>
+        <item>@drawable/gm_filled_emoji_food_beverage_vd_theme_24</item>
+        <item>@drawable/gm_filled_emoji_transportation_vd_theme_24</item>
+        <item>@drawable/gm_filled_emoji_events_vd_theme_24</item>
+        <item>@drawable/gm_filled_emoji_objects_vd_theme_24</item>
+        <item>@drawable/gm_filled_emoji_symbols_vd_theme_24</item>
+        <item>@drawable/gm_filled_flag_vd_theme_24</item>
+    </array>
+    <string-array name="episode.info.oscar.failure">
+        <item>So close! Try again for a Loscar</item>
+        <item>Almost! Repeat for a Loscar</item>
+        <item>Great potential! Redo for a Loscar</item>
+    </string-array>
+    <string-array name="episode.info.oscar.success">
+        <item>Worthy of a Loscar!</item>
+        <item>Standing ovation!</item>
+        <item>Loscar level performance!</item>
+        <item>You are a star!</item>
+        <item>Amazing performance!</item>
+    </string-array>
+    <string-array name="episode.info.practice.failure">
+        <item>Good effort</item>
+        <item>Not bad</item>
+        <item>You have great potential</item>
+    </string-array>
+    <string-array name="episode.info.practice.success">
+        <item>Bravo!</item>
+        <item>You rock!</item>
+        <item>You’ve outdone yourself!</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.text">
+        <item>Next episode \"%s\" is waiting for you!</item>
+        <item>Your next episode \"%s\" is ready ;)</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.title">
+        <item>☕️ Ready for English?</item>
+        <item>💪 English time!</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.text">
+        <item>…for English practice? You can do it! 💃</item>
+        <item>"…won't practice itself! 🤪 Got a minute?"</item>
+        <item>Ready for 5 minutes of English practice? 💃</item>
+        <item>Do you speak it? You can, right now! 💃</item>
+        <item>Been a while! Got 5 minutes for English? 💃</item>
+        <item>…are nice! Got 5 minutes for English? 💃</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.title">
+        <item>Got 5 Minutes?</item>
+        <item>👉 English</item>
+        <item>Time Flies! ✈️</item>
+        <item>English 👇</item>
+        <item>👉 Wow!</item>
+        <item>Loong Breaks…</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.text">
+        <item>"🎤 Practice before it's gone: %s"</item>
+        <item>"🎤 Pronounce before it's gone: %s"</item>
+        <item>🎤 Can you pronounce: %s</item>
+        <item>🎤 Can you pronounce: %s</item>
+        <item>🎤 Can you get 100%%: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.title">
+        <item>💬 New Phrase</item>
+        <item>🤓 New Phrase</item>
+        <item>🔓 Phrase Unlocked</item>
+        <item>🏁 1 Minute Challenge</item>
+        <item>😝 Quick Challenge</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.text">
+        <item>New video unlocked: %s</item>
+        <item>"Check out before it's gone: %s"</item>
+        <item>Check out this new video: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.title">
+        <item>🎥 English Time</item>
+        <item>🎥 New Video</item>
+        <item>🎥 New Tip</item>
+    </string-array>
+    <string-array name="notifications.lose.streak.title">
+        <item>Your streak is at risk 😱</item>
+        <item>"Don't lose your streak ⚠️"</item>
+        <item>Save your streak! 🆘</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.subtitle">
+        <item>Your streak freeze has been applied to save your streak</item>
+        <item>Your streak freeze has been applied!</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.title">
+        <item>Streak frozen ❄️</item>
+        <item>Streak saved 🥶</item>
+        <item>Streak continued ❄️</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_1">
+        <item>Keep it up!</item>
+        <item>Good effort!</item>
+        <item>I knew you could do it!</item>
+        <item>Not bad!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_2">
+        <item>Bravo!</item>
+        <item>Good</item>
+        <item>You rock!</item>
+        <item>Good for you!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_3">
+        <item>"You've outdone yourself!"</item>
+        <item>You should be proud!</item>
+        <item>Worthy of a Loscar!</item>
+        <item>"It's a masterpiece!"</item>
+    </string-array>
+</resources>

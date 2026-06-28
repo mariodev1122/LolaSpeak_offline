@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="episode.info.oscar.failure">
+        <item>"So nah dran! Versuch' es erneut für einen Loscar"</item>
+        <item>Fast! Wiederhole für einen Loscar</item>
+        <item>Großes Potential! Wiederhole für einen Loscar</item>
+    </string-array>
+    <string-array name="episode.info.oscar.success">
+        <item>Loscar-würdig!</item>
+        <item>Standing Ovations!</item>
+        <item>Leistung auf Loscar-Niveau!</item>
+        <item>Du bist ein Star!</item>
+        <item>Tolle Leistung!</item>
+    </string-array>
+    <string-array name="episode.info.practice.failure">
+        <item>Guter Versuch</item>
+        <item>Nicht schlecht</item>
+        <item>Du hast großes Potenzial</item>
+    </string-array>
+    <string-array name="episode.info.practice.success">
+        <item>Bravo!</item>
+        <item>Du rockst!</item>
+        <item>Du hast dich selbst übertroffen!</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.text">
+        <item>Neue Folge \"%s\" sucht Hauptdarsteller(in). Wie wäre es mit dir!</item>
+        <item>Deine nächste Folge \"%s\" ist fertig ;)</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.title">
+        <item>☕️ Bereit für Englisch?</item>
+        <item>💪 Zeit für Englisch!</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.text">
+        <item>... zum Englisch üben? Du kannst es schaffen! 💃</item>
+        <item>... übt sich nicht von selbst! 🤪 Hast du eine Minute Zeit?</item>
+        <item>Bereit für 5 Minuten Englischtraining? 💃</item>
+        <item>Können Sie es sprechen? Du kannst es, jetzt gleich! 💃</item>
+        <item>Lange her! Hast du 5 Minuten Zeit für Englisch? 💃</item>
+        <item>... sind nett! Hast du 5 Minuten Zeit für Englisch? 💃</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.title">
+        <item>Haben Sie 5 Minuten Zeit?</item>
+        <item>👉 Englisch</item>
+        <item>Die Zeit vergeht! ✈️</item>
+        <item>Englisch 👇</item>
+        <item>👉 Wow!</item>
+        <item>Loong bricht…</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.text">
+        <item>🎤 Übe, bevor es weg ist: %s</item>
+        <item>🎤 Sprich es aus, bevor es weg ist: %s</item>
+        <item>🎤 Können Sie das aussprechen: %s</item>
+        <item>🎤 Können Sie das aussprechen: %s</item>
+        <item>🎤 Können Sie 100%% erreichen: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.title">
+        <item>💬 Neue Phrase</item>
+        <item>🤓 Neue Phrase</item>
+        <item>🔓 Phrase freigeschaltet</item>
+        <item>🏁 1 Minute Challenge</item>
+        <item>😝 Schnelle Challenge</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.text">
+        <item>Neues Video freigeschaltet: %s</item>
+        <item>Checken Sie aus, bevor es weg ist: %s</item>
+        <item>Sehen Sie sich dieses neue Video an: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.title">
+        <item>🎥 Englisch Zeit</item>
+        <item>🎥 Neues Video</item>
+        <item>🎥 Neuer Tipp</item>
+    </string-array>
+    <string-array name="notifications.lose.streak.title">
+        <item>Deine Serie ist in Gefahr 😱</item>
+        <item>Verliere nicht Ihre Serie ⚠️</item>
+        <item>Rette deine Serie! 🆘</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.subtitle">
+        <item>Ihr Serien-Freeze wurde angewendet, um Ihre Serie zu speichern</item>
+        <item>Ihr Serien-Freeze wurde angewendet!</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.title">
+        <item>Serie eingefroren ❄️</item>
+        <item>Serie gespeichert 🥶</item>
+        <item>Serie fortgesetzt ❄️</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_1">
+        <item>Weiter so!</item>
+        <item>Gute Leistung!</item>
+        <item>Ich wusste, du schaffst das!</item>
+        <item>Nicht schlecht!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_2">
+        <item>Bravo!</item>
+        <item>Gut</item>
+        <item>Du rockst!</item>
+        <item>Gut für dich!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_3">
+        <item>Du hast dich selbst übertroffen!</item>
+        <item>Du solltest stolz sein!</item>
+        <item>Loscar-würdig!</item>
+        <item>Es ist ein Meisterstück!</item>
+    </string-array>
+</resources>

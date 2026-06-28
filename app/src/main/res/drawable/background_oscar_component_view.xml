@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#ff121212" />
+            <corners android:topLeftRadius="24.0dp" android:topRightRadius="24.0dp" android:bottomLeftRadius="0.0dp" android:bottomRightRadius="0.0dp" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/oscar_component_view_gradient" android:left="0.0dp" android:top="24.0dp" android:right="0.0dp" android:bottom="16.0dp" />
+    <item android:drawable="@drawable/oscars" />
+</layer-list>

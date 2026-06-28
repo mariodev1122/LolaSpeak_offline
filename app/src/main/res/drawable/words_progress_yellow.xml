@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clip android:gravity="start"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <vector android:height="8.0dp" android:width="60.0dp" android:viewportWidth="60.0" android:viewportHeight="8.0">
+        <path android:fillColor="#ffcc00" android:pathData="M0,0h60v8h-60z" />
+        <path android:fillColor="@drawable/words_progress_yellow__0" android:pathData="M0,0h60v8h-60z" />
+    </vector>
+</clip>

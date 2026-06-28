@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="episode.info.oscar.failure">
+        <item>Så nära! Prova igen för en chans att vinna en Loscar</item>
+        <item>Nästan! Upprepa för en chans att vinna en Loscar</item>
+        <item>Stor potential! Kör igen för en chans att vinna en Loscar</item>
+    </string-array>
+    <string-array name="episode.info.oscar.success">
+        <item>Värdig en Loscar!</item>
+        <item>Stående ovationer!</item>
+        <item>Prestanda på Loscar-nivå!</item>
+        <item>Du är en stjärna!</item>
+        <item>Fantastisk prestation!</item>
+    </string-array>
+    <string-array name="episode.info.practice.failure">
+        <item>Bra jobbat</item>
+        <item>Inte illa</item>
+        <item>Du har stor potential</item>
+    </string-array>
+    <string-array name="episode.info.practice.success">
+        <item>Bravo!</item>
+        <item>Du är bäst!</item>
+        <item>Ambassad</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.text">
+        <item>Nästa avsnitt \"%s\" väntar på dig!</item>
+        <item>Ditt nästa avsnitt \"%s\" är redo ;)</item>
+    </string-array>
+    <string-array name="notifications.daily.episode.title">
+        <item>☕️ Redo för engelska?</item>
+        <item>💪 Det är dags för engelska!</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.text">
+        <item>...mellan engelska övningarna? Du klarar det! 💃</item>
+        <item>...den övar inte sig själv! 🤪 Har du en minut över?</item>
+        <item>Är du redo för 5 minuters engelskaövning? 💃</item>
+        <item>Pratar du engelska? Det kan du, nu direkt! 💃</item>
+        <item>Det var ett tag sedan! Har du 5 minuter till engelskan? 💃</item>
+        <item>...är bra! Har du 5 minuter till engelskan? 💃</item>
+    </string-array>
+    <string-array name="notifications.daily.fallback.title">
+        <item>Har du 5 minuter?</item>
+        <item>👉 Engelska</item>
+        <item>Tiden går snabbt! ✈️</item>
+        <item>Engelska 👇</item>
+        <item>👉 Wow!</item>
+        <item>Låånga pauser...</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.text">
+        <item>🎤 Öva innan det försvinner: %s</item>
+        <item>🎤 Uttala innan det försvinner: %s</item>
+        <item>🎤 Kan du uttala: %s</item>
+        <item>🎤 Kan du uttala: %s</item>
+        <item>🎤 Klarar du att få 100%: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.pronunciation.title">
+        <item>💬 Ny fras</item>
+        <item>🤓 Ny fras</item>
+        <item>🔓 Fras upplåst</item>
+        <item>🏁 1-minutsutmaning</item>
+        <item>😝 Snabbutmaning</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.text">
+        <item>Ny video upplåst: %s</item>
+        <item>Kolla in innan de försvinner: %s</item>
+        <item>Kolla in denna nya videon: %s</item>
+    </string-array>
+    <string-array name="notifications.daily.watch.title">
+        <item>🎥 Dags för engelska</item>
+        <item>🎥 Ny video</item>
+        <item>🎥 Nytt tips</item>
+    </string-array>
+    <string-array name="notifications.lose.streak.title">
+        <item>Din segersvit är i fara 😱</item>
+        <item>Förlora inte din segersvit ⚠️</item>
+        <item>Rädda din segersvit! 🆘</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.subtitle">
+        <item>Din svitfrysning har tillämpats för att spara din svit</item>
+        <item>Din svitfrysning har tillämpats!</item>
+    </string-array>
+    <string-array name="notifications.used.freeze.title">
+        <item>Segersvitsfrysning ❄️</item>
+        <item>Sviten sparad 🥶</item>
+        <item>Sviten fortsätter ❄️</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_1">
+        <item>Fortsätt så!</item>
+        <item>Bra jobbat!</item>
+        <item>Jag visste att du kunde klara det!</item>
+        <item>Inte illa!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_2">
+        <item>Bravo!</item>
+        <item>Bra</item>
+        <item>Du är bäst!</item>
+        <item>Grattis!</item>
+    </string-array>
+    <string-array name="screen.pronunciation.score.text.level_3">
+        <item>Ambassad</item>
+        <item>Du kan vara stolt!</item>
+        <item>Värdig en Loscar!</item>
+        <item>Det är ett mästerverk!</item>
+    </string-array>
+</resources>

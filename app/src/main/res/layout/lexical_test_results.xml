@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <TextView android:textColor="@color/text_label01" android:id="@id/titleText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/onboarding.lexical.test.result.title" android:layout_marginHorizontal="32.0dp" app:layout_constraintTop_toTopOf="parent" style="@style/display02" />
+    <TextView android:textColor="@color/text_label01" android:id="@id/subtitleText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/onboarding.lexical.test.result.subtitle" android:layout_marginHorizontal="32.0dp" app:layout_constraintBottom_toTopOf="@id/progressBar" app:layout_constraintTop_toBottomOf="@id/titleText" style="@style/heading01" />
+    <com.lolaspeak.lolaspeak.components.RewardProgress android:id="@id/progressBar" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintBottom_toTopOf="@id/timeContainer" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/subtitleText" app:progressDescription="@string/screen.reward.practice.correct" app:progressDrawable="@drawable/lexical_text_result_progress" />
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/timeContainer" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/progressBar">
+        <View android:background="@drawable/ic_stopwatch_32" android:layout_width="32.0dp" android:layout_height="32.0dp" />
+        <TextView android:textColor="@color/text_label01" android:id="@id/secondsNumber" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" style="@style/display02" />
+        <TextView android:textColor="@color/text_label01" android:id="@id/secondsLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/button01" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

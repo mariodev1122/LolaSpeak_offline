@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="achievements.plural.streak.freezes">
+        <item quantity="one">+%s zamrożenia smug</item>
+        <item quantity="few">+%s zamrożenia smug</item>
+        <item quantity="many">+%s zamrożenie ciągu</item>
+        <item quantity="other">+%s zamrożenie ciągu</item>
+    </plurals>
+    <plurals name="common.plural.days">
+        <item quantity="one">%s dzień</item>
+        <item quantity="few">%s dni</item>
+        <item quantity="many">%s dni</item>
+        <item quantity="other">%s dni</item>
+    </plurals>
+    <plurals name="common.plural.days.capitalized">
+        <item quantity="one">%s Dzień</item>
+        <item quantity="few">%s Dni</item>
+        <item quantity="many">%s Dni</item>
+        <item quantity="other">%s Dni</item>
+    </plurals>
+    <plurals name="common.plural.days.left">
+        <item quantity="one">%s Pozostało dnia</item>
+        <item quantity="few">%s Pozostało dnia</item>
+        <item quantity="many">%s Pozostało dnia</item>
+        <item quantity="other">%s Pozostało dni</item>
+    </plurals>
+    <plurals name="common.plural.days.without.digit.capitalized">
+        <item quantity="one">Dzień</item>
+        <item quantity="few">Dnia</item>
+        <item quantity="many">Dni</item>
+        <item quantity="other">Dzień</item>
+    </plurals>
+    <plurals name="common.plural.hours.left">
+        <item quantity="one">%s Pozostała godzina</item>
+        <item quantity="few">%s Pozostała godzina</item>
+        <item quantity="many">%s Pozostała godzina</item>
+        <item quantity="other">%s Pozostało godzin</item>
+    </plurals>
+    <plurals name="common.plural.lessons">
+        <item quantity="one">%s lekcja</item>
+        <item quantity="few">%s lekcja</item>
+        <item quantity="many">%s lekcji</item>
+        <item quantity="other">%s lekcji</item>
+    </plurals>
+    <plurals name="common.plural.minutes">
+        <item quantity="one">%s minuta</item>
+        <item quantity="few">%s minuty</item>
+        <item quantity="many">%s minut</item>
+        <item quantity="other">%s minuty</item>
+    </plurals>
+    <plurals name="common.plural.minutes.left">
+        <item quantity="one">%s Pozostała minuta</item>
+        <item quantity="few">%s Pozostała minuta</item>
+        <item quantity="many">%s Pozostała minuta</item>
+        <item quantity="other">%s Pozostało minut</item>
+    </plurals>
+    <plurals name="common.plural.minutes.of.speaking.without.digits">
+        <item quantity="one">minuta mówienia</item>
+        <item quantity="few">minuta mówienia</item>
+        <item quantity="many">minuta mówienia</item>
+        <item quantity="other">minuty wypowiedzi</item>
+    </plurals>
+    <plurals name="common.plural.months">
+        <item quantity="one">%s miesiąc</item>
+        <item quantity="few">%s miesiąca</item>
+        <item quantity="many">%s miesięcy</item>
+        <item quantity="other">%s miesiąc</item>
+    </plurals>
+    <plurals name="common.plural.months.of.premium">
+        <item quantity="one">%s Miesiąc Premium</item>
+        <item quantity="few">%s Miesiąc Premium</item>
+        <item quantity="many">%s Miesiąc Premium</item>
+        <item quantity="other">%s Miesięcy Premium</item>
+    </plurals>
+    <plurals name="common.plural.months.without.digits">
+        <item quantity="one">miesiąc</item>
+        <item quantity="few">miesięcy</item>
+        <item quantity="many">miesięcy</item>
+        <item quantity="other">miesiące</item>
+    </plurals>
+    <plurals name="common.plural.new.phrases.without.digits">
+        <item quantity="one">nowe wyrażenie</item>
+        <item quantity="few">nowe wyrażenie</item>
+        <item quantity="many">nowe wyrażenie</item>
+        <item quantity="other">nowe frazy</item>
+    </plurals>
+    <plurals name="common.plural.new.words">
+        <item quantity="one">%s nowy</item>
+        <item quantity="few">%s nowy</item>
+        <item quantity="many">%s nowy</item>
+        <item quantity="other">%s nowy</item>
+    </plurals>
+    <plurals name="common.plural.new.words.without.digits">
+        <item quantity="one">nowe słowo</item>
+        <item quantity="few">nowe słowo</item>
+        <item quantity="many">nowe słowo</item>
+        <item quantity="other">nowe słowa</item>
+    </plurals>
+    <plurals name="common.plural.phrases">
+        <item quantity="one">%s fraza</item>
+        <item quantity="few">%s frazy</item>
+        <item quantity="many">%s frazy</item>
+        <item quantity="other">%s frazy</item>
+    </plurals>
+    <plurals name="common.plural.questions">
+        <item quantity="one">%s pytanie</item>
+        <item quantity="few">%s pytanie</item>
+        <item quantity="many">%s pytanie</item>
+        <item quantity="other">%s pytania</item>
+    </plurals>
+    <plurals name="common.plural.seconds.without.digits">
+        <item quantity="one">sekunda</item>
+        <item quantity="few">sekundy</item>
+        <item quantity="many">sekund</item>
+        <item quantity="other">sekund</item>
+    </plurals>
+    <plurals name="common.plural.unique.words">
+        <item quantity="one">%s unikalne słowo</item>
+        <item quantity="few">%s unikalnych słów</item>
+        <item quantity="many">%s unikalnych słów</item>
+        <item quantity="other">%s unikalne słowa</item>
+    </plurals>
+    <plurals name="common.plural.weeks">
+        <item quantity="one">%s tydzień</item>
+        <item quantity="few">%s tydzień</item>
+        <item quantity="many">%s tygodni</item>
+        <item quantity="other">%s tygodni</item>
+    </plurals>
+    <plurals name="common.plural.weeks.without.digits">
+        <item quantity="one">tydzień</item>
+        <item quantity="few">tydzień</item>
+        <item quantity="many">tydzień</item>
+        <item quantity="other">tygodnie</item>
+    </plurals>
+    <plurals name="common.plural.words">
+        <item quantity="one">%s słowo</item>
+        <item quantity="few">%s słowa</item>
+        <item quantity="many">%s słowo</item>
+        <item quantity="other">%s słowa</item>
+    </plurals>
+    <plurals name="common.plural.words.daily">
+        <item quantity="one">%s słowo dziennie</item>
+        <item quantity="few">%s słowo dziennie</item>
+        <item quantity="many">%s słów dziennie</item>
+        <item quantity="other">%s słów dziennie</item>
+    </plurals>
+    <plurals name="common.plural.words.learned">
+        <item quantity="one">%s nauczone słowo</item>
+        <item quantity="few">%s nauczone słowo</item>
+        <item quantity="many">%s nauczone słowo</item>
+        <item quantity="other">%s poznane słowa</item>
+    </plurals>
+    <plurals name="common.plural.years">
+        <item quantity="one">%s rok</item>
+        <item quantity="few">%s rok</item>
+        <item quantity="many">%s lat</item>
+        <item quantity="other">%s lat</item>
+    </plurals>
+    <plurals name="common.plural.years.without.digits">
+        <item quantity="one">rok</item>
+        <item quantity="few">rok</item>
+        <item quantity="many">rok</item>
+        <item quantity="other">lata</item>
+    </plurals>
+    <plurals name="episode.reward.oscar.success.higlighted">
+        <item quantity="one">%1$d/%2$d odcinek</item>
+        <item quantity="few">%1$d/%2$d odcinka</item>
+        <item quantity="many">%1$d/%2$d odcinków</item>
+        <item quantity="other">%1$d/%2$d odcinki</item>
+    </plurals>
+    <plurals name="mtrl_badge_content_description">
+        <item quantity="one">%d nowe powiadomienie</item>
+        <item quantity="few">%d nowe powiadomienia</item>
+        <item quantity="many">%d nowych powiadomień</item>
+        <item quantity="other">%d nowego powiadomienia</item>
+    </plurals>
+    <plurals name="practice.goal.minutes">
+        <item quantity="one">%d minut dziennie</item>
+        <item quantity="few">%d minuty dziennie</item>
+        <item quantity="many">%d minut dziennie</item>
+        <item quantity="other">%d minuty dziennie</item>
+    </plurals>
+    <plurals name="screen.courses.row.episodes">
+        <item quantity="one">odcinek</item>
+        <item quantity="few">odcinka</item>
+        <item quantity="many">odcinków</item>
+        <item quantity="other">odcinki</item>
+    </plurals>
+    <plurals name="screen.pronunciation.row.phrases">
+        <item quantity="one">zdanie</item>
+        <item quantity="few">zdania</item>
+        <item quantity="many">zdań</item>
+        <item quantity="other">zdania</item>
+    </plurals>
+</resources>
