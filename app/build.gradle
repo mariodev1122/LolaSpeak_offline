@@ -101,6 +101,7 @@ dependencies {
     implementation libs.billing
     implementation libs.vosk
     implementation libs.flexbox
+    implementation libs.play.review
 
     testImplementation libs.junit
     androidTestImplementation libs.androidx.espresso.core

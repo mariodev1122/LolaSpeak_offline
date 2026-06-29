@@ -96,12 +96,6 @@ public interface UserInput {
             this.error = exc;
         }
 
-        public final boolean getSuccess() {
-            return this.success;
-        }
 
-        public final Exception getError() {
-            return this.error;
-        }
     }
 }

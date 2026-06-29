@@ -1,7 +1,7 @@
 package com.lolaspeak.lolaspeak.services.remoteconfig.model;
 
 import com.facebook.appevents.iap.InAppPurchaseConstants;
-import com.mixpanel.android.mpmetrics.MPDbAdapter;
+import com.lolaspeak.lolaspeak.compat.MixpanelDbKeys;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 

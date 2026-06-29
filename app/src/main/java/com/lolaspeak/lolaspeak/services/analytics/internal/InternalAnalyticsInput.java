@@ -2,7 +2,7 @@ package com.lolaspeak.lolaspeak.services.analytics.internal;
 
 import com.lolaspeak.lolaspeak.modules.firstlaunch.model.EnglishLevel;
 import com.lolaspeak.lolaspeak.services.analytics.internal.InternalAnalytics;
-import com.mixpanel.android.mpmetrics.MPDbAdapter;
+import com.lolaspeak.lolaspeak.compat.MixpanelDbKeys;
 import java.util.List;
 import kotlin.Metadata;
 import kotlin.Unit;

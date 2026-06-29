@@ -1,7 +1,6 @@
 package com.lolaspeak.lolaspeak;
 
 import android.app.Activity;
-import android.app.Application;
 import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
@@ -25,7 +24,7 @@ import kotlin.Metadata;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -66,7 +65,7 @@ public class Application extends android.app.Application implements CoroutineSco
             return mixpanelAnalytics_delegate$lambda$0;
         }
     });
-    private final Application.ActivityLifecycleCallbacks activityLifecycleCallbacks = new Application.ActivityLifecycleCallbacks() { // from class: com.lolaspeak.lolaspeak.Application$activityLifecycleCallbacks$1
+    private final android.app.Application.ActivityLifecycleCallbacks activityLifecycleCallbacks = new android.app.Application.ActivityLifecycleCallbacks() { // from class: com.lolaspeak.lolaspeak.Application$activityLifecycleCallbacks$1
         @Override // android.app.Application.ActivityLifecycleCallbacks
         public void onActivityCreated(Activity activity, Bundle bundle) {
             Intrinsics.checkNotNullParameter(activity, "activity");
@@ -171,7 +170,7 @@ public class Application extends android.app.Application implements CoroutineSco
     }
 
     private final void initializeFCM() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new Application$initializeFCM$1(null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new Application$initializeFCM$1(null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

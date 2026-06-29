@@ -65,22 +65,6 @@ public final class ContentFilterAdapter extends ListAdapter<ContentFilter, Recyc
 
         /* compiled from: ContentFilterAdapter.kt */
         @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
-        public static final /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-
-            static {
-                int[] iArr = new int[ContentFilterKind.values().length];
-                try {
-                    iArr[ContentFilterKind.LEVEL.ordinal()] = 1;
-                } catch (NoSuchFieldError unused) {
-                }
-                try {
-                    iArr[ContentFilterKind.CATEGORY.ordinal()] = 2;
-                } catch (NoSuchFieldError unused2) {
-                }
-                $EnumSwitchMapping$0 = iArr;
-            }
-        }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public ContentFilterViewHolder(ContentFilterAdapter contentFilterAdapter, ContentFilterItemBinding binding) {
@@ -170,4 +154,40 @@ public final class ContentFilterAdapter extends ListAdapter<ContentFilter, Recyc
             return Intrinsics.areEqual(oldItem, newItem);
         }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[ContentFilterKind.values().length];
+        try {
+            iArr[ContentFilterKind.LEVEL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[ContentFilterKind.CATEGORY.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[ContentFilterKind.values().length];
+        try {
+            iArr[ContentFilterKind.LEVEL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[ContentFilterKind.CATEGORY.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

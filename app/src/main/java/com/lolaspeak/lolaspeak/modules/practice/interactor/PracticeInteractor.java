@@ -57,7 +57,7 @@ import kotlin.math.MathKt;
 import kotlin.random.Random;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -242,7 +242,7 @@ public final class PracticeInteractor implements PracticeInteractorInput, Corout
         if (this.nonePauseMode) {
             this.presenter.presentModesSetting(false);
         }
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PracticeInteractor$initialize$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new PracticeInteractor$initialize$1(this, null), 2, null);
         this.videoPracticeWizardSpeedSettings = this.remoteConfigService.getVideoPracticeWizardSpeedSettings();
     }
 
@@ -554,7 +554,7 @@ public final class PracticeInteractor implements PracticeInteractorInput, Corout
 
     @Override // com.lolaspeak.lolaspeak.modules.practice.interactor.PracticeInteractorInput
     public void requestLeavingEpisode() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PracticeInteractor$requestLeavingEpisode$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new PracticeInteractor$requestLeavingEpisode$1(this, null), 2, null);
         this.presenter.leaveEpisode();
     }
 
@@ -584,7 +584,7 @@ public final class PracticeInteractor implements PracticeInteractorInput, Corout
         String name = episodeData != null ? episodeData.getName() : null;
         EpisodeData episodeData2 = this.episode;
         mixpanelAnalyticsInput.EPISODE_FINISH(name, episodeData2 != null ? episodeData2.getCourseTitle() : null, this.nonePauseMode, MathKt.roundToInt(quality), this.activitySource);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PracticeInteractor$setVideoCompleted$1(this, quality, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new PracticeInteractor$setVideoCompleted$1(this, quality, null), 2, null);
         ScheduledNotificationContentHelper.INSTANCE.updateLastActivity(this.localStorage);
     }
 
@@ -975,7 +975,7 @@ public final class PracticeInteractor implements PracticeInteractorInput, Corout
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void saveRecognitionResult(PronunciationProgressRequestData phraseProgress, String filePath, int segmentId) {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PracticeInteractor$saveRecognitionResult$1(filePath, phraseProgress, this, segmentId, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new PracticeInteractor$saveRecognitionResult$1(filePath, phraseProgress, this, segmentId, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

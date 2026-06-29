@@ -43,7 +43,7 @@ import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -137,7 +137,7 @@ public final class ProfileInteractor implements ProfileInteractorInput, Coroutin
         if (job != null) {
             Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new ProfileInteractor$updateData$1(this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new ProfileInteractor$updateData$1(this, null), 2, null);
         this.initializationJob = launch$default;
     }
 
@@ -170,7 +170,7 @@ public final class ProfileInteractor implements ProfileInteractorInput, Coroutin
     }
 
     private final void checkNewAchievements() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new ProfileInteractor$checkNewAchievements$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new ProfileInteractor$checkNewAchievements$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -323,7 +323,7 @@ public final class ProfileInteractor implements ProfileInteractorInput, Coroutin
                         profilePresenterInput.presentLoginButtonEnabled(true);
                         profilePresenterInput2 = ProfileInteractor.this.presenter;
                         profilePresenterInput2.presentSuccessEmailSent(email);
-                        BuildersKt__Builders_commonKt.launch$default(ProfileInteractor.this, Dispatchers.getIO(), null, new ProfileInteractor$requestAuthorization$1$success$1(ProfileInteractor.this, email, null), 2, null);
+                        BuildersKt.launch(ProfileInteractor.this, Dispatchers.getIO(), null, new ProfileInteractor$requestAuthorization$1$success$1(ProfileInteractor.this, email, null), 2, null);
                     }
 
                     @Override // com.lolaspeak.lolaspeak.services.user.UserInput.AuthorizationCallback

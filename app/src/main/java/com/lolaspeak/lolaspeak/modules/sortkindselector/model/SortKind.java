@@ -1,7 +1,7 @@
 package com.lolaspeak.lolaspeak.modules.sortkindselector.model;
 
 import com.lolaspeak.lolaspeak.R;
-import com.mixpanel.android.mpmetrics.MPDbAdapter;
+import com.lolaspeak.lolaspeak.compat.MixpanelDbKeys;
 import kotlin.Metadata;
 import kotlin.enums.EnumEntries;
 import kotlin.enums.EnumEntriesKt;
@@ -18,7 +18,7 @@ public final class SortKind {
     private final int iconRes;
     private final int titleRes;
     private final String value;
-    public static final SortKind CREATED_ASC = new SortKind("CREATED_ASC", 0, MPDbAdapter.KEY_CREATED_AT, "OLDEST", R.drawable.ic_sort_oldest_glassy, R.string.screen_favorites_sort_oldest);
+    public static final SortKind CREATED_ASC = new SortKind("CREATED_ASC", 0, MixpanelDbKeys.KEY_CREATED_AT, "OLDEST", R.drawable.ic_sort_oldest_glassy, R.string.screen_favorites_sort_oldest);
     public static final SortKind CREATED_DESC = new SortKind("CREATED_DESC", 1, "-created_at", "NEWEST", R.drawable.ic_sort_newest_glassy, R.string.screen_favorites_sort_newest);
     public static final SortKind WORD_AZ = new SortKind("WORD_AZ", 2, "word__word", "A-Z SORTING", R.drawable.ic_sort_az_glassy, R.string.screen_favorites_sort_letter_asc);
     public static final SortKind WORD_ZA = new SortKind("WORD_ZA", 3, "-word__word", "Z-A SORTING", R.drawable.ic_sort_za_glassy, R.string.screen_favorites_sort_letter_desc);

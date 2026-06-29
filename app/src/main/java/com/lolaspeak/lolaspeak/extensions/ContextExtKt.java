@@ -280,7 +280,7 @@ public final class ContextExtKt {
         CancellableContinuationImpl cancellableContinuationImpl = new CancellableContinuationImpl(IntrinsicsKt.intercepted(continuation), 1);
         cancellableContinuationImpl.initCancellability();
         final CancellableContinuationImpl cancellableContinuationImpl2 = cancellableContinuationImpl;
-        final ?? r2 = new CustomTarget<Drawable>() { // from class: com.lolaspeak.lolaspeak.extensions.ContextExtKt$getDrawableFromUrl$3$target$1
+        final CustomTarget<Drawable> r2 = new CustomTarget<Drawable>() { // from class: com.lolaspeak.lolaspeak.extensions.ContextExtKt$getDrawableFromUrl$3$target$1
             @Override // com.bumptech.glide.request.target.Target
             public /* bridge */ /* synthetic */ void onResourceReady(Object obj, Transition transition) {
                 onResourceReady((Drawable) obj, (Transition<? super Drawable>) transition);

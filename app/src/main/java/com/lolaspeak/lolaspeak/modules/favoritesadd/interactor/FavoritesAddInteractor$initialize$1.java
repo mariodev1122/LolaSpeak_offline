@@ -174,17 +174,8 @@ final class FavoritesAddInteractor$initialize$1 extends SuspendLambda implements
             this.item = item;
         }
 
-        public final int getEnd() {
-            return this.end;
-        }
 
-        public final SentenceToWordsItem getItem() {
-            return this.item;
-        }
 
-        public final int getStart() {
-            return this.start;
-        }
     }
 
     /* compiled from: FavoritesAddInteractor.kt */

@@ -273,13 +273,7 @@ public final /* data */ class GrammarResult {
             this.improved = improved;
         }
 
-        public final int getRecognizedInsertPosition() {
-            return this.recognizedInsertPosition;
-        }
 
-        public final Range getImproved() {
-            return this.improved;
-        }
     }
 
     /* compiled from: GrammarResult.kt */
@@ -324,9 +318,6 @@ public final /* data */ class GrammarResult {
             this.recognized = recognized;
         }
 
-        public final Range getRecognized() {
-            return this.recognized;
-        }
     }
 
     /* compiled from: GrammarResult.kt */
@@ -346,14 +337,8 @@ public final /* data */ class GrammarResult {
         }
 
         /* renamed from: component1, reason: from getter */
-        public final Range getRecognized() {
-            return this.recognized;
-        }
 
         /* renamed from: component2, reason: from getter */
-        public final Range getImproved() {
-            return this.improved;
-        }
 
         public final Replace copy(Range recognized, Range improved) {
             Intrinsics.checkNotNullParameter(recognized, "recognized");
@@ -387,13 +372,7 @@ public final /* data */ class GrammarResult {
             this.improved = improved;
         }
 
-        public final Range getImproved() {
-            return this.improved;
-        }
 
-        public final Range getRecognized() {
-            return this.recognized;
-        }
     }
 
     /* compiled from: GrammarResult.kt */
@@ -413,14 +392,8 @@ public final /* data */ class GrammarResult {
         }
 
         /* renamed from: component1, reason: from getter */
-        public final Range getRecognized() {
-            return this.recognized;
-        }
 
         /* renamed from: component2, reason: from getter */
-        public final Range getImproved() {
-            return this.improved;
-        }
 
         public final Equal copy(Range recognized, Range improved) {
             Intrinsics.checkNotNullParameter(recognized, "recognized");
@@ -454,13 +427,7 @@ public final /* data */ class GrammarResult {
             this.improved = improved;
         }
 
-        public final Range getImproved() {
-            return this.improved;
-        }
 
-        public final Range getRecognized() {
-            return this.recognized;
-        }
     }
 
     /* compiled from: GrammarResult.kt */
@@ -527,24 +494,16 @@ public final /* data */ class GrammarResult {
             this.length = i3;
         }
 
-        public final int getEnd() {
-            return this.end;
-        }
 
-        public final int getLength() {
-            return this.length;
-        }
 
-        public final int getStart() {
-            return this.start;
-        }
     }
 
     /* compiled from: GrammarResult.kt */
     @Metadata(d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\u000b\n\u0002\b\u0013\n\u0002\u0010\b\n\u0002\b\u0002\b\u0086\b\u0018\u00002\u00020\u0001B-\u0012\b\u0010\u0002\u001a\u0004\u0018\u00010\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\b\u0010\u0006\u001a\u0004\u0018\u00010\u0003\u0012\b\u0010\u0007\u001a\u0004\u0018\u00010\u0003¢\u0006\u0004\b\b\u0010\tJ\u000b\u0010\u0011\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\t\u0010\u0012\u001a\u00020\u0005HÆ\u0003J\u000b\u0010\u0013\u001a\u0004\u0018\u00010\u0003HÆ\u0003J\u000b\u0010\u0014\u001a\u0004\u0018\u00010\u0003HÆ\u0003J7\u0010\u0015\u001a\u00020\u00002\n\b\u0002\u0010\u0002\u001a\u0004\u0018\u00010\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00052\n\b\u0002\u0010\u0006\u001a\u0004\u0018\u00010\u00032\n\b\u0002\u0010\u0007\u001a\u0004\u0018\u00010\u0003HÆ\u0001J\u0013\u0010\u0016\u001a\u00020\u00052\b\u0010\u0017\u001a\u0004\u0018\u00010\u0001HÖ\u0003J\t\u0010\u0018\u001a\u00020\u0019HÖ\u0001J\t\u0010\u001a\u001a\u00020\u0003HÖ\u0001R\u0013\u0010\u0002\u001a\u0004\u0018\u00010\u0003¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0004\u001a\u00020\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0018\u0010\u0006\u001a\u0004\u0018\u00010\u00038\u0006X\u0087\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000bR\u0018\u0010\u0007\u001a\u0004\u0018\u00010\u00038\u0006X\u0087\u0004¢\u0006\b\n\u0000\u001a\u0004\b\u000f\u0010\u000bR\u0011\u0010\u0010\u001a\u00020\u00058F¢\u0006\u0006\u001a\u0004\b\u0010\u0010\r¨\u0006\u001b"}, d2 = {"Lcom/lolaspeak/lolaspeak/services/grammar/model/GrammarResult$Nativeness;", "", "level", "", "native", "", "nativePhrase", "userPhrase", "<init>", "(Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;)V", "getLevel", "()Ljava/lang/String;", "getNative", "()Z", "getNativePhrase", "getUserPhrase", "isCorrect", "component1", "component2", "component3", "component4", "copy", "equals", "other", "hashCode", "", "toString", "app_lolaspeakProdRelease"}, k = 1, mv = {2, 2, 0}, xi = 48)
     public static final /* data */ class Nativeness {
         private final String level;
-        private final boolean native;
+        @SerializedName("native")
+        private final boolean isNative;
 
         @SerializedName("native_phrase")
         private final String nativePhrase;
@@ -557,7 +516,7 @@ public final /* data */ class GrammarResult {
                 str = nativeness.level;
             }
             if ((i & 2) != 0) {
-                z = nativeness.native;
+                z = nativeness.isNative;
             }
             if ((i & 4) != 0) {
                 str2 = nativeness.nativePhrase;
@@ -575,7 +534,7 @@ public final /* data */ class GrammarResult {
 
         /* renamed from: component2, reason: from getter */
         public final boolean getNative() {
-            return this.native;
+            return this.isNative;
         }
 
         /* renamed from: component3, reason: from getter */
@@ -600,12 +559,12 @@ public final /* data */ class GrammarResult {
                 return false;
             }
             Nativeness nativeness = (Nativeness) other;
-            return Intrinsics.areEqual(this.level, nativeness.level) && this.native == nativeness.native && Intrinsics.areEqual(this.nativePhrase, nativeness.nativePhrase) && Intrinsics.areEqual(this.userPhrase, nativeness.userPhrase);
+            return Intrinsics.areEqual(this.level, nativeness.level) && this.isNative == nativeness.isNative && Intrinsics.areEqual(this.nativePhrase, nativeness.nativePhrase) && Intrinsics.areEqual(this.userPhrase, nativeness.userPhrase);
         }
 
         public int hashCode() {
             String str = this.level;
-            int hashCode = (((str == null ? 0 : str.hashCode()) * 31) + Boolean.hashCode(this.native)) * 31;
+            int hashCode = (((str == null ? 0 : str.hashCode()) * 31) + Boolean.hashCode(this.isNative)) * 31;
             String str2 = this.nativePhrase;
             int hashCode2 = (hashCode + (str2 == null ? 0 : str2.hashCode())) * 31;
             String str3 = this.userPhrase;
@@ -613,35 +572,23 @@ public final /* data */ class GrammarResult {
         }
 
         public String toString() {
-            return "Nativeness(level=" + this.level + ", native=" + this.native + ", nativePhrase=" + this.nativePhrase + ", userPhrase=" + this.userPhrase + ")";
+            return "Nativeness(level=" + this.level + ", native=" + this.isNative + ", nativePhrase=" + this.nativePhrase + ", userPhrase=" + this.userPhrase + ")";
         }
 
         public Nativeness(String str, boolean z, String str2, String str3) {
             this.level = str;
-            this.native = z;
+            this.isNative = z;
             this.nativePhrase = str2;
             this.userPhrase = str3;
         }
 
-        public final String getLevel() {
-            return this.level;
-        }
 
-        public final boolean getNative() {
-            return this.native;
-        }
 
-        public final String getNativePhrase() {
-            return this.nativePhrase;
-        }
 
-        public final String getUserPhrase() {
-            return this.userPhrase;
-        }
 
         public final boolean isCorrect() {
             String str;
-            return this.native || (str = this.nativePhrase) == null || str.length() == 0;
+            return this.isNative || (str = this.nativePhrase) == null || str.length() == 0;
         }
     }
 

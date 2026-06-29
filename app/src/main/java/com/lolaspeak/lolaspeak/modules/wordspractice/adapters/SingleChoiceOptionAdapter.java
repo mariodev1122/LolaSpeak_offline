@@ -305,7 +305,7 @@ public final class SingleChoiceOptionAdapter extends ListAdapter<SingleChoiceOpt
                         view2 = null;
                     }
                     view2.setBackgroundResource(R.drawable.ic_cross_in_red_circle_20);
-                    ?? r7 = this.resultIcon;
+                    View r7 = this.resultIcon;
                     if (r7 == 0) {
                         Intrinsics.throwUninitializedPropertyAccessException("resultIcon");
                     } else {
@@ -327,7 +327,7 @@ public final class SingleChoiceOptionAdapter extends ListAdapter<SingleChoiceOpt
                         view3 = null;
                     }
                     view3.setBackgroundResource(R.drawable.ic_tick_in_green_circle_20);
-                    ?? r72 = this.resultIcon;
+                    View r72 = this.resultIcon;
                     if (r72 == 0) {
                         Intrinsics.throwUninitializedPropertyAccessException("resultIcon");
                     } else {
@@ -363,4 +363,188 @@ public final class SingleChoiceOptionAdapter extends ListAdapter<SingleChoiceOpt
             return Intrinsics.areEqual(oldItem, newItem);
         }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[SingleChoiceOption.State.values().length];
+        try {
+            iArr[SingleChoiceOption.State.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_PLAYING.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_CORRECT_TEXT.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_CORRECT_WAVE.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_INCORRECT.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.CORRECT.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.DISABLED_TEXT.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.DISABLED_WAVE.ordinal()] = 9;
+        } catch (NoSuchFieldError unused9) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[SingleChoiceOption.State.values().length];
+        try {
+            iArr[SingleChoiceOption.State.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_PLAYING.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_CORRECT_TEXT.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_CORRECT_WAVE.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_INCORRECT.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.CORRECT.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.DISABLED_TEXT.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.DISABLED_WAVE.ordinal()] = 9;
+        } catch (NoSuchFieldError unused9) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[SingleChoiceOption.State.values().length];
+        try {
+            iArr[SingleChoiceOption.State.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_PLAYING.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_CORRECT_TEXT.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_CORRECT_WAVE.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_INCORRECT.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.CORRECT.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.DISABLED_TEXT.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.DISABLED_WAVE.ordinal()] = 9;
+        } catch (NoSuchFieldError unused9) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[SingleChoiceOption.State.values().length];
+        try {
+            iArr[SingleChoiceOption.State.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_PLAYING.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_CORRECT_TEXT.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_CORRECT_WAVE.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.SELECTED_INCORRECT.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.CORRECT.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.DISABLED_TEXT.ordinal()] = 8;
+        } catch (NoSuchFieldError unused8) {
+        }
+        try {
+            iArr[SingleChoiceOption.State.DISABLED_WAVE.ordinal()] = 9;
+        } catch (NoSuchFieldError unused9) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

@@ -26,7 +26,7 @@ import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -78,7 +78,7 @@ public final class ReadingChatsInteractor implements ReadingChatsInteractorInput
     }
 
     private final void updateChats() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new ReadingChatsInteractor$updateChats$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new ReadingChatsInteractor$updateChats$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.readingchats.interactor.ReadingChatsInteractorInput
@@ -94,7 +94,7 @@ public final class ReadingChatsInteractor implements ReadingChatsInteractorInput
     }
 
     private final void checkXpChange() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new ReadingChatsInteractor$checkXpChange$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new ReadingChatsInteractor$checkXpChange$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

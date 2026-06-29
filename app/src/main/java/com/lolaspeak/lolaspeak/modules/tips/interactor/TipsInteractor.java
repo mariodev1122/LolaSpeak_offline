@@ -40,7 +40,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -177,7 +177,7 @@ public final class TipsInteractor implements TipsInteractorInput, CoroutineScope
         this.recognizer.setListener(this);
         this.presenter.presentSettingsButton(this.showSettings);
         this.presenter.presentFavoritesButton(this.showFavorites);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new TipsInteractor$initialize$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new TipsInteractor$initialize$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -253,7 +253,7 @@ public final class TipsInteractor implements TipsInteractorInput, CoroutineScope
         if (tipsData == null || (nextVideo = tipsData.getNextVideo()) == null) {
             return;
         }
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new TipsInteractor$requestNextRecommendedVideo$1(this, nextVideo.getId(), null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new TipsInteractor$requestNextRecommendedVideo$1(this, nextVideo.getId(), null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.tips.interactor.TipsInteractorInput
@@ -354,7 +354,7 @@ public final class TipsInteractor implements TipsInteractorInput, CoroutineScope
         Intrinsics.checkNotNull(tipData2);
         tipsPresenterInput2.presentTitle(tipData2.getName());
         this.recognizer.stop();
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new TipsInteractor$playIndex$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new TipsInteractor$playIndex$1(this, null), 2, null);
     }
 
     private final void seekVideoTo(int it) {
@@ -803,14 +803,14 @@ public final class TipsInteractor implements TipsInteractorInput, CoroutineScope
         if (shouldCloseModule) {
             this.presenter.presentLoaderState(false);
         }
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new TipsInteractor$saveTipWasFinished$1(this, tipData, shouldCloseModule, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new TipsInteractor$saveTipWasFinished$1(this, tipData, shouldCloseModule, null), 2, null);
         ScheduledNotificationContentHelper.INSTANCE.updateLastActivity(this.localStorage);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.tips.interactor.TipsInteractorInput
     public void closeButtonClicked() {
         closeModule();
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new TipsInteractor$closeButtonClicked$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new TipsInteractor$closeButtonClicked$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.tips.interactor.TipsInteractorInput

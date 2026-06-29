@@ -13,7 +13,7 @@ import com.lolaspeak.lolaspeak.services.remoteconfig.model.ReviewAccount;
 import com.lolaspeak.lolaspeak.services.remoteconfig.model.StudyBuddyConfig;
 import com.lolaspeak.lolaspeak.services.remoteconfig.model.UpdateStatus;
 import com.lolaspeak.lolaspeak.services.remoteconfig.model.VideoPracticeWizardSpeedSettings;
-import com.mixpanel.android.mpmetrics.MPDbAdapter;
+import com.lolaspeak.lolaspeak.compat.MixpanelDbKeys;
 import java.util.ArrayList;
 import java.util.List;
 import kotlin.Metadata;
@@ -299,7 +299,7 @@ public final class RemoteConfigService implements RemoteConfigServiceInput {
                     Intrinsics.checkNotNullExpressionValue(string2, "getString(...)");
                     String string3 = jSONObject.getString("email");
                     Intrinsics.checkNotNullExpressionValue(string3, "getString(...)");
-                    String string4 = jSONObject.getString(MPDbAdapter.KEY_TOKEN);
+                    String string4 = jSONObject.getString(MixpanelDbKeys.KEY_TOKEN);
                     Intrinsics.checkNotNullExpressionValue(string4, "getString(...)");
                     arrayList.add(new ReviewAccount(string2, string3, string4));
                 }

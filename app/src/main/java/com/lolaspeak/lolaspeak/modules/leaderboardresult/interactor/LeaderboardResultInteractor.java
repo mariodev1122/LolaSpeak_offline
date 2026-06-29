@@ -9,7 +9,7 @@ import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput;
 import kotlin.Metadata;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -46,7 +46,7 @@ public final class LeaderboardResultInteractor implements LeaderboardResultInter
     @Override // com.lolaspeak.lolaspeak.modules.leaderboardresult.interactor.LeaderboardResultInteractorInput
     public void initialize() {
         if (this.leaderboardResultData != null) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LeaderboardResultInteractor$initialize$1(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new LeaderboardResultInteractor$initialize$1(this, null), 2, null);
             if (this.leaderboardResultData.getZone() == LeaderboardZone.MIDDLE || this.leaderboardResultData.getZone() == LeaderboardZone.DEMOTION) {
                 this.presenter.presentMiddleOrDemotionResult(this.leaderboardResultData);
                 return;

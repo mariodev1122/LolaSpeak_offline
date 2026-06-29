@@ -478,12 +478,6 @@ public final class ScheduledNotificationContentHelper {
             this.text = text;
         }
 
-        public final String getText() {
-            return this.text;
-        }
 
-        public final String getTitle() {
-            return this.title;
-        }
     }
 }

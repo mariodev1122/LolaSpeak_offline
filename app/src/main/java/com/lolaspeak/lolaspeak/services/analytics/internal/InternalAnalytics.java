@@ -14,7 +14,7 @@ import com.lolaspeak.lolaspeak.networking.TokenAuthenticator;
 import com.lolaspeak.lolaspeak.networking.TokenInterceptor;
 import com.lolaspeak.lolaspeak.networking.model.common.OkResponse;
 import com.lolaspeak.lolaspeak.services.analytics.internal.InternalAnalytics;
-import com.mixpanel.android.mpmetrics.MPDbAdapter;
+import com.lolaspeak.lolaspeak.compat.MixpanelDbKeys;
 import com.revenuecat.purchases.common.diagnostics.DiagnosticsEntry;
 import io.sentry.ProfilingTraceData;
 import io.sentry.protocol.Device;
@@ -1441,13 +1441,7 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this.properties = properties;
         }
 
-        public final String getEvent() {
-            return this.event;
-        }
 
-        public final Object getProperties() {
-            return this.properties;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -1536,21 +1530,9 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this.timezoneOffsetMillis = i;
         }
 
-        public final String getLocale() {
-            return this.locale;
-        }
 
-        public final String getOsVersion() {
-            return this.osVersion;
-        }
 
-        public final String getDeviceModel() {
-            return this.deviceModel;
-        }
 
-        public final int getTimezoneOffsetMillis() {
-            return this.timezoneOffsetMillis;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -1598,24 +1580,12 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
         }
 
         /* renamed from: component1, reason: from getter */
-        public final String getLocale() {
-            return this.locale;
-        }
 
         /* renamed from: component2, reason: from getter */
-        public final String getOsVersion() {
-            return this.osVersion;
-        }
 
         /* renamed from: component3, reason: from getter */
-        public final String getDeviceModel() {
-            return this.deviceModel;
-        }
 
         /* renamed from: component4, reason: from getter */
-        public final int getTimezoneOffsetMillis() {
-            return this.timezoneOffsetMillis;
-        }
 
         /* renamed from: component5, reason: from getter */
         public final int getTotalCores() {
@@ -1665,29 +1635,11 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this.screenDiagInch = f;
         }
 
-        public final String getLocale() {
-            return this.locale;
-        }
 
-        public final String getOsVersion() {
-            return this.osVersion;
-        }
 
-        public final String getDeviceModel() {
-            return this.deviceModel;
-        }
 
-        public final int getTimezoneOffsetMillis() {
-            return this.timezoneOffsetMillis;
-        }
 
-        public final int getTotalCores() {
-            return this.totalCores;
-        }
 
-        public final float getScreenDiagInch() {
-            return this.screenDiagInch;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -1736,14 +1688,8 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
         }
 
         /* renamed from: component4, reason: from getter */
-        public final Integer getTotalCores() {
-            return this.totalCores;
-        }
 
         /* renamed from: component5, reason: from getter */
-        public final Float getScreenDiagInch() {
-            return this.screenDiagInch;
-        }
 
         public final FirstLaunchEventResult copy(boolean error, String errorMessage, Integer eventVersion, Integer totalCores, Float screenDiagInch) {
             return new FirstLaunchEventResult(error, errorMessage, eventVersion, totalCores, screenDiagInch);
@@ -1788,25 +1734,10 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this(z, (i & 2) != 0 ? null : str, (i & 4) != 0 ? null : num, (i & 8) != 0 ? null : num2, (i & 16) != 0 ? null : f);
         }
 
-        public final boolean getError() {
-            return this.error;
-        }
 
-        public final String getErrorMessage() {
-            return this.errorMessage;
-        }
 
-        public final Integer getEventVersion() {
-            return this.eventVersion;
-        }
 
-        public final Integer getTotalCores() {
-            return this.totalCores;
-        }
 
-        public final Float getScreenDiagInch() {
-            return this.screenDiagInch;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -1851,9 +1782,6 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this.notificationEnabled = z;
         }
 
-        public final boolean getNotificationEnabled() {
-            return this.notificationEnabled;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -1900,9 +1828,6 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this.usersLevel = usersLevel;
         }
 
-        public final String getUsersLevel() {
-            return this.usersLevel;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -1949,9 +1874,6 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this.itemsType = itemsType;
         }
 
-        public final String getItemsType() {
-            return this.itemsType;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -2014,13 +1936,7 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this((i & 1) != 0 ? "EPISODE" : str, f);
         }
 
-        public final String getKind() {
-            return this.kind;
-        }
 
-        public final float getQuality() {
-            return this.quality;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -2040,14 +1956,8 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
         }
 
         /* renamed from: component1, reason: from getter */
-        public final String getKind() {
-            return this.kind;
-        }
 
         /* renamed from: component2, reason: from getter */
-        public final float getQuality() {
-            return this.quality;
-        }
 
         public final PhraseFinishedProperties copy(String kind, float quality) {
             Intrinsics.checkNotNullParameter(kind, "kind");
@@ -2083,13 +1993,7 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this((i & 1) != 0 ? "PHRASE" : str, f);
         }
 
-        public final String getKind() {
-            return this.kind;
-        }
 
-        public final float getQuality() {
-            return this.quality;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -2109,14 +2013,8 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
         }
 
         /* renamed from: component1, reason: from getter */
-        public final String getKind() {
-            return this.kind;
-        }
 
         /* renamed from: component2, reason: from getter */
-        public final float getQuality() {
-            return this.quality;
-        }
 
         public final ChatFinishedProperties copy(String kind, float quality) {
             Intrinsics.checkNotNullParameter(kind, "kind");
@@ -2152,13 +2050,7 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this((i & 1) != 0 ? "CHAT" : str, f);
         }
 
-        public final String getKind() {
-            return this.kind;
-        }
 
-        public final float getQuality() {
-            return this.quality;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -2183,14 +2075,8 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
         }
 
         /* renamed from: component1, reason: from getter */
-        public final String getKind() {
-            return this.kind;
-        }
 
         /* renamed from: component2, reason: from getter */
-        public final Float getQuality() {
-            return this.quality;
-        }
 
         public final TipFinishedProperties copy(String kind, Float quality) {
             Intrinsics.checkNotNullParameter(kind, "kind");
@@ -2228,13 +2114,7 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this((i & 1) != 0 ? "TIP" : str, (i & 2) != 0 ? null : f);
         }
 
-        public final String getKind() {
-            return this.kind;
-        }
 
-        public final Float getQuality() {
-            return this.quality;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -2259,14 +2139,8 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
         }
 
         /* renamed from: component1, reason: from getter */
-        public final String getKind() {
-            return this.kind;
-        }
 
         /* renamed from: component2, reason: from getter */
-        public final Float getQuality() {
-            return this.quality;
-        }
 
         public final WatchVideoFinishedProperties copy(String kind, Float quality) {
             Intrinsics.checkNotNullParameter(kind, "kind");
@@ -2304,13 +2178,7 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this((i & 1) != 0 ? "WATCH_VIDEO" : str, (i & 2) != 0 ? null : f);
         }
 
-        public final String getKind() {
-            return this.kind;
-        }
 
-        public final Float getQuality() {
-            return this.quality;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -2355,9 +2223,6 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this.token = token;
         }
 
-        public final String getToken() {
-            return this.token;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -2373,9 +2238,6 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
         }
 
         /* renamed from: component1, reason: from getter */
-        public final String getToken() {
-            return this.token;
-        }
 
         public final IdChangingRequest copy(String token) {
             Intrinsics.checkNotNullParameter(token, "token");
@@ -2402,9 +2264,6 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this.token = token;
         }
 
-        public final String getToken() {
-            return this.token;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -2449,9 +2308,6 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this.language = language;
         }
 
-        public final String getLanguage() {
-            return this.language;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -2498,9 +2354,6 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this.instanceId = instanceId;
         }
 
-        public final String getInstanceId() {
-            return this.instanceId;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -2565,13 +2418,7 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this.caseKey = caseKey;
         }
 
-        public final String getEventName() {
-            return this.eventName;
-        }
 
-        public final String getCaseKey() {
-            return this.caseKey;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -2688,25 +2535,10 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this.why = why;
         }
 
-        public final long getOnboardingFlowTime() {
-            return this.onboardingFlowTime;
-        }
 
-        public final int getTopicsCount() {
-            return this.topicsCount;
-        }
 
-        public final int getStrugglesCount() {
-            return this.strugglesCount;
-        }
 
-        public final int getStrugglesVideosCount() {
-            return this.strugglesVideosCount;
-        }
 
-        public final String getName() {
-            return this.name;
-        }
 
         public final List<Integer> getHow() {
             return this.how;
@@ -2789,17 +2621,8 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this.paywallSource = paywallSource;
         }
 
-        public final long getPaywallTime() {
-            return this.paywallTime;
-        }
 
-        public final int getPaywallActivitiesCount() {
-            return this.paywallActivitiesCount;
-        }
 
-        public final String getPaywallSource() {
-            return this.paywallSource;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */
@@ -2842,9 +2665,6 @@ public final class InternalAnalytics implements InternalAnalyticsInput {
             this.step = i;
         }
 
-        public final int getStep() {
-            return this.step;
-        }
     }
 
     /* compiled from: InternalAnalytics.kt */

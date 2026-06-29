@@ -130,12 +130,6 @@ public final /* data */ class GrammarDetailsItem {
             this.wrong = wrong;
         }
 
-        public final String getCorrect() {
-            return this.correct;
-        }
 
-        public final String getWrong() {
-            return this.wrong;
-        }
     }
 }

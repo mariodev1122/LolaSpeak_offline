@@ -18,7 +18,7 @@ import kotlin.coroutines.jvm.internal.DebugMetadata;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.DelayKt;
 import kotlinx.coroutines.Dispatchers;
@@ -255,7 +255,7 @@ final class StudyBuddyInteractor$checkWordStepWhisper$1 extends SuspendLambda im
                     studyBuddyPresenterInput = this.this$0.presenter;
                     studyBuddyPresenterInput.presentAnswerIsIncorrect("", false);
                     StudyBuddyInteractor studyBuddyInteractor2 = this.this$0;
-                    launch$default = BuildersKt__Builders_commonKt.launch$default(coroutineScope, Dispatchers.getMain(), null, new AnonymousClass2(this.$wordStep, this.this$0, null), 2, null);
+                    launch$default = BuildersKt.launch(coroutineScope, Dispatchers.getMain(), null, new AnonymousClass2(this.$wordStep, this.this$0, null), 2, null);
                     studyBuddyInteractor2.nextActionJob = launch$default;
                     return Unit.INSTANCE;
                 }
@@ -264,7 +264,7 @@ final class StudyBuddyInteractor$checkWordStepWhisper$1 extends SuspendLambda im
             str3 = this.this$0.lastRecognizedText;
             studyBuddyPresenterInput2.presentAnswerIsCorrect(str3);
             StudyBuddyInteractor studyBuddyInteractor3 = this.this$0;
-            launch$default2 = BuildersKt__Builders_commonKt.launch$default(coroutineScope, Dispatchers.getMain(), null, new C00341(this.this$0, null), 2, null);
+            launch$default2 = BuildersKt.launch(coroutineScope, Dispatchers.getMain(), null, new C00341(this.this$0, null), 2, null);
             studyBuddyInteractor3.nextActionJob = launch$default2;
             return Unit.INSTANCE;
         }

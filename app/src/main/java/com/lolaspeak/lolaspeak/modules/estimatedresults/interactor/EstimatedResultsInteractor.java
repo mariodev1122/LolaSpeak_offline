@@ -11,7 +11,7 @@ import com.lolaspeak.lolaspeak.services.paywall.model.PaywallInfo;
 import kotlin.Metadata;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -87,7 +87,7 @@ public final class EstimatedResultsInteractor implements EstimatedResultsInterac
     }
 
     private final void trackOnboardingFinishedEvent() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new EstimatedResultsInteractor$trackOnboardingFinishedEvent$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new EstimatedResultsInteractor$trackOnboardingFinishedEvent$1(this, null), 2, null);
     }
 
     private final void checkPaywallAndClose() {

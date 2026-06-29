@@ -1,7 +1,6 @@
 package com.lolaspeak.lolaspeak.modules.readingchats.activity;
 
 import android.view.View;
-import androidx.media3.extractor.text.ttml.TtmlNode;
 import com.facebook.appevents.internal.ViewHierarchyConstants;
 import com.lolaspeak.lolaspeak.databinding.ActivityReadingChatsBinding;
 import com.lolaspeak.lolaspeak.extensions.ContextExtKt;

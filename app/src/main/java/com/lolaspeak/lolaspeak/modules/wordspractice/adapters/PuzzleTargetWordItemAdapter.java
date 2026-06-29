@@ -275,4 +275,76 @@ public final class PuzzleTargetWordItemAdapter extends ListAdapter<PuzzleTargetW
             return this.state;
         }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[PuzzleTargetWordItem.State.values().length];
+        try {
+            iArr[PuzzleTargetWordItem.State.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[PuzzleTargetWordItem.State.INCORRECT.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[PuzzleTargetWordItem.State.values().length];
+        try {
+            iArr[PuzzleTargetWordItem.State.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[PuzzleTargetWordItem.State.INCORRECT.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[PuzzleTargetWordItem.State.values().length];
+        try {
+            iArr[PuzzleTargetWordItem.State.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[PuzzleTargetWordItem.State.INCORRECT.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[PuzzleTargetWordItem.State.values().length];
+        try {
+            iArr[PuzzleTargetWordItem.State.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[PuzzleTargetWordItem.State.INCORRECT.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

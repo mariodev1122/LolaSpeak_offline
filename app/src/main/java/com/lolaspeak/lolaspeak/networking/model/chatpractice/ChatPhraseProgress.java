@@ -4,7 +4,7 @@ import com.facebook.appevents.iap.InAppPurchaseConstants;
 import com.google.gson.annotations.SerializedName;
 import com.lolaspeak.lolaspeak.networking.model.pronunciation.PronunciationResult;
 import com.lolaspeak.lolaspeak.services.grammar.model.GrammarResult;
-import com.mixpanel.android.mpmetrics.MPDbAdapter;
+import com.lolaspeak.lolaspeak.compat.MixpanelDbKeys;
 import java.util.List;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
@@ -17,7 +17,7 @@ public final /* data */ class ChatPhraseProgress {
     @SerializedName("audio_source")
     private final String audioSource;
 
-    @SerializedName(MPDbAdapter.KEY_CREATED_AT)
+    @SerializedName(MixpanelDbKeys.KEY_CREATED_AT)
     private final String createdAt;
 
     @SerializedName("guided_speaking_corrected_text")

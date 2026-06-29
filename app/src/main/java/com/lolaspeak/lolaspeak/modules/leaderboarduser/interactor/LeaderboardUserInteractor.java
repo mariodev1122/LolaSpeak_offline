@@ -9,7 +9,7 @@ import kotlin.Metadata;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -61,7 +61,7 @@ public final class LeaderboardUserInteractor implements LeaderboardUserInteracto
             return;
         }
         this.presenter.presentOnboardingMode();
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LeaderboardUserInteractor$initialize$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new LeaderboardUserInteractor$initialize$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.leaderboarduser.interactor.LeaderboardUserInteractorInput
@@ -82,12 +82,12 @@ public final class LeaderboardUserInteractor implements LeaderboardUserInteracto
 
     @Override // com.lolaspeak.lolaspeak.modules.leaderboarduser.interactor.LeaderboardUserInteractorInput
     public void requestCompetitionStart() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LeaderboardUserInteractor$requestCompetitionStart$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new LeaderboardUserInteractor$requestCompetitionStart$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.leaderboarduser.interactor.LeaderboardUserInteractorInput
     public void requestSaveChanges() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LeaderboardUserInteractor$requestSaveChanges$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new LeaderboardUserInteractor$requestSaveChanges$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -97,12 +97,12 @@ public final class LeaderboardUserInteractor implements LeaderboardUserInteracto
 
     @Override // com.lolaspeak.lolaspeak.modules.leaderboarduser.interactor.LeaderboardUserInteractorInput
     public void requestGenerateAvatar() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LeaderboardUserInteractor$requestGenerateAvatar$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new LeaderboardUserInteractor$requestGenerateAvatar$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.leaderboarduser.interactor.LeaderboardUserInteractorInput
     public void requestGenerateUsername() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LeaderboardUserInteractor$requestGenerateUsername$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new LeaderboardUserInteractor$requestGenerateUsername$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.leaderboarduser.interactor.LeaderboardUserInteractorInput

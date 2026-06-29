@@ -13,7 +13,7 @@ import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -60,7 +60,7 @@ public final class ShortOnboardingInteractor implements ShortOnboardingInteracto
     @Override // com.lolaspeak.lolaspeak.modules.shortonboarding.interactor.ShortOnboardingInteractorInput
     public void initialize() {
         ShortOnboardingPageItem shortOnboardingPageItem;
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new ShortOnboardingInteractor$initialize$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new ShortOnboardingInteractor$initialize$1(this, null), 2, null);
         List<ShortOnboardingPageType> screenScenario = ShortOnboardingHelper.INSTANCE.getScreenScenario();
         ArrayList arrayList = new ArrayList();
         for (ShortOnboardingPageType shortOnboardingPageType : screenScenario) {

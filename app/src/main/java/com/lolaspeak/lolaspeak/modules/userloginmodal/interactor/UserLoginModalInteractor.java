@@ -14,7 +14,7 @@ import kotlin.Metadata;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -77,7 +77,7 @@ public final class UserLoginModalInteractor implements UserLoginModalInteractorI
             }
             ReviewAccount reviewAccount = (ReviewAccount) obj;
             if (reviewAccount != null) {
-                BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new UserLoginModalInteractor$requestAuthorization$1(this, reviewAccount, null), 2, null);
+                BuildersKt.launch(this, Dispatchers.getIO(), null, new UserLoginModalInteractor$requestAuthorization$1(this, reviewAccount, null), 2, null);
                 return;
             } else {
                 this.user.sendSignInLink(email, packageName, new UserInput.AuthorizationCallback() { // from class: com.lolaspeak.lolaspeak.modules.userloginmodal.interactor.UserLoginModalInteractor$requestAuthorization$2

@@ -25,7 +25,7 @@ import kotlin.comparisons.ComparisonsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -129,12 +129,12 @@ public final class StudyBuddyRewardInteractor implements StudyBuddyRewardInterac
 
     @Override // com.lolaspeak.lolaspeak.modules.studybuddyreward.interactor.StudyBuddyRewardInteractorInput
     public void requestNextPractice() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new StudyBuddyRewardInteractor$requestNextPractice$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new StudyBuddyRewardInteractor$requestNextPractice$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.studybuddyreward.interactor.StudyBuddyRewardInteractorInput
     public void requestTryAgain() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new StudyBuddyRewardInteractor$requestTryAgain$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new StudyBuddyRewardInteractor$requestTryAgain$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

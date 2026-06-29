@@ -42,7 +42,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -194,7 +194,7 @@ public final class JourneyInteractor implements JourneyInteractorInput, Coroutin
         if (job != null) {
             Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new JourneyInteractor$onResume$1(this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new JourneyInteractor$onResume$1(this, null), 2, null);
         this.initializationJob = launch$default;
     }
 
@@ -202,7 +202,7 @@ public final class JourneyInteractor implements JourneyInteractorInput, Coroutin
     public void selectedEnglishLevelChanged() {
         this.isFirstScroll = true;
         this.presenter.presentCurrentPosition();
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new JourneyInteractor$selectedEnglishLevelChanged$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new JourneyInteractor$selectedEnglishLevelChanged$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.journey.interactor.JourneyInteractorInput
@@ -555,7 +555,7 @@ public final class JourneyInteractor implements JourneyInteractorInput, Coroutin
         }
         if (this.lastEpisodeId != null && this.lastCourseId != null) {
             if (!this.localStorage.getCourseUserFeedbackShown(this.user.getId(), String.valueOf(this.lastCourseId))) {
-                BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new JourneyInteractor$checkOldJourneyFeedbackNeeded$1(this, null), 2, null);
+                BuildersKt.launch(this, Dispatchers.getIO(), null, new JourneyInteractor$checkOldJourneyFeedbackNeeded$1(this, null), 2, null);
                 return;
             } else {
                 showFiveStarRateFeedback();
@@ -570,9 +570,9 @@ public final class JourneyInteractor implements JourneyInteractorInput, Coroutin
         if (this.lastOpenedJourneyItem != null) {
             JourneyFlowData journeyFlowData = this.journeyFlowData;
             if ((journeyFlowData != null ? journeyFlowData.getCurrentFlow() : null) != JourneyFlowType.V3) {
-                BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new JourneyInteractor$sendFiveStarRateResult$4(this, result, null), 2, null);
+                BuildersKt.launch(this, Dispatchers.getIO(), null, new JourneyInteractor$sendFiveStarRateResult$4(this, result, null), 2, null);
             } else if (result > 3 || requestJourneySettings) {
-                BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new JourneyInteractor$sendFiveStarRateResult$1(this, result, null), 2, null);
+                BuildersKt.launch(this, Dispatchers.getIO(), null, new JourneyInteractor$sendFiveStarRateResult$1(this, result, null), 2, null);
                 if (requestJourneySettings) {
                     requestJourneySettingsActivity();
                 }
@@ -589,8 +589,8 @@ public final class JourneyInteractor implements JourneyInteractorInput, Coroutin
                 journeyPresenterInput.presentNewJourneyItemTextFeedback(new NewJourneyItemFeedback(unitId, itemId, result, -1, journeyItem3.getType() == JourneyItemType.TIPS));
                 if (requestToDisableItemType) {
                     JourneyInteractor journeyInteractor = this;
-                    BuildersKt__Builders_commonKt.launch$default(journeyInteractor, Dispatchers.getIO(), null, new JourneyInteractor$sendFiveStarRateResult$2(this, null), 2, null);
-                    BuildersKt__Builders_commonKt.launch$default(journeyInteractor, Dispatchers.getIO(), null, new JourneyInteractor$sendFiveStarRateResult$3(this, null), 2, null);
+                    BuildersKt.launch(journeyInteractor, Dispatchers.getIO(), null, new JourneyInteractor$sendFiveStarRateResult$2(this, null), 2, null);
+                    BuildersKt.launch(journeyInteractor, Dispatchers.getIO(), null, new JourneyInteractor$sendFiveStarRateResult$3(this, null), 2, null);
                 }
             }
         }
@@ -602,14 +602,14 @@ public final class JourneyInteractor implements JourneyInteractorInput, Coroutin
         if (this.lastOpenedJourneyItem != null) {
             JourneyFlowData journeyFlowData = this.journeyFlowData;
             if ((journeyFlowData != null ? journeyFlowData.getCurrentFlow() : null) == JourneyFlowType.V3) {
-                BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new JourneyInteractor$sendFiveStarRateSkip$1(this, null), 2, null);
+                BuildersKt.launch(this, Dispatchers.getIO(), null, new JourneyInteractor$sendFiveStarRateSkip$1(this, null), 2, null);
             }
         }
         trackPracticeRateEvent(null);
     }
 
     private final void trackPracticeRateEvent(Integer rate) {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new JourneyInteractor$trackPracticeRateEvent$1(this, rate, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new JourneyInteractor$trackPracticeRateEvent$1(this, rate, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.journey.interactor.JourneyInteractorInput
@@ -718,7 +718,7 @@ public final class JourneyInteractor implements JourneyInteractorInput, Coroutin
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void checkNewAchievements() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new JourneyInteractor$checkNewAchievements$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new JourneyInteractor$checkNewAchievements$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -897,7 +897,7 @@ public final class JourneyInteractor implements JourneyInteractorInput, Coroutin
     private final void openEpisodeTips(JourneyItem journeyItem) {
         this.lastOpenedJourneyItem = journeyItem;
         JourneyFlowData journeyFlowData = this.journeyFlowData;
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new JourneyInteractor$openEpisodeTips$1(this, journeyItem, (journeyFlowData != null ? journeyFlowData.getCurrentFlow() : null) == JourneyFlowType.V3 ? null : Integer.valueOf(journeyItem.getUnitId()), null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new JourneyInteractor$openEpisodeTips$1(this, journeyItem, (journeyFlowData != null ? journeyFlowData.getCurrentFlow() : null) == JourneyFlowType.V3 ? null : Integer.valueOf(journeyItem.getUnitId()), null), 2, null);
     }
 
     private final void openPronunciation(JourneyItem journeyItem) {
@@ -909,7 +909,7 @@ public final class JourneyInteractor implements JourneyInteractorInput, Coroutin
     private final void openWatchVideo(JourneyItem journeyItem) {
         this.lastOpenedJourneyItem = journeyItem;
         JourneyFlowData journeyFlowData = this.journeyFlowData;
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new JourneyInteractor$openWatchVideo$1(this, journeyItem, (journeyFlowData != null ? journeyFlowData.getCurrentFlow() : null) == JourneyFlowType.V3 ? null : Integer.valueOf(journeyItem.getUnitId()), null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new JourneyInteractor$openWatchVideo$1(this, journeyItem, (journeyFlowData != null ? journeyFlowData.getCurrentFlow() : null) == JourneyFlowType.V3 ? null : Integer.valueOf(journeyItem.getUnitId()), null), 2, null);
     }
 
     private final void openChatPractice(JourneyItem journeyItem) {

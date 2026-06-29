@@ -27,7 +27,7 @@ import kotlin.enums.EnumEntriesKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -209,7 +209,7 @@ public final class NativeSpeakerPlayer extends ConstraintLayout {
         Intrinsics.checkNotNullParameter(text, "text");
         Intrinsics.checkNotNullParameter(voice, "voice");
         this.isReady.set(false);
-        BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new NativeSpeakerPlayer$setTtsData$1(this, text, voice, null), 3, null);
+        BuildersKt.launch(this.scope, null, null, new NativeSpeakerPlayer$setTtsData$1(this, text, voice, null), 3, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

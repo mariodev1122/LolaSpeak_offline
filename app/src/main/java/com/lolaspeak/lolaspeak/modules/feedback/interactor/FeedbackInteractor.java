@@ -19,7 +19,7 @@ import kotlin.Metadata;
 import kotlin.NoWhenBranchMatchedException;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -174,7 +174,7 @@ public final class FeedbackInteractor implements FeedbackInteractorInput, Corout
             case 1:
                 if (this.episodeId != null) {
                     if (selectedReaction != null || message.length() > 0) {
-                        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$1(this, message, selectedReaction, null), 2, null);
+                        BuildersKt.launch(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$1(this, message, selectedReaction, null), 2, null);
                         onFeedbackSent(selectedReaction, closeOnComplete);
                         return;
                     }
@@ -183,21 +183,21 @@ public final class FeedbackInteractor implements FeedbackInteractorInput, Corout
                 return;
             case 2:
                 if (selectedReaction != null || message.length() > 0) {
-                    BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$5(selectedReaction, this, message, null), 2, null);
+                    BuildersKt.launch(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$5(selectedReaction, this, message, null), 2, null);
                     onFeedbackSent(selectedReaction, closeOnComplete);
                     return;
                 }
                 return;
             case 3:
                 if (selectedReaction != null || message.length() > 0) {
-                    BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$6(selectedReaction, message, this, null), 2, null);
+                    BuildersKt.launch(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$6(selectedReaction, message, this, null), 2, null);
                     onFeedbackSent(selectedReaction, closeOnComplete);
                     return;
                 }
                 return;
             case 4:
                 if (selectedReaction != null || message.length() > 0) {
-                    BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$7(selectedReaction, message, this, null), 2, null);
+                    BuildersKt.launch(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$7(selectedReaction, message, this, null), 2, null);
                     onFeedbackSent(selectedReaction, closeOnComplete);
                     return;
                 }
@@ -205,7 +205,7 @@ public final class FeedbackInteractor implements FeedbackInteractorInput, Corout
             case 5:
                 if (this.courseId != null) {
                     if (selectedReaction != null || message.length() > 0) {
-                        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$2(this, message, selectedReaction, null), 2, null);
+                        BuildersKt.launch(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$2(this, message, selectedReaction, null), 2, null);
                         onFeedbackSent(selectedReaction, closeOnComplete);
                         return;
                     }
@@ -217,7 +217,7 @@ public final class FeedbackInteractor implements FeedbackInteractorInput, Corout
                     return;
                 }
                 if (selectedReaction != null || message.length() > 0) {
-                    BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$3(this, message, selectedReaction, null), 2, null);
+                    BuildersKt.launch(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$3(this, message, selectedReaction, null), 2, null);
                     onFeedbackSent(selectedReaction, closeOnComplete);
                     return;
                 }
@@ -225,7 +225,7 @@ public final class FeedbackInteractor implements FeedbackInteractorInput, Corout
             case 7:
                 if (this.chatId != null) {
                     if (selectedReaction != null || message.length() > 0) {
-                        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$4(selectedReaction, this, message, null), 2, null);
+                        BuildersKt.launch(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$4(selectedReaction, this, message, null), 2, null);
                         onFeedbackSent(selectedReaction, closeOnComplete);
                         return;
                     }
@@ -234,7 +234,7 @@ public final class FeedbackInteractor implements FeedbackInteractorInput, Corout
                 return;
             case 8:
                 if ((!closeOnComplete || message.length() > 0) && this.newJourneyItemFeedback != null) {
-                    BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$8(this, message, null), 2, null);
+                    BuildersKt.launch(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendFeedback$8(this, message, null), 2, null);
                     onFeedbackSent(selectedReaction, closeOnComplete);
                     return;
                 }
@@ -255,7 +255,7 @@ public final class FeedbackInteractor implements FeedbackInteractorInput, Corout
 
     private final void sendIssueReportModel(IssueRequestData issueRequestData) {
         this.presenter.setSkipOnDismiss(true);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendIssueReportModel$1(this, issueRequestData, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new FeedbackInteractor$sendIssueReportModel$1(this, issueRequestData, null), 2, null);
         this.presenter.presentGratitudeBanner();
         if (this.user.getEmail().length() == 0) {
             this.presenter.presentEmailDialog();
@@ -265,7 +265,7 @@ public final class FeedbackInteractor implements FeedbackInteractorInput, Corout
 
     private final void updateUserEmail(String email) {
         if (ValidationHelper.INSTANCE.isValidEmail(email)) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FeedbackInteractor$updateUserEmail$1(this, email, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new FeedbackInteractor$updateUserEmail$1(this, email, null), 2, null);
             close();
         } else {
             this.presenter.presentIncorrectEmailBanner();

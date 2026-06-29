@@ -149,26 +149,6 @@ public final class LexicalTestPageAdapter extends ListAdapter<LexicalTestItem, R
 
         /* compiled from: LexicalTestPageAdapter.kt */
         @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
-        public static final /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-
-            static {
-                int[] iArr = new int[LexicalTestItemType.values().length];
-                try {
-                    iArr[LexicalTestItemType.LEX_WORD_BY_IMAGE.ordinal()] = 1;
-                } catch (NoSuchFieldError unused) {
-                }
-                try {
-                    iArr[LexicalTestItemType.LEX_COMBINE_WORDS_BY_IMAGES.ordinal()] = 2;
-                } catch (NoSuchFieldError unused2) {
-                }
-                try {
-                    iArr[LexicalTestItemType.LEX_WORD_BY_IMAGE_TEXT.ordinal()] = 3;
-                } catch (NoSuchFieldError unused3) {
-                }
-                $EnumSwitchMapping$0 = iArr;
-            }
-        }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public SingleChoiceItemViewHolder(LexicalTestPageAdapter lexicalTestPageAdapter, LexicalTestSingleChoicePageBinding binding) {
@@ -557,4 +537,26 @@ public final class LexicalTestPageAdapter extends ListAdapter<LexicalTestItem, R
             return Intrinsics.areEqual(oldItem, newItem);
         }
     }
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[LexicalTestItemType.values().length];
+        try {
+            iArr[LexicalTestItemType.LEX_WORD_BY_IMAGE.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[LexicalTestItemType.LEX_COMBINE_WORDS_BY_IMAGES.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[LexicalTestItemType.LEX_WORD_BY_IMAGE_TEXT.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

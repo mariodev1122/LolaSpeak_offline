@@ -136,4 +136,56 @@ public final class PronunciationSymbolsAdapter extends RecyclerView.Adapter<Recy
             textView.setTextColor(ContextCompat.getColor(context, i));
         }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[TranscriptionElementItem.RecognitionState.values().length];
+        try {
+            iArr[TranscriptionElementItem.RecognitionState.CORRECT.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[TranscriptionElementItem.RecognitionState.ERROR.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[TranscriptionElementItem.RecognitionState.INCORRECT.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[TranscriptionElementItem.RecognitionState.NONE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[TranscriptionElementItem.RecognitionState.values().length];
+        try {
+            iArr[TranscriptionElementItem.RecognitionState.CORRECT.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[TranscriptionElementItem.RecognitionState.ERROR.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[TranscriptionElementItem.RecognitionState.INCORRECT.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[TranscriptionElementItem.RecognitionState.NONE.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

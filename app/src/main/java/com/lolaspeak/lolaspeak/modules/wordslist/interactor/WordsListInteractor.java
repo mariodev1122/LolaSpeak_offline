@@ -26,7 +26,7 @@ import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -136,7 +136,7 @@ public final class WordsListInteractor implements WordsListInteractorInput, Coro
     }
 
     private final void checkXpChange() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsListInteractor$checkXpChange$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsListInteractor$checkXpChange$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.wordslist.interactor.WordsListInteractorInput
@@ -165,7 +165,7 @@ public final class WordsListInteractor implements WordsListInteractorInput, Coro
 
     @Override // com.lolaspeak.lolaspeak.modules.wordslist.interactor.WordsListInteractorInput
     public void requestDeleteItem(int position) {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsListInteractor$requestDeleteItem$1(this, position, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsListInteractor$requestDeleteItem$1(this, position, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.wordslist.interactor.WordsListInteractorInput
@@ -189,7 +189,7 @@ public final class WordsListInteractor implements WordsListInteractorInput, Coro
 
     @Override // com.lolaspeak.lolaspeak.modules.wordslist.interactor.WordsListInteractorInput
     public void requestDeleteCollection() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsListInteractor$requestDeleteCollection$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsListInteractor$requestDeleteCollection$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.wordslist.interactor.WordsListInteractorInput
@@ -222,7 +222,7 @@ public final class WordsListInteractor implements WordsListInteractorInput, Coro
         if (job != null) {
             Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsListInteractor$fetchItems$1(this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsListInteractor$fetchItems$1(this, null), 2, null);
         this.fetchItemsJob = launch$default;
     }
 
@@ -375,6 +375,6 @@ public final class WordsListInteractor implements WordsListInteractorInput, Coro
 
     @Override // com.lolaspeak.lolaspeak.modules.wordslist.interactor.WordsListInteractorInput
     public void sendFiveStarRateResult(int result) {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsListInteractor$sendFiveStarRateResult$1(this, result, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsListInteractor$sendFiveStarRateResult$1(this, result, null), 2, null);
     }
 }

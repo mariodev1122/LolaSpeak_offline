@@ -221,28 +221,10 @@ public final /* data */ class HowDidYouFindAndAgeResponse {
             this.selected = z2;
         }
 
-        public final int getId() {
-            return this.id;
-        }
 
-        public final String getTitle() {
-            return this.title;
-        }
 
-        public final int getPosition() {
-            return this.position;
-        }
 
-        public final String getImage() {
-            return this.image;
-        }
 
-        public final boolean getPublished() {
-            return this.published;
-        }
 
-        public final boolean getSelected() {
-            return this.selected;
-        }
     }
 }

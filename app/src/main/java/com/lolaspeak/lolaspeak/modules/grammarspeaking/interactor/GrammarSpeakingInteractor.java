@@ -31,7 +31,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -200,7 +200,7 @@ public final class GrammarSpeakingInteractor implements GrammarSpeakingInteracto
             return;
         }
         if (WhenMappings.$EnumSwitchMapping$0[grammarSpeakingPhrase.getContentType().ordinal()] == 1) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new GrammarSpeakingInteractor$startServiceForContentType$1(this, grammarSpeakingPhrase, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new GrammarSpeakingInteractor$startServiceForContentType$1(this, grammarSpeakingPhrase, null), 2, null);
             return;
         }
         throw new NoWhenBranchMatchedException();
@@ -211,7 +211,7 @@ public final class GrammarSpeakingInteractor implements GrammarSpeakingInteracto
         String uuid = UUID.randomUUID().toString();
         Intrinsics.checkNotNullExpressionValue(uuid, "toString(...)");
         this.practiceSessionId = uuid;
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new GrammarSpeakingInteractor$startPractice$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new GrammarSpeakingInteractor$startPractice$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.grammarspeaking.interactor.GrammarSpeakingInteractorInput
@@ -253,7 +253,7 @@ public final class GrammarSpeakingInteractor implements GrammarSpeakingInteracto
         this.presenter.presentTaskItems(CollectionsKt.emptyList());
         this.presenter.presentProgressBarProgress(0);
         this.presenter.presentContinueViewHidden();
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new GrammarSpeakingInteractor$startOverCurrentPractice$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new GrammarSpeakingInteractor$startOverCurrentPractice$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.grammarspeaking.interactor.GrammarSpeakingInteractorInput
@@ -303,7 +303,7 @@ public final class GrammarSpeakingInteractor implements GrammarSpeakingInteracto
         if (grammarSpeakingPhrase == null) {
             return;
         }
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getMain(), null, new GrammarSpeakingInteractor$sendUserAnswer$1(this, grammarSpeakingPhrase, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getMain(), null, new GrammarSpeakingInteractor$sendUserAnswer$1(this, grammarSpeakingPhrase, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.grammarspeaking.interactor.GrammarSpeakingInteractorInput

@@ -62,7 +62,7 @@ import kotlin.math.MathKt;
 import kotlin.random.Random;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -327,7 +327,7 @@ public final class ChatPracticeInteractor implements ChatPracticeInteractorInput
         this.phrasesSentCount = 0;
         this.aiSpeakingRecognitionTestSent = false;
         this.freeSpeakingHintExpanded.set(false);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$startChat$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$startChat$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -464,7 +464,7 @@ public final class ChatPracticeInteractor implements ChatPracticeInteractorInput
                     if (checkRecognitionIsCorrect) {
                         chatPracticePresenterInput4 = ChatPracticeInteractor.this.presenter;
                         chatPracticePresenterInput4.presentCongratulation();
-                        BuildersKt__Builders_commonKt.launch$default(ChatPracticeInteractor.this, Dispatchers.getMain(), null, new ChatPracticeInteractor$setRecognizerListener$1$onFileRecorded$1(ChatPracticeInteractor.this, null), 2, null);
+                        BuildersKt.launch(ChatPracticeInteractor.this, Dispatchers.getMain(), null, new ChatPracticeInteractor$setRecognizerListener$1$onFileRecorded$1(ChatPracticeInteractor.this, null), 2, null);
                         return;
                     } else {
                         chatPracticePresenterInput3 = ChatPracticeInteractor.this.presenter;
@@ -764,7 +764,7 @@ public final class ChatPracticeInteractor implements ChatPracticeInteractorInput
         if (str == null || str.length() == 0) {
             this.presenter.presentFreeSpeakingHint(true, "");
             this.presenter.presentFreeSpeakingHintSkeleton(true);
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$onFreeSpeakingHintClicked$1(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$onFreeSpeakingHintClicked$1(this, null), 2, null);
             return;
         }
         this.presenter.presentFreeSpeakingHint(true, cachedFreeSpeakingHint);
@@ -776,7 +776,7 @@ public final class ChatPracticeInteractor implements ChatPracticeInteractorInput
         if (chatMessageItem == null) {
             return;
         }
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$onTranslationRequested$1(this, chatMessageItem, itemIndex, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$onTranslationRequested$1(this, chatMessageItem, itemIndex, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.chatpractice.interactor.ChatPracticeInteractorInput
@@ -815,7 +815,7 @@ public final class ChatPracticeInteractor implements ChatPracticeInteractorInput
     @Override // com.lolaspeak.lolaspeak.modules.chatpractice.interactor.ChatPracticeInteractorInput
     public void requestTextToSpeechPlay(String text) {
         Intrinsics.checkNotNullParameter(text, "text");
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$requestTextToSpeechPlay$1(this, text, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$requestTextToSpeechPlay$1(this, text, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.chatpractice.interactor.ChatPracticeInteractorInput
@@ -1055,7 +1055,7 @@ public final class ChatPracticeInteractor implements ChatPracticeInteractorInput
         if (isChatCompleted() && this.partnerMessageQueue.isEmpty()) {
             if (this.userPerformedAnyActivityInChat) {
                 this.presenter.presentFinishView();
-                BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$notifyMessagePlaybackCompleted$1(this, null), 2, null);
+                BuildersKt.launch(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$notifyMessagePlaybackCompleted$1(this, null), 2, null);
                 return;
             } else {
                 this.presenter.presentTryAgainView();
@@ -1164,7 +1164,7 @@ public final class ChatPracticeInteractor implements ChatPracticeInteractorInput
         if (!this.isFreeSpeaking) {
             this.presenter.presentProgressUpdate(this.chatMessages.size());
         }
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$sendUserAnswer$2(this, f2, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$sendUserAnswer$2(this, f2, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -1340,7 +1340,7 @@ public final class ChatPracticeInteractor implements ChatPracticeInteractorInput
         this.localStorage.setSelectedChatDifficulty(ChatDifficulty.GUIDED_SPEAKING);
         this.chatDifficulty = ChatDifficulty.GUIDED_SPEAKING.toString();
         this.chatDataService.setChatDifficulty(ChatDifficulty.GUIDED_SPEAKING);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$startGuidedSpeakingFromReward$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$startGuidedSpeakingFromReward$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.chatpractice.interactor.ChatPracticeInteractorInput
@@ -1351,7 +1351,7 @@ public final class ChatPracticeInteractor implements ChatPracticeInteractorInput
 
     private final void startOverCurrentChat() {
         clearScreenBeforeStartOver();
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$startOverCurrentChat$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$startOverCurrentChat$1(this, null), 2, null);
     }
 
     private final void clearScreenBeforeStartOver() {
@@ -1440,7 +1440,7 @@ public final class ChatPracticeInteractor implements ChatPracticeInteractorInput
 
     @Override // com.lolaspeak.lolaspeak.modules.chatpractice.interactor.ChatPracticeInteractorInput
     public void closeClicked() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$closeClicked$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new ChatPracticeInteractor$closeClicked$1(this, null), 2, null);
         close();
     }
 

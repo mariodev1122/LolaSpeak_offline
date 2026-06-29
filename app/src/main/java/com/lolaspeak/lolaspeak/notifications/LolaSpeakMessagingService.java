@@ -3,10 +3,10 @@ package com.lolaspeak.lolaspeak.notifications;
 import android.content.Context;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
-import com.mixpanel.android.mpmetrics.MPDbAdapter;
+import com.lolaspeak.lolaspeak.compat.MixpanelDbKeys;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CompletableJob;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
@@ -45,6 +45,6 @@ public final class LolaSpeakMessagingService extends FirebaseMessagingService {
     @Override // com.google.firebase.messaging.FirebaseMessagingService
     public void onNewToken(String token) {
         Intrinsics.checkNotNullParameter(token, "token");
-        BuildersKt__Builders_commonKt.launch$default(this.coroutineScope, null, null, new LolaSpeakMessagingService$onNewToken$1(token, null), 3, null);
+        BuildersKt.launch(this.coroutineScope, null, null, new LolaSpeakMessagingService$onNewToken$1(token, null), 3, null);
     }
 }

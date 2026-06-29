@@ -248,4 +248,56 @@ public final class FreeSpeakingProgramItemAdapter extends ListAdapter<FreeSpeaki
             return Intrinsics.areEqual(oldItem, newItem);
         }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[FreeSpeakingProgramItemState.values().length];
+        try {
+            iArr[FreeSpeakingProgramItemState.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[FreeSpeakingProgramItemState.CURRENT.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[FreeSpeakingProgramItemState.FUTURE.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[FreeSpeakingProgramItemState.LOCKED.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[FreeSpeakingProgramItemState.values().length];
+        try {
+            iArr[FreeSpeakingProgramItemState.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[FreeSpeakingProgramItemState.CURRENT.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[FreeSpeakingProgramItemState.FUTURE.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[FreeSpeakingProgramItemState.LOCKED.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

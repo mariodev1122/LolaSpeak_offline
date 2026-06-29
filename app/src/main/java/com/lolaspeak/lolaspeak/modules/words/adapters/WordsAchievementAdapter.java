@@ -222,4 +222,92 @@ public final class WordsAchievementAdapter extends ListAdapter<AchievementItem, 
             return Intrinsics.areEqual(oldItem, newItem);
         }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[AchievementState.values().length];
+        try {
+            iArr[AchievementState.COMPLETED.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[AchievementState.STARTED.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[AchievementState.LOCKED.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[AchievementState.values().length];
+        try {
+            iArr[AchievementState.COMPLETED.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[AchievementState.STARTED.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[AchievementState.LOCKED.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[AchievementState.values().length];
+        try {
+            iArr[AchievementState.COMPLETED.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[AchievementState.STARTED.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[AchievementState.LOCKED.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[AchievementState.values().length];
+        try {
+            iArr[AchievementState.COMPLETED.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[AchievementState.STARTED.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[AchievementState.LOCKED.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

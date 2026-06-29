@@ -18,7 +18,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -52,7 +52,7 @@ public final class GrammarService implements GrammarServiceType, CoroutineScope 
     @Override // com.lolaspeak.lolaspeak.services.grammar.GrammarServiceType
     public void recognizeWithCallback(String filepath, String target, boolean withNativeness, String goalText, boolean isNewRecognition) {
         Intrinsics.checkNotNullParameter(filepath, "filepath");
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new GrammarService$recognizeWithCallback$1(this, filepath, target, withNativeness, goalText, isNewRecognition, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new GrammarService$recognizeWithCallback$1(this, filepath, target, withNativeness, goalText, isNewRecognition, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -194,9 +194,6 @@ public final class GrammarService implements GrammarServiceType, CoroutineScope 
             this.result = result;
         }
 
-        public final String getResult() {
-            return this.result;
-        }
     }
 
     /* compiled from: GrammarService.kt */
@@ -275,17 +272,8 @@ public final class GrammarService implements GrammarServiceType, CoroutineScope 
             this.goalText = str2;
         }
 
-        public final String getRecognizedSentence() {
-            return this.recognizedSentence;
-        }
 
-        public final String getTargetSentence() {
-            return this.targetSentence;
-        }
 
-        public final String getGoalText() {
-            return this.goalText;
-        }
     }
 
     /* compiled from: GrammarService.kt */

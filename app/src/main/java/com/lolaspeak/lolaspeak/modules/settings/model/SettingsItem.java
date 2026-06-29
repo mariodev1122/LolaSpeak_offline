@@ -270,17 +270,8 @@ public abstract class SettingsItem {
             this.type = ItemType.VERSION;
         }
 
-        public final int getVersionCode() {
-            return this.versionCode;
-        }
 
-        public final String getVersionName() {
-            return this.versionName;
-        }
 
-        public final String getUserID() {
-            return this.userID;
-        }
 
         @Override // com.lolaspeak.lolaspeak.modules.settings.model.SettingsItem
         public ItemType getType() {
@@ -347,9 +338,6 @@ public abstract class SettingsItem {
             this.type = ItemType.AUTHORIZATION;
         }
 
-        public final String getEmail() {
-            return this.email;
-        }
 
         public final boolean isAuthorized() {
             return this.isAuthorized;
@@ -437,17 +425,8 @@ public abstract class SettingsItem {
             this(str, buttonAction, (i & 4) != 0 ? false : z);
         }
 
-        public final ButtonAction getAction() {
-            return this.action;
-        }
 
-        public final boolean getGradient() {
-            return this.gradient;
-        }
 
-        public final String getTitle() {
-            return this.title;
-        }
 
         @Override // com.lolaspeak.lolaspeak.modules.settings.model.SettingsItem
         public ItemType getType() {
@@ -477,14 +456,8 @@ public abstract class SettingsItem {
         }
 
         /* renamed from: component1, reason: from getter */
-        public final String getTitle() {
-            return this.title;
-        }
 
         /* renamed from: component2, reason: from getter */
-        public final ToggleButtonAction getAction() {
-            return this.action;
-        }
 
         /* renamed from: component3, reason: from getter */
         public final boolean getIsChecked() {
@@ -527,13 +500,7 @@ public abstract class SettingsItem {
             this.type = ItemType.TOGGLE_BUTTON;
         }
 
-        public final ToggleButtonAction getAction() {
-            return this.action;
-        }
 
-        public final String getTitle() {
-            return this.title;
-        }
 
         public final boolean isChecked() {
             return this.isChecked;
@@ -609,13 +576,70 @@ public abstract class SettingsItem {
             return this.isEnabled;
         }
 
-        public final DailyNotificationTime getTime() {
-            return this.time;
-        }
 
         @Override // com.lolaspeak.lolaspeak.modules.settings.model.SettingsItem
         public ItemType getType() {
             return this.type;
         }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[ItemType.values().length];
+        try {
+            iArr[ItemType.AUTHORIZATION.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[ItemType.BUTTON.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[ItemType.NOTIFICATION.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[ItemType.VERSION.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[ItemType.TOGGLE_BUTTON.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[ItemType.values().length];
+        try {
+            iArr[ItemType.AUTHORIZATION.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[ItemType.BUTTON.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[ItemType.NOTIFICATION.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[ItemType.VERSION.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[ItemType.TOGGLE_BUTTON.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

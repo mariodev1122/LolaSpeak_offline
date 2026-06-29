@@ -186,4 +186,92 @@ public final class WordsCollectionListAdapter extends ListAdapter<WordsCollectio
             return Intrinsics.areEqual(oldItem, newItem);
         }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[WordsCollectionListItem.Type.values().length];
+        try {
+            iArr[WordsCollectionListItem.Type.NEW_ITEM.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[WordsCollectionListItem.Type.FAVORITES.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[WordsCollectionListItem.Type.USER_PACK.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[WordsCollectionListItem.Type.values().length];
+        try {
+            iArr[WordsCollectionListItem.Type.NEW_ITEM.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[WordsCollectionListItem.Type.FAVORITES.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[WordsCollectionListItem.Type.USER_PACK.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[WordsCollectionListItem.Type.values().length];
+        try {
+            iArr[WordsCollectionListItem.Type.NEW_ITEM.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[WordsCollectionListItem.Type.FAVORITES.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[WordsCollectionListItem.Type.USER_PACK.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[WordsCollectionListItem.Type.values().length];
+        try {
+            iArr[WordsCollectionListItem.Type.NEW_ITEM.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[WordsCollectionListItem.Type.FAVORITES.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[WordsCollectionListItem.Type.USER_PACK.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

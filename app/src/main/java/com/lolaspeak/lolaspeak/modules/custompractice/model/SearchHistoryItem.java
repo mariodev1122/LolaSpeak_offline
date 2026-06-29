@@ -224,38 +224,6 @@ public final /* data */ class SearchHistoryItem {
 
         /* compiled from: SearchHistoryItem.kt */
         @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
-        public static final /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-
-            static {
-                int[] iArr = new int[AiContentType.values().length];
-                try {
-                    iArr[AiContentType.AI_CHAT.ordinal()] = 1;
-                } catch (NoSuchFieldError unused) {
-                }
-                try {
-                    iArr[AiContentType.PHRASES.ordinal()] = 2;
-                } catch (NoSuchFieldError unused2) {
-                }
-                try {
-                    iArr[AiContentType.GRAMMAR_EXERCISE.ordinal()] = 3;
-                } catch (NoSuchFieldError unused3) {
-                }
-                try {
-                    iArr[AiContentType.GRAMMAR_SPEAKING.ordinal()] = 4;
-                } catch (NoSuchFieldError unused4) {
-                }
-                try {
-                    iArr[AiContentType.WORDS.ordinal()] = 5;
-                } catch (NoSuchFieldError unused5) {
-                }
-                try {
-                    iArr[AiContentType.UNKNOWN.ordinal()] = 6;
-                } catch (NoSuchFieldError unused6) {
-                }
-                $EnumSwitchMapping$0 = iArr;
-            }
-        }
 
         public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
             this();
@@ -410,4 +378,72 @@ public final /* data */ class SearchHistoryItem {
             }
         }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[AiContentType.values().length];
+        try {
+            iArr[AiContentType.AI_CHAT.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[AiContentType.PHRASES.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[AiContentType.GRAMMAR_EXERCISE.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[AiContentType.GRAMMAR_SPEAKING.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[AiContentType.WORDS.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[AiContentType.UNKNOWN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[AiContentType.values().length];
+        try {
+            iArr[AiContentType.AI_CHAT.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[AiContentType.PHRASES.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[AiContentType.GRAMMAR_EXERCISE.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[AiContentType.GRAMMAR_SPEAKING.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[AiContentType.WORDS.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[AiContentType.UNKNOWN.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

@@ -243,7 +243,7 @@ public final class GrammarFragment extends Fragment implements GrammarFragmentIn
         recyclerView.setOnFlingListener(null);
         int width = (ContextExtKt.getFullScreenSize(context).getWidth() - UIHelper.dip2px(context, 96.0f)) / 2;
         recyclerView.setPadding(width, 0, width, 0);
-        final ?? r5 = new LinearSmoothScroller(context) { // from class: com.lolaspeak.lolaspeak.modules.grammar.fragment.GrammarFragment$configureView$1$smoothScroller$1
+        final LinearSmoothScroller r5 = new LinearSmoothScroller(context) { // from class: com.lolaspeak.lolaspeak.modules.grammar.fragment.GrammarFragment$configureView$1$smoothScroller$1
             @Override // androidx.recyclerview.widget.LinearSmoothScroller
             protected float calculateSpeedPerPixel(DisplayMetrics displayMetrics) {
                 Intrinsics.checkNotNullParameter(displayMetrics, "displayMetrics");

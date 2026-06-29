@@ -20,7 +20,7 @@ import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Regex;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -173,7 +173,7 @@ public final class PronunciationDetailsInteractor implements PronunciationDetail
                 }
             }
         }
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PronunciationDetailsInteractor$initialize$5(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new PronunciationDetailsInteractor$initialize$5(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.pronunciationdetails.interactor.PronunciationDetailsInteractorInput
@@ -311,7 +311,7 @@ public final class PronunciationDetailsInteractor implements PronunciationDetail
     @Override // com.lolaspeak.lolaspeak.modules.pronunciationdetails.interactor.PronunciationDetailsInteractorInput
     public void addToFavorites(WordsCollectionKind wordsCollectionKind, int wordsUserPackId) {
         Intrinsics.checkNotNullParameter(wordsCollectionKind, "wordsCollectionKind");
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PronunciationDetailsInteractor$addToFavorites$1(this, wordsCollectionKind, wordsUserPackId, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new PronunciationDetailsInteractor$addToFavorites$1(this, wordsCollectionKind, wordsUserPackId, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.pronunciationdetails.interactor.PronunciationDetailsInteractorInput

@@ -28,7 +28,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -103,7 +103,7 @@ public final class TaskCompletedNotificationView extends FrameLayout {
 
     public final void addNotifications(List<FreeSpeakingTask> tasks, long delayMillis) {
         Intrinsics.checkNotNullParameter(tasks, "tasks");
-        BuildersKt__Builders_commonKt.launch$default(this.scope, null, null, new TaskCompletedNotificationView$addNotifications$1(tasks, this, delayMillis, null), 3, null);
+        BuildersKt.launch(this.scope, null, null, new TaskCompletedNotificationView$addNotifications$1(tasks, this, delayMillis, null), 3, null);
     }
 
     @Override // android.view.ViewGroup, android.view.View

@@ -37,7 +37,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.random.Random;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -203,7 +203,7 @@ public final class FirstLaunchInteractor implements FirstLaunchInteractorInput, 
 
     @Override // com.lolaspeak.lolaspeak.modules.firstlaunch.interactor.FirstLaunchInteractorInput
     public void initialize() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$initialize$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$initialize$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -282,7 +282,7 @@ public final class FirstLaunchInteractor implements FirstLaunchInteractorInput, 
         Object obj;
         FirstLaunchPageType firstLaunchPageType = (FirstLaunchPageType) CollectionsKt.getOrNull(this.firstLaunchHelper.getScreensScenario(), this.currentScreenIndex);
         if (firstLaunchPageType == null || firstLaunchPageType == CollectionsKt.lastOrNull((List) this.firstLaunchHelper.getScreensScenario())) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$1(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$1(this, null), 2, null);
             int size = this.skippableSteps.size() + 1;
             int size2 = this.skippableStepsAnswered.size();
             if (this.localStorage.getOnboardingVideoCompleted()) {
@@ -308,12 +308,12 @@ public final class FirstLaunchInteractor implements FirstLaunchInteractorInput, 
             return;
         }
         if (firstLaunchPageType == FirstLaunchPageType.HOW_DID_YOU_FIND) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$2(this, firstLaunchPageType, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$2(this, firstLaunchPageType, null), 2, null);
         }
         if (firstLaunchPageType == FirstLaunchPageType.NAME) {
             this.skippableSteps.add(firstLaunchPageType);
             this.skippableStepsAnswered.remove(firstLaunchPageType);
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$3(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$3(this, null), 2, null);
             if (this.username.length() == 0) {
                 this.mixpanelAnalytics.FIRST_LAUNCH_SKIP();
             } else {
@@ -322,10 +322,10 @@ public final class FirstLaunchInteractor implements FirstLaunchInteractorInput, 
             }
         }
         if (firstLaunchPageType == FirstLaunchPageType.AGE) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$4(this, firstLaunchPageType, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$4(this, firstLaunchPageType, null), 2, null);
         }
         if (firstLaunchPageType == FirstLaunchPageType.ENGLISH_LEVEL) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$5(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$5(this, null), 2, null);
             this.mixpanelAnalytics.FIRST_LAUNCH_LEVEL_SELECTED(this.englishLevel.toString());
         }
         if (firstLaunchPageType == FirstLaunchPageType.HOWS) {
@@ -334,7 +334,7 @@ public final class FirstLaunchInteractor implements FirstLaunchInteractorInput, 
             if (!this.selectedHows.isEmpty()) {
                 this.skippableStepsAnswered.add(firstLaunchPageType);
             }
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$6(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$6(this, null), 2, null);
             this.mixpanelAnalytics.FIRST_LAUNCH_SOURCE_OPTIONS_SELECTED(this.selectedHows);
         }
         if (firstLaunchPageType == FirstLaunchPageType.WHYS) {
@@ -343,11 +343,11 @@ public final class FirstLaunchInteractor implements FirstLaunchInteractorInput, 
             if (!this.selectedWhys.isEmpty()) {
                 this.skippableStepsAnswered.add(firstLaunchPageType);
             }
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$7(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$7(this, null), 2, null);
             this.mixpanelAnalytics.FIRST_LAUNCH_REASON_OPTIONS_SELECTED(this.selectedWhys);
         }
         if (firstLaunchPageType == FirstLaunchPageType.STRUGGLES) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$8(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$8(this, null), 2, null);
             this.mixpanelAnalytics.FIRST_LAUNCH_STRUGGLE_OPTIONS_SELECTED(this.selectedStruggles);
             List<Struggle> list = this.struggles;
             ArrayList arrayList = new ArrayList();
@@ -377,11 +377,11 @@ public final class FirstLaunchInteractor implements FirstLaunchInteractorInput, 
             if (!this.selectedTopics.isEmpty()) {
                 this.skippableStepsAnswered.add(firstLaunchPageType);
             }
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$9(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$9(this, null), 2, null);
             this.mixpanelAnalytics.FIRST_LAUNCH_TOPICS_SELECTED(this.selectedTopics);
         }
         if (firstLaunchPageType == FirstLaunchPageType.PRACTICE_GOAL) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$10(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$requestNextStep$10(this, null), 2, null);
             this.mixpanelAnalytics.FIRST_LAUNCH_GOAL_SELECTED(this.practiceGoal.toString());
         }
         if (firstLaunchPageType == FirstLaunchPageType.NOTIFICATION_TIME) {
@@ -469,7 +469,7 @@ public final class FirstLaunchInteractor implements FirstLaunchInteractorInput, 
             }
             if (i4 != 15) {
                 if (i4 == 16) {
-                    BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$onPageSelected$1(this, null), 2, null);
+                    BuildersKt.launch(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$onPageSelected$1(this, null), 2, null);
                     List<Topic> list = this.topics;
                     ArrayList arrayList = new ArrayList();
                     for (Object obj : list) {
@@ -610,7 +610,7 @@ public final class FirstLaunchInteractor implements FirstLaunchInteractorInput, 
     @Override // com.lolaspeak.lolaspeak.modules.firstlaunch.interactor.FirstLaunchInteractorInput
     public void notificationPermissionCompleted(boolean granted) {
         this.localStorage.setNotificationIsEnabled(granted);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$notificationPermissionCompleted$1(this, granted, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new FirstLaunchInteractor$notificationPermissionCompleted$1(this, granted, null), 2, null);
         moveToNextStep();
     }
 

@@ -36,7 +36,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Regex;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -169,7 +169,7 @@ public final class OnboardingInteractor implements OnboardingInteractorInput, Co
         this.localStorage.setOnboardingVideoCompleted(false);
         String str2 = this.onboardingIntroStr;
         if (str2 != null && str2.length() != 0 && (str = this.onboardingReviewStr) != null && str.length() != 0) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getDefault(), null, new OnboardingInteractor$initialize$1(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getDefault(), null, new OnboardingInteractor$initialize$1(this, null), 2, null);
         } else {
             requestClose();
         }
@@ -298,7 +298,7 @@ public final class OnboardingInteractor implements OnboardingInteractorInput, Co
             this.localStorage.setOnboardingVideoCompleted(true);
             requestClose();
             this.mixpanelAnalytics.ONBOARDING_COMPLETED();
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new OnboardingInteractor$setVideoCompleted$1(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new OnboardingInteractor$setVideoCompleted$1(this, null), 2, null);
             return;
         }
         if (this.reviewPreparingComplete) {
@@ -492,7 +492,7 @@ public final class OnboardingInteractor implements OnboardingInteractorInput, Co
     public static final void startReviewPreparing$lambda$0(OnboardingInteractor onboardingInteractor, FFmpegSession fFmpegSession) {
         if (onboardingInteractor.waitingForPrepareReview) {
             onboardingInteractor.onboardingState = Onboarding.REVIEW;
-            BuildersKt__Builders_commonKt.launch$default(onboardingInteractor, Dispatchers.getMain(), null, new OnboardingInteractor$startReviewPreparing$1$1(onboardingInteractor, null), 2, null);
+            BuildersKt.launch(onboardingInteractor, Dispatchers.getMain(), null, new OnboardingInteractor$startReviewPreparing$1$1(onboardingInteractor, null), 2, null);
         }
         onboardingInteractor.reviewPreparingComplete = true;
     }

@@ -36,7 +36,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -148,7 +148,7 @@ public final class SpeakInteractor implements SpeakInteractorInput, CoroutineSco
         if (job != null) {
             Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new SpeakInteractor$onResume$1(this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new SpeakInteractor$onResume$1(this, null), 2, null);
         this.initializationJob = launch$default;
         checkXpChange();
         checkNewAchievements();
@@ -260,15 +260,15 @@ public final class SpeakInteractor implements SpeakInteractorInput, CoroutineSco
 
     @Override // com.lolaspeak.lolaspeak.modules.speak.interactor.SpeakInteractorInput
     public void requestPreviewImages() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new SpeakInteractor$requestPreviewImages$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new SpeakInteractor$requestPreviewImages$1(this, null), 2, null);
     }
 
     private final void checkXpChange() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new SpeakInteractor$checkXpChange$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new SpeakInteractor$checkXpChange$1(this, null), 2, null);
     }
 
     private final void checkNewAchievements() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new SpeakInteractor$checkNewAchievements$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new SpeakInteractor$checkNewAchievements$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.speak.interactor.SpeakInteractorInput

@@ -10,7 +10,6 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import androidx.media3.extractor.text.ttml.TtmlNode;
 import com.facebook.appevents.iap.InAppPurchaseConstants;
 import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
 import com.lolaspeak.lolaspeak.R;
@@ -235,29 +234,11 @@ public final class CustomTabLayout extends FrameLayout {
             throw new UnsupportedOperationException("Method not decompiled: com.lolaspeak.lolaspeak.components.CustomTabLayout.TabItem.<init>(java.lang.String, int, int, java.lang.Object, float, float, int, kotlin.jvm.internal.DefaultConstructorMarker):void");
         }
 
-        public final String getTitle() {
-            return this.title;
-        }
 
-        public final int getIconNormal() {
-            return this.iconNormal;
-        }
 
-        public final int getIconSelected() {
-            return this.iconSelected;
-        }
 
-        public final Object getTag() {
-            return this.tag;
-        }
 
-        public final float getAlphaNormal() {
-            return this.alphaNormal;
-        }
 
-        public final float getAlphaSelected() {
-            return this.alphaSelected;
-        }
     }
 
     public final List<View> getTabViews() {

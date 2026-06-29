@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.networking.model.favorites;
 
-import androidx.media3.extractor.text.ttml.TtmlNode;
 import com.facebook.appevents.iap.InAppPurchaseConstants;
 import com.google.gson.annotations.SerializedName;
 import java.util.List;
@@ -241,16 +240,7 @@ public final /* data */ class SentenceToWordsResponseItem {
             this.id = num;
         }
 
-        public final String getBase() {
-            return this.base;
-        }
 
-        public final String getType() {
-            return this.type;
-        }
 
-        public final Integer getId() {
-            return this.id;
-        }
     }
 }

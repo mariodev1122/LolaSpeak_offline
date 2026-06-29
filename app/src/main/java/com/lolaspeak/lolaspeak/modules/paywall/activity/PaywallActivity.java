@@ -1393,13 +1393,7 @@ public final class PaywallActivity extends LocalizedActivity implements PaywallA
             this(exoPlayer, surfaceView, (i & 4) != 0 ? false : z);
         }
 
-        public final ExoPlayer getPlayer() {
-            return this.player;
-        }
 
-        public final SurfaceView getSurfaceView() {
-            return this.surfaceView;
-        }
 
         public final boolean isPlaying() {
             return this.isPlaying;

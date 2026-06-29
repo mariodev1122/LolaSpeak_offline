@@ -242,8 +242,41 @@ public final class GrammarTestFillInBlanksItemAdapter extends ListAdapter<Gramma
             return this.state;
         }
 
-        public final String getText() {
-            return this.text;
-        }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[GrammarTestFillInBlanksItem.State.values().length];
+        try {
+            iArr[GrammarTestFillInBlanksItem.State.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[GrammarTestFillInBlanksItem.State.ANSWERED.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[GrammarTestFillInBlanksItem.State.values().length];
+        try {
+            iArr[GrammarTestFillInBlanksItem.State.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[GrammarTestFillInBlanksItem.State.ANSWERED.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

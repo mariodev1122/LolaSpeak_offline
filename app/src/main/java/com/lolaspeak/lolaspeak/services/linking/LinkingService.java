@@ -7,7 +7,7 @@ import kotlin.Metadata;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -34,7 +34,7 @@ public final class LinkingService implements LinkingServiceType, CoroutineScope 
     public void recognize(String filepath) {
         Intrinsics.checkNotNullParameter(filepath, "filepath");
         String replace$default = StringsKt.replace$default(filepath, ".wav", "-prepared.wav", false, 4, (Object) null);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LinkingService$recognize$1(" -i " + filepath + " -ar 16000 -b:a 16k -ac 1 -y " + replace$default, this, replace$default, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new LinkingService$recognize$1(" -i " + filepath + " -ar 16000 -b:a 16k -ac 1 -y " + replace$default, this, replace$default, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

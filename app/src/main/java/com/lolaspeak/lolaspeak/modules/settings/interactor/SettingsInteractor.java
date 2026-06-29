@@ -36,7 +36,7 @@ import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -109,7 +109,7 @@ public final class SettingsInteractor implements SettingsInteractorInput, Corout
     public void initialize(boolean notificationsPermissionGranted) {
         this.mixpanelAnalytics.SETTINGS_VIEW();
         this.notificationsPermissionGranted = notificationsPermissionGranted;
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new SettingsInteractor$initialize$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new SettingsInteractor$initialize$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -176,7 +176,7 @@ public final class SettingsInteractor implements SettingsInteractorInput, Corout
                         settingsPresenterInput.presentButtonLoader(false);
                         settingsPresenterInput2 = SettingsInteractor.this.presenter;
                         settingsPresenterInput2.presentSuccessEmailSent(email);
-                        BuildersKt__Builders_commonKt.launch$default(SettingsInteractor.this, Dispatchers.getIO(), null, new SettingsInteractor$requestAuthorization$1$success$1(SettingsInteractor.this, email, null), 2, null);
+                        BuildersKt.launch(SettingsInteractor.this, Dispatchers.getIO(), null, new SettingsInteractor$requestAuthorization$1$success$1(SettingsInteractor.this, email, null), 2, null);
                     }
 
                     @Override // com.lolaspeak.lolaspeak.services.user.UserInput.AuthorizationCallback
@@ -220,7 +220,7 @@ public final class SettingsInteractor implements SettingsInteractorInput, Corout
     @Override // com.lolaspeak.lolaspeak.modules.settings.interactor.SettingsInteractorInput
     public void requestLogout() {
         this.presenter.presentLoaderState(true);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new SettingsInteractor$requestLogout$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new SettingsInteractor$requestLogout$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -301,13 +301,13 @@ public final class SettingsInteractor implements SettingsInteractorInput, Corout
     @Override // com.lolaspeak.lolaspeak.modules.settings.interactor.SettingsInteractorInput
     public void deleteAccount() {
         this.presenter.presentLoaderState(true);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new SettingsInteractor$deleteAccount$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new SettingsInteractor$deleteAccount$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.settings.interactor.SettingsInteractorInput
     public void cancelSubscription() {
         this.presenter.presentCancelSubscription();
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new SettingsInteractor$cancelSubscription$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new SettingsInteractor$cancelSubscription$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.settings.interactor.SettingsInteractorInput
@@ -346,7 +346,7 @@ public final class SettingsInteractor implements SettingsInteractorInput, Corout
 
     @Override // com.lolaspeak.lolaspeak.modules.settings.interactor.SettingsInteractorInput
     public void updateGiftPurchases() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new SettingsInteractor$updateGiftPurchases$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new SettingsInteractor$updateGiftPurchases$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.settings.interactor.SettingsInteractorInput
@@ -370,7 +370,7 @@ public final class SettingsInteractor implements SettingsInteractorInput, Corout
 
     @Override // com.lolaspeak.lolaspeak.modules.settings.interactor.SettingsInteractorInput
     public void updateSubscriptionData() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new SettingsInteractor$updateSubscriptionData$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new SettingsInteractor$updateSubscriptionData$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.settings.interactor.SettingsInteractorInput
@@ -381,7 +381,7 @@ public final class SettingsInteractor implements SettingsInteractorInput, Corout
         }
         this.localStorage.setNotificationIsEnabled(false);
         this.presenter.disableNotification();
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new SettingsInteractor$requestNotificationStateChanged$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new SettingsInteractor$requestNotificationStateChanged$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.settings.interactor.SettingsInteractorInput
@@ -399,7 +399,7 @@ public final class SettingsInteractor implements SettingsInteractorInput, Corout
         this.notificationsPermissionGranted = granted;
         this.localStorage.setNotificationIsEnabled(granted);
         presentMenu();
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new SettingsInteractor$notificationPermissionCompleted$1(this, granted, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new SettingsInteractor$notificationPermissionCompleted$1(this, granted, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -410,7 +410,7 @@ public final class SettingsInteractor implements SettingsInteractorInput, Corout
 
     @Override // com.lolaspeak.lolaspeak.modules.settings.interactor.SettingsInteractorInput
     public void requestSharePopup() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new SettingsInteractor$requestSharePopup$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new SettingsInteractor$requestSharePopup$1(this, null), 2, null);
         this.presenter.presentSharePopup();
     }
 

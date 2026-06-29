@@ -21,7 +21,7 @@ import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -175,7 +175,7 @@ public final class GiftPurchaseInteractor implements GiftPurchaseInteractorInput
         }
         this.isPurchasing.set(true);
         this.presenter.presentContinueButtonState(true);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new GiftPurchaseInteractor$requestPayment$1(this, activity, r3, num, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new GiftPurchaseInteractor$requestPayment$1(this, activity, r3, num, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.giftpurchase.interactor.GiftPurchaseInteractorInput

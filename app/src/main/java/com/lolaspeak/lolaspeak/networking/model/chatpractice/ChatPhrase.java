@@ -199,8 +199,5 @@ public final /* data */ class ChatPhrase {
             this.id = i;
         }
 
-        public final int getId() {
-            return this.id;
-        }
     }
 }

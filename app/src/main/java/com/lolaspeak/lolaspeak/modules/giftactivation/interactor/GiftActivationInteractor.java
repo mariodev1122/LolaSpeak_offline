@@ -8,7 +8,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import kotlin.Metadata;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -55,7 +55,7 @@ public final class GiftActivationInteractor implements GiftActivationInteractorI
         }
         this.isLoading.set(true);
         this.presenter.presentApplyButtonState(true);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new GiftActivationInteractor$requestCodeActivation$1(this, code, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new GiftActivationInteractor$requestCodeActivation$1(this, code, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.giftactivation.interactor.GiftActivationInteractorInput

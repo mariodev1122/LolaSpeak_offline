@@ -8,7 +8,7 @@ import java.util.concurrent.CancellationException;
 import kotlin.Metadata;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -49,7 +49,7 @@ public final class LeaderboardInteractor implements LeaderboardInteractorInput, 
         if (job != null) {
             Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LeaderboardInteractor$initialize$1(this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new LeaderboardInteractor$initialize$1(this, null), 2, null);
         this.initializationJob = launch$default;
     }
 

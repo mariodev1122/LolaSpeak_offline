@@ -348,20 +348,8 @@ public final class ModeChooserComponent extends LinearLayout {
             this.label = label;
         }
 
-        public final LinearLayout getContainer() {
-            return this.container;
-        }
 
-        public final RadioButton getToggle() {
-            return this.toggle;
-        }
 
-        public final ImageView getImage() {
-            return this.image;
-        }
 
-        public final TextView getLabel() {
-            return this.label;
-        }
     }
 }

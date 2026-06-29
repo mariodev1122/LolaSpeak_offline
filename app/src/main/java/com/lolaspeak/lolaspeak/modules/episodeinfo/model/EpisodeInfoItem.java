@@ -414,4 +414,59 @@ public final /* data */ class EpisodeInfoItem {
             return this == RECORDING ? 1 : 0;
         }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[ButtonState.values().length];
+        try {
+            iArr[ButtonState.DISABLED.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[ButtonState.ENABLED.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[ButtonState.ACTIVE.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[ButtonState.COMPLETED.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[ButtonType.values().length];
+        try {
+            iArr[ButtonType.TRAINING.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[ButtonType.PRONUNCIATION.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[ButtonType.TIPS.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[ButtonType.ACTION.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[ButtonType.RECORDING.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

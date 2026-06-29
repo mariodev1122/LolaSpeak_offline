@@ -26,7 +26,7 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -116,7 +116,7 @@ public final class FlashFundAnalytics implements CoroutineScope {
             if (props != null) {
                 jSONObject.put(DiagnosticsEntry.PROPERTIES_KEY, props);
             }
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FlashFundAnalytics$track$1(this, jSONObject, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new FlashFundAnalytics$track$1(this, jSONObject, null), 2, null);
         } catch (Exception unused) {
         }
     }

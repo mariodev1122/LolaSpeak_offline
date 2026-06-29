@@ -23,7 +23,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.random.Random;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -92,12 +92,12 @@ public final class WordsToLearnInteractor implements WordsToLearnInteractorInput
 
     @Override // com.lolaspeak.lolaspeak.modules.wordstolearn.interactor.WordsToLearnInteractorInput
     public void initialize() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsToLearnInteractor$initialize$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsToLearnInteractor$initialize$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.wordstolearn.interactor.WordsToLearnInteractorInput
     public void requestToClose() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsToLearnInteractor$requestToClose$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsToLearnInteractor$requestToClose$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.wordstolearn.interactor.WordsToLearnInteractorInput
@@ -143,8 +143,8 @@ public final class WordsToLearnInteractor implements WordsToLearnInteractorInput
         this.isLoading.set(true);
         this.presenter.presentButtonsEnabledState(false);
         WordsToLearnInteractor wordsToLearnInteractor = this;
-        BuildersKt__Builders_commonKt.launch$default(wordsToLearnInteractor, Dispatchers.getIO(), null, new WordsToLearnInteractor$finishWithSelectedWords$1(this, null), 2, null);
-        BuildersKt__Builders_commonKt.launch$default(wordsToLearnInteractor, Dispatchers.getIO(), null, new WordsToLearnInteractor$finishWithSelectedWords$2(this, null), 2, null);
+        BuildersKt.launch(wordsToLearnInteractor, Dispatchers.getIO(), null, new WordsToLearnInteractor$finishWithSelectedWords$1(this, null), 2, null);
+        BuildersKt.launch(wordsToLearnInteractor, Dispatchers.getIO(), null, new WordsToLearnInteractor$finishWithSelectedWords$2(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.wordstolearn.interactor.WordsToLearnInteractorInput
@@ -181,7 +181,7 @@ public final class WordsToLearnInteractor implements WordsToLearnInteractorInput
     }
 
     private final void finishWithAlreadyLearnedWords() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsToLearnInteractor$finishWithAlreadyLearnedWords$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsToLearnInteractor$finishWithAlreadyLearnedWords$1(this, null), 2, null);
     }
 
     private final void showNextWord() {
@@ -197,7 +197,7 @@ public final class WordsToLearnInteractor implements WordsToLearnInteractorInput
             }
             this.isLoading.set(true);
             this.presenter.presentButtonsEnabledState(false);
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsToLearnInteractor$showNextWord$1(this, i, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsToLearnInteractor$showNextWord$1(this, i, null), 2, null);
         }
     }
 }

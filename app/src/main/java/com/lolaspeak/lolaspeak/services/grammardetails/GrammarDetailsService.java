@@ -121,24 +121,9 @@ public final class GrammarDetailsService implements GrammarDetailsServiceType {
             this.assignmentText = str2;
         }
 
-        public final String getSentence() {
-            return this.sentence;
-        }
 
-        public final String getTargetSentence() {
-            return this.targetSentence;
-        }
 
-        public final String getLanguage() {
-            return this.language;
-        }
 
-        public final String getTask() {
-            return this.task;
-        }
 
-        public final String getAssignmentText() {
-            return this.assignmentText;
-        }
     }
 }

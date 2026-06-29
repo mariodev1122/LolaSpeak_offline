@@ -8,7 +8,6 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import androidx.appcompat.widget.AppCompatTextView;
 import androidx.core.graphics.drawable.DrawableKt;
-import androidx.media3.extractor.text.ttml.TtmlNode;
 import com.lolaspeak.lolaspeak.R;
 import io.sentry.Session;
 import kotlin.Metadata;

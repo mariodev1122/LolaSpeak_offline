@@ -1,7 +1,6 @@
 package com.lolaspeak.lolaspeak;
 
 import android.app.Activity;
-import android.app.Application;
 import android.os.Bundle;
 import com.appsflyer.AppsFlyerLib;
 import com.google.firebase.Firebase;
@@ -14,16 +13,16 @@ import com.revenuecat.purchases.Purchases;
 import com.revenuecat.purchases.PurchasesConfiguration;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.Dispatchers;
 
 /* compiled from: LolaSpeakApplication.kt */
 @Metadata(d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\u0018\u0000 \u000b2\u00020\u0001:\u0001\u000bB\u0007¢\u0006\u0004\b\u0002\u0010\u0003J\b\u0010\u0004\u001a\u00020\u0005H\u0016J\b\u0010\u0006\u001a\u00020\u0005H\u0002R\u0010\u0010\u0007\u001a\u0004\u0018\u00010\bX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\t\u001a\u00020\nX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\f"}, d2 = {"Lcom/lolaspeak/lolaspeak/LolaSpeakApplication;", "Lcom/lolaspeak/lolaspeak/Application;", "<init>", "()V", "onCreate", "", "saveActivityTimeToDatabase", "currentActivity", "Landroid/app/Activity;", "activityLifecycleCallbacks", "Landroid/app/Application$ActivityLifecycleCallbacks;", "Companion", "app_lolaspeakProdRelease"}, k = 1, mv = {2, 2, 0}, xi = 48)
 /* loaded from: classes3.dex */
-public final class LolaSpeakApplication extends Application {
+public final class LolaSpeakApplication extends com.lolaspeak.lolaspeak.Application {
     private static final String AF_DEV_KEY = "NfrFNLrVboNMdHbMnnbH75";
     private static final String REVENUE_CAT_API_KEY = "goog_cNIZXaQnAMutZeRRTKpmqBpQFtm";
-    private final Application.ActivityLifecycleCallbacks activityLifecycleCallbacks = new Application.ActivityLifecycleCallbacks() { // from class: com.lolaspeak.lolaspeak.LolaSpeakApplication$activityLifecycleCallbacks$1
+    private final android.app.Application.ActivityLifecycleCallbacks activityLifecycleCallbacks = new android.app.Application.ActivityLifecycleCallbacks() { // from class: com.lolaspeak.lolaspeak.LolaSpeakApplication$activityLifecycleCallbacks$1
         private int activityReferences;
         private boolean isActivityChangingConfigurations;
 
@@ -107,6 +106,6 @@ public final class LolaSpeakApplication extends Application {
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void saveActivityTimeToDatabase() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LolaSpeakApplication$saveActivityTimeToDatabase$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new LolaSpeakApplication$saveActivityTimeToDatabase$1(this, null), 2, null);
     }
 }

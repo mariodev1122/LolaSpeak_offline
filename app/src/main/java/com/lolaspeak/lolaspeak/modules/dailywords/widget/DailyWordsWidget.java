@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit;
 import kotlin.Metadata;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
 
@@ -105,7 +105,7 @@ public final class DailyWordsWidget extends AppWidgetProvider {
     }
 
     private final void skipWordAndUpdateAllWidgets(Context context) {
-        BuildersKt__Builders_commonKt.launch$default(CoroutineScopeKt.CoroutineScope(Dispatchers.getIO()), null, null, new DailyWordsWidget$skipWordAndUpdateAllWidgets$1(context, null), 3, null);
+        BuildersKt.launch(CoroutineScopeKt.CoroutineScope(Dispatchers.getIO()), null, null, new DailyWordsWidget$skipWordAndUpdateAllWidgets$1(context, null), 3, null);
     }
 
     /* compiled from: DailyWordsWidget.kt */

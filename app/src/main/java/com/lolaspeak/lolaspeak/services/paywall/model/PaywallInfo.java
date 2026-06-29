@@ -313,41 +313,14 @@ public final class PaywallInfo {
             this.giftThreeMonthPackage = r9;
         }
 
-        public final Package getBaseWeeklyPackage() {
-            return this.baseWeeklyPackage;
-        }
 
-        public final Package getBaseMonthlyPackage() {
-            return this.baseMonthlyPackage;
-        }
 
-        public final Package getBaseThreeMonthPackage() {
-            return this.baseThreeMonthPackage;
-        }
 
-        public final Package getBaseAnnualPackage() {
-            return this.baseAnnualPackage;
-        }
 
-        public final Package getSpecialOfferPackage() {
-            return this.specialOfferPackage;
-        }
 
-        public final Package getBestOfferPackage() {
-            return this.bestOfferPackage;
-        }
 
-        public final Package getWinbackOfferPackage() {
-            return this.winbackOfferPackage;
-        }
 
-        public final Package getGiftAnnualPackage() {
-            return this.giftAnnualPackage;
-        }
 
-        public final Package getGiftThreeMonthPackage() {
-            return this.giftThreeMonthPackage;
-        }
 
         public ProductPackageData() {
             this(null, null, null, null, null, null, null, null, null);
@@ -416,9 +389,6 @@ public final class PaywallInfo {
             return this.isAvailable;
         }
 
-        public final int getDays() {
-            return this.days;
-        }
     }
 
     /* compiled from: PaywallInfo.kt */
@@ -563,45 +533,15 @@ public final class PaywallInfo {
             this.currencyCode = currencyCode;
         }
 
-        public final float getBaseWeeklyPrice() {
-            return this.baseWeeklyPrice;
-        }
 
-        public final float getBaseMonthlyPrice() {
-            return this.baseMonthlyPrice;
-        }
 
-        public final float getBaseThreeMonthPrice() {
-            return this.baseThreeMonthPrice;
-        }
 
-        public final float getBaseAnnualPrice() {
-            return this.baseAnnualPrice;
-        }
 
-        public final float getSpecialOfferPrice() {
-            return this.specialOfferPrice;
-        }
 
-        public final float getBestOfferPrice() {
-            return this.bestOfferPrice;
-        }
 
-        public final float getWinbackOfferPrice() {
-            return this.winbackOfferPrice;
-        }
 
-        public final float getGiftAnnualPrice() {
-            return this.giftAnnualPrice;
-        }
 
-        public final float getGiftThreeMonthPrice() {
-            return this.giftThreeMonthPrice;
-        }
 
-        public final String getCurrencyCode() {
-            return this.currencyCode;
-        }
     }
 
     /* compiled from: PaywallInfo.kt */
@@ -668,16 +608,7 @@ public final class PaywallInfo {
             this.winbackOfferDiscount = i3;
         }
 
-        public final int getSpecialOfferDiscount() {
-            return this.specialOfferDiscount;
-        }
 
-        public final int getBestOfferDiscount() {
-            return this.bestOfferDiscount;
-        }
 
-        public final int getWinbackOfferDiscount() {
-            return this.winbackOfferDiscount;
-        }
     }
 }

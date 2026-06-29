@@ -40,6 +40,8 @@ def copy_tree(src: Path, dst: Path, *, skip_names: set[str] | None = None) -> in
         if path.name in skip_names:
             continue
         rel = path.relative_to(src)
+        if "databinding" in rel.parts:
+            continue
         target = dst / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, target)

@@ -22,7 +22,7 @@ import kotlin.NoWhenBranchMatchedException;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.functions.Function0;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -154,7 +154,7 @@ public final class PaywallInteractor implements PaywallInteractorInput, Coroutin
         boolean isAvailable = (currentPaywallInfo == null || (annualFreeTrial = currentPaywallInfo.getAnnualFreeTrial()) == null) ? false : annualFreeTrial.isAvailable();
         this.offerDuration = (isWeeklyThreeMonthTest() && isAvailable) ? OfferDuration.THREE_MONTH : OfferDuration.ANNUAL;
         PaywallInteractor paywallInteractor = this;
-        BuildersKt__Builders_commonKt.launch$default(paywallInteractor, Dispatchers.getIO(), null, new PaywallInteractor$initialize$1(this, paywallType, null), 2, null);
+        BuildersKt.launch(paywallInteractor, Dispatchers.getIO(), null, new PaywallInteractor$initialize$1(this, paywallType, null), 2, null);
         int i = WhenMappings.$EnumSwitchMapping$0[paywallType.ordinal()];
         if (i == 1) {
             this.presenter.presentFullPriceOfferScreen(isAvailable, this.isDualOptionPaywall);
@@ -165,7 +165,7 @@ public final class PaywallInteractor implements PaywallInteractorInput, Coroutin
                 this.presenter.presentOfferTimer(offerExpiresMillis);
             }
         } else if (i == 3) {
-            BuildersKt__Builders_commonKt.launch$default(paywallInteractor, Dispatchers.getIO(), null, new PaywallInteractor$initialize$2(this, null), 2, null);
+            BuildersKt.launch(paywallInteractor, Dispatchers.getIO(), null, new PaywallInteractor$initialize$2(this, null), 2, null);
             this.presenter.presentBestOfferScreen();
         } else {
             requestClose();
@@ -316,7 +316,7 @@ public final class PaywallInteractor implements PaywallInteractorInput, Coroutin
             }
             PaywallType paywallType3 = paywallType;
             this.mixpanelAnalytics.PAYWALL_PRESS_PURCHASE(this.activitySource, paywallType3.getAnalyticsName(), this.offerDuration.name());
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PaywallInteractor$requestPayment$1(currentPaywallInfo, paywallType3, this, activity, r7, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new PaywallInteractor$requestPayment$1(currentPaywallInfo, paywallType3, this, activity, r7, null), 2, null);
         }
     }
 
@@ -385,11 +385,11 @@ public final class PaywallInteractor implements PaywallInteractorInput, Coroutin
     @Override // com.lolaspeak.lolaspeak.modules.paywall.interactor.PaywallInteractorInput
     public void requestClose() {
         trackCloseEvent();
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getMain(), null, new PaywallInteractor$requestClose$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getMain(), null, new PaywallInteractor$requestClose$1(this, null), 2, null);
     }
 
     private final void trackCloseEvent() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PaywallInteractor$trackCloseEvent$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new PaywallInteractor$trackCloseEvent$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.paywall.interactor.PaywallInteractorInput

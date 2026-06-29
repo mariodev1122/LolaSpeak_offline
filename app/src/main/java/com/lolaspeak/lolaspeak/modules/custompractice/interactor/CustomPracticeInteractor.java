@@ -32,7 +32,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -183,7 +183,7 @@ public final class CustomPracticeInteractor implements CustomPracticeInteractorI
         if (job != null) {
             Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new CustomPracticeInteractor$fetchAiHistoryPage$1(this, pageToLoad, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new CustomPracticeInteractor$fetchAiHistoryPage$1(this, pageToLoad, null), 2, null);
         this.fetchHistoryItemsJob = launch$default;
     }
 
@@ -280,7 +280,7 @@ public final class CustomPracticeInteractor implements CustomPracticeInteractorI
 
     @Override // com.lolaspeak.lolaspeak.modules.custompractice.interactor.CustomPracticeInteractorInput
     public void updateAfterPaywall() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new CustomPracticeInteractor$updateAfterPaywall$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new CustomPracticeInteractor$updateAfterPaywall$1(this, null), 2, null);
     }
 
     private final void showPaywall() {
@@ -303,7 +303,7 @@ public final class CustomPracticeInteractor implements CustomPracticeInteractorI
         if (job != null) {
             Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new CustomPracticeInteractor$loadHeaderData$1(this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new CustomPracticeInteractor$loadHeaderData$1(this, null), 2, null);
         this.loadHeaderDataJob = launch$default;
     }
 
@@ -498,7 +498,7 @@ public final class CustomPracticeInteractor implements CustomPracticeInteractorI
         if (job != null) {
             Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new CustomPracticeInteractor$requestSearchQuerySubmit$1(this, obj, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new CustomPracticeInteractor$requestSearchQuerySubmit$1(this, obj, null), 2, null);
         this.generationJob = launch$default;
     }
 
@@ -509,7 +509,7 @@ public final class CustomPracticeInteractor implements CustomPracticeInteractorI
         if (job != null) {
             Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new CustomPracticeInteractor$schedulePromptItemsUpdate$1(this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new CustomPracticeInteractor$schedulePromptItemsUpdate$1(this, null), 2, null);
         this.updatePromptsJob = launch$default;
     }
 

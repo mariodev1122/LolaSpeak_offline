@@ -49,7 +49,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
 import kotlin.random.Random;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -217,7 +217,7 @@ public final class PronunciationInteractor implements PronunciationInteractorInp
             str = "";
         }
         pronunciationServiceType.setServerUrl(str);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PronunciationInteractor$initialize$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new PronunciationInteractor$initialize$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -481,7 +481,7 @@ public final class PronunciationInteractor implements PronunciationInteractorInp
                     PronunciationInteractor pronunciationInteractor3 = PronunciationInteractor.this;
                     map12 = pronunciationInteractor3.analyticsResults;
                     map12.put(currentPhrase.getModel().getText(), Integer.valueOf(MathKt.roundToInt(pronunciationProgressRequestData9.getQuality())));
-                    BuildersKt__Builders_commonKt.launch$default(pronunciationInteractor3, Dispatchers.getIO(), null, new PronunciationInteractor$setPronunciationListener$1$pronunciationOnRecognized$1$1(pronunciationInteractor3, pronunciationProgressRequestData9, null), 2, null);
+                    BuildersKt.launch(pronunciationInteractor3, Dispatchers.getIO(), null, new PronunciationInteractor$setPronunciationListener$1$pronunciationOnRecognized$1$1(pronunciationInteractor3, pronunciationProgressRequestData9, null), 2, null);
                 }
             }
 
@@ -576,7 +576,7 @@ public final class PronunciationInteractor implements PronunciationInteractorInp
         this.currentPhraseIndex = index;
         stopPlayingAllAudio();
         this.pronunciationService.cancel();
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PronunciationInteractor$setCurrentPhraseIndex$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new PronunciationInteractor$setCurrentPhraseIndex$1(this, null), 2, null);
         this.recordedFileUploadSuccessCallback = null;
         setStoppedOrInitialState();
         PronunciationPhraseItem currentPhrase = getCurrentPhrase();
@@ -655,7 +655,7 @@ public final class PronunciationInteractor implements PronunciationInteractorInp
     public final void saveRecognitionResult(PronunciationProgressRequestData phraseProgress, String filePath) {
         this.recordedFileUploadSuccessCallback = new PronunciationInteractor$saveRecognitionResult$1(this);
         this.networkRequestInProgress.set(true);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PronunciationInteractor$saveRecognitionResult$2(filePath, phraseProgress, this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new PronunciationInteractor$saveRecognitionResult$2(filePath, phraseProgress, this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -895,7 +895,7 @@ public final class PronunciationInteractor implements PronunciationInteractorInp
 
     @Override // com.lolaspeak.lolaspeak.modules.pronunciation.interactor.PronunciationInteractorInput
     public void requestClose() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PronunciationInteractor$requestClose$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new PronunciationInteractor$requestClose$1(this, null), 2, null);
         close();
     }
 

@@ -66,6 +66,7 @@ media3 = "1.8.0"
 kotlinxCoroutines = "1.10.2"
 # Kotlin 2.2.x compatible serialization (bundled in original APK)
 kotlinxSerialization = "1.8.0"
+playReview = "2.0.2"
 junit = "4.13.2"
 junitVersion = "1.2.1"
 espressoCore = "3.6.1"
@@ -127,6 +128,7 @@ billing = { group = "com.android.billingclient", name = "billing-ktx", version.r
 vosk = { group = "com.alphacephei", name = "vosk-android", version.ref = "vosk" }
 audiowave = { group = "com.github.alxrm", name = "audiowave-progressbar", version.ref = "audiowave" }
 flexbox = { group = "com.google.android.flexbox", name = "flexbox", version.ref = "flexbox" }
+play-review = { group = "com.google.android.play", name = "review", version.ref = "playReview" }
 kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }

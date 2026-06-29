@@ -1,7 +1,7 @@
 package com.lolaspeak.lolaspeak;
 
 import androidx.constraintlayout.widget.ConstraintLayout;
-import com.mixpanel.android.mpmetrics.MPDbAdapter;
+import com.lolaspeak.lolaspeak.compat.MixpanelDbKeys;
 import kotlin.Metadata;
 import kotlin.Unit;
 import kotlin.coroutines.Continuation;

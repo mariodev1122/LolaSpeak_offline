@@ -8,7 +8,7 @@ import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.EmptyCoroutineContext;
 import kotlin.jvm.functions.Function2;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Job;
@@ -29,6 +29,6 @@ public final class BroadcastReceiverExtKt {
         Intrinsics.checkNotNullParameter(broadcastReceiver, "<this>");
         Intrinsics.checkNotNullParameter(context, "context");
         Intrinsics.checkNotNullParameter(block, "block");
-        BuildersKt__Builders_commonKt.launch$default(CoroutineScopeKt.CoroutineScope(SupervisorKt.SupervisorJob$default((Job) null, 1, (Object) null)), context, null, new BroadcastReceiverExtKt$goAsync$1(block, broadcastReceiver.goAsync(), null), 2, null);
+        BuildersKt.launch(CoroutineScopeKt.CoroutineScope(SupervisorKt.SupervisorJob$default((Job) null, 1, (Object) null)), context, null, new BroadcastReceiverExtKt$goAsync$1(block, broadcastReceiver.goAsync(), null), 2, null);
     }
 }

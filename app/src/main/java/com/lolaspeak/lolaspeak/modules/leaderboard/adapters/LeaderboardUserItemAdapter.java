@@ -350,4 +350,124 @@ public final class LeaderboardUserItemAdapter extends ListAdapter<LeaderboardUse
             return gradientDrawable;
         }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[LeaderboardZone.values().length];
+        try {
+            iArr[LeaderboardZone.PROMOTION.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[LeaderboardZone.DEMOTION.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[LeaderboardZone.MIDDLE.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[LeaderboardZone.values().length];
+        try {
+            iArr[LeaderboardZone.PROMOTION.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[LeaderboardZone.MIDDLE.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[LeaderboardZone.DEMOTION.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+    public static final /* synthetic */ class WhenMappings2 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[LeaderboardZone.values().length];
+        try {
+            iArr[LeaderboardZone.PROMOTION.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[LeaderboardZone.DEMOTION.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[LeaderboardZone.values().length];
+        try {
+            iArr[LeaderboardZone.PROMOTION.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[LeaderboardZone.DEMOTION.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[LeaderboardZone.MIDDLE.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+    public static final /* synthetic */ class WhenMappings2 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[LeaderboardZone.values().length];
+        try {
+            iArr[LeaderboardZone.PROMOTION.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[LeaderboardZone.MIDDLE.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[LeaderboardZone.DEMOTION.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+    public static final /* synthetic */ class WhenMappings3 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[LeaderboardZone.values().length];
+        try {
+            iArr[LeaderboardZone.PROMOTION.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[LeaderboardZone.DEMOTION.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

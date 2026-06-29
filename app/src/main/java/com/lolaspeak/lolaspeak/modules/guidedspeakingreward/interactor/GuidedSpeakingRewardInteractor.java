@@ -5,7 +5,7 @@ import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInpu
 import kotlin.Metadata;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 
@@ -41,7 +41,7 @@ public final class GuidedSpeakingRewardInteractor implements GuidedSpeakingRewar
     @Override // com.lolaspeak.lolaspeak.modules.guidedspeakingreward.interactor.GuidedSpeakingRewardInteractorInput
     public void initialize() {
         this.presenter.presentInitialData(this.phrasesCount);
-        BuildersKt__Builders_commonKt.launch$default(this, null, null, new GuidedSpeakingRewardInteractor$initialize$1(this, null), 3, null);
+        BuildersKt.launch(this, null, null, new GuidedSpeakingRewardInteractor$initialize$1(this, null), 3, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.guidedspeakingreward.interactor.GuidedSpeakingRewardInteractorInput

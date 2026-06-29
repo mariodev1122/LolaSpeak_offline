@@ -267,8 +267,93 @@ public final class FillInBlanksWordItemAdapter extends ListAdapter<FillInBlanksW
             return this.state;
         }
 
-        public final String getText() {
-            return this.text;
-        }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[FillInBlanksWordItem.State.values().length];
+        try {
+            iArr[FillInBlanksWordItem.State.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[FillInBlanksWordItem.State.CORRECT.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[FillInBlanksWordItem.State.INCORRECT.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[FillInBlanksWordItem.State.values().length];
+        try {
+            iArr[FillInBlanksWordItem.State.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[FillInBlanksWordItem.State.CORRECT.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[FillInBlanksWordItem.State.INCORRECT.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[FillInBlanksWordItem.State.values().length];
+        try {
+            iArr[FillInBlanksWordItem.State.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[FillInBlanksWordItem.State.CORRECT.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[FillInBlanksWordItem.State.INCORRECT.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[FillInBlanksWordItem.State.values().length];
+        try {
+            iArr[FillInBlanksWordItem.State.NORMAL.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[FillInBlanksWordItem.State.CORRECT.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[FillInBlanksWordItem.State.INCORRECT.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

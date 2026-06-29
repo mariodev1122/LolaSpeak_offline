@@ -13,7 +13,7 @@ import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.AwaitKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Job;
 
@@ -53,8 +53,8 @@ final class MainInteractor$checkOnboardingFlow$2 extends SuspendLambda implement
         int i = this.label;
         if (i == 0) {
             ResultKt.throwOnFailure(obj);
-            launch$default = BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new AnonymousClass1(this.this$0, null), 3, null);
-            launch$default2 = BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new AnonymousClass2(this.this$0, null), 3, null);
+            launch$default = BuildersKt.launch(coroutineScope, null, null, new AnonymousClass1(this.this$0, null), 3, null);
+            launch$default2 = BuildersKt.launch(coroutineScope, null, null, new AnonymousClass2(this.this$0, null), 3, null);
             Job[] jobArr = {launch$default, launch$default2};
             this.L$0 = SpillingKt.nullOutSpilledVariable(coroutineScope);
             this.label = 1;

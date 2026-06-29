@@ -18,7 +18,6 @@ import android.view.ViewGroup;
 import androidx.constraintlayout.core.motion.utils.TypedValues;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.media3.exoplayer.upstream.CmcdData;
-import androidx.media3.extractor.text.ttml.TtmlNode;
 import com.lolaspeak.lolaspeak.R;
 import io.sentry.Session;
 import kotlin.Metadata;

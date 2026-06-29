@@ -17,7 +17,7 @@ import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.ranges.IntRange;
 import kotlin.ranges.RangesKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -55,7 +55,7 @@ public final class FamilyPlanListInteractor implements FamilyPlanListInteractorI
         if (job != null) {
             Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FamilyPlanListInteractor$initialize$1(this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new FamilyPlanListInteractor$initialize$1(this, null), 2, null);
         this.initializationJob = launch$default;
     }
 
@@ -77,7 +77,7 @@ public final class FamilyPlanListInteractor implements FamilyPlanListInteractorI
     @Override // com.lolaspeak.lolaspeak.modules.familyplanlist.interactor.FamilyPlanListInteractorInput
     public void requestDeleteAccount(FamilyPlanAccount account) {
         Intrinsics.checkNotNullParameter(account, "account");
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FamilyPlanListInteractor$requestDeleteAccount$1(this, account, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new FamilyPlanListInteractor$requestDeleteAccount$1(this, account, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.familyplanlist.interactor.FamilyPlanListInteractorInput

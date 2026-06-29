@@ -30,7 +30,7 @@ import kotlin.coroutines.Continuation;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -149,7 +149,7 @@ public final class LanguageTestInteractor implements LanguageTestInteractorInput
 
     @Override // com.lolaspeak.lolaspeak.modules.languagetest.interactor.LanguageTestInteractorInput
     public void initialize() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LanguageTestInteractor$initialize$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new LanguageTestInteractor$initialize$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -302,7 +302,7 @@ public final class LanguageTestInteractor implements LanguageTestInteractorInput
     private final void showVocabularyTestResult() {
         this.currentTestState = LanguageTestState.VOCABULARY_RESULT;
         this.presenter.presentTestCompletedActivityResult();
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LanguageTestInteractor$showVocabularyTestResult$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new LanguageTestInteractor$showVocabularyTestResult$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -416,14 +416,14 @@ public final class LanguageTestInteractor implements LanguageTestInteractorInput
     public final void continueAfterVocabularyTestResult() {
         if (this.showExtendedTest) {
             showGrammarTestInvitation();
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LanguageTestInteractor$continueAfterVocabularyTestResult$1(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new LanguageTestInteractor$continueAfterVocabularyTestResult$1(this, null), 2, null);
         } else if (!this.showPrepareScreen) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LanguageTestInteractor$continueAfterVocabularyTestResult$3(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new LanguageTestInteractor$continueAfterVocabularyTestResult$3(this, null), 2, null);
             close(false);
             Unit unit = Unit.INSTANCE;
         } else {
             this.presenter.presentPrepareScreen();
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LanguageTestInteractor$continueAfterVocabularyTestResult$2(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new LanguageTestInteractor$continueAfterVocabularyTestResult$2(this, null), 2, null);
         }
     }
 

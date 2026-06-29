@@ -34,7 +34,7 @@ import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.internal.DefaultConstructorMarker;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -107,12 +107,12 @@ public final class MainInteractor implements MainInteractorInput, CoroutineScope
 
     @Override // com.lolaspeak.lolaspeak.modules.main.interactor.MainInteractorInput
     public void initialize() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new MainInteractor$initialize$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new MainInteractor$initialize$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.main.interactor.MainInteractorInput
     public void checkOnboardingOnNewIntent() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new MainInteractor$checkOnboardingOnNewIntent$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new MainInteractor$checkOnboardingOnNewIntent$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -207,7 +207,7 @@ public final class MainInteractor implements MainInteractorInput, CoroutineScope
 
     @Override // com.lolaspeak.lolaspeak.modules.main.interactor.MainInteractorInput
     public void requestContinueWithoutUpdate() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new MainInteractor$requestContinueWithoutUpdate$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new MainInteractor$requestContinueWithoutUpdate$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -368,14 +368,14 @@ public final class MainInteractor implements MainInteractorInput, CoroutineScope
         if (job != null) {
             Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getMain(), null, new MainInteractor$playLoaderMessageAnimation$1(this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getMain(), null, new MainInteractor$playLoaderMessageAnimation$1(this, null), 2, null);
         this.loaderMessageJob = launch$default;
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.main.interactor.MainInteractorInput
     public void requestAuthorizeByEmailLink(Uri emailLink) {
         Intrinsics.checkNotNullParameter(emailLink, "emailLink");
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new MainInteractor$requestAuthorizeByEmailLink$1(this, emailLink, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new MainInteractor$requestAuthorizeByEmailLink$1(this, emailLink, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -551,7 +551,7 @@ public final class MainInteractor implements MainInteractorInput, CoroutineScope
     @Override // com.lolaspeak.lolaspeak.modules.main.interactor.MainInteractorInput
     public void successScreenVideoFinished() {
         this.presenter.presentLoaderTitle("", true);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new MainInteractor$successScreenVideoFinished$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new MainInteractor$successScreenVideoFinished$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -611,7 +611,7 @@ public final class MainInteractor implements MainInteractorInput, CoroutineScope
     @Override // com.lolaspeak.lolaspeak.modules.main.interactor.MainInteractorInput
     public void requestPaywallUpdate() {
         if (this.initializationComplete) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new MainInteractor$requestPaywallUpdate$1(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new MainInteractor$requestPaywallUpdate$1(this, null), 2, null);
         }
     }
 
@@ -644,7 +644,7 @@ public final class MainInteractor implements MainInteractorInput, CoroutineScope
 
     @Override // com.lolaspeak.lolaspeak.modules.main.interactor.MainInteractorInput
     public void paywallBadgeTimeExpired() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new MainInteractor$paywallBadgeTimeExpired$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new MainInteractor$paywallBadgeTimeExpired$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.main.interactor.MainInteractorInput
@@ -669,7 +669,7 @@ public final class MainInteractor implements MainInteractorInput, CoroutineScope
 
     @Override // com.lolaspeak.lolaspeak.modules.main.interactor.MainInteractorInput
     public void firstLoadCompleted() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new MainInteractor$firstLoadCompleted$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new MainInteractor$firstLoadCompleted$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.main.interactor.MainInteractorInput
@@ -684,7 +684,7 @@ public final class MainInteractor implements MainInteractorInput, CoroutineScope
 
     @Override // com.lolaspeak.lolaspeak.modules.main.interactor.MainInteractorInput
     public void requestDailyWidgetUpdate() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new MainInteractor$requestDailyWidgetUpdate$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new MainInteractor$requestDailyWidgetUpdate$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.main.interactor.MainInteractorInput

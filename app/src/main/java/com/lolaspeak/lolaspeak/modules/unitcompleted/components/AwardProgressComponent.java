@@ -257,4 +257,140 @@ public final class AwardProgressComponent extends ConstraintLayout {
             }
         }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[AchievementKind.values().length];
+        try {
+            iArr[AchievementKind.LOSCAR_AWARDS.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[AchievementKind.LORD_OF_TIME.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[AchievementKind.PRONUNCIATION_GURU.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[AchievementKind.SPEAKING_MASTER.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[AchievementKind.STREAKS_POWER.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[AchievementKind.UNSPEAKABLE.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+            }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[AchievementKind.values().length];
+        try {
+            iArr[AchievementKind.LOSCAR_AWARDS.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[AchievementKind.LORD_OF_TIME.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[AchievementKind.PRONUNCIATION_GURU.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[AchievementKind.SPEAKING_MASTER.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[AchievementKind.STREAKS_POWER.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[AchievementKind.UNSPEAKABLE.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+            }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[AchievementKind.values().length];
+        try {
+            iArr[AchievementKind.LOSCAR_AWARDS.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[AchievementKind.LORD_OF_TIME.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[AchievementKind.PRONUNCIATION_GURU.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[AchievementKind.SPEAKING_MASTER.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[AchievementKind.STREAKS_POWER.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[AchievementKind.UNSPEAKABLE.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+            }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[AchievementKind.values().length];
+        try {
+            iArr[AchievementKind.LOSCAR_AWARDS.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[AchievementKind.LORD_OF_TIME.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[AchievementKind.PRONUNCIATION_GURU.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[AchievementKind.SPEAKING_MASTER.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            iArr[AchievementKind.STREAKS_POWER.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr[AchievementKind.UNSPEAKABLE.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+            }
+
 }

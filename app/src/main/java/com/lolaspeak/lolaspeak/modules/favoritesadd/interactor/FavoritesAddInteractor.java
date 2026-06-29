@@ -20,7 +20,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.Regex;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -106,7 +106,7 @@ public final class FavoritesAddInteractor implements FavoritesAddInteractorInput
     public void initialize() {
         if (this.phraseText.length() > 0) {
             this.phraseText = new Regex("\\s+").replace(this.phraseText, " ");
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FavoritesAddInteractor$initialize$1(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new FavoritesAddInteractor$initialize$1(this, null), 2, null);
             return;
         }
         close();
@@ -156,7 +156,7 @@ public final class FavoritesAddInteractor implements FavoritesAddInteractorInput
 
     @Override // com.lolaspeak.lolaspeak.modules.favoritesadd.interactor.FavoritesAddInteractorInput
     public void requestAdd() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FavoritesAddInteractor$requestAdd$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new FavoritesAddInteractor$requestAdd$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -191,7 +191,7 @@ public final class FavoritesAddInteractor implements FavoritesAddInteractorInput
 
     @Override // com.lolaspeak.lolaspeak.modules.favoritesadd.interactor.FavoritesAddInteractorInput
     public void requestRemove() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FavoritesAddInteractor$requestRemove$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new FavoritesAddInteractor$requestRemove$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.favoritesadd.interactor.FavoritesAddInteractorInput

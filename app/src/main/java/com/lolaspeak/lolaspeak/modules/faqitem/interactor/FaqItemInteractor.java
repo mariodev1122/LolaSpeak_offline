@@ -7,7 +7,7 @@ import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInpu
 import kotlin.Metadata;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -41,7 +41,7 @@ public final class FaqItemInteractor implements FaqItemInteractorInput, Coroutin
     @Override // com.lolaspeak.lolaspeak.modules.faqitem.interactor.FaqItemInteractorInput
     public void initialize() {
         if (this.faqItem != null) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new FaqItemInteractor$initialize$1(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new FaqItemInteractor$initialize$1(this, null), 2, null);
             this.presenter.presentFaqItem(this.faqItem);
         } else {
             close();

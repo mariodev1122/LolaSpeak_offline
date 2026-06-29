@@ -26,7 +26,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -112,7 +112,7 @@ public final class WinbackOfferInteractor implements WinbackOfferInteractorInput
     }
 
     private final void trackPaywallOpenEvent() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WinbackOfferInteractor$trackPaywallOpenEvent$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WinbackOfferInteractor$trackPaywallOpenEvent$1(this, null), 2, null);
     }
 
     private final void processSubscriptionData() {
@@ -192,8 +192,8 @@ public final class WinbackOfferInteractor implements WinbackOfferInteractorInput
     @Override // com.lolaspeak.lolaspeak.modules.winbackoffer.interactor.WinbackOfferInteractorInput
     public void requestSubscriptionScreen() {
         WinbackOfferInteractor winbackOfferInteractor = this;
-        BuildersKt__Builders_commonKt.launch$default(winbackOfferInteractor, Dispatchers.getIO(), null, new WinbackOfferInteractor$requestSubscriptionScreen$1(this, null), 2, null);
-        BuildersKt__Builders_commonKt.launch$default(winbackOfferInteractor, Dispatchers.getIO(), null, new WinbackOfferInteractor$requestSubscriptionScreen$2(this, null), 2, null);
+        BuildersKt.launch(winbackOfferInteractor, Dispatchers.getIO(), null, new WinbackOfferInteractor$requestSubscriptionScreen$1(this, null), 2, null);
+        BuildersKt.launch(winbackOfferInteractor, Dispatchers.getIO(), null, new WinbackOfferInteractor$requestSubscriptionScreen$2(this, null), 2, null);
         this.startTimeMillis = System.currentTimeMillis();
         trackPaywallOpenEvent();
         this.presenter.presentOfferTimer(System.currentTimeMillis() + 14400000);
@@ -221,7 +221,7 @@ public final class WinbackOfferInteractor implements WinbackOfferInteractorInput
         Package winbackOfferPackage = (currentPaywallInfo == null || (products = currentPaywallInfo.getProducts()) == null) ? null : products.getWinbackOfferPackage();
         if (winbackOfferPackage != null) {
             this.mixpanelAnalytics.PAYWALL_PRESS_PURCHASE(this.activitySource, PaywallType.WINBACK_OFFER.getAnalyticsName(), "");
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WinbackOfferInteractor$requestPayment$1(this, activity, winbackOfferPackage, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new WinbackOfferInteractor$requestPayment$1(this, activity, winbackOfferPackage, null), 2, null);
         }
     }
 
@@ -250,7 +250,7 @@ public final class WinbackOfferInteractor implements WinbackOfferInteractorInput
 
     @Override // com.lolaspeak.lolaspeak.modules.winbackoffer.interactor.WinbackOfferInteractorInput
     public void close() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WinbackOfferInteractor$close$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WinbackOfferInteractor$close$1(this, null), 2, null);
         this.presenter.close();
     }
 }

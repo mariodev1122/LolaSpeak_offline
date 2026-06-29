@@ -198,12 +198,6 @@ public final class WordClickableTextView extends AppCompatTextView {
             this.index = i;
         }
 
-        public final String getWord() {
-            return this.word;
-        }
 
-        public final int getIndex() {
-            return this.index;
-        }
     }
 }

@@ -24,7 +24,7 @@ import kotlin.NoWhenBranchMatchedException;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -95,7 +95,7 @@ public final class PhrasePackListInteractor implements PhrasePackListInteractorI
         if (job != null) {
             Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PhrasePackListInteractor$initialize$1(this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new PhrasePackListInteractor$initialize$1(this, null), 2, null);
         this.initializationJob = launch$default;
     }
 
@@ -108,11 +108,11 @@ public final class PhrasePackListInteractor implements PhrasePackListInteractorI
     }
 
     private final void checkXpChange() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PhrasePackListInteractor$checkXpChange$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new PhrasePackListInteractor$checkXpChange$1(this, null), 2, null);
     }
 
     private final void checkNewAchievements() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new PhrasePackListInteractor$checkNewAchievements$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new PhrasePackListInteractor$checkNewAchievements$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

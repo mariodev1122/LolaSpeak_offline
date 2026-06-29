@@ -281,45 +281,6 @@ public final class AchievementListAdapter extends ListAdapter<AchievementItem, R
 
         /* compiled from: AchievementListAdapter.kt */
         @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
-        public static final /* synthetic */ class WhenMappings {
-            public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-            public static final /* synthetic */ int[] $EnumSwitchMapping$1;
-
-            static {
-                int[] iArr = new int[AchievementKind.values().length];
-                try {
-                    iArr[AchievementKind.LORD_OF_TIME.ordinal()] = 1;
-                } catch (NoSuchFieldError unused) {
-                }
-                try {
-                    iArr[AchievementKind.PRONUNCIATION_GURU.ordinal()] = 2;
-                } catch (NoSuchFieldError unused2) {
-                }
-                try {
-                    iArr[AchievementKind.SPEAKING_MASTER.ordinal()] = 3;
-                } catch (NoSuchFieldError unused3) {
-                }
-                try {
-                    iArr[AchievementKind.STREAKS_POWER.ordinal()] = 4;
-                } catch (NoSuchFieldError unused4) {
-                }
-                $EnumSwitchMapping$0 = iArr;
-                int[] iArr2 = new int[AchievementState.values().length];
-                try {
-                    iArr2[AchievementState.STARTED.ordinal()] = 1;
-                } catch (NoSuchFieldError unused5) {
-                }
-                try {
-                    iArr2[AchievementState.COMPLETED.ordinal()] = 2;
-                } catch (NoSuchFieldError unused6) {
-                }
-                try {
-                    iArr2[AchievementState.LOCKED.ordinal()] = 3;
-                } catch (NoSuchFieldError unused7) {
-                }
-                $EnumSwitchMapping$1 = iArr2;
-            }
-        }
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
         public AchievementViewHolder(AchievementListAdapter achievementListAdapter, AchievementListItemBinding binding) {
@@ -449,4 +410,45 @@ public final class AchievementListAdapter extends ListAdapter<AchievementItem, R
             return Intrinsics.areEqual(oldItem, newItem);
         }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    public static final /* synthetic */ int[] $EnumSwitchMapping$1;
+
+    static {
+        int[] iArr = new int[AchievementKind.values().length];
+        try {
+            iArr[AchievementKind.LORD_OF_TIME.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[AchievementKind.PRONUNCIATION_GURU.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        try {
+            iArr[AchievementKind.SPEAKING_MASTER.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
+        }
+        try {
+            iArr[AchievementKind.STREAKS_POWER.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+        int[] iArr2 = new int[AchievementState.values().length];
+        try {
+            iArr2[AchievementState.STARTED.ordinal()] = 1;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            iArr2[AchievementState.COMPLETED.ordinal()] = 2;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            iArr2[AchievementState.LOCKED.ordinal()] = 3;
+        } catch (NoSuchFieldError unused7) {
+        }
+        $EnumSwitchMapping$1 = iArr2;
+    }
+        }
+
 }

@@ -145,4 +145,40 @@ public final class FamilyPlanAccountItemAdapter extends ListAdapter<FamilyPlanAc
             return Intrinsics.areEqual(oldItem, newItem);
         }
     }
+
+    public static final /* synthetic */ class WhenMappings {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[FamilyPlanAccountState.values().length];
+        try {
+            iArr[FamilyPlanAccountState.INVITED.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[FamilyPlanAccountState.ACTIVATED.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
+
+    public static final /* synthetic */ class WhenMappings1 {
+    public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+
+    static {
+        int[] iArr = new int[FamilyPlanAccountState.values().length];
+        try {
+            iArr[FamilyPlanAccountState.INVITED.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
+        }
+        try {
+            iArr[FamilyPlanAccountState.ACTIVATED.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
+        }
+        $EnumSwitchMapping$0 = iArr;
+    }
+        }
+
 }

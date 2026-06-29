@@ -15,7 +15,7 @@ import kotlin.coroutines.jvm.internal.SpillingKt;
 import kotlin.coroutines.jvm.internal.SuspendLambda;
 import kotlin.jvm.functions.Function2;
 import kotlinx.coroutines.AwaitKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.Job;
 
@@ -61,7 +61,7 @@ final class ChatDataService$getFreeSpeakingChatStartData$3 extends SuspendLambda
             ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
             Iterator<T> it = list.iterator();
             while (it.hasNext()) {
-                launch$default = BuildersKt__Builders_commonKt.launch$default(coroutineScope, null, null, new ChatDataService$getFreeSpeakingChatStartData$3$1$1(chatDataService, (ChatMessageItem) it.next(), null), 3, null);
+                launch$default = BuildersKt.launch(coroutineScope, null, null, new ChatDataService$getFreeSpeakingChatStartData$3$1$1(chatDataService, (ChatMessageItem) it.next(), null), 3, null);
                 arrayList.add(launch$default);
             }
             this.L$0 = SpillingKt.nullOutSpilledVariable(coroutineScope);

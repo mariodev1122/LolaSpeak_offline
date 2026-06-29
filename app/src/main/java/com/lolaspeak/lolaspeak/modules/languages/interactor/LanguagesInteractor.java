@@ -16,7 +16,7 @@ import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -73,7 +73,7 @@ public final class LanguagesInteractor implements LanguagesInteractorInput, Coro
     private final void prepareInitialData(List<String> userLanguages) {
         this.presenter.presentSkipButtonState(this.showSkip);
         this.presenter.presentHeadersAndList(this.screenType);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new LanguagesInteractor$prepareInitialData$1(this, userLanguages, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new LanguagesInteractor$prepareInitialData$1(this, userLanguages, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.languages.interactor.LanguagesInteractorInput
@@ -98,8 +98,8 @@ public final class LanguagesInteractor implements LanguagesInteractorInput, Coro
         }
         boolean z = this.screenType == LanguagesScreenType.FIRST_LAUNCH;
         LanguagesInteractor languagesInteractor = this;
-        BuildersKt__Builders_commonKt.launch$default(languagesInteractor, Dispatchers.getIO(), null, new LanguagesInteractor$requestApply$1(z, this, firstLaunchListItem, null), 2, null);
-        BuildersKt__Builders_commonKt.launch$default(languagesInteractor, Dispatchers.getIO(), null, new LanguagesInteractor$requestApply$2(this, firstLaunchListItem, z, null), 2, null);
+        BuildersKt.launch(languagesInteractor, Dispatchers.getIO(), null, new LanguagesInteractor$requestApply$1(z, this, firstLaunchListItem, null), 2, null);
+        BuildersKt.launch(languagesInteractor, Dispatchers.getIO(), null, new LanguagesInteractor$requestApply$2(this, firstLaunchListItem, z, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.languages.interactor.LanguagesInteractorInput

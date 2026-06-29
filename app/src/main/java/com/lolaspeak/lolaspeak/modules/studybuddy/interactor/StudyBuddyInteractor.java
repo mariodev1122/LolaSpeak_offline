@@ -50,7 +50,7 @@ import kotlin.jvm.internal.Intrinsics;
 import kotlin.random.Random;
 import kotlin.text.StringsKt;
 import kotlinx.coroutines.BuildersKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -212,7 +212,7 @@ public final class StudyBuddyInteractor implements StudyBuddyInteractorInput, Co
 
     private final void startNewPractice(boolean isFirstTime) {
         this.presenter.presentLoaderState(true);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$startNewPractice$1(this, isFirstTime, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$startNewPractice$1(this, isFirstTime, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -340,21 +340,21 @@ public final class StudyBuddyInteractor implements StudyBuddyInteractorInput, Co
             wordStep.setAnswerText(studyBuddySynonym.getWord());
             wordStep.setAnswerId(studyBuddySynonym.getId());
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getMain(), null, new StudyBuddyInteractor$checkWordStepVosk$1(this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getMain(), null, new StudyBuddyInteractor$checkWordStepVosk$1(this, null), 2, null);
         this.nextActionJob = launch$default;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void checkWordStepWhisper(StudyBuddyWordStep wordStep) {
         Job launch$default;
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$checkWordStepWhisper$1(this, wordStep, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$checkWordStepWhisper$1(this, wordStep, null), 2, null);
         this.nextActionJob = launch$default;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public final void checkPhraseStep(StudyBuddyPhraseStep phraseStep) {
         Job launch$default;
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$checkPhraseStep$1(this, phraseStep, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$checkPhraseStep$1(this, phraseStep, null), 2, null);
         this.nextActionJob = launch$default;
     }
 
@@ -363,7 +363,7 @@ public final class StudyBuddyInteractor implements StudyBuddyInteractorInput, Co
         Job launch$default;
         phraseStep.setAnswerText(phraseStep.getPhrase().getText());
         this.presenter.presentAnswerIsIncorrect(this.lastRecognizedText, true);
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getMain(), null, new StudyBuddyInteractor$handleIncorrectPhraseAnswer$1(phraseStep, this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getMain(), null, new StudyBuddyInteractor$handleIncorrectPhraseAnswer$1(phraseStep, this, null), 2, null);
         this.nextActionJob = launch$default;
     }
 
@@ -377,7 +377,7 @@ public final class StudyBuddyInteractor implements StudyBuddyInteractorInput, Co
     /* JADX INFO: Access modifiers changed from: private */
     public final void startCurrentStep(boolean isRepeatAfterMistake) {
         if (getCurrentStep() == null) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$startCurrentStep$1(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$startCurrentStep$1(this, null), 2, null);
             return;
         }
         this.isPaused = false;
@@ -415,7 +415,7 @@ public final class StudyBuddyInteractor implements StudyBuddyInteractorInput, Co
 
     @Override // com.lolaspeak.lolaspeak.modules.studybuddy.interactor.StudyBuddyInteractorInput
     public void requestClose() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$requestClose$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$requestClose$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.studybuddy.interactor.StudyBuddyInteractorInput
@@ -426,7 +426,7 @@ public final class StudyBuddyInteractor implements StudyBuddyInteractorInput, Co
     @Override // com.lolaspeak.lolaspeak.modules.studybuddy.interactor.StudyBuddyInteractorInput
     public void tryAgainFromReward() {
         this.presenter.presentLoaderState(true);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$tryAgainFromReward$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$tryAgainFromReward$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.studybuddy.interactor.StudyBuddyInteractorInput
@@ -463,7 +463,7 @@ public final class StudyBuddyInteractor implements StudyBuddyInteractorInput, Co
         if (currentStep instanceof StudyBuddyWordStep) {
             StudyBuddyWordStep studyBuddyWordStep = (StudyBuddyWordStep) currentStep;
             if (studyBuddyWordStep.getWord().getFromProgress()) {
-                BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$saveStepProgress$1(this, new WordsPracticeResultRequest(currentStep.getAnswerId(), 1, currentStep.getIsCorrect() ? null : 1), null), 2, null);
+                BuildersKt.launch(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$saveStepProgress$1(this, new WordsPracticeResultRequest(currentStep.getAnswerId(), 1, currentStep.getIsCorrect() ? null : 1), null), 2, null);
                 return;
             }
             boolean z = currentStep.getRepeatAfterError() == 0 && !currentStep.getHintViewed();
@@ -486,13 +486,13 @@ public final class StudyBuddyInteractor implements StudyBuddyInteractorInput, Co
                 }
             }
             if (Intrinsics.areEqual(currentStep, studyBuddyStep)) {
-                BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$saveStepProgress$2(this, null), 2, null);
+                BuildersKt.launch(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$saveStepProgress$2(this, null), 2, null);
                 return;
             }
             return;
         }
         if (currentStep instanceof StudyBuddyPhraseStep) {
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$saveStepProgress$3(this, currentStep, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$saveStepProgress$3(this, currentStep, null), 2, null);
         }
     }
 
@@ -534,7 +534,7 @@ public final class StudyBuddyInteractor implements StudyBuddyInteractorInput, Co
         StudyBuddyStep currentStep = getCurrentStep();
         if (currentStep != null) {
             currentStep.setRepeatAfterError(currentStep.getRepeatAfterError() + 1);
-            launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getMain(), null, new StudyBuddyInteractor$requestToRepeatTask$1$1(this, null), 2, null);
+            launch$default = BuildersKt.launch(this, Dispatchers.getMain(), null, new StudyBuddyInteractor$requestToRepeatTask$1$1(this, null), 2, null);
             this.nextActionJob = launch$default;
         }
     }
@@ -643,7 +643,7 @@ public final class StudyBuddyInteractor implements StudyBuddyInteractorInput, Co
         StudyBuddyStep currentStep = getCurrentStep();
         if (currentStep != null) {
             if (currentStep instanceof StudyBuddyWordStep) {
-                BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$requestFavoritesAdd$1$1(wordsCollectionKind, this, currentStep, wordsUserPackId, null), 2, null);
+                BuildersKt.launch(this, Dispatchers.getIO(), null, new StudyBuddyInteractor$requestFavoritesAdd$1$1(wordsCollectionKind, this, currentStep, wordsUserPackId, null), 2, null);
             } else if (currentStep instanceof StudyBuddyPhraseStep) {
                 this.presenter.presentFavoritesScreen(((StudyBuddyPhraseStep) currentStep).getPhrase().getText(), wordsCollectionKind, wordsUserPackId);
             }

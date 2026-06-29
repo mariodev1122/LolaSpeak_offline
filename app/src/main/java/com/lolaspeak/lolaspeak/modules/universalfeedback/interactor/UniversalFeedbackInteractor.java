@@ -14,7 +14,7 @@ import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -114,7 +114,7 @@ public final class UniversalFeedbackInteractor implements UniversalFeedbackInter
 
     @Override // com.lolaspeak.lolaspeak.modules.universalfeedback.interactor.UniversalFeedbackInteractorInput
     public void sendFeedback() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new UniversalFeedbackInteractor$sendFeedback$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new UniversalFeedbackInteractor$sendFeedback$1(this, null), 2, null);
         this.presenter.presentActivityResult();
         close();
     }

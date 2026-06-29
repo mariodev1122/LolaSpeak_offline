@@ -38,7 +38,7 @@ import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
 import kotlin.math.MathKt;
 import kotlin.text.StringsKt;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -199,7 +199,7 @@ public final class WordsPracticeInteractor implements WordsPracticeInteractorInp
         Job launch$default;
         this.presenter.presentCounter();
         setRecognizerListener();
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsPracticeInteractor$initialize$1(this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsPracticeInteractor$initialize$1(this, null), 2, null);
         this.initializationJob = launch$default;
     }
 
@@ -223,7 +223,7 @@ public final class WordsPracticeInteractor implements WordsPracticeInteractorInp
     public final void startPractice() {
         this.presenter.presentTheoryButtonState(this.theoryId != null);
         this.presenter.presentWordsPracticeItems(this.practiceItems);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsPracticeInteractor$startPractice$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsPracticeInteractor$startPractice$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -367,7 +367,7 @@ public final class WordsPracticeInteractor implements WordsPracticeInteractorInp
     public void preformExtraRecognition(String filepath) {
         Intrinsics.checkNotNullParameter(filepath, "filepath");
         this.lastRecognizedText = "";
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsPracticeInteractor$preformExtraRecognition$1(this, filepath, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsPracticeInteractor$preformExtraRecognition$1(this, filepath, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.wordspractice.interactor.WordsPracticeInteractorInput
@@ -447,7 +447,7 @@ public final class WordsPracticeInteractor implements WordsPracticeInteractorInp
     private final void finishPractice() {
         this.presenter.presentNextButtonState(false);
         this.localStorage.setWordsPracticeCount(this.user.getId(), this.localStorage.getWordsPracticeCount(this.user.getId()) + 1);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsPracticeInteractor$finishPractice$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsPracticeInteractor$finishPractice$1(this, null), 2, null);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -485,14 +485,14 @@ public final class WordsPracticeInteractor implements WordsPracticeInteractorInp
         if (result.isCorrect()) {
             this.correctAnswerIds.add(Integer.valueOf(this.currentPracticeItemIndex));
             this.presenter.playCongratulationAudio();
-            BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getMain(), null, new WordsPracticeInteractor$processWordsPracticeResult$1(this, null), 2, null);
+            BuildersKt.launch(this, Dispatchers.getMain(), null, new WordsPracticeInteractor$processWordsPracticeResult$1(this, null), 2, null);
         } else {
             this.correctAnswerIds.remove(Integer.valueOf(this.currentPracticeItemIndex));
             this.presenter.presentNextButtonState(true);
         }
         this.allAnswerIds.add(Integer.valueOf(this.currentPracticeItemIndex));
         this.networkRequestInProgress.set(true);
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsPracticeInteractor$processWordsPracticeResult$2(this, result, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsPracticeInteractor$processWordsPracticeResult$2(this, result, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.wordspractice.interactor.WordsPracticeInteractorInput
@@ -520,7 +520,7 @@ public final class WordsPracticeInteractor implements WordsPracticeInteractorInp
     @Override // com.lolaspeak.lolaspeak.modules.wordspractice.interactor.WordsPracticeInteractorInput
     public void closeAfterReward(List<Integer> completedIds) {
         Intrinsics.checkNotNullParameter(completedIds, "completedIds");
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsPracticeInteractor$closeAfterReward$1(this, completedIds, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsPracticeInteractor$closeAfterReward$1(this, completedIds, null), 2, null);
         this.presenter.presentActivityPackIdAndWordsResult(this.packId, this.words);
         close();
     }
@@ -563,7 +563,7 @@ public final class WordsPracticeInteractor implements WordsPracticeInteractorInp
 
     @Override // com.lolaspeak.lolaspeak.modules.wordspractice.interactor.WordsPracticeInteractorInput
     public void requestClose() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsPracticeInteractor$requestClose$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsPracticeInteractor$requestClose$1(this, null), 2, null);
         close();
     }
 

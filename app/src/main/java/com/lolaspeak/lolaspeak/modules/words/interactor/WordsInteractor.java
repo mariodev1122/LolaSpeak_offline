@@ -28,7 +28,7 @@ import kotlin.Metadata;
 import kotlin.collections.CollectionsKt;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.jvm.internal.Intrinsics;
-import kotlinx.coroutines.BuildersKt__Builders_commonKt;
+import kotlinx.coroutines.BuildersKt;
 import kotlinx.coroutines.CoroutineScope;
 import kotlinx.coroutines.CoroutineScopeKt;
 import kotlinx.coroutines.Dispatchers;
@@ -117,7 +117,7 @@ public final class WordsInteractor implements WordsInteractorInput, CoroutineSco
     }
 
     private final void checkXpChange() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsInteractor$checkXpChange$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsInteractor$checkXpChange$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.words.interactor.WordsInteractorInput
@@ -144,14 +144,14 @@ public final class WordsInteractor implements WordsInteractorInput, CoroutineSco
         if (job != null) {
             Job.DefaultImpls.cancel$default(job, (CancellationException) null, 1, (Object) null);
         }
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsInteractor$updateData$1(this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsInteractor$updateData$1(this, null), 2, null);
         this.initializationJob = launch$default;
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public final Job showTooltips() {
         Job launch$default;
-        launch$default = BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getMain(), null, new WordsInteractor$showTooltips$1(this, null), 2, null);
+        launch$default = BuildersKt.launch(this, Dispatchers.getMain(), null, new WordsInteractor$showTooltips$1(this, null), 2, null);
         return launch$default;
     }
 
@@ -164,7 +164,7 @@ public final class WordsInteractor implements WordsInteractorInput, CoroutineSco
     }
 
     private final void checkNewAchievements() {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsInteractor$checkNewAchievements$1(this, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsInteractor$checkNewAchievements$1(this, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.words.interactor.WordsInteractorInput
@@ -206,7 +206,7 @@ public final class WordsInteractor implements WordsInteractorInput, CoroutineSco
         Intrinsics.checkNotNullParameter(selectedWordsCount, "selectedWordsCount");
         if (selectedWordsCount.getCount() != this.unspeakableWordsCount) {
             if (selectedWordsCount.getAvailable()) {
-                BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsInteractor$requestWordsCount$1(this, selectedWordsCount, null), 2, null);
+                BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsInteractor$requestWordsCount$1(this, selectedWordsCount, null), 2, null);
             } else {
                 this.presenter.presentPaywall(Source.WORDS);
             }
@@ -416,7 +416,7 @@ public final class WordsInteractor implements WordsInteractorInput, CoroutineSco
 
     @Override // com.lolaspeak.lolaspeak.modules.words.interactor.WordsInteractorInput
     public void sendFiveStarRateResult(int result) {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsInteractor$sendFiveStarRateResult$1(this, result, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsInteractor$sendFiveStarRateResult$1(this, result, null), 2, null);
         trackPracticeRateEvent(Integer.valueOf(result));
     }
 
@@ -426,7 +426,7 @@ public final class WordsInteractor implements WordsInteractorInput, CoroutineSco
     }
 
     private final void trackPracticeRateEvent(Integer rate) {
-        BuildersKt__Builders_commonKt.launch$default(this, Dispatchers.getIO(), null, new WordsInteractor$trackPracticeRateEvent$1(this, rate, null), 2, null);
+        BuildersKt.launch(this, Dispatchers.getIO(), null, new WordsInteractor$trackPracticeRateEvent$1(this, rate, null), 2, null);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.words.interactor.WordsInteractorInput
