@@ -80,7 +80,6 @@ import kotlin.jvm.functions.Function0;
 import kotlin.jvm.functions.Function1;
 import kotlin.jvm.functions.Function4;
 import kotlin.jvm.internal.Intrinsics;
-import org.slf4j.Marker;
 
 /* compiled from: WordsFragment.kt */
 @Metadata(d1 = {"\u0000î\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010 \n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u000b\n\u0002\u0010\t\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\u000e\n\u0002\b\u0017\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u000e\u0018\u00002\u00020\u00012\u00020\u00022\u00020\u0003B\u0007¢\u0006\u0004\b\u0004\u0010\u0005J$\u0010!\u001a\u00020\"2\u0006\u0010#\u001a\u00020$2\b\u0010%\u001a\u0004\u0018\u00010&2\b\u0010'\u001a\u0004\u0018\u00010(H\u0016J\u001a\u0010)\u001a\u00020*2\u0006\u0010+\u001a\u00020\"2\b\u0010'\u001a\u0004\u0018\u00010(H\u0016J\b\u0010,\u001a\u00020*H\u0002J\u0016\u0010-\u001a\u00020*2\u0006\u0010\u0006\u001a\u00020\u00072\u0006\u0010\b\u001a\u00020\tJ\u0010\u0010.\u001a\u00020*2\u0006\u0010/\u001a\u00020\u001aH\u0016J\b\u00100\u001a\u00020*H\u0016J\u0018\u00101\u001a\u00020*2\u0006\u00102\u001a\u0002032\u0006\u00104\u001a\u00020\u001aH\u0016J\u0010\u00105\u001a\u00020*2\u0006\u00106\u001a\u000207H\u0016J\u0016\u00108\u001a\u00020*2\f\u00109\u001a\b\u0012\u0004\u0012\u0002030:H\u0016J\u0018\u0010;\u001a\u00020*2\u0006\u0010<\u001a\u00020=2\u0006\u0010>\u001a\u00020?H\u0002J\b\u0010@\u001a\u00020*H\u0016J\b\u0010A\u001a\u00020*H\u0016J\u0018\u0010B\u001a\u00020*2\u0006\u0010C\u001a\u00020?2\u0006\u0010D\u001a\u00020?H\u0017J\u0018\u0010E\u001a\u00020*2\u0006\u0010F\u001a\u00020?2\u0006\u0010G\u001a\u00020?H\u0017J\u0018\u0010H\u001a\u00020*2\u0006\u0010I\u001a\u00020\u001a2\u0006\u0010J\u001a\u00020KH\u0016J\u0016\u0010L\u001a\u00020*2\f\u0010M\u001a\b\u0012\u0004\u0012\u00020N0:H\u0016J\u0010\u0010O\u001a\u00020*2\u0006\u0010P\u001a\u00020QH\u0016J\u0016\u0010R\u001a\u00020*2\f\u0010S\u001a\b\u0012\u0004\u0012\u00020T0:H\u0016J\u0016\u0010U\u001a\u00020*2\f\u0010V\u001a\b\u0012\u0004\u0012\u00020W0:H\u0016J@\u0010X\u001a\u00020*2\u0006\u0010Y\u001a\u00020Z2\u0006\u0010[\u001a\u00020?2\u0006\u0010\\\u001a\u00020]2\u0006\u0010^\u001a\u00020]2\u0006\u0010_\u001a\u00020]2\u0006\u0010`\u001a\u00020]2\u0006\u0010a\u001a\u00020?H\u0016J\u0010\u0010b\u001a\u00020*2\u0006\u0010c\u001a\u00020\u001aH\u0016J.\u0010d\u001a\u00020*2\u0006\u0010Y\u001a\u00020Z2\f\u0010e\u001a\b\u0012\u0004\u0012\u00020?0:2\u0006\u0010`\u001a\u00020]2\u0006\u0010a\u001a\u00020?H\u0016J\b\u0010f\u001a\u00020*H\u0016J\b\u0010g\u001a\u00020*H\u0016J\u0010\u0010h\u001a\u00020*2\u0006\u0010/\u001a\u00020\u001aH\u0016J\u0010\u0010i\u001a\u00020*2\u0006\u0010j\u001a\u00020\u001aH\u0016J\b\u0010k\u001a\u00020*H\u0016J\b\u0010l\u001a\u00020*H\u0016J\u000e\u0010m\u001a\u00020*H\u0096@¢\u0006\u0002\u0010nJ\u000e\u0010o\u001a\u00020*H\u0096@¢\u0006\u0002\u0010nJ\u000e\u0010p\u001a\u00020*H\u0096@¢\u0006\u0002\u0010nJ\b\u0010q\u001a\u00020*H\u0016J\b\u0010r\u001a\u00020*H\u0016J\u0010\u0010s\u001a\u00020*2\u0006\u0010t\u001a\u00020uH\u0016J\b\u0010v\u001a\u00020*H\u0016J(\u0010w\u001a\u00020*2\u0006\u0010x\u001a\u00020y2\u0006\u0010z\u001a\u00020\u001a2\u0006\u0010{\u001a\u00020K2\u0006\u0010|\u001a\u00020?H\u0016J*\u0010}\u001a\u00020*2\u0006\u0010~\u001a\u00020]2\u0006\u0010\u007f\u001a\u00020]2\u0007\u0010\u0080\u0001\u001a\u00020]2\u0007\u0010\u0081\u0001\u001a\u00020\u001aH\u0016J\t\u0010\u0082\u0001\u001a\u00020*H\u0016J\u001b\u0010\u0083\u0001\u001a\u00020*2\u0007\u0010\u0084\u0001\u001a\u00020]2\u0007\u0010\u0085\u0001\u001a\u00020]H\u0016J\t\u0010\u0086\u0001\u001a\u00020*H\u0016R\u000e\u0010\u0006\u001a\u00020\u0007X\u0082.¢\u0006\u0002\n\u0000R\u000e\u0010\b\u001a\u00020\tX\u0082.¢\u0006\u0002\n\u0000R\u0010\u0010\n\u001a\u0004\u0018\u00010\u000bX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u000e\u001a\u0004\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0010\u001a\n\u0012\u0004\u0012\u00020\u0012\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0013\u001a\n\u0012\u0004\u0012\u00020\u0014\u0018\u00010\u0011X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0015\u001a\u0004\u0018\u00010\u0016X\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u0017\u001a\u00020\u0018X\u0082\u0004¢\u0006\u0002\n\u0000R\u000e\u0010\u0019\u001a\u00020\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u001c\u0010\u001b\u001a\u0010\u0012\f\u0012\n \u001e*\u0004\u0018\u00010\u001d0\u001d0\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010\u001f\u001a\u0010\u0012\f\u0012\n \u001e*\u0004\u0018\u00010\u001d0\u001d0\u001cX\u0082\u0004¢\u0006\u0002\n\u0000R\u001c\u0010 \u001a\u0010\u0012\f\u0012\n \u001e*\u0004\u0018\u00010\u001d0\u001d0\u001cX\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0087\u0001"}, d2 = {"Lcom/lolaspeak/lolaspeak/modules/words/fragment/WordsFragment;", "Landroidx/fragment/app/Fragment;", "Lcom/lolaspeak/lolaspeak/modules/words/fragment/WordsFragmentInput;", "Lcom/lolaspeak/lolaspeak/modules/main/components/BadgesAwareComponent;", "<init>", "()V", "interactor", "Lcom/lolaspeak/lolaspeak/modules/words/interactor/WordsInteractorInput;", "router", "Lcom/lolaspeak/lolaspeak/modules/words/router/WordsRouterInput;", "binding", "Lcom/lolaspeak/lolaspeak/databinding/FragmentWordsBinding;", "achievementAdapter", "Lcom/lolaspeak/lolaspeak/modules/words/adapters/WordsAchievementAdapter;", "userPacksAdapter", "Lcom/lolaspeak/lolaspeak/modules/words/adapters/WordsPackAdapter;", "wordsHeaderAdapter", "Lcom/lolaspeak/lolaspeak/components/ViewBindingAdapter;", "Lcom/lolaspeak/lolaspeak/databinding/WordsHeaderViewBinding;", "wordsUserCollectionsAdapter", "Lcom/lolaspeak/lolaspeak/databinding/WordsUserCollectionsViewBinding;", "wordsCategoryAdapter", "Lcom/lolaspeak/lolaspeak/modules/words/adapters/WordsCategoryAdapter;", "wordsTimer", "Lcom/lolaspeak/lolaspeak/helpers/CountDownTimerHelper;", "preloadingEnabled", "", "wordsToLearnResultLauncher", "Landroidx/activity/result/ActivityResultLauncher;", "Landroid/content/Intent;", "kotlin.jvm.PlatformType", "wordsPracticeResultLauncher", "languageTestResultLauncher", "onCreateView", "Landroid/view/View;", "inflater", "Landroid/view/LayoutInflater;", "container", "Landroid/view/ViewGroup;", "savedInstanceState", "Landroid/os/Bundle;", "onViewCreated", "", "view", "configureView", "configure", "displayLoaderState", "visible", "displayProfile", "displayAchievement", "achievement", "Lcom/lolaspeak/lolaspeak/modules/achievement/model/AchievementItem;", "isNew", "displayStreakDayCompleted", "streakProgress", "Lcom/lolaspeak/lolaspeak/networking/model/streak/StreakProgress;", "displayAchievements", "achievements", "", "smoothScrollToPosition", "recyclerView", "Landroidx/recyclerview/widget/RecyclerView;", "position", "", "onResume", "onDestroy", "displayLearnedCount", "totalCompleted", "totalTodayCompleted", "displayInProgressCount", "totalInProgress", "totalTodayInProgress", "displayStartButton", "practiceAvailable", "expiresInMillis", "", "displayWordsCountModal", "wordsCountItems", "Lcom/lolaspeak/lolaspeak/modules/words/model/WordsCountItem;", "displayPaywall", "source", "Lcom/lolaspeak/lolaspeak/services/analytics/mixpanel/model/Source;", "displayUserPacks", "userPacks", "Lcom/lolaspeak/lolaspeak/modules/words/model/WordsPack;", "displayWordsCategories", "categories", "Lcom/lolaspeak/lolaspeak/modules/words/model/WordsCategory;", "displayWordsList", "wordsCollectionKind", "Lcom/lolaspeak/lolaspeak/modules/words/model/WordsCollectionKind;", "packId", "packTitle", "", "packCover", "packEmoji", "difficulty", "wordsCount", "displayWordsToLearn", "useWordFromWidget", "displayWordsPractice", "selectedWords", "displayFiveStarRateModal", "displayFirstWordsFeedbackModal", "displayVocabularyTestInvitation", "displayLanguageTest", "startPracticeAfter", "displayDailyWordsWidgetModal", "displayWordsAddedNotification", "displayStartButtonTooltip", "(Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", "displayInProgressTooltips", "displayLearnedTooltip", "displayWordsCollectionList", "displayWordsCollectionAdd", "displayLeaderboardResult", "data", "Lcom/lolaspeak/lolaspeak/modules/leaderboardresult/model/LeaderboardResultData;", "displayGiftPurchaseScreen", "showPaywallBadge", "currentPaywallType", "Lcom/lolaspeak/lolaspeak/modules/paywall/model/PaywallType;", "trialAvailable", "expirationMillis", "discount", "updatePaywallBadgeTimer", "hours", "minutes", "seconds", "warning", "hidePaywallBadge", "showGiftBadge", "image", "text", "hideGiftBadge", "app_lolaspeakProdRelease"}, k = 1, mv = {2, 2, 0}, xi = 48)
@@ -263,9 +262,13 @@ public final class WordsFragment extends Fragment implements WordsFragmentInput,
             this.wordsCategoryAdapter = new WordsCategoryAdapter(new Function1() { // from class: com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragment$$ExternalSyntheticLambda25
                 @Override // kotlin.jvm.functions.Function1
                 public final Object invoke(Object obj) {
-                    Unit configureView$lambda$0$3;
-                    configureView$lambda$0$3 = WordsFragment.configureView$lambda$0$3(WordsFragment.this, (WordsPack) obj);
-                    return configureView$lambda$0$3;
+                    WordsInteractorInput wordsInteractorInput = WordsFragment.this.interactor;
+                    if (wordsInteractorInput == null) {
+                        Intrinsics.throwUninitializedPropertyAccessException("interactor");
+                        wordsInteractorInput = null;
+                    }
+                    wordsInteractorInput.requestWordsBuiltInPack((WordsPack) obj);
+                    return Unit.INSTANCE;
                 }
             });
             fragmentWordsBinding.wordsRecyclerView.setItemAnimator(null);
@@ -352,47 +355,77 @@ public final class WordsFragment extends Fragment implements WordsFragmentInput,
         ViewBindingAdapter.paywallBadge.setOnClickListener(new View.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragment$$ExternalSyntheticLambda4
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                WordsFragment.configureView$lambda$0$1$0(WordsFragment.this, view);
+                ViewExtKt.performHapticFeedback(view);
+                if (wordsFragment.interactor == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("interactor");
+                }
+                wordsFragment.interactor.requestPaywallFromBadge();
             }
         });
         ViewBindingAdapter.giftBadge.setOnClickListener(new View.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragment$$ExternalSyntheticLambda5
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                WordsFragment.configureView$lambda$0$1$1(WordsFragment.this, view);
+                ViewExtKt.performHapticFeedback(view);
+                if (wordsFragment.interactor == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("interactor");
+                }
+                wordsFragment.interactor.requestGiftPurchaseScreen();
             }
         });
         ViewBindingAdapter.profileButton.setOnClickListener(new View.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragment$$ExternalSyntheticLambda6
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                WordsFragment.configureView$lambda$0$1$2(WordsFragment.this, view);
+                ViewExtKt.performHapticFeedback(view);
+                if (wordsFragment.interactor == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("interactor");
+                }
+                wordsFragment.interactor.requestProfile();
             }
         });
         ViewBindingAdapter.achievementRecyclerView.setLayoutManager(new LinearLayoutManager(context, 0, false));
         wordsFragment.achievementAdapter = new WordsAchievementAdapter(new Function1() { // from class: com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragment$$ExternalSyntheticLambda7
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                Unit configureView$lambda$0$1$3;
-                configureView$lambda$0$1$3 = WordsFragment.configureView$lambda$0$1$3(WordsFragment.this, (AchievementItem) obj);
-                return configureView$lambda$0$1$3;
+                if (wordsFragment.interactor == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("interactor");
+                }
+                wordsFragment.interactor.openAchievement((AchievementItem) obj);
+                return Unit.INSTANCE;
             }
         });
         ViewBindingAdapter.achievementRecyclerView.setAdapter(wordsFragment.achievementAdapter);
         ViewBindingAdapter.wordsStartPracticeUiContainer.learnedButton.setOnClickListener(new View.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragment$$ExternalSyntheticLambda8
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                WordsFragment.configureView$lambda$0$1$4(WordsFragment.this, view);
+                ViewExtKt.performHapticFeedback(view);
+                if (wordsFragment.interactor == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("interactor");
+                }
+                wordsFragment.interactor.requestLearnedWordsList();
             }
         });
         ViewBindingAdapter.wordsStartPracticeUiContainer.inProgressButton.setOnClickListener(new View.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragment$$ExternalSyntheticLambda9
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                WordsFragment.configureView$lambda$0$1$5(WordsFragment.this, view);
+                ViewExtKt.performHapticFeedback(view);
+                WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
+                if (wordsInteractorInput == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("interactor");
+                    wordsInteractorInput = null;
+                }
+                wordsInteractorInput.requestInProgressWordsList();
             }
         });
         ViewBindingAdapter.wordsStartPracticeUiContainer.wordsCountButton.setOnClickListener(new View.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragment$$ExternalSyntheticLambda10
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                WordsFragment.configureView$lambda$0$1$6(WordsFragment.this, view);
+                ViewExtKt.performHapticFeedback(view);
+                WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
+                if (wordsInteractorInput == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("interactor");
+                    wordsInteractorInput = null;
+                }
+                wordsInteractorInput.requestWordsCountModal();
             }
         });
         ViewBindingAdapter.wordsStartPracticeUiContainer.startButton.setBackground(BackgroundFactory.primaryButton$default(BackgroundFactory.INSTANCE, context, 0.0f, 0.0f, 6, null));
@@ -402,106 +435,16 @@ public final class WordsFragment extends Fragment implements WordsFragmentInput,
         ViewBindingAdapter.wordsStartPracticeUiContainer.startButton.setOnClickListener(new View.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragment$$ExternalSyntheticLambda12
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                WordsFragment.configureView$lambda$0$1$7(WordsFragment.this, view);
+                ViewExtKt.performHapticFeedback(view);
+                WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
+                if (wordsInteractorInput == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("interactor");
+                    wordsInteractorInput = null;
+                }
+                wordsInteractorInput.requestWordsToLearn();
             }
         });
         return Unit.INSTANCE;
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void configureView$lambda$0$1$0(WordsFragment wordsFragment, View view) {
-        Intrinsics.checkNotNull(view);
-        ViewExtKt.performHapticFeedback(view);
-        WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
-        if (wordsInteractorInput == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("interactor");
-            wordsInteractorInput = null;
-        }
-        wordsInteractorInput.requestPaywallFromBadge();
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void configureView$lambda$0$1$1(WordsFragment wordsFragment, View view) {
-        Intrinsics.checkNotNull(view);
-        ViewExtKt.performHapticFeedback(view);
-        WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
-        if (wordsInteractorInput == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("interactor");
-            wordsInteractorInput = null;
-        }
-        wordsInteractorInput.requestGiftPurchaseScreen();
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void configureView$lambda$0$1$2(WordsFragment wordsFragment, View view) {
-        Intrinsics.checkNotNull(view);
-        ViewExtKt.performHapticFeedback(view);
-        WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
-        if (wordsInteractorInput == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("interactor");
-            wordsInteractorInput = null;
-        }
-        wordsInteractorInput.requestProfile();
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final Unit configureView$lambda$0$1$3(WordsFragment wordsFragment, AchievementItem it) {
-        Intrinsics.checkNotNullParameter(it, "it");
-        WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
-        if (wordsInteractorInput == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("interactor");
-            wordsInteractorInput = null;
-        }
-        wordsInteractorInput.openAchievement(it);
-        return Unit.INSTANCE;
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void configureView$lambda$0$1$4(WordsFragment wordsFragment, View view) {
-        Intrinsics.checkNotNull(view);
-        ViewExtKt.performHapticFeedback(view);
-        WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
-        if (wordsInteractorInput == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("interactor");
-            wordsInteractorInput = null;
-        }
-        wordsInteractorInput.requestLearnedWordsList();
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void configureView$lambda$0$1$5(WordsFragment wordsFragment, View view) {
-        Intrinsics.checkNotNull(view);
-        ViewExtKt.performHapticFeedback(view);
-        WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
-        if (wordsInteractorInput == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("interactor");
-            wordsInteractorInput = null;
-        }
-        wordsInteractorInput.requestInProgressWordsList();
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void configureView$lambda$0$1$6(WordsFragment wordsFragment, View view) {
-        Intrinsics.checkNotNull(view);
-        ViewExtKt.performHapticFeedback(view);
-        WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
-        if (wordsInteractorInput == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("interactor");
-            wordsInteractorInput = null;
-        }
-        wordsInteractorInput.requestWordsCountModal();
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void configureView$lambda$0$1$7(WordsFragment wordsFragment, View view) {
-        Intrinsics.checkNotNull(view);
-        ViewExtKt.performHapticFeedback(view);
-        WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
-        if (wordsInteractorInput == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("interactor");
-            wordsInteractorInput = null;
-        }
-        wordsInteractorInput.requestWordsToLearn();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -511,19 +454,37 @@ public final class WordsFragment extends Fragment implements WordsFragmentInput,
         ViewBindingAdapter.seeAllButton.setOnClickListener(new View.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragment$$ExternalSyntheticLambda14
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                WordsFragment.configureView$lambda$0$2$0(WordsFragment.this, view);
+                ViewExtKt.performHapticFeedback(view);
+                WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
+                if (wordsInteractorInput == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("interactor");
+                    wordsInteractorInput = null;
+                }
+                wordsInteractorInput.requestWordsCollectionList();
             }
         });
         ViewBindingAdapter.addCollectionButtonSmall.setOnClickListener(new View.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragment$$ExternalSyntheticLambda15
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                WordsFragment.configureView$lambda$0$2$1(WordsFragment.this, view);
+                ViewExtKt.performHapticFeedback(view);
+                WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
+                if (wordsInteractorInput == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("interactor");
+                    wordsInteractorInput = null;
+                }
+                wordsInteractorInput.requestWordsCollectionAdd();
             }
         });
         ViewBindingAdapter.addCollectionButtonBig.setOnClickListener(new View.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragment$$ExternalSyntheticLambda16
             @Override // android.view.View.OnClickListener
             public final void onClick(View view) {
-                WordsFragment.configureView$lambda$0$2$2(WordsFragment.this, view);
+                ViewExtKt.performHapticFeedback(view);
+                WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
+                if (wordsInteractorInput == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("interactor");
+                    wordsInteractorInput = null;
+                }
+                wordsInteractorInput.requestWordsCollectionAdd();
             }
         });
         ViewBindingAdapter.userPacksRecyclerView.setItemAnimator(null);
@@ -532,75 +493,19 @@ public final class WordsFragment extends Fragment implements WordsFragmentInput,
         wordsFragment.userPacksAdapter = new WordsPackAdapter(new Function1() { // from class: com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragment$$ExternalSyntheticLambda17
             @Override // kotlin.jvm.functions.Function1
             public final Object invoke(Object obj) {
-                Unit configureView$lambda$0$2$3;
-                configureView$lambda$0$2$3 = WordsFragment.configureView$lambda$0$2$3(WordsUserCollectionsViewBinding.this, wordsFragment, (WordsPack) obj);
-                return configureView$lambda$0$2$3;
+                RecyclerView userPacksRecyclerView = ViewBindingAdapter.userPacksRecyclerView;
+                Intrinsics.checkNotNullExpressionValue(userPacksRecyclerView, "userPacksRecyclerView");
+                ViewExtKt.performHapticFeedback(userPacksRecyclerView);
+                WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
+                if (wordsInteractorInput == null) {
+                    Intrinsics.throwUninitializedPropertyAccessException("interactor");
+                    wordsInteractorInput = null;
+                }
+                wordsInteractorInput.requestWordsUserPack((WordsPack) obj);
+                return Unit.INSTANCE;
             }
         });
         ViewBindingAdapter.userPacksRecyclerView.setAdapter(wordsFragment.userPacksAdapter);
-        return Unit.INSTANCE;
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void configureView$lambda$0$2$0(WordsFragment wordsFragment, View view) {
-        Intrinsics.checkNotNull(view);
-        ViewExtKt.performHapticFeedback(view);
-        WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
-        if (wordsInteractorInput == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("interactor");
-            wordsInteractorInput = null;
-        }
-        wordsInteractorInput.requestWordsCollectionList();
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void configureView$lambda$0$2$1(WordsFragment wordsFragment, View view) {
-        Intrinsics.checkNotNull(view);
-        ViewExtKt.performHapticFeedback(view);
-        WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
-        if (wordsInteractorInput == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("interactor");
-            wordsInteractorInput = null;
-        }
-        wordsInteractorInput.requestWordsCollectionAdd();
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final void configureView$lambda$0$2$2(WordsFragment wordsFragment, View view) {
-        Intrinsics.checkNotNull(view);
-        ViewExtKt.performHapticFeedback(view);
-        WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
-        if (wordsInteractorInput == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("interactor");
-            wordsInteractorInput = null;
-        }
-        wordsInteractorInput.requestWordsCollectionAdd();
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final Unit configureView$lambda$0$2$3(WordsUserCollectionsViewBinding wordsUserCollectionsViewBinding, WordsFragment wordsFragment, WordsPack it) {
-        Intrinsics.checkNotNullParameter(it, "it");
-        RecyclerView userPacksRecyclerView = wordsUserCollectionsViewBinding.userPacksRecyclerView;
-        Intrinsics.checkNotNullExpressionValue(userPacksRecyclerView, "userPacksRecyclerView");
-        ViewExtKt.performHapticFeedback(userPacksRecyclerView);
-        WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
-        if (wordsInteractorInput == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("interactor");
-            wordsInteractorInput = null;
-        }
-        wordsInteractorInput.requestWordsUserPack(it);
-        return Unit.INSTANCE;
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final Unit configureView$lambda$0$3(WordsFragment wordsFragment, WordsPack it) {
-        Intrinsics.checkNotNullParameter(it, "it");
-        WordsInteractorInput wordsInteractorInput = wordsFragment.interactor;
-        if (wordsInteractorInput == null) {
-            Intrinsics.throwUninitializedPropertyAccessException("interactor");
-            wordsInteractorInput = null;
-        }
-        wordsInteractorInput.requestWordsBuiltInPack(it);
         return Unit.INSTANCE;
     }
 
@@ -824,7 +729,7 @@ public final class WordsFragment extends Fragment implements WordsFragmentInput,
             return;
         }
         binding.wordsStartPracticeUiContainer.learnedTextView.setText(String.valueOf(totalCompleted));
-        binding.wordsStartPracticeUiContainer.learnedTodayTextView.setText(Marker.ANY_NON_NULL_MARKER + totalTodayCompleted);
+        binding.wordsStartPracticeUiContainer.learnedTodayTextView.setText("+" + totalTodayCompleted);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragmentInput
@@ -835,7 +740,7 @@ public final class WordsFragment extends Fragment implements WordsFragmentInput,
             return;
         }
         binding.wordsStartPracticeUiContainer.inProgressTextView.setText(String.valueOf(totalInProgress));
-        binding.wordsStartPracticeUiContainer.inProgressTodayTextView.setText(Marker.ANY_NON_NULL_MARKER + totalTodayInProgress);
+        binding.wordsStartPracticeUiContainer.inProgressTodayTextView.setText("+" + totalTodayInProgress);
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.words.fragment.WordsFragmentInput

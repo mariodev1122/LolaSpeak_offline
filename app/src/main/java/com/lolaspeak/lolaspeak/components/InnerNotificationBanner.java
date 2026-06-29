@@ -43,45 +43,6 @@ public final class InnerNotificationBanner {
     private final String title;
     private final NotificationType type;
 
-    /* compiled from: InnerNotificationBanner.kt */
-    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
-
-        static {
-            int[] iArr = new int[NotificationType.values().length];
-            try {
-                iArr[NotificationType.GIFT.ordinal()] = 1;
-            } catch (NoSuchFieldError unused) {
-            }
-            try {
-                iArr[NotificationType.POINTER.ordinal()] = 2;
-            } catch (NoSuchFieldError unused2) {
-            }
-            try {
-                iArr[NotificationType.ERROR.ordinal()] = 3;
-            } catch (NoSuchFieldError unused3) {
-            }
-            try {
-                iArr[NotificationType.INFORMATION.ordinal()] = 4;
-            } catch (NoSuchFieldError unused4) {
-            }
-            try {
-                iArr[NotificationType.SUCCESS.ordinal()] = 5;
-            } catch (NoSuchFieldError unused5) {
-            }
-            try {
-                iArr[NotificationType.WARNING.ordinal()] = 6;
-            } catch (NoSuchFieldError unused6) {
-            }
-            try {
-                iArr[NotificationType.CUSTOM.ordinal()] = 7;
-            } catch (NoSuchFieldError unused7) {
-            }
-            $EnumSwitchMapping$0 = iArr;
-        }
-    }
-
     public /* synthetic */ InnerNotificationBanner(Activity activity, NotificationType notificationType, long j, String str, String str2, View view, String str3, Integer num, Integer num2, DefaultConstructorMarker defaultConstructorMarker) {
         this(activity, notificationType, j, str, str2, view, str3, num, num2);
     }
@@ -146,26 +107,26 @@ public final class InnerNotificationBanner {
     private final void setupView(InnerNotificationBannerBinding binding) {
         Pair pair;
         int intValue;
-        switch (WhenMappings.$EnumSwitchMapping$0[this.type.ordinal()]) {
-            case 1:
-                pair = TuplesKt.to(Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.bg_inner_notification_gift), Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.notification_icon_gift));
+        switch (this.type) {
+            case NotificationType.GIFT:
+                pair = TuplesKt.to(com.lolaspeak.lolaspeak.R.drawable.bg_inner_notification_gift, com.lolaspeak.lolaspeak.R.drawable.notification_icon_gift);
                 break;
-            case 2:
-                pair = TuplesKt.to(Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.bg_inner_notification_gift), Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.notification_icon_pointer));
+            case NotificationType.POINTER:
+                pair = TuplesKt.to(com.lolaspeak.lolaspeak.R.drawable.bg_inner_notification_gift, Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.notification_icon_pointer));
                 break;
-            case 3:
-                pair = TuplesKt.to(Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.bg_inner_notification_error), Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.notification_icon_error));
+            case NotificationType.ERROR:
+                pair = TuplesKt.to(com.lolaspeak.lolaspeak.R.drawable.bg_inner_notification_error, Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.notification_icon_error));
                 break;
-            case 4:
-                pair = TuplesKt.to(Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.bg_inner_notification_info), Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.notification_icon_info));
+            case NotificationType.INFORMATION:
+                pair = TuplesKt.to(com.lolaspeak.lolaspeak.R.drawable.bg_inner_notification_info, Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.notification_icon_info));
                 break;
-            case 5:
-                pair = TuplesKt.to(Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.bg_inner_notification_success), Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.notification_icon_success));
+            case NotificationType.SUCCESS:
+                pair = TuplesKt.to(com.lolaspeak.lolaspeak.R.drawable.bg_inner_notification_success, Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.notification_icon_success));
                 break;
-            case 6:
-                pair = TuplesKt.to(Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.bg_inner_notification_warning), Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.notification_icon_warning));
+            case NotificationType.WARNING:
+                pair = TuplesKt.to(com.lolaspeak.lolaspeak.R.drawable.bg_inner_notification_warning, Integer.valueOf(com.lolaspeak.lolaspeak.R.drawable.notification_icon_warning));
                 break;
-            case 7:
+            case NotificationType.CUSTOM:
                 pair = TuplesKt.to(null, null);
                 break;
             default:
@@ -190,7 +151,7 @@ public final class InnerNotificationBanner {
             } else if (this.iconRes != null) {
                 binding.icon.setImageResource(this.iconRes.intValue());
             } else {
-                binding.icon.setVisibility(8);
+                binding.icon.setVisibility(View.GONE);
             }
         } else {
             ImageView imageView = binding.icon;
@@ -206,13 +167,9 @@ public final class InnerNotificationBanner {
     }
 
     /* JADX WARN: Type inference failed for: r1v0, types: [com.lolaspeak.lolaspeak.components.InnerNotificationBanner$getSwipeTouchListener$1] */
-    private final InnerNotificationBanner$getSwipeTouchListener$1 getSwipeTouchListener() {
+    private final OnSwipeTouchListener getSwipeTouchListener() {
         final Activity activity = this.activity;
-        return new OnSwipeTouchListener(activity) { // from class: com.lolaspeak.lolaspeak.components.InnerNotificationBanner$getSwipeTouchListener$1
-            {
-                super(activity);
-            }
-
+        return new OnSwipeTouchListener(activity) {
             @Override // com.lolaspeak.lolaspeak.listeners.OnSwipeTouchListener
             public void onSwipeTop() {
                 InnerNotificationBanner.this.closeInternal();

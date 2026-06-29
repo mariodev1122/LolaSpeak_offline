@@ -44,24 +44,20 @@ public final class ViewBindingAdapter<T extends ViewBinding> extends RecyclerVie
     @Override // androidx.recyclerview.widget.RecyclerView.Adapter
     public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
         Intrinsics.checkNotNullParameter(parent, "parent");
-        Function3<LayoutInflater, ViewGroup, Boolean, T> function3 = this.bindingInflater;
-        LayoutInflater from = LayoutInflater.from(parent.getContext());
-        Intrinsics.checkNotNullExpressionValue(from, "from(...)");
-        return new ViewBindingViewHolder(this, function3.invoke(from, parent, false));
+        LayoutInflater inflater = LayoutInflater.from(parent.getContext());
+        Intrinsics.checkNotNullExpressionValue(inflater, "from(...)");
+        return new ViewBindingViewHolder(bindingInflater.invoke(inflater, parent, false));
     }
 
     /* compiled from: ViewBindingAdapter.kt */
     @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\b\u0082\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00028\u0000¢\u0006\u0004\b\u0003\u0010\u0004¨\u0006\u0005"}, d2 = {"Lcom/lolaspeak/lolaspeak/components/ViewBindingAdapter$ViewBindingViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "<init>", "(Lcom/lolaspeak/lolaspeak/components/ViewBindingAdapter;Landroidx/viewbinding/ViewBinding;)V", "app_lolaspeakProdRelease"}, k = 1, mv = {2, 2, 0}, xi = 48)
     private final class ViewBindingViewHolder extends RecyclerView.ViewHolder {
-        final /* synthetic */ ViewBindingAdapter<T> this$0;
 
         /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public ViewBindingViewHolder(ViewBindingAdapter viewBindingAdapter, T binding) {
+        public ViewBindingViewHolder(T binding) {
             super(binding.getRoot());
-            Intrinsics.checkNotNullParameter(binding, "binding");
-            this.this$0 = viewBindingAdapter;
-            viewBindingAdapter.binding = binding;
-            viewBindingAdapter.onViewCreated.invoke(binding);
+            ViewBindingAdapter.this.binding = binding;
+            ViewBindingAdapter.this.onViewCreated.invoke(binding);
         }
     }
 }

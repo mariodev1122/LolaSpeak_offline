@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.networking;
 
-import androidx.core.app.NotificationCompat;
 import com.lolaspeak.lolaspeak.BuildConfig;
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
@@ -24,9 +23,7 @@ public final class NetworkApi {
     private static Function0<Unit> onConnectionError = new Function0() { // from class: com.lolaspeak.lolaspeak.networking.NetworkApi$$ExternalSyntheticLambda0
         @Override // kotlin.jvm.functions.Function0
         public final Object invoke() {
-            Unit unit;
-            unit = Unit.INSTANCE;
-            return unit;
+            return Unit.INSTANCE;
         }
     };
 
@@ -34,9 +31,24 @@ public final class NetworkApi {
     private static final Lazy httpClient = LazyKt.lazy(new Function0() { // from class: com.lolaspeak.lolaspeak.networking.NetworkApi$$ExternalSyntheticLambda1
         @Override // kotlin.jvm.functions.Function0
         public final Object invoke() {
-            OkHttpClient httpClient_delegate$lambda$0;
-            httpClient_delegate$lambda$0 = NetworkApi.httpClient_delegate$lambda$0();
-            return httpClient_delegate$lambda$0;
+            return new OkHttpClient.Builder().eventListener(
+                            new EventListener() { // from class: com.lolaspeak.lolaspeak.networking.NetworkApi$httpClient$2$1
+                                @Override // okhttp3.EventListener
+                                public void callFailed(Call call, IOException ioe) {
+                                    Intrinsics.checkNotNullParameter(call, "call");
+                                    Intrinsics.checkNotNullParameter(ioe, "ioe");
+                                    super.callFailed(call, ioe);
+                                    if (call.isCanceled()) {
+                                        return;
+                                    }
+                                    NetworkApi.INSTANCE.getOnConnectionError().invoke();
+                                }
+                            })
+                    .connectTimeout(2L, TimeUnit.MINUTES)
+                    .readTimeout(2L, TimeUnit.MINUTES)
+                    .writeTimeout(2L, TimeUnit.MINUTES)
+                    .addInterceptor(new TokenInterceptor()).authenticator(new TokenAuthenticator())
+                    .build();
         }
     });
 
@@ -44,9 +56,11 @@ public final class NetworkApi {
     private static final Lazy retrofit = LazyKt.lazy(new Function0() { // from class: com.lolaspeak.lolaspeak.networking.NetworkApi$$ExternalSyntheticLambda2
         @Override // kotlin.jvm.functions.Function0
         public final Object invoke() {
-            Retrofit retrofit_delegate$lambda$0;
-            retrofit_delegate$lambda$0 = NetworkApi.retrofit_delegate$lambda$0();
-            return retrofit_delegate$lambda$0;
+            return new Retrofit.Builder()
+                    .baseUrl(BuildConfig.SERVER_URL)
+                    .client(INSTANCE.getHttpClient())
+                    .addConverterFactory(GsonConverterFactory.create())
+                    .build();
         }
     });
 
@@ -54,9 +68,7 @@ public final class NetworkApi {
     private static final Lazy service = LazyKt.lazy(new Function0() { // from class: com.lolaspeak.lolaspeak.networking.NetworkApi$$ExternalSyntheticLambda3
         @Override // kotlin.jvm.functions.Function0
         public final Object invoke() {
-            NetworkApiService service_delegate$lambda$0;
-            service_delegate$lambda$0 = NetworkApi.service_delegate$lambda$0();
-            return service_delegate$lambda$0;
+            return INSTANCE.getRetrofit().create(NetworkApiService.class);
         }
     });
 
@@ -76,41 +88,11 @@ public final class NetworkApi {
         return (OkHttpClient) httpClient.getValue();
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final OkHttpClient httpClient_delegate$lambda$0() {
-        return new OkHttpClient.Builder().eventListener(new EventListener() { // from class: com.lolaspeak.lolaspeak.networking.NetworkApi$httpClient$2$1
-            @Override // okhttp3.EventListener
-            public void callFailed(Call call, IOException ioe) {
-                Intrinsics.checkNotNullParameter(call, "call");
-                Intrinsics.checkNotNullParameter(ioe, "ioe");
-                super.callFailed(call, ioe);
-                if (call.getCanceled()) {
-                    return;
-                }
-                NetworkApi.INSTANCE.getOnConnectionError().invoke();
-            }
-        }).connectTimeout(2L, TimeUnit.MINUTES).readTimeout(2L, TimeUnit.MINUTES).writeTimeout(2L, TimeUnit.MINUTES).addInterceptor(new TokenInterceptor()).authenticator(new TokenAuthenticator()).build();
-    }
-
     private final Retrofit getRetrofit() {
-        Object value = retrofit.getValue();
-        Intrinsics.checkNotNullExpressionValue(value, "getValue(...)");
-        return (Retrofit) value;
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final Retrofit retrofit_delegate$lambda$0() {
-        return new Retrofit.Builder().baseUrl(BuildConfig.SERVER_URL).client(INSTANCE.getHttpClient()).addConverterFactory(GsonConverterFactory.create()).build();
+        return (Retrofit) retrofit.getValue();
     }
 
     public final NetworkApiService getService() {
-        Object value = service.getValue();
-        Intrinsics.checkNotNullExpressionValue(value, "getValue(...)");
-        return (NetworkApiService) value;
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public static final NetworkApiService service_delegate$lambda$0() {
-        return (NetworkApiService) INSTANCE.getRetrofit().create(NetworkApiService.class);
+        return (NetworkApiService) service.getValue();
     }
 }

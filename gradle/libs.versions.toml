@@ -51,6 +51,8 @@ slidr = "2.1.0"
 ffmpeg = "6.0-2"
 # From com/danikula/videocache/BuildConfig.java
 videocache = "2.7.1"
+# Bundled with videocache in original APK (org.slf4j.impl.AndroidLoggerAdapter)
+slf4j = "1.7.21"
 youtubePlayer = "12.1.2"
 loopingViewPager = "1.4.1"
 swipe = "1.3.0"
@@ -121,6 +123,7 @@ balloon = { group = "com.github.skydoves", name = "balloon", version.ref = "ball
 slidr = { group = "com.github.r0adkll", name = "slidr", version.ref = "slidr" }
 ffmpeg = { group = "com.arthenica", name = "ffmpeg-kit-full", version.ref = "ffmpeg" }
 videocache = { group = "com.danikula", name = "videocache", version.ref = "videocache" }
+slf4j-android = { group = "org.slf4j", name = "slf4j-android", version.ref = "slf4j" }
 youtube-player = { group = "com.pierfrancescosoffritti.androidyoutubeplayer", name = "core", version.ref = "youtubePlayer" }
 looping-viewpager = { group = "com.asksira.android", name = "loopingviewpager", version.ref = "loopingViewPager" }
 swipe = { group = "com.github.aitsuki", name = "SwipeLayout", version.ref = "swipe" }
