@@ -1,9 +1,8 @@
 package com.lolaspeak.lolaspeak.modules.firstlaunch.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
-
 data class FirstLaunchPageItem(
+    val type: FirstLaunchPageType,
+    val items: List<FirstLaunchListItem>,
     val itemsMatchParentWidth: Boolean,
     val multiselect: Boolean,
-    val type: FirstLaunchPageType
 )

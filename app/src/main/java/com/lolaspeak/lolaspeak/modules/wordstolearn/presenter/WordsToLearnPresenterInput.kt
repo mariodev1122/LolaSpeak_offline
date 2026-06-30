@@ -12,7 +12,7 @@ interface WordsToLearnPresenterInput {
     fun presentLoaderState(visible: Boolean): Unit
     fun presentNoMoreWordsModal(): Unit
     fun presentSelectedWordsCount(selectedCount: Int): Unit
-    fun presentSelectedWordsResult(words: Set<Integer>, launchedFromWidget: Boolean): Unit
+    fun presentSelectedWordsResult(words: Set<Int>, launchedFromWidget: Boolean): Unit
     fun presentTotalWordsCount(totalCount: Int): Unit
     fun presentWordItem(index: Int): Unit
     fun presentWordSoundPlay(audio: String): Unit

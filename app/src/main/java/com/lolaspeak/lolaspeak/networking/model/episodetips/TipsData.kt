@@ -9,8 +9,8 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class TipsData(
-    val episodeName: String,
+    val episodeName: String? = null,
     @SerializedName("next_video")
-    val nextVideo: TipsNextVideo,
-    val tips: List<TipData>
+    val nextVideo: TipsNextVideo? = null,
+    val tips: List<TipData>,
 ) : Parcelable

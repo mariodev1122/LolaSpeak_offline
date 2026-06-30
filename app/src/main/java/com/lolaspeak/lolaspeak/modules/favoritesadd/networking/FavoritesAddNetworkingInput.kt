@@ -10,5 +10,5 @@ interface FavoritesAddNetworkingInput {
     suspend fun addWordToFavorites(i: Int): Any
     suspend fun deleteWordFromCollection(i: Int, i2: Int): Any
     suspend fun deleteWordFromFavorites(i: Int): Any
-    suspend fun sentenceToWords(str: String, num: Integer, str2: String): Any
+    suspend fun sentenceToWords(str: String, num: Int, str2: String): Any
 }

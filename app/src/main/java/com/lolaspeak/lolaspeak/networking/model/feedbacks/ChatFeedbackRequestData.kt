@@ -15,6 +15,6 @@ data class ChatFeedbackRequestData(
     @SerializedName("english_level")
     val englishLevel: String,
     val platform: String,
-    val rate: Integer,
+    val rate: Int,
     val text: String
 )

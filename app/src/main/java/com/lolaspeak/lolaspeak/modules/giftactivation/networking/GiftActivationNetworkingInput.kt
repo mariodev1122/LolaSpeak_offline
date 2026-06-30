@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface GiftActivationNetworkingInput {
 
-    suspend fun activateGiftCode(str: String): Any
+    suspend fun activateGiftCode(str: String): GiftCodeActivationResponse?
 }

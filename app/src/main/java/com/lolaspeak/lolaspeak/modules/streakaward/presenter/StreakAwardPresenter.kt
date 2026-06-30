@@ -1,87 +1,42 @@
-package com.lolaspeak.lolaspeak.modules.streakaward.presenter;
+package com.lolaspeak.lolaspeak.modules.streakaward.presenter
 
-import com.lolaspeak.lolaspeak.modules.streakaward.activity.StreakAwardActivityInput;
-import com.lolaspeak.lolaspeak.modules.streakaward.model.StreaksReachedGoalType;
-import java.lang.ref.WeakReference;
-import kotlin.Metadata;
-import kotlin.jvm.internal.Intrinsics;
+import com.lolaspeak.lolaspeak.modules.streakaward.activity.StreakAwardActivityInput
+import com.lolaspeak.lolaspeak.modules.streakaward.model.StreaksReachedGoalType
+import java.lang.ref.WeakReference
 
-/* compiled from: StreakAwardPresenter.kt */
-@Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\u0018\u00002\u00020\u0001B\u0015\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\b\u0010\u0007\u001a\u00020\bH\u0016J\u0010\u0010\t\u001a\u00020\b2\u0006\u0010\n\u001a\u00020\u000bH\u0016J\u0010\u0010\f\u001a\u00020\b2\u0006\u0010\r\u001a\u00020\u000eH\u0016J\u0018\u0010\u000f\u001a\u00020\b2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u000bH\u0016J \u0010\u0013\u001a\u00020\b2\u0006\u0010\u0010\u001a\u00020\u00112\u0006\u0010\u0012\u001a\u00020\u000b2\u0006\u0010\u0014\u001a\u00020\u000bH\u0016J\u0010\u0010\u0015\u001a\u00020\b2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\u0010\u0010\u0016\u001a\u00020\b2\u0006\u0010\u0010\u001a\u00020\u0011H\u0016J\b\u0010\u0017\u001a\u00020\bH\u0016R\u0014\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0018"}, d2 = {"Lcom/lolaspeak/lolaspeak/modules/streakaward/presenter/StreakAwardPresenter;", "Lcom/lolaspeak/lolaspeak/modules/streakaward/presenter/StreakAwardPresenterInput;", "activity", "Ljava/lang/ref/WeakReference;", "Lcom/lolaspeak/lolaspeak/modules/streakaward/activity/StreakAwardActivityInput;", "<init>", "(Ljava/lang/ref/WeakReference;)V", "close", "", "presentStreakDay", "goal", "", "presentStarImage", "visible", "", "presentGiftText", "type", "Lcom/lolaspeak/lolaspeak/modules/streakaward/model/StreaksReachedGoalType;", "count", "presentGiftImage", "iconId", "presentContinueButton", "presentContinueBroadcast", "presentUpdateModal", "app_lolaspeakProdRelease"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public final class StreakAwardPresenter implements StreakAwardPresenterInput {
-    private final WeakReference<StreakAwardActivityInput> activity;
+class StreakAwardPresenter(
+    private val activity: WeakReference<StreakAwardActivityInput>,
+) : StreakAwardPresenterInput {
 
-    public StreakAwardPresenter(WeakReference<StreakAwardActivityInput> activity) {
-        Intrinsics.checkNotNullParameter(activity, "activity");
-        this.activity = activity;
+    override fun close() {
+        activity.get()?.close()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.streakaward.presenter.StreakAwardPresenterInput
-    public void close() {
-        StreakAwardActivityInput streakAwardActivityInput = this.activity.get();
-        if (streakAwardActivityInput != null) {
-            streakAwardActivityInput.close();
-        }
+    override fun presentStreakDay(goal: Int) {
+        activity.get()?.displayStreakDay(goal)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.streakaward.presenter.StreakAwardPresenterInput
-    public void presentStreakDay(int goal) {
-        StreakAwardActivityInput streakAwardActivityInput = this.activity.get();
-        if (streakAwardActivityInput != null) {
-            streakAwardActivityInput.displayStreakDay(goal);
-        }
+    override fun presentStarImage(visible: Boolean) {
+        activity.get()?.displayStarImage(visible)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.streakaward.presenter.StreakAwardPresenterInput
-    public void presentStarImage(boolean visible) {
-        StreakAwardActivityInput streakAwardActivityInput = this.activity.get();
-        if (streakAwardActivityInput != null) {
-            streakAwardActivityInput.displayStarImage(visible);
-        }
+    override fun presentGiftText(type: StreaksReachedGoalType, count: Int) {
+        activity.get()?.displayGiftText(type, count)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.streakaward.presenter.StreakAwardPresenterInput
-    public void presentGiftText(StreaksReachedGoalType type, int count) {
-        Intrinsics.checkNotNullParameter(type, "type");
-        StreakAwardActivityInput streakAwardActivityInput = this.activity.get();
-        if (streakAwardActivityInput != null) {
-            streakAwardActivityInput.displayGiftText(type, count);
-        }
+    override fun presentGiftImage(type: StreaksReachedGoalType, count: Int, iconId: Int) {
+        activity.get()?.displayGiftImage(type, count, iconId)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.streakaward.presenter.StreakAwardPresenterInput
-    public void presentGiftImage(StreaksReachedGoalType type, int count, int iconId) {
-        Intrinsics.checkNotNullParameter(type, "type");
-        StreakAwardActivityInput streakAwardActivityInput = this.activity.get();
-        if (streakAwardActivityInput != null) {
-            streakAwardActivityInput.displayGiftImage(type, count, iconId);
-        }
+    override fun presentContinueButton(type: StreaksReachedGoalType) {
+        activity.get()?.displayContinueButton(type)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.streakaward.presenter.StreakAwardPresenterInput
-    public void presentContinueButton(StreaksReachedGoalType type) {
-        Intrinsics.checkNotNullParameter(type, "type");
-        StreakAwardActivityInput streakAwardActivityInput = this.activity.get();
-        if (streakAwardActivityInput != null) {
-            streakAwardActivityInput.displayContinueButton(type);
-        }
+    override fun presentContinueBroadcast(type: StreaksReachedGoalType) {
+        activity.get()?.displayContinueBroadcast(type)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.streakaward.presenter.StreakAwardPresenterInput
-    public void presentContinueBroadcast(StreaksReachedGoalType type) {
-        Intrinsics.checkNotNullParameter(type, "type");
-        StreakAwardActivityInput streakAwardActivityInput = this.activity.get();
-        if (streakAwardActivityInput != null) {
-            streakAwardActivityInput.displayContinueBroadcast(type);
-        }
-    }
-
-    @Override // com.lolaspeak.lolaspeak.modules.streakaward.presenter.StreakAwardPresenterInput
-    public void presentUpdateModal() {
-        StreakAwardActivityInput streakAwardActivityInput = this.activity.get();
-        if (streakAwardActivityInput != null) {
-            streakAwardActivityInput.displayUpdateModal();
-        }
+    override fun presentUpdateModal() {
+        activity.get()?.displayUpdateModal()
     }
 }

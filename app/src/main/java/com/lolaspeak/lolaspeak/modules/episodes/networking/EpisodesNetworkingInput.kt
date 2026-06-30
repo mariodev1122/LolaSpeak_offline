@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface EpisodesNetworkingInput {
 
-    suspend fun getCourse(i: Int): Any
+    suspend fun getCourse(i: Int): CourseData?
 }

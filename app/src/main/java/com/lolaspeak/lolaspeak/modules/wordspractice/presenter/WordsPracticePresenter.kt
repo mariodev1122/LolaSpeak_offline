@@ -1,332 +1,177 @@
-package com.lolaspeak.lolaspeak.modules.wordspractice.presenter;
+package com.lolaspeak.lolaspeak.modules.wordspractice.presenter
 
-import androidx.media3.common.MimeTypes;
-import com.lolaspeak.lolaspeak.modules.wordspractice.activity.WordsPracticeActivityInput;
-import com.lolaspeak.lolaspeak.modules.wordspractice.model.WordsPracticeItem;
-import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarNextPractice;
-import com.lolaspeak.lolaspeak.networking.model.practice.WordIndex;
-import java.lang.ref.WeakReference;
-import java.util.List;
-import kotlin.Metadata;
-import kotlin.jvm.internal.Intrinsics;
+import com.lolaspeak.lolaspeak.modules.wordspractice.activity.WordsPracticeActivityInput
+import com.lolaspeak.lolaspeak.modules.wordspractice.model.WordsPracticeItem
+import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarNextPractice
+import com.lolaspeak.lolaspeak.networking.model.practice.WordIndex
+import java.lang.ref.WeakReference
 
-/* compiled from: WordsPracticePresenter.kt */
-@Metadata(d1 = {"\u0000R\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0010\b\n\u0002\b\u0005\n\u0002\u0010\u000e\n\u0002\b\u0004\n\u0002\u0010\u000b\n\u0002\b\u0017\n\u0002\u0018\u0002\n\u0002\b\u000f\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u00002\u00020\u0001B\u0015\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\b\u0010\u0007\u001a\u00020\bH\u0016J\b\u0010\t\u001a\u00020\bH\u0016J\b\u0010\n\u001a\u00020\bH\u0016J\u0016\u0010\u000b\u001a\u00020\b2\f\u0010\f\u001a\b\u0012\u0004\u0012\u00020\u000e0\rH\u0016J\b\u0010\u000f\u001a\u00020\bH\u0016J\b\u0010\u0010\u001a\u00020\bH\u0016J\b\u0010\u0011\u001a\u00020\bH\u0016J\b\u0010\u0012\u001a\u00020\bH\u0016J\u0010\u0010\u0013\u001a\u00020\b2\u0006\u0010\u0014\u001a\u00020\u0015H\u0016J\u0010\u0010\u0016\u001a\u00020\b2\u0006\u0010\u0014\u001a\u00020\u0015H\u0016J\b\u0010\u0017\u001a\u00020\bH\u0016J \u0010\u0018\u001a\u00020\b2\u0006\u0010\u0019\u001a\u00020\u00152\u0006\u0010\u001a\u001a\u00020\u001b2\u0006\u0010\u001c\u001a\u00020\u001bH\u0016J\u0010\u0010\u001d\u001a\u00020\b2\u0006\u0010\u0019\u001a\u00020\u0015H\u0016J\u0010\u0010\u001e\u001a\u00020\b2\u0006\u0010\u001f\u001a\u00020 H\u0016J\u0018\u0010!\u001a\u00020\b2\u0006\u0010\u001f\u001a\u00020 2\u0006\u0010\"\u001a\u00020 H\u0016J\u0010\u0010#\u001a\u00020\b2\u0006\u0010$\u001a\u00020\u001bH\u0016J\u0010\u0010%\u001a\u00020\b2\u0006\u0010&\u001a\u00020\u001bH\u0016J\b\u0010'\u001a\u00020\bH\u0016J\u0010\u0010(\u001a\u00020\b2\u0006\u0010\u001f\u001a\u00020 H\u0016J6\u0010)\u001a\u00020\b2\f\u0010*\u001a\b\u0012\u0004\u0012\u00020\u00150\r2\u0006\u0010+\u001a\u00020\u00152\u0006\u0010,\u001a\u00020\u00152\u0006\u0010-\u001a\u00020\u00152\u0006\u0010.\u001a\u00020\u0015H\u0016J\u0018\u0010/\u001a\u00020\b2\u0006\u00100\u001a\u00020\u00152\u0006\u00101\u001a\u00020 H\u0016J\u001e\u00102\u001a\u00020\b2\u0006\u00103\u001a\u00020\u00152\f\u0010*\u001a\b\u0012\u0004\u0012\u00020\u00150\rH\u0016J.\u00104\u001a\u00020\b2\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u00105\u001a\u00020\u001b2\u0006\u00106\u001a\u00020\u001b2\f\u00107\u001a\b\u0012\u0004\u0012\u0002080\rH\u0016J\u0010\u00109\u001a\u00020\b2\u0006\u0010\u0014\u001a\u00020\u0015H\u0016J\u0018\u0010:\u001a\u00020\b2\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010;\u001a\u00020\u001bH\u0016J\u0010\u0010<\u001a\u00020\b2\u0006\u0010\u0014\u001a\u00020\u0015H\u0016J\u0010\u0010=\u001a\u00020\b2\u0006\u0010\u0014\u001a\u00020\u0015H\u0016J\u0018\u0010>\u001a\u00020\b2\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010?\u001a\u00020 H\u0016J\u0018\u0010@\u001a\u00020\b2\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010A\u001a\u00020\u0015H\u0016J\u0018\u0010B\u001a\u00020\b2\u0006\u0010\u0014\u001a\u00020\u00152\u0006\u0010C\u001a\u00020\u001bH\u0016J\b\u0010D\u001a\u00020\bH\u0016J\b\u0010E\u001a\u00020\bH\u0016J\u0010\u0010F\u001a\u00020\b2\u0006\u0010G\u001a\u00020HH\u0016J\u0010\u0010I\u001a\u00020\b2\u0006\u0010\u001f\u001a\u00020 H\u0016J\u0010\u0010J\u001a\u00020\b2\u0006\u0010K\u001a\u00020\u0015H\u0016J\b\u0010L\u001a\u00020\bH\u0016J\b\u0010M\u001a\u00020\bH\u0016R\u0014\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006N"}, d2 = {"Lcom/lolaspeak/lolaspeak/modules/wordspractice/presenter/WordsPracticePresenter;", "Lcom/lolaspeak/lolaspeak/modules/wordspractice/presenter/WordsPracticePresenterInput;", "activity", "Ljava/lang/ref/WeakReference;", "Lcom/lolaspeak/lolaspeak/modules/wordspractice/activity/WordsPracticeActivityInput;", "<init>", "(Ljava/lang/ref/WeakReference;)V", "presentCounter", "", "presentPermissionRequest", "close", "presentWordsPracticeItems", "items", "", "Lcom/lolaspeak/lolaspeak/modules/wordspractice/model/WordsPracticeItem;", "presentEmptyPracticeItems", "stopAudio", "showLoader", "hideLoader", "presentPracticeItem", "index", "", "presentPracticeItemCheck", "releaseResources", "presentWordsIssueReportModal", "contentId", "extendedType", "", "extendedContent", "presentGrammarIssueReportModal", "presentNextButtonState", "visible", "", "presentBottomGradient", "correct", "presentTextToSpeech", "word", "presentVoiceOver", "audio", "presentWordAudioDone", "presentSpacedRepetitionModal", "presentRewardScreen", "words", "correctAmount", "exercisesAmount", "wordsLearnedBeforePractice", "wordsInProgressBeforePractice", "presentGrammarRewardScreen", "quality", "nextPracticeAvailable", "presentActivityPackIdAndWordsResult", "packId", "presentRecognitionResult", "textSource", "hypothesis", "indices", "Lcom/lolaspeak/lolaspeak/networking/model/practice/WordIndex;", "presentRecognitionProcessing", "presentRecordingFinished", "filepath", "presentFinalRecognitionResult", "presentRecognitionError", "presentUserIsSpeaking", "speaking", "presentUserSpeechAmplitude", "amplitude", "presentExtraRecognitionText", "recognizedText", "presentCantSpeakHint", "presentLanguagesScreen", "presentActivityNextPracticeResult", "nextPractice", "Lcom/lolaspeak/lolaspeak/networking/model/grammar/GrammarNextPractice;", "presentTheoryButtonState", "presentTheory", "theoryId", "playCongratulationAudio", "stopCongratulationAudio", "app_lolaspeakProdRelease"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public final class WordsPracticePresenter implements WordsPracticePresenterInput {
-    private final WeakReference<WordsPracticeActivityInput> activity;
+class WordsPracticePresenter(
+    private val activity: WeakReference<WordsPracticeActivityInput>,
+) : WordsPracticePresenterInput {
 
-    public WordsPracticePresenter(WeakReference<WordsPracticeActivityInput> activity) {
-        Intrinsics.checkNotNullParameter(activity, "activity");
-        this.activity = activity;
+    override fun presentCounter() {
+        activity.get()?.displayCounter()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentCounter() {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayCounter();
-        }
+    override fun presentPermissionRequest() {
+        activity.get()?.displayPermissionRequest()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentPermissionRequest() {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayPermissionRequest();
-        }
+    override fun close() {
+        activity.get()?.close()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void close() {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.close();
-        }
+    override fun presentWordsPracticeItems(items: List<WordsPracticeItem>) {
+        activity.get()?.displayWordsPracticeItems(items)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentWordsPracticeItems(List<WordsPracticeItem> items) {
-        Intrinsics.checkNotNullParameter(items, "items");
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayWordsPracticeItems(items);
-        }
+    override fun presentEmptyPracticeItems() {
+        activity.get()?.displayEmptyPracticeItems()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentEmptyPracticeItems() {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayEmptyPracticeItems();
-        }
+    override fun stopAudio() {
+        activity.get()?.stopAudio()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void stopAudio() {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.stopAudio();
-        }
+    override fun showLoader() {
+        activity.get()?.showLoader()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void showLoader() {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.showLoader();
-        }
+    override fun hideLoader() {
+        activity.get()?.hideLoader()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void hideLoader() {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.hideLoader();
-        }
+    override fun presentPracticeItem(index: Int) {
+        activity.get()?.displayPracticeItem(index)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentPracticeItem(int index) {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayPracticeItem(index);
-        }
+    override fun presentPracticeItemCheck(index: Int) {
+        activity.get()?.displayPracticeItemCheck(index)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentPracticeItemCheck(int index) {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayPracticeItemCheck(index);
-        }
+    override fun releaseResources() {
+        activity.get()?.releaseResources()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void releaseResources() {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.releaseResources();
-        }
+    override fun presentWordsIssueReportModal(contentId: Int, extendedType: String, extendedContent: String) {
+        activity.get()?.displayWordsIssueReportModal(contentId, extendedType, extendedContent)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentWordsIssueReportModal(int contentId, String extendedType, String extendedContent) {
-        Intrinsics.checkNotNullParameter(extendedType, "extendedType");
-        Intrinsics.checkNotNullParameter(extendedContent, "extendedContent");
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayWordsIssueReportModal(contentId, extendedType, extendedContent);
-        }
+    override fun presentGrammarIssueReportModal(contentId: Int) {
+        activity.get()?.displayGrammarIssueReportModal(contentId)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentGrammarIssueReportModal(int contentId) {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayGrammarIssueReportModal(contentId);
-        }
+    override fun presentNextButtonState(visible: Boolean) {
+        activity.get()?.displayNextButtonState(visible)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentNextButtonState(boolean visible) {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayNextButtonState(visible);
-        }
+    override fun presentBottomGradient(visible: Boolean, correct: Boolean) {
+        activity.get()?.displayBottomGradient(visible, correct)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentBottomGradient(boolean visible, boolean correct) {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayBottomGradient(visible, correct);
-        }
+    override fun presentTextToSpeech(word: String) {
+        activity.get()?.displayTextToSpeech(word)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentTextToSpeech(String word) {
-        Intrinsics.checkNotNullParameter(word, "word");
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayTextToSpeech(word);
-        }
+    override fun presentVoiceOver(audio: String) {
+        activity.get()?.displayVoiceOver(audio)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentVoiceOver(String audio) {
-        Intrinsics.checkNotNullParameter(audio, "audio");
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayVoiceOver(audio);
-        }
+    override fun presentWordAudioDone() {
+        activity.get()?.displayWordAudioDone()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentWordAudioDone() {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayWordAudioDone();
-        }
+    override fun presentSpacedRepetitionModal(visible: Boolean) {
+        activity.get()?.displaySpacedRepetitionModal(visible)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentSpacedRepetitionModal(boolean visible) {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displaySpacedRepetitionModal(visible);
-        }
+    override fun presentRewardScreen(
+        words: List<Integer>,
+        correctAmount: Int,
+        exercisesAmount: Int,
+        wordsLearnedBeforePractice: Int,
+        wordsInProgressBeforePractice: Int,
+    ) {
+        activity.get()?.displayRewardScreen(
+            words,
+            correctAmount,
+            exercisesAmount,
+            wordsLearnedBeforePractice,
+            wordsInProgressBeforePractice,
+        )
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentRewardScreen(List<Integer> words, int correctAmount, int exercisesAmount, int wordsLearnedBeforePractice, int wordsInProgressBeforePractice) {
-        Intrinsics.checkNotNullParameter(words, "words");
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayRewardScreen(words, correctAmount, exercisesAmount, wordsLearnedBeforePractice, wordsInProgressBeforePractice);
-        }
+    override fun presentGrammarRewardScreen(quality: Int, nextPracticeAvailable: Boolean) {
+        activity.get()?.displayGrammarRewardScreen(quality, nextPracticeAvailable)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentGrammarRewardScreen(int quality, boolean nextPracticeAvailable) {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayGrammarRewardScreen(quality, nextPracticeAvailable);
-        }
+    override fun presentActivityPackIdAndWordsResult(packId: Int, words: List<Integer>) {
+        activity.get()?.displayActivityPackIdAndWordsResult(packId, words)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentActivityPackIdAndWordsResult(int packId, List<Integer> words) {
-        Intrinsics.checkNotNullParameter(words, "words");
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayActivityPackIdAndWordsResult(packId, words);
-        }
+    override fun presentRecognitionResult(
+        index: Int,
+        textSource: String,
+        hypothesis: String,
+        indices: List<WordIndex>,
+    ) {
+        activity.get()?.displayRecognitionResult(index, textSource, hypothesis, indices)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentRecognitionResult(int index, String textSource, String hypothesis, List<WordIndex> indices) {
-        Intrinsics.checkNotNullParameter(textSource, "textSource");
-        Intrinsics.checkNotNullParameter(hypothesis, "hypothesis");
-        Intrinsics.checkNotNullParameter(indices, "indices");
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayRecognitionResult(index, textSource, hypothesis, indices);
-        }
+    override fun presentRecognitionProcessing(index: Int) {
+        activity.get()?.displayRecognitionProcessing(index)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentRecognitionProcessing(int index) {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayRecognitionProcessing(index);
-        }
+    override fun presentRecordingFinished(index: Int, filepath: String) {
+        activity.get()?.displayRecordingFinished(index, filepath)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentRecordingFinished(int index, String filepath) {
-        Intrinsics.checkNotNullParameter(filepath, "filepath");
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayRecordingFinished(index, filepath);
-        }
+    override fun presentFinalRecognitionResult(index: Int) {
+        activity.get()?.displayFinalRecognitionResult(index)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentFinalRecognitionResult(int index) {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayFinalRecognitionResult(index);
-        }
+    override fun presentRecognitionError(index: Int) {
+        activity.get()?.displayRecognitionError(index)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentRecognitionError(int index) {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayRecognitionError(index);
-        }
+    override fun presentUserIsSpeaking(index: Int, speaking: Boolean) {
+        activity.get()?.displayUserIsSpeaking(index, speaking)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentUserIsSpeaking(int index, boolean speaking) {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayUserIsSpeaking(index, speaking);
-        }
+    override fun presentUserSpeechAmplitude(index: Int, amplitude: Int) {
+        activity.get()?.displayUserSpeechAmplitude(index, amplitude)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentUserSpeechAmplitude(int index, int amplitude) {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayUserSpeechAmplitude(index, amplitude);
-        }
+    override fun presentExtraRecognitionText(index: Int, recognizedText: String) {
+        activity.get()?.displayExtraRecognitionText(index, recognizedText)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentExtraRecognitionText(int index, String recognizedText) {
-        Intrinsics.checkNotNullParameter(recognizedText, "recognizedText");
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayExtraRecognitionText(index, recognizedText);
-        }
+    override fun presentCantSpeakHint() {
+        activity.get()?.displayCantSpeakHint()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentCantSpeakHint() {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayCantSpeakHint();
-        }
+    override fun presentLanguagesScreen() {
+        activity.get()?.displayLanguagesScreen()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentLanguagesScreen() {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayLanguagesScreen();
-        }
+    override fun presentActivityNextPracticeResult(nextPractice: GrammarNextPractice) {
+        activity.get()?.displayActivityNextPracticeResult(nextPractice)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentActivityNextPracticeResult(GrammarNextPractice nextPractice) {
-        Intrinsics.checkNotNullParameter(nextPractice, "nextPractice");
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayActivityNextPracticeResult(nextPractice);
-        }
+    override fun presentTheoryButtonState(visible: Boolean) {
+        activity.get()?.displayTheoryButtonState(visible)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentTheoryButtonState(boolean visible) {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayTheoryButtonState(visible);
-        }
+    override fun presentTheory(theoryId: Int) {
+        activity.get()?.displayTheory(theoryId)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void presentTheory(int theoryId) {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.displayTheory(theoryId);
-        }
+    override fun playCongratulationAudio() {
+        activity.get()?.playCongratulationAudio()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void playCongratulationAudio() {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.playCongratulationAudio();
-        }
-    }
-
-    @Override // com.lolaspeak.lolaspeak.modules.wordspractice.presenter.WordsPracticePresenterInput
-    public void stopCongratulationAudio() {
-        WordsPracticeActivityInput wordsPracticeActivityInput = this.activity.get();
-        if (wordsPracticeActivityInput != null) {
-            wordsPracticeActivityInput.stopCongratulationAudio();
-        }
+    override fun stopCongratulationAudio() {
+        activity.get()?.stopCongratulationAudio()
     }
 }

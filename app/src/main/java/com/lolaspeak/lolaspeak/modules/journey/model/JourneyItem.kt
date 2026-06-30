@@ -3,7 +3,7 @@ package com.lolaspeak.lolaspeak.modules.journey.model
 import com.facebook.appevents.iap.InAppPurchaseConstants
 
 data class JourneyItem(
-    val courseId: Integer,
+    val courseId: Int,
     val coverImage: String,
     val coverVideo: String,
     val englishLevel: String,
@@ -20,5 +20,7 @@ data class JourneyItem(
     val unitId: Int,
     val unitName: String,
     val unitNumber: Int,
-    val useReadAndSpeakMode: Boolean
+    val useReadAndSpeakMode: Boolean,
+    val state: JourneyItemState = JourneyItemState.UNDEFINED,
+    var started: Boolean = false,
 )

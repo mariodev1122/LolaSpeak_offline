@@ -7,5 +7,12 @@ data class JourneySectionsListItem(
     val image: String,
     val name: String,
     val position: Int,
+    val state: State,
     val totalLessons: Int,
-)
+) {
+    enum class State {
+        COMPLETED,
+        CURRENT,
+        LOCKED,
+    }
+}

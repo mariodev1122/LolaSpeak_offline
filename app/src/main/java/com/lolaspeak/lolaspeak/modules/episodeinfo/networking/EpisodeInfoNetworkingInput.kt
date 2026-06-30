@@ -6,6 +6,6 @@ import kotlin.coroutines.Continuation
 
 interface EpisodeInfoNetworkingInput {
 
-    suspend fun checkCourseIsCompleted(i: Int): Any
-    suspend fun getEpisodeInfo(i: Int): Any
+    suspend fun checkCourseIsCompleted(i: Int): CourseCompletedInfo?
+    suspend fun getEpisodeInfo(i: Int): EpisodeInfoData?
 }

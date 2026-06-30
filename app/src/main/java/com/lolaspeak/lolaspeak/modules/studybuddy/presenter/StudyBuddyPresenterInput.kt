@@ -18,7 +18,7 @@ interface StudyBuddyPresenterInput {
     fun presentHint(hintText: String, favoritesAvailable: Boolean): Unit
     fun presentHintAudio(hintAudio: String): Unit
     fun presentInitialUIState(stepsCount: Int): Unit
-    fun presentIssueReportModal(wordId: Integer, phraseId: Integer): Unit
+    fun presentIssueReportModal(wordId: Integer?, phraseId: Integer?): Unit
     fun presentLoaderState(visible: Boolean): Unit
     fun presentMediaVolumeMutedAlert(): Unit
     fun presentMessageStep(step: StudyBuddyMessageStep): Unit

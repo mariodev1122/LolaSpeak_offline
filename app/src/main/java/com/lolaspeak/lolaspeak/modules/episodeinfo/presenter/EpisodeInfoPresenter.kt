@@ -1,117 +1,153 @@
-package com.lolaspeak.lolaspeak.modules.episodeinfo.presenter;
+package com.lolaspeak.lolaspeak.modules.episodeinfo.presenter
 
-import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementItem;
-import com.lolaspeak.lolaspeak.modules.episodeinfo.activity.EpisodeInfoActivityInput;
-import com.lolaspeak.lolaspeak.modules.feedback.model.FeedbackDialogKind;
-import com.lolaspeak.lolaspeak.networking.model.episodeinfo.EpisodeInfoData;
-import com.lolaspeak.lolaspeak.networking.model.streak.StreakProgress;
-import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source;
-import java.lang.ref.WeakReference;
-import kotlin.Metadata;
-import kotlin.jvm.internal.Intrinsics;
+import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementItem
+import com.lolaspeak.lolaspeak.modules.episodeinfo.activity.EpisodeInfoActivityInput
+import com.lolaspeak.lolaspeak.modules.episodeinfo.model.EpisodeInfoItem
+import com.lolaspeak.lolaspeak.modules.feedback.model.FeedbackDialogKind
+import com.lolaspeak.lolaspeak.networking.model.episodeinfo.EpisodeInfoData
+import com.lolaspeak.lolaspeak.networking.model.streak.StreakProgress
+import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
+import java.lang.ref.WeakReference
 
-/* compiled from: EpisodeInfoPresenter.kt */
-@Metadata(d1 = {"\u0000H\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\u0018\u00002\u00020\u0001B\u0015\u0012\f\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003¢\u0006\u0004\b\u0005\u0010\u0006J\u0010\u0010\u0007\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0016J\u0018\u0010\u000b\u001a\u00020\b2\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u000e\u001a\u00020\u000fH\u0016J\u0010\u0010\u0010\u001a\u00020\b2\u0006\u0010\f\u001a\u00020\rH\u0016J\u0010\u0010\u0011\u001a\u00020\b2\u0006\u0010\f\u001a\u00020\rH\u0016J\u0010\u0010\u0012\u001a\u00020\b2\u0006\u0010\t\u001a\u00020\nH\u0016J\u0010\u0010\u0013\u001a\u00020\b2\u0006\u0010\f\u001a\u00020\rH\u0016J\u0010\u0010\u0014\u001a\u00020\b2\u0006\u0010\u0015\u001a\u00020\u0016H\u0016J \u0010\u0017\u001a\u00020\b2\u0006\u0010\u0018\u001a\u00020\u00192\u0006\u0010\f\u001a\u00020\r2\u0006\u0010\u001a\u001a\u00020\rH\u0016J\b\u0010\u001b\u001a\u00020\bH\u0016J\u0010\u0010\u001c\u001a\u00020\b2\u0006\u0010\u001d\u001a\u00020\u001eH\u0016R\u0014\u0010\u0002\u001a\b\u0012\u0004\u0012\u00020\u00040\u0003X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u001f"}, d2 = {"Lcom/lolaspeak/lolaspeak/modules/episodeinfo/presenter/EpisodeInfoPresenter;", "Lcom/lolaspeak/lolaspeak/modules/episodeinfo/presenter/EpisodeInfoPresenterInput;", "activity", "Ljava/lang/ref/WeakReference;", "Lcom/lolaspeak/lolaspeak/modules/episodeinfo/activity/EpisodeInfoActivityInput;", "<init>", "(Ljava/lang/ref/WeakReference;)V", "presentButtons", "", "episode", "Lcom/lolaspeak/lolaspeak/networking/model/episodeinfo/EpisodeInfoData;", "presentPractice", "episodeId", "", "source", "Lcom/lolaspeak/lolaspeak/services/analytics/mixpanel/model/Source;", "presentTips", "presentOscar", "presentReview", "presentPronunciation", "presentAchievement", "item", "Lcom/lolaspeak/lolaspeak/modules/achievement/model/AchievementItem;", "presentFeedbackModal", "dialogKind", "Lcom/lolaspeak/lolaspeak/modules/feedback/model/FeedbackDialogKind;", "courseId", "closeActivity", "presentStreakDayCompleted", "streakProgress", "Lcom/lolaspeak/lolaspeak/networking/model/streak/StreakProgress;", "app_lolaspeakProdRelease"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public final class EpisodeInfoPresenter implements EpisodeInfoPresenterInput {
-    private final WeakReference<EpisodeInfoActivityInput> activity;
+class EpisodeInfoPresenter(
+    private val activity: WeakReference<EpisodeInfoActivityInput>,
+) : EpisodeInfoPresenterInput {
 
-    public EpisodeInfoPresenter(WeakReference<EpisodeInfoActivityInput> activity) {
-        Intrinsics.checkNotNullParameter(activity, "activity");
-        this.activity = activity;
-    }
+    override fun presentButtons(episode: EpisodeInfoData) {
+        val progress = episode.progress
+        val trainingQuality = progress.trainingQuality
+        val pronunciationQuality = progress.pronunciationQuality
+        val oscarQuality = progress.oscarQuality
+        val tipsPassed = progress.tipsPassed?.toInt() ?: 0
+        val tipsCount = episode.tipsCount
 
-    /* JADX WARN: Code restructure failed: missing block: B:116:0x0180, code lost:
-    
-        if (r4 > 0.0f) goto L95;
-     */
-    @Override // com.lolaspeak.lolaspeak.modules.episodeinfo.presenter.EpisodeInfoPresenterInput
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
-    public void presentButtons(com.lolaspeak.lolaspeak.networking.model.episodeinfo.EpisodeInfoData r22) {
-        /*
-            Method dump skipped, instructions count: 560
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.lolaspeak.lolaspeak.modules.episodeinfo.presenter.EpisodeInfoPresenter.presentButtons(com.lolaspeak.lolaspeak.networking.model.episodeinfo.EpisodeInfoData):void");
-    }
+        val trainingStarted = trainingQuality > 0f
+        val trainingCompleted = trainingQuality >= 80f
+        val pronunciationStarted = pronunciationQuality > 0f
+        val pronunciationCompleted = pronunciationQuality >= 70f
+        val tipsCompleted = tipsCount == 0 || tipsPassed >= tipsCount
+        val oscarStarted = oscarQuality > 0f
+        val oscarCompleted = oscarQuality >= 80f
+        val showRecording = progress.segmentsProgress.isNotEmpty()
 
-    @Override // com.lolaspeak.lolaspeak.modules.episodeinfo.presenter.EpisodeInfoPresenterInput
-    public void presentPractice(int episodeId, Source source) {
-        Intrinsics.checkNotNullParameter(source, "source");
-        EpisodeInfoActivityInput episodeInfoActivityInput = this.activity.get();
-        if (episodeInfoActivityInput != null) {
-            episodeInfoActivityInput.displayPractice(episodeId, source);
+        fun percent(quality: Float): Int? = quality.takeIf { it > 0f }?.toInt()
+
+        val trainingState = when {
+            trainingCompleted -> EpisodeInfoItem.ButtonState.COMPLETED
+            trainingStarted -> EpisodeInfoItem.ButtonState.ENABLED
+            else -> EpisodeInfoItem.ButtonState.ACTIVE
         }
+        val pronunciationState = when {
+            !trainingStarted -> EpisodeInfoItem.ButtonState.DISABLED
+            pronunciationCompleted -> EpisodeInfoItem.ButtonState.COMPLETED
+            pronunciationStarted -> EpisodeInfoItem.ButtonState.ENABLED
+            trainingCompleted -> EpisodeInfoItem.ButtonState.ACTIVE
+            else -> EpisodeInfoItem.ButtonState.DISABLED
+        }
+        val tipsState = when {
+            !trainingStarted -> EpisodeInfoItem.ButtonState.DISABLED
+            tipsCompleted -> EpisodeInfoItem.ButtonState.COMPLETED
+            tipsCount > 0 && tipsPassed > 0 -> EpisodeInfoItem.ButtonState.ENABLED
+            trainingCompleted && (tipsCount == 0 || tipsPassed == 0) -> EpisodeInfoItem.ButtonState.ACTIVE
+            else -> EpisodeInfoItem.ButtonState.DISABLED
+        }
+        val actionState = when {
+            !trainingStarted || (tipsCount > 0 && !tipsCompleted) -> EpisodeInfoItem.ButtonState.DISABLED
+            oscarCompleted -> EpisodeInfoItem.ButtonState.COMPLETED
+            oscarStarted -> EpisodeInfoItem.ButtonState.ENABLED
+            tipsCompleted || tipsCount == 0 -> EpisodeInfoItem.ButtonState.ACTIVE
+            else -> EpisodeInfoItem.ButtonState.DISABLED
+        }
+
+        val items = mutableListOf(
+            EpisodeInfoItem(
+                type = EpisodeInfoItem.ButtonType.TRAINING,
+                state = trainingState,
+                percent = percent(trainingQuality),
+            ),
+            EpisodeInfoItem(
+                type = EpisodeInfoItem.ButtonType.PRONUNCIATION,
+                state = pronunciationState,
+                percent = percent(pronunciationQuality),
+            ),
+            EpisodeInfoItem(
+                type = EpisodeInfoItem.ButtonType.TIPS,
+                state = tipsState,
+                tipsCount = tipsCount.takeIf { it > 0 },
+                tipsWithProgress = tipsPassed.takeIf { tipsCount > 0 },
+            ),
+            EpisodeInfoItem(
+                type = EpisodeInfoItem.ButtonType.ACTION,
+                state = actionState,
+                percent = percent(oscarQuality),
+            ),
+        )
+
+        if (showRecording) {
+            items.add(
+                EpisodeInfoItem(
+                    type = EpisodeInfoItem.ButtonType.RECORDING,
+                    state = if (trainingStarted) {
+                        EpisodeInfoItem.ButtonState.ENABLED
+                    } else {
+                        EpisodeInfoItem.ButtonState.DISABLED
+                    },
+                ),
+            )
+        }
+
+        val activeIndex = items.indexOfFirst {
+            it.state == EpisodeInfoItem.ButtonState.ACTIVE
+        }
+        if (activeIndex >= 0) {
+            items.forEachIndexed { index, item ->
+                if (index < activeIndex && item.state == EpisodeInfoItem.ButtonState.ENABLED) {
+                    item.state = EpisodeInfoItem.ButtonState.COMPLETED
+                }
+            }
+        }
+
+        items.forEachIndexed { index, item ->
+            item.prevItemState = items.getOrNull(index - 1)?.state
+            item.nextItemState = items.getOrNull(index + 1)?.state
+        }
+
+        activity.get()?.displayButtons(episode.name, items)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.episodeinfo.presenter.EpisodeInfoPresenterInput
-    public void presentTips(int episodeId) {
-        EpisodeInfoActivityInput episodeInfoActivityInput = this.activity.get();
-        if (episodeInfoActivityInput != null) {
-            episodeInfoActivityInput.displayTips(episodeId);
-        }
+    override fun presentPractice(episodeId: Int, source: Source) {
+        activity.get()?.displayPractice(episodeId, source)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.episodeinfo.presenter.EpisodeInfoPresenterInput
-    public void presentOscar(int episodeId) {
-        EpisodeInfoActivityInput episodeInfoActivityInput = this.activity.get();
-        if (episodeInfoActivityInput != null) {
-            episodeInfoActivityInput.displayOscar(episodeId);
-        }
+    override fun presentTips(episodeId: Int) {
+        activity.get()?.displayTips(episodeId)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.episodeinfo.presenter.EpisodeInfoPresenterInput
-    public void presentReview(EpisodeInfoData episode) {
-        Intrinsics.checkNotNullParameter(episode, "episode");
-        EpisodeInfoActivityInput episodeInfoActivityInput = this.activity.get();
-        if (episodeInfoActivityInput != null) {
-            episodeInfoActivityInput.displayReview(episode);
-        }
+    override fun presentOscar(episodeId: Int) {
+        activity.get()?.displayOscar(episodeId)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.episodeinfo.presenter.EpisodeInfoPresenterInput
-    public void presentPronunciation(int episodeId) {
-        EpisodeInfoActivityInput episodeInfoActivityInput = this.activity.get();
-        if (episodeInfoActivityInput != null) {
-            episodeInfoActivityInput.displayPronunciation(episodeId);
-        }
+    override fun presentReview(episode: EpisodeInfoData) {
+        activity.get()?.displayReview(episode)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.episodeinfo.presenter.EpisodeInfoPresenterInput
-    public void presentAchievement(AchievementItem item) {
-        Intrinsics.checkNotNullParameter(item, "item");
-        EpisodeInfoActivityInput episodeInfoActivityInput = this.activity.get();
-        if (episodeInfoActivityInput != null) {
-            episodeInfoActivityInput.displayAchievement(item);
-        }
+    override fun presentPronunciation(episodeId: Int) {
+        activity.get()?.displayPronunciation(episodeId)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.episodeinfo.presenter.EpisodeInfoPresenterInput
-    public void presentFeedbackModal(FeedbackDialogKind dialogKind, int episodeId, int courseId) {
-        Intrinsics.checkNotNullParameter(dialogKind, "dialogKind");
-        EpisodeInfoActivityInput episodeInfoActivityInput = this.activity.get();
-        if (episodeInfoActivityInput != null) {
-            episodeInfoActivityInput.displayFeedbackModal(dialogKind, episodeId, courseId);
-        }
+    override fun presentAchievement(item: AchievementItem) {
+        activity.get()?.displayAchievement(item)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.episodeinfo.presenter.EpisodeInfoPresenterInput
-    public void closeActivity() {
-        EpisodeInfoActivityInput episodeInfoActivityInput = this.activity.get();
-        if (episodeInfoActivityInput != null) {
-            episodeInfoActivityInput.closeActivity();
-        }
+    override fun presentFeedbackModal(dialogKind: FeedbackDialogKind, episodeId: Int, courseId: Int) {
+        activity.get()?.displayFeedbackModal(dialogKind, episodeId, courseId)
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.episodeinfo.presenter.EpisodeInfoPresenterInput
-    public void presentStreakDayCompleted(StreakProgress streakProgress) {
-        Intrinsics.checkNotNullParameter(streakProgress, "streakProgress");
-        EpisodeInfoActivityInput episodeInfoActivityInput = this.activity.get();
-        if (episodeInfoActivityInput != null) {
-            episodeInfoActivityInput.displayStreakDayCompleted(streakProgress);
-        }
+    override fun closeActivity() {
+        activity.get()?.closeActivity()
+    }
+
+    override fun presentStreakDayCompleted(streakProgress: StreakProgress) {
+        activity.get()?.displayStreakDayCompleted(streakProgress)
     }
 }

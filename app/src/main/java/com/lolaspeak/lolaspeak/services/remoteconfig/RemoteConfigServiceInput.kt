@@ -16,6 +16,8 @@ import kotlin.coroutines.Continuation
 interface RemoteConfigServiceInput {
 
     val paywallCongratulationUrl: String
+    fun getPronunciationSettings(): PronunciationSettings
+    fun getStudyBuddyConfig(): StudyBuddyConfig
     fun androidRecognitionTestEnabled(): Boolean
     fun featureFamilyPlanIsEnabled(): Boolean
     suspend fun fetch(): Any

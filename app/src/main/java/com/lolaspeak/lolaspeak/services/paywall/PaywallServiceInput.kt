@@ -14,6 +14,7 @@ import kotlin.coroutines.Continuation
 interface PaywallServiceInput {
 
     val countryCode: String
+    fun getCurrentPaywallInfo(): PaywallInfo?
     suspend fun cancelPersonalOffer(): Any
     suspend fun fetchCurrentPaywallInfo(): Any
     fun getPriceFormatter(currentLanguage: String): NumberFormat

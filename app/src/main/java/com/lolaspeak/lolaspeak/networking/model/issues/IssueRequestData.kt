@@ -13,7 +13,7 @@ data class IssueRequestData(
     @SerializedName(App.JsonKeys.APP_VERSION)
     val appVersion: String,
     @SerializedName(DownloadService.KEY_CONTENT_ID)
-    val contentId: Integer,
+    val contentId: Int,
     @SerializedName(ProfilingTraceData.JsonKeys.DEVICE_MODEL)
     val deviceModel: String,
     @SerializedName("english_level")
@@ -28,8 +28,8 @@ data class IssueRequestData(
     @SerializedName("os_version")
     val osVersion: String,
     @SerializedName("phrase_id")
-    val phraseId: Integer,
+    val phraseId: Int,
     val platform: String,
     @SerializedName("word_id")
-    val wordId: Integer
+    val wordId: Int
 )

@@ -6,7 +6,7 @@ import com.lolaspeak.lolaspeak.networking.model.words.packs.WordsProgressPackIte
 interface WordsRewardActivityInput {
 
     fun close(): Unit
-    fun displayActivityResult(completedIds: List<Integer>): Unit
+    fun displayActivityResult(completedIds: List<Int>): Unit
     fun displayCompletedWords(newLearned: Int, completed: List<WordsProgressPackItem>): Unit
     fun displayInProgressWords(newInProgress: Int, inProgress: List<WordsProgressPackItem>): Unit
     fun displayScore(score: Int): Unit

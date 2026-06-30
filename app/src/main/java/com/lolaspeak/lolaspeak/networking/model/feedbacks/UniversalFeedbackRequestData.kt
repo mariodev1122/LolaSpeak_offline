@@ -11,7 +11,7 @@ data class UniversalFeedbackRequestData(
     @SerializedName(App.JsonKeys.APP_VERSION)
     val appVersion: String,
     @SerializedName("container_id")
-    val containerId: Integer,
+    val containerId: Int,
     @SerializedName(ProfilingTraceData.JsonKeys.DEVICE_MODEL)
     val deviceModel: String,
     @SerializedName(FirebaseAnalytics.Param.ITEM_ID)

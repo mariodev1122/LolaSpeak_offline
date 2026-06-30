@@ -1,18 +1,40 @@
 package com.lolaspeak.lolaspeak.modules.profile.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.lolaspeak.lolaspeak.modules.leaderboard.model.LeaderboardZone
-import io.sentry.protocol.Response
-import io.sentry.protocol.User
+import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardMyXpResponse
 
 data class LeaderboardButtonsData(
     val assigned: Boolean,
-    val avatar: String,
-    val leagueBackground: String,
-    val leagueImage: String,
-    val leagueName: String,
-    val position: Int,
-    val username: String,
     val xp: Int,
-    val zone: LeaderboardZone
-)
+    val position: Int,
+    val zone: LeaderboardZone,
+    val username: String,
+    val avatar: String,
+    val leagueName: String,
+    val leagueImage: String,
+    val leagueBackground: String,
+) {
+    constructor() : this(
+        assigned = false,
+        xp = 0,
+        position = 0,
+        zone = LeaderboardZone.MIDDLE,
+        username = "",
+        avatar = "",
+        leagueName = "",
+        leagueImage = "",
+        leagueBackground = "",
+    )
+
+    constructor(response: LeaderboardMyXpResponse) : this(
+        assigned = response.assigned,
+        xp = response.data.userXp,
+        position = response.data.userPosition,
+        zone = LeaderboardZone.parse(response.data.zone),
+        username = response.data.username,
+        avatar = response.data.avatar,
+        leagueName = response.data.league.name,
+        leagueImage = response.data.league.image,
+        leagueBackground = response.data.league.background,
+    )
+}

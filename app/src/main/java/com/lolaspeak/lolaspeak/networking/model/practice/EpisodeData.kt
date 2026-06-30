@@ -21,5 +21,11 @@ data class EpisodeData(
     val originalSoundTrackWithoutNative: String,
     @SerializedName("read_and_speak_only")
     val readAndSpeakOnly: Boolean,
-    val timeline: List<SegmentData>
-)
+    val timeline: List<SegmentData>,
+) {
+    val video: String
+        get() = originalSoundTrack
+
+    val nativeVideo: String
+        get() = originalSoundTrackWithoutNative
+}

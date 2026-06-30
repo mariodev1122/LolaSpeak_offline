@@ -1,12 +1,14 @@
 package com.lolaspeak.lolaspeak.modules.recent.model
 
-import androidx.media3.exoplayer.analytics.AnalyticsListener
-import com.facebook.appevents.iap.InAppPurchaseConstants
-
 data class RecentActivityItem(
-    val available: Boolean,
-    val dateGroup: RecentPeriodKind,
-    val id: Int,
-    val isDateItem: Boolean,
-    val kind: RecentActivityKind
+    var id: Int = 0,
+    var name: String? = null,
+    var nameResId: Int = 0,
+    var kind: RecentActivityKind? = null,
+    var header: String? = null,
+    var headerResId: Int = 0,
+    var imageUrl: String? = null,
+    var isDateItem: Boolean = false,
+    var dateGroup: RecentPeriodKind? = null,
+    var available: Boolean = false,
 )

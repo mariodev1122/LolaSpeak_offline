@@ -7,7 +7,7 @@ interface ReadingChatRewardPresenterInput {
 
     fun closeActivity(): Unit
     fun presentContinueButton(): Unit
-    fun presentFeedbackScreen(rate: Int, itemId: Int, containerId: Integer, feedbackKind: FeedbackKind, reasons: Array<UserComplaintReason>): Unit
+    fun presentFeedbackScreen(rate: Int, itemId: Int, containerId: Int?, feedbackKind: FeedbackKind, reasons: Array<UserComplaintReason>)
     fun presentFiveStarRateModal(): Unit
     fun presentGratitudeBanner(): Unit
     fun presentGuidedSpeakingButtons(): Unit

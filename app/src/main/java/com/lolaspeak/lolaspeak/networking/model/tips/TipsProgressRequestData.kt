@@ -7,7 +7,7 @@ import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequ
 data class TipsProgressRequestData(
     val completed: Boolean,
     @SerializedName("journey_unit")
-    val journeyUnitId: Integer,
+    val journeyUnitId: Int,
     @SerializedName("tip")
     val tipId: Int
 )

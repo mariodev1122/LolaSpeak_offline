@@ -8,5 +8,5 @@ interface StreakDayCompletedPresenterInput {
     fun close(): Unit
     fun presentShareStreak(currentStreaksCount: Int): Unit
     fun presentStreakAward(reachedGoal: StreaksReachedGoal): Unit
-    fun presentUserStreak(currentStreaksCount: Int, lastWeek: List<StreakData>, challengeStreaksDays: List<Integer>, challengeStreaksProgress: Int): Unit
+    fun presentUserStreak(currentStreaksCount: Int, lastWeek: List<StreakData>, challengeStreaksDays: List<Int>, challengeStreaksProgress: Int): Unit
 }

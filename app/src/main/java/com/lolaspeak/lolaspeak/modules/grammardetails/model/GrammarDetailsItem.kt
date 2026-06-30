@@ -1,7 +1,8 @@
 package com.lolaspeak.lolaspeak.modules.grammardetails.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
+import com.lolaspeak.lolaspeak.services.grammardetails.model.GrammarDetailsItem as ServiceGrammarDetailsItem
 
 data class GrammarDetailsItem(
-    val item: GrammarDetailsItem
+    val item: ServiceGrammarDetailsItem,
+    val isExpanded: Boolean = false,
 )

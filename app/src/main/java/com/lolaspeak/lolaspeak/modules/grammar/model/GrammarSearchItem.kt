@@ -5,5 +5,5 @@ import com.facebook.appevents.iap.InAppPurchaseConstants
 data class GrammarSearchItem(
     val levelId: Int,
     val levelName: String,
-    val topic: GrammarTopic
+    val topic: GrammarTopic?,
 )
