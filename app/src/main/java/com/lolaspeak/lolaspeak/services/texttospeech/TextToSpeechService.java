@@ -208,7 +208,7 @@ public final class TextToSpeechService implements TextToSpeechServiceInput {
                     InputStream inputStream = byteStream;
                     byteStream = new FileOutputStream(file);
                     try {
-                        ByteStreamsKt.copyTo$default(inputStream, byteStream, 0, 2, null);
+                        inputStream.copyTo(byteStream, 0, 2, null);
                         CloseableKt.closeFinally(byteStream, null);
                         CloseableKt.closeFinally(byteStream, null);
                         return file;

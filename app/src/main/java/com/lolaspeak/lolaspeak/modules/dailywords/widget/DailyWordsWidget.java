@@ -120,7 +120,7 @@ public final class DailyWordsWidget extends AppWidgetProvider {
 
         /* JADX INFO: Access modifiers changed from: private */
         public final WordsToLearnNetworkingInput getNetworking() {
-            return new WordsToLearnNetworking(NetworkApi.INSTANCE.getService());
+            return new WordsToLearnNetworking(NetworkApi.INSTANCE.service);
         }
 
         /* JADX INFO: Access modifiers changed from: private */

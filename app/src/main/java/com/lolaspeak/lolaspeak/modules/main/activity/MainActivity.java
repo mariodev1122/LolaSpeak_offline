@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.main.activity;
 
-import android.R;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.DialogInterface;
@@ -25,8 +24,7 @@ import androidx.lifecycle.Lifecycle;
 import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
-import com.facebook.gamingservices.cloudgaming.internal.SDKConstants;
-import com.google.firebase.analytics.FirebaseAnalytics;
+import com.lolaspeak.lolaspeak.R;
 import com.lolaspeak.lolaspeak.components.CustomTabLayout;
 import com.lolaspeak.lolaspeak.components.InnerNotificationBanner;
 import com.lolaspeak.lolaspeak.components.LocalizedActivity;
@@ -176,7 +174,7 @@ public final class MainActivity extends LocalizedActivity implements MainActivit
 
     private final void configureView() {
         MainActivity mainActivity = this;
-        Animation loadAnimation = AnimationUtils.loadAnimation(mainActivity, R.anim.fade_out);
+        Animation loadAnimation = AnimationUtils.loadAnimation(mainActivity, android.R.anim.fade_out);
         Intrinsics.checkNotNullExpressionValue(loadAnimation, "loadAnimation(...)");
         this.fadeOut = loadAnimation;
         ActivityMainBinding activityMainBinding = null;
@@ -185,7 +183,7 @@ public final class MainActivity extends LocalizedActivity implements MainActivit
             loadAnimation = null;
         }
         loadAnimation.setDuration(150L);
-        Animation loadAnimation2 = AnimationUtils.loadAnimation(mainActivity, R.anim.fade_in);
+        Animation loadAnimation2 = AnimationUtils.loadAnimation(mainActivity, android.R.anim.fade_in);
         Intrinsics.checkNotNullExpressionValue(loadAnimation2, "loadAnimation(...)");
         this.fadeIn = loadAnimation2;
         if (loadAnimation2 == null) {
@@ -666,7 +664,7 @@ public final class MainActivity extends LocalizedActivity implements MainActivit
 
     /* JADX INFO: Access modifiers changed from: private */
     public static final void displayAuthorizedWithLink$lambda$0(MainActivity mainActivity) {
-        Toast.makeText(mainActivity, mainActivity.getResources().getString(com.lolaspeak.lolaspeak.R.string.screen_setting_auth_success), 1).show();
+        Toast.makeText(mainActivity, mainActivity.getResources().getString(R.string.screen_setting_auth_success), 1).show();
     }
 
     @Override // com.lolaspeak.lolaspeak.modules.main.activity.MainActivityInput
@@ -781,7 +779,7 @@ public final class MainActivity extends LocalizedActivity implements MainActivit
 
     @Override // com.lolaspeak.lolaspeak.modules.main.activity.MainActivityInput
     public void showMinimalVersionAlert() {
-        AlertDialog create = new AlertDialog.Builder(this, com.lolaspeak.lolaspeak.R.style.Dialog).setTitle(com.lolaspeak.lolaspeak.R.string.screen_start_update_fixed_critical_title).setMessage(com.lolaspeak.lolaspeak.R.string.screen_start_update_fixed_critical_message).setCancelable(false).setPositiveButton(com.lolaspeak.lolaspeak.R.string.screen_start_update_button_update, new DialogInterface.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.main.activity.MainActivity$$ExternalSyntheticLambda4
+        AlertDialog create = new AlertDialog.Builder(this, R.style.Dialog).setTitle(R.string.screen_start_update_fixed_critical_title).setMessage(R.string.screen_start_update_fixed_critical_message).setCancelable(false).setPositiveButton(R.string.screen_start_update_button_update, new DialogInterface.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.main.activity.MainActivity$$ExternalSyntheticLambda4
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
                 MainActivity.showMinimalVersionAlert$lambda$0(dialogInterface, i);
@@ -809,12 +807,12 @@ public final class MainActivity extends LocalizedActivity implements MainActivit
 
     @Override // com.lolaspeak.lolaspeak.modules.main.activity.MainActivityInput
     public void showNewestVersionAlert() {
-        AlertDialog create = new AlertDialog.Builder(this, com.lolaspeak.lolaspeak.R.style.Dialog).setTitle(com.lolaspeak.lolaspeak.R.string.screen_start_update_new_version_title).setMessage(com.lolaspeak.lolaspeak.R.string.screen_start_update_fixed_critical_message).setCancelable(false).setPositiveButton(com.lolaspeak.lolaspeak.R.string.screen_start_update_button_update, new DialogInterface.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.main.activity.MainActivity$$ExternalSyntheticLambda11
+        AlertDialog create = new AlertDialog.Builder(this, R.style.Dialog).setTitle(R.string.screen_start_update_new_version_title).setMessage(R.string.screen_start_update_fixed_critical_message).setCancelable(false).setPositiveButton(R.string.screen_start_update_button_update, new DialogInterface.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.main.activity.MainActivity$$ExternalSyntheticLambda11
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
                 MainActivity.showNewestVersionAlert$lambda$0(dialogInterface, i);
             }
-        }).setNegativeButton(com.lolaspeak.lolaspeak.R.string.screen_start_update_button_not_now, new DialogInterface.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.main.activity.MainActivity$$ExternalSyntheticLambda12
+        }).setNegativeButton(R.string.screen_start_update_button_not_now, new DialogInterface.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.main.activity.MainActivity$$ExternalSyntheticLambda12
             @Override // android.content.DialogInterface.OnClickListener
             public final void onClick(DialogInterface dialogInterface, int i) {
                 MainActivity.showNewestVersionAlert$lambda$1(MainActivity.this, dialogInterface, i);

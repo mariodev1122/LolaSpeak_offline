@@ -44,7 +44,7 @@ final class LolaSpeakMessagingService$onNewToken$1 extends SuspendLambda impleme
             if (i == 0) {
                 ResultKt.throwOnFailure(obj);
                 this.label = 1;
-                if (NetworkApi.INSTANCE.getService().registerFcmToken(new FcmTokenData(this.$token, null, 2, null), this) == coroutine_suspended) {
+                if (NetworkApi.INSTANCE.service.registerFcmToken(new FcmTokenData(this.$token, null, 2, null), this) == coroutine_suspended) {
                     return coroutine_suspended;
                 }
             } else {

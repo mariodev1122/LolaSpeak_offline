@@ -85,17 +85,21 @@ Key pins from v12.12.1:
 
 ## Current build status
 
-After the initial import (2026-06-27):
+After Kotlin restore (2026-06-29):
 
 - Manifest merge: **passes** (with `tools:replace` overrides)
 - Resource linking: **passes**
-- Java compile: **~99 errors** — expected JADX/Kotlin artifacts (`native` keyword, coroutine stubs, etc.)
+- `@Metadata` Java → Kotlin: **1,656 files converted**; **0** `@Metadata` `.java` remain
+- Synthetic `$` coroutine/lambda `.java` removed: **625**
+- Non-`@Metadata` `.java` kept: **33** (practice module, custom views, `LocalStorage`, etc.)
+- Kotlin compile: **many errors** — automated JADX→Kotlin output needs IDE polish and manual fixes
 
 Next iteration loop:
 
-1. Fix compile errors in `com.lolaspeak.lolaspeak` (prefer minimal patches; do not re-import third-party libs)
-2. Add `google-services.json` when Firebase integration is needed
-3. Resolve duplicate native libs (`libvosk.so`, `libjnidispatch.so`) — prefer Maven vosk-android and exclude bundled copies if needed
+1. Polish `.kt` files in Android Studio (J2K / manual edits) starting with high-traffic modules
+2. Convert or rewrite the remaining **33** plain `.java` files if desired
+3. Add `google-services.json` when Firebase integration is needed
+4. Resolve duplicate native libs (`libvosk.so`, `libjnidispatch.so`) — prefer Maven vosk-android and exclude bundled copies if needed
 
 ## Related paths
 

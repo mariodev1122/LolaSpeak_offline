@@ -3,7 +3,6 @@ package com.lolaspeak.lolaspeak.notifications;
 import android.content.Context;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
-import com.lolaspeak.lolaspeak.compat.MixpanelDbKeys;
 import kotlin.Metadata;
 import kotlin.jvm.internal.Intrinsics;
 import kotlinx.coroutines.BuildersKt;
@@ -31,9 +30,7 @@ public final class LolaSpeakMessagingService extends FirebaseMessagingService {
     public void onMessageReceived(RemoteMessage remoteMessage) {
         Intrinsics.checkNotNullParameter(remoteMessage, "remoteMessage");
         LolaSpeakMessagingHelper lolaSpeakMessagingHelper = new LolaSpeakMessagingHelper();
-        Context applicationContext = getApplicationContext();
-        Intrinsics.checkNotNullExpressionValue(applicationContext, "getApplicationContext(...)");
-        lolaSpeakMessagingHelper.processRemoteMessage(applicationContext, remoteMessage);
+        lolaSpeakMessagingHelper.processRemoteMessage(getApplicationContext(), remoteMessage);
     }
 
     @Override // com.google.firebase.messaging.EnhancedIntentService, android.app.Service
