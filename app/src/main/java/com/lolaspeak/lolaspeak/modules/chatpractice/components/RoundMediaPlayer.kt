@@ -1,378 +1,217 @@
-package com.lolaspeak.lolaspeak.modules.chatpractice.components;
+package com.lolaspeak.lolaspeak.modules.chatpractice.components
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.net.Uri;
-import android.util.AttributeSet;
-import android.view.LayoutInflater;
-import android.view.TextureView;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import androidx.cardview.widget.CardView;
-import androidx.media3.common.MediaItem;
-import androidx.media3.exoplayer.ExoPlayer;
-import androidx.media3.exoplayer.upstream.CmcdData;
-import com.facebook.share.internal.ShareConstants;
-import com.google.android.gms.common.internal.ServiceSpecificExtraArgs;
-import com.google.android.material.progressindicator.CircularProgressIndicator;
-import com.lolaspeak.lolaspeak.R;
-import com.lolaspeak.lolaspeak.databinding.RoundMediaPlayerBinding;
-import com.lolaspeak.lolaspeak.extensions.ResourcesExtKt;
-import com.lolaspeak.lolaspeak.extensions.ViewExtKt;
-import com.lolaspeak.lolaspeak.helpers.UIHelper;
-import com.lolaspeak.lolaspeak.networking.DownloadImageTask;
-import io.sentry.Session;
-import kotlin.Metadata;
-import kotlin.NoWhenBranchMatchedException;
-import kotlin.Unit;
-import kotlin.enums.EnumEntries;
-import kotlin.enums.EnumEntriesKt;
-import kotlin.jvm.functions.Function0;
-import kotlin.jvm.functions.Function1;
-import kotlin.jvm.internal.DefaultConstructorMarker;
-import kotlin.jvm.internal.Intrinsics;
-import kotlin.math.MathKt;
+import android.content.Context
+import android.net.Uri
+import android.util.AttributeSet
+import android.view.LayoutInflater
+import android.view.View
+import androidx.cardview.widget.CardView
+import androidx.media3.common.MediaItem
+import androidx.media3.common.Player
+import androidx.media3.exoplayer.ExoPlayer
+import com.airbnb.lottie.LottieAnimationView
+import com.google.android.material.progressindicator.CircularProgressIndicator
+import com.lolaspeak.lolaspeak.R
+import com.lolaspeak.lolaspeak.databinding.RoundMediaPlayerBinding
+import com.lolaspeak.lolaspeak.extensions.gone
+import com.lolaspeak.lolaspeak.extensions.isRtl
+import android.animation.ValueAnimator
+import com.airbnb.lottie.LottieDrawable
+import com.lolaspeak.lolaspeak.extensions.performHapticFeedback
+import com.lolaspeak.lolaspeak.extensions.visible
+import com.lolaspeak.lolaspeak.helpers.UIHelper
+import com.lolaspeak.lolaspeak.networking.DownloadImageTask
+import kotlin.math.roundToInt
 
-/* compiled from: RoundMediaPlayer.kt */
-@Metadata(d1 = {"\u0000d\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\u0010\u0007\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u000e\n\u0002\u0010\u000e\n\u0002\b\u0006\n\u0002\u0010\u000b\n\u0002\b\f\u0018\u0000 =2\u00020\u0001:\u0002<=B'\b\u0007\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\n\b\u0002\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0007¢\u0006\u0004\b\b\u0010\tJ\u0012\u0010\u001d\u001a\u00020\u00102\b\u0010\u001e\u001a\u0004\u0018\u00010\u001aH\u0016J\u0014\u0010\u001f\u001a\u00020\u00102\f\u0010 \u001a\b\u0012\u0004\u0012\u00020\u00100\u000fJ\u0014\u0010!\u001a\u00020\u00102\f\u0010 \u001a\b\u0012\u0004\u0012\u00020\u00100\u000fJ\u0014\u0010\"\u001a\u00020\u00102\f\u0010 \u001a\b\u0012\u0004\u0012\u00020\u00100\u000fJ+\u0010#\u001a\u00020\u00102#\u0010 \u001a\u001f\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b\u0016\u0012\b\b\u0017\u0012\u0004\b\b(\u0018\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u0014J(\u0010$\u001a\u00020\u00102\u0006\u0010%\u001a\u00020\u00072\u0006\u0010&\u001a\u00020\u00072\u0006\u0010'\u001a\u00020\u00072\u0006\u0010(\u001a\u00020\u0007H\u0014J \u0010)\u001a\u00020\u00102\u0006\u0010*\u001a\u00020+2\u0010\b\u0002\u0010,\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u000fJ\u0006\u0010-\u001a\u00020\u0010J\u0016\u0010.\u001a\u00020\u00102\u0006\u0010/\u001a\u00020+2\u0006\u00100\u001a\u00020\u001cJ\u0006\u00104\u001a\u00020\u0010J\u0006\u00105\u001a\u00020\u0010J\u000e\u00106\u001a\u00020\u00102\u0006\u00107\u001a\u00020\u0015J\u0006\u00108\u001a\u00020\u0010J\u0006\u00109\u001a\u00020\u0010J\u0006\u0010:\u001a\u00020\u0010J\b\u0010;\u001a\u00020\u0010H\u0002R\u000e\u0010\n\u001a\u00020\u000bX\u0082\u0004¢\u0006\u0002\n\u0000R\u0010\u0010\f\u001a\u0004\u0018\u00010\rX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u000e\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0011\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R\u0016\u0010\u0012\u001a\n\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u000fX\u0082\u000e¢\u0006\u0002\n\u0000R+\u0010\u0013\u001a\u001f\u0012\u0013\u0012\u00110\u0015¢\u0006\f\b\u0016\u0012\b\b\u0017\u0012\u0004\b\b(\u0018\u0012\u0004\u0012\u00020\u0010\u0018\u00010\u0014X\u0082\u000e¢\u0006\u0002\n\u0000R\u0010\u0010\u0019\u001a\u0004\u0018\u00010\u001aX\u0082\u000e¢\u0006\u0002\n\u0000R\u000e\u0010\u001b\u001a\u00020\u001cX\u0082\u000e¢\u0006\u0002\n\u0000R\u0011\u00101\u001a\u0002028F¢\u0006\u0006\u001a\u0004\b1\u00103¨\u0006>"}, d2 = {"Lcom/lolaspeak/lolaspeak/modules/chatpractice/components/RoundMediaPlayer;", "Landroidx/cardview/widget/CardView;", "context", "Landroid/content/Context;", "attrs", "Landroid/util/AttributeSet;", "defStyleAttr", "", "<init>", "(Landroid/content/Context;Landroid/util/AttributeSet;I)V", "binding", "Lcom/lolaspeak/lolaspeak/databinding/RoundMediaPlayerBinding;", "player", "Landroidx/media3/exoplayer/ExoPlayer;", "onPlayListener", "Lkotlin/Function0;", "", "onPauseListener", "onCompleteListener", "onPositionListener", "Lkotlin/Function1;", "", "Lkotlin/ParameterName;", "name", "position", "onClickListener", "Landroid/view/View$OnClickListener;", "currentMediaType", "Lcom/lolaspeak/lolaspeak/modules/chatpractice/components/RoundMediaPlayer$MediaType;", "setOnClickListener", "l", "setOnPlayListener", "listener", "setOnPauseListener", "setOnCompleteListener", "setOnPositionListener", "onSizeChanged", "w", "h", "oldw", "oldh", "setCoverImage", "cover", "", "complete", "setAudioCoverImage", "setMediaItem", "source", "mediaType", "isPlaying", "", "()Z", "play", "pause", "setPlaybackSpeed", "speed", "showCoverImage", "showPauseOverlay", "stop", "getCurrentPlayerPosition", "MediaType", "Companion", "app_lolaspeakProdRelease"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public final class RoundMediaPlayer extends CardView {
-    private static final long POLL_INTERVAL_MS = 40;
-    private final RoundMediaPlayerBinding binding;
-    private MediaType currentMediaType;
-    private View.OnClickListener onClickListener;
-    private Function0<Unit> onCompleteListener;
-    private Function0<Unit> onPauseListener;
-    private Function0<Unit> onPlayListener;
-    private Function1<? super Float, Unit> onPositionListener;
-    private ExoPlayer player;
+class RoundMediaPlayer @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0,
+) : CardView(context, attrs, defStyleAttr) {
 
-    /* compiled from: RoundMediaPlayer.kt */
-    @Metadata(k = 3, mv = {2, 2, 0}, xi = 48)
-    public static final /* synthetic */ class WhenMappings {
-        public static final /* synthetic */ int[] $EnumSwitchMapping$0;
+    private val binding: RoundMediaPlayerBinding =
+        RoundMediaPlayerBinding.inflate(LayoutInflater.from(context), this)
 
-        static {
-            int[] iArr = new int[MediaType.values().length];
-            try {
-                iArr[MediaType.AUDIO.ordinal()] = 1;
-            } catch (NoSuchFieldError unused) {
+    private var player: ExoPlayer? = null
+    private var onPlayListener: (() -> Unit)? = null
+    private var onPauseListener: (() -> Unit)? = null
+    private var onCompleteListener: (() -> Unit)? = null
+    private var onPositionListener: ((Float) -> Unit)? = null
+    private var onClickListener: OnClickListener? = null
+    private var currentMediaType = MediaType.VIDEO
+
+    init {
+        cardElevation = 0f
+        radius = UIHelper.dip2px(context, 2000f).toFloat()
+        setCardBackgroundColor(0)
+        binding.playerTextureView.setOnClickListener {
+            val exoPlayer = player
+            if (exoPlayer != null && exoPlayer.isPlaying) {
+                binding.playerTextureView.performHapticFeedback()
+                pause()
+            } else {
+                onClickListener?.onClick(this)
             }
-            try {
-                iArr[MediaType.VIDEO.ordinal()] = 2;
-            } catch (NoSuchFieldError unused2) {
-            }
-            $EnumSwitchMapping$0 = iArr;
         }
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public RoundMediaPlayer(Context context) {
-        this(context, null, 0, 6, null);
-        Intrinsics.checkNotNullParameter(context, "context");
-    }
-
-    /* JADX WARN: 'this' call moved to the top of the method (can break code semantics) */
-    public RoundMediaPlayer(Context context, AttributeSet attributeSet) {
-        this(context, attributeSet, 0, 4, null);
-        Intrinsics.checkNotNullParameter(context, "context");
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public RoundMediaPlayer(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-        Intrinsics.checkNotNullParameter(context, "context");
-        final RoundMediaPlayerBinding inflate = RoundMediaPlayerBinding.inflate(LayoutInflater.from(context), this);
-        Intrinsics.checkNotNullExpressionValue(inflate, "inflate(...)");
-        this.binding = inflate;
-        this.currentMediaType = MediaType.VIDEO;
-        setCardElevation(0.0f);
-        setRadius(UIHelper.dip2px(context, 2000.0f));
-        setCardBackgroundColor(0);
-        inflate.playerTextureView.setOnClickListener(new View.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.chatpractice.components.RoundMediaPlayer$$ExternalSyntheticLambda1
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                RoundMediaPlayer.lambda$0$0(RoundMediaPlayer.this, inflate, view);
-            }
-        });
-        CircularProgressIndicator circularProgressIndicator = inflate.playerProgress;
-        Resources resources = getResources();
-        Intrinsics.checkNotNullExpressionValue(resources, "getResources(...)");
-        circularProgressIndicator.setIndicatorDirection(ResourcesExtKt.isRtl(resources) ? 1 : 0);
-        inflate.pauseOverlay.setOnClickListener(new View.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.chatpractice.components.RoundMediaPlayer$$ExternalSyntheticLambda2
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                RoundMediaPlayer.lambda$0$1(RoundMediaPlayerBinding.this, this, view);
-            }
-        });
-        inflate.audioAnimation.setAnimation("ChatAudioWave.json");
-        inflate.audioAnimation.setRepeatMode(1);
-        inflate.audioAnimation.setRepeatCount(-1);
-        if (isInEditMode()) {
-            return;
+        binding.playerProgress.indicatorDirection =
+            if (resources.isRtl) CircularProgressIndicator.INDICATOR_DIRECTION_CLOCKWISE else 0
+        binding.pauseOverlay.setOnClickListener {
+            binding.pauseOverlay.performHapticFeedback()
+            play()
         }
-        ExoPlayer build = new ExoPlayer.Builder(context).build();
-        this.player = build;
-        Intrinsics.checkNotNull(build);
-        build.setVideoTextureView(inflate.playerTextureView);
-        ExoPlayer exoPlayer = this.player;
-        Intrinsics.checkNotNull(exoPlayer);
-        exoPlayer.addListener(new RoundMediaPlayer$1$3(this, inflate));
-    }
+        binding.audioAnimation.setAnimation("ChatAudioWave.json")
+        binding.audioAnimation.repeatMode = ValueAnimator.RESTART
+        binding.audioAnimation.repeatCount = LottieDrawable.INFINITE
 
-    public /* synthetic */ RoundMediaPlayer(Context context, AttributeSet attributeSet, int i, int i2, DefaultConstructorMarker defaultConstructorMarker) {
-        this(context, (i2 & 2) != 0 ? null : attributeSet, (i2 & 4) != 0 ? 0 : i);
-    }
-
-    static final void lambda$0$0(RoundMediaPlayer roundMediaPlayer, RoundMediaPlayerBinding roundMediaPlayerBinding, View view) {
-        ExoPlayer exoPlayer = roundMediaPlayer.player;
-        if (exoPlayer != null && exoPlayer.isPlaying()) {
-            TextureView playerTextureView = roundMediaPlayerBinding.playerTextureView;
-            Intrinsics.checkNotNullExpressionValue(playerTextureView, "playerTextureView");
-            ViewExtKt.performHapticFeedback(playerTextureView);
-            roundMediaPlayer.pause();
-            return;
-        }
-        View.OnClickListener onClickListener = roundMediaPlayer.onClickListener;
-        if (onClickListener != null) {
-            onClickListener.onClick(roundMediaPlayer);
-        }
-    }
-
-    static final void lambda$0$1(RoundMediaPlayerBinding roundMediaPlayerBinding, RoundMediaPlayer roundMediaPlayer, View view) {
-        FrameLayout pauseOverlay = roundMediaPlayerBinding.pauseOverlay;
-        Intrinsics.checkNotNullExpressionValue(pauseOverlay, "pauseOverlay");
-        ViewExtKt.performHapticFeedback(pauseOverlay);
-        roundMediaPlayer.play();
-    }
-
-    @Override // android.view.View
-    public void setOnClickListener(View.OnClickListener l) {
-        this.onClickListener = l;
-    }
-
-    public final void setOnPlayListener(Function0<Unit> listener) {
-        Intrinsics.checkNotNullParameter(listener, "listener");
-        this.onPlayListener = listener;
-    }
-
-    public final void setOnPauseListener(Function0<Unit> listener) {
-        Intrinsics.checkNotNullParameter(listener, "listener");
-        this.onPauseListener = listener;
-    }
-
-    public final void setOnCompleteListener(Function0<Unit> listener) {
-        Intrinsics.checkNotNullParameter(listener, "listener");
-        this.onCompleteListener = listener;
-    }
-
-    public final void setOnPositionListener(Function1<? super Float, Unit> listener) {
-        this.onPositionListener = listener;
-    }
-
-    @Override // android.view.View
-    protected void onSizeChanged(int w, int h, int oldw, int oldh) {
-        super.onSizeChanged(w, h, oldw, oldh);
-        this.binding.playerProgress.setIndicatorSize(w);
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public static /* synthetic */ void setCoverImage$default(RoundMediaPlayer roundMediaPlayer, String str, Function0 function0, int i, Object obj) {
-        if ((i & 2) != 0) {
-            function0 = null;
-        }
-        roundMediaPlayer.setCoverImage(str, function0);
-    }
-
-    public final void setCoverImage(String cover, Function0<Unit> complete) {
-        Intrinsics.checkNotNullParameter(cover, "cover");
-        ImageView coverImage = this.binding.coverImage;
-        Intrinsics.checkNotNullExpressionValue(coverImage, "coverImage");
-        new DownloadImageTask(coverImage).execute(cover, complete);
-        this.binding.audioAnimation.setVisibility(4);
-        this.binding.audioAnimation.pauseAnimation();
-    }
-
-    public final void setAudioCoverImage() {
-        this.binding.coverImage.setImageResource(R.drawable.chat_user_audio_cover);
-        this.binding.audioAnimation.setVisibility(4);
-        this.binding.audioAnimation.pauseAnimation();
-    }
-
-    public final void setMediaItem(String source, MediaType mediaType) {
-        Intrinsics.checkNotNullParameter(source, "source");
-        Intrinsics.checkNotNullParameter(mediaType, "mediaType");
-        this.currentMediaType = mediaType;
-        int i = WhenMappings.$EnumSwitchMapping$0[mediaType.ordinal()];
-        if (i == 1) {
-            this.binding.pauseOverlayBackground.setVisibility(8);
-        } else {
-            if (i != 2) {
-                throw new NoWhenBranchMatchedException();
-            }
-            this.binding.pauseOverlayBackground.setVisibility(0);
-        }
-        MediaItem fromUri = MediaItem.fromUri(Uri.parse(source));
-        Intrinsics.checkNotNullExpressionValue(fromUri, "fromUri(...)");
-        ExoPlayer exoPlayer = this.player;
-        if (exoPlayer != null) {
-            exoPlayer.setPlayWhenReady(false);
-        }
-        ExoPlayer exoPlayer2 = this.player;
-        if (exoPlayer2 != null) {
-            exoPlayer2.setMediaItem(fromUri);
-        }
-        ExoPlayer exoPlayer3 = this.player;
-        if (exoPlayer3 != null) {
-            exoPlayer3.prepare();
-        }
-    }
-
-    public final boolean isPlaying() {
-        ExoPlayer exoPlayer = this.player;
-        return exoPlayer != null && exoPlayer.isPlaying();
-    }
-
-    public final void play() {
-        ExoPlayer exoPlayer;
-        ExoPlayer exoPlayer2 = this.player;
-        if (exoPlayer2 == null || !exoPlayer2.isPlaying()) {
-            ExoPlayer exoPlayer3 = this.player;
-            if (exoPlayer3 != null && exoPlayer3.getPlaybackState() == 4 && (exoPlayer = this.player) != null) {
-                exoPlayer.seekTo(0L);
-            }
-            ExoPlayer exoPlayer4 = this.player;
-            if (exoPlayer4 != null) {
-                exoPlayer4.play();
-            }
-            FrameLayout pauseOverlay = this.binding.pauseOverlay;
-            Intrinsics.checkNotNullExpressionValue(pauseOverlay, "pauseOverlay");
-            ViewExtKt.gone$default(pauseOverlay, false, 0L, 3, null);
-            CircularProgressIndicator playerProgress = this.binding.playerProgress;
-            Intrinsics.checkNotNullExpressionValue(playerProgress, "playerProgress");
-            ViewExtKt.visible$default(playerProgress, false, 0L, 3, null);
-            if (this.currentMediaType == MediaType.AUDIO) {
-                this.binding.audioAnimation.setVisibility(0);
-                this.binding.audioAnimation.playAnimation();
+        if (!isInEditMode) {
+            player = ExoPlayer.Builder(context).build().also { exoPlayer ->
+                exoPlayer.setVideoTextureView(binding.playerTextureView)
+                exoPlayer.addListener(createPlayerListener())
             }
         }
     }
 
-    public final void pause() {
-        ExoPlayer exoPlayer = this.player;
-        if (exoPlayer == null || !exoPlayer.isPlaying()) {
-            return;
+    override fun setOnClickListener(l: OnClickListener?) {
+        onClickListener = l
+    }
+
+    fun setOnPlayListener(listener: () -> Unit) {
+        onPlayListener = listener
+    }
+
+    fun setOnPauseListener(listener: () -> Unit) {
+        onPauseListener = listener
+    }
+
+    fun setOnCompleteListener(listener: () -> Unit) {
+        onCompleteListener = listener
+    }
+
+    fun setOnPositionListener(listener: ((Float) -> Unit)?) {
+        onPositionListener = listener
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        binding.playerProgress.indicatorSize = w
+    }
+
+    fun setCoverImage(cover: String, complete: (() -> Unit)? = null) {
+        DownloadImageTask(binding.coverImage).execute(cover, complete)
+        binding.audioAnimation.visibility = INVISIBLE
+        binding.audioAnimation.pauseAnimation()
+    }
+
+    fun setAudioCoverImage() {
+        binding.coverImage.setImageResource(R.drawable.chat_user_audio_cover)
+        binding.audioAnimation.visibility = INVISIBLE
+        binding.audioAnimation.pauseAnimation()
+    }
+
+    fun setMediaItem(source: String, mediaType: MediaType) {
+        currentMediaType = mediaType
+        binding.pauseOverlayBackground.visibility =
+            if (mediaType == MediaType.AUDIO) GONE else VISIBLE
+        val mediaItem = MediaItem.fromUri(Uri.parse(source))
+        player?.apply {
+            playWhenReady = false
+            setMediaItem(mediaItem)
+            prepare()
         }
-        ExoPlayer exoPlayer2 = this.player;
-        if (exoPlayer2 != null) {
-            exoPlayer2.pause();
+    }
+
+    fun isPlaying(): Boolean = player?.isPlaying == true
+
+    fun play() {
+        val exoPlayer = player ?: return
+        if (exoPlayer.isPlaying) return
+        if (exoPlayer.playbackState == Player.STATE_ENDED) {
+            exoPlayer.seekTo(0)
         }
-        FrameLayout pauseOverlay = this.binding.pauseOverlay;
-        Intrinsics.checkNotNullExpressionValue(pauseOverlay, "pauseOverlay");
-        ViewExtKt.visible$default(pauseOverlay, false, 0L, 3, null);
-        this.binding.audioAnimation.pauseAnimation();
-    }
-
-    public final void setPlaybackSpeed(float speed) {
-        ExoPlayer exoPlayer = this.player;
-        if (exoPlayer != null) {
-            exoPlayer.setPlaybackSpeed(speed);
+        exoPlayer.play()
+        binding.pauseOverlay.gone()
+        binding.playerProgress.visible()
+        if (currentMediaType == MediaType.AUDIO) {
+            binding.audioAnimation.visibility = VISIBLE
+            binding.audioAnimation.playAnimation()
         }
     }
 
-    public final void showCoverImage() {
-        this.binding.coverImage.setVisibility(0);
+    fun pause() {
+        val exoPlayer = player ?: return
+        if (!exoPlayer.isPlaying) return
+        exoPlayer.pause()
+        binding.pauseOverlay.visible()
+        binding.audioAnimation.pauseAnimation()
     }
 
-    public final void showPauseOverlay() {
-        FrameLayout pauseOverlay = this.binding.pauseOverlay;
-        Intrinsics.checkNotNullExpressionValue(pauseOverlay, "pauseOverlay");
-        ViewExtKt.visible$default(pauseOverlay, false, 0L, 3, null);
+    fun setPlaybackSpeed(speed: Float) {
+        player?.setPlaybackSpeed(speed)
     }
 
-    public final void stop() {
-        ExoPlayer exoPlayer = this.player;
-        if (exoPlayer != null) {
-            exoPlayer.stop();
-        }
-        RoundMediaPlayerBinding roundMediaPlayerBinding = this.binding;
-        roundMediaPlayerBinding.audioAnimation.setVisibility(4);
-        roundMediaPlayerBinding.audioAnimation.pauseAnimation();
-        FrameLayout pauseOverlay = roundMediaPlayerBinding.pauseOverlay;
-        Intrinsics.checkNotNullExpressionValue(pauseOverlay, "pauseOverlay");
-        ViewExtKt.gone$default(pauseOverlay, false, 0L, 2, null);
-        CircularProgressIndicator playerProgress = roundMediaPlayerBinding.playerProgress;
-        Intrinsics.checkNotNullExpressionValue(playerProgress, "playerProgress");
-        ViewExtKt.gone$default(playerProgress, false, 0L, 2, null);
-        roundMediaPlayerBinding.playerProgress.setProgress(0);
-        showCoverImage();
+    fun showCoverImage() {
+        binding.coverImage.visibility = VISIBLE
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    public final void getCurrentPlayerPosition() {
-        ExoPlayer exoPlayer = this.player;
-        if (exoPlayer != null) {
-            Intrinsics.checkNotNull(exoPlayer);
-            if (exoPlayer.isPlaying()) {
-                ExoPlayer exoPlayer2 = this.player;
-                Intrinsics.checkNotNull(exoPlayer2);
-                if (exoPlayer2.getDuration() > 0) {
-                    CircularProgressIndicator circularProgressIndicator = this.binding.playerProgress;
-                    ExoPlayer exoPlayer3 = this.player;
-                    Intrinsics.checkNotNull(exoPlayer3);
-                    float currentPosition = exoPlayer3.getCurrentPosition();
-                    Intrinsics.checkNotNull(this.player);
-                    circularProgressIndicator.setProgress(MathKt.roundToInt((currentPosition / r2.getDuration()) * 10000), true);
-                    Function1<? super Float, Unit> function1 = this.onPositionListener;
-                    if (function1 != null) {
-                        Intrinsics.checkNotNull(this.player);
-                        function1.invoke(Float.valueOf(r1.getCurrentPosition() / 1000.0f));
+    fun showPauseOverlay() {
+        binding.pauseOverlay.visible()
+    }
+
+    fun stop() {
+        player?.stop()
+        binding.audioAnimation.visibility = INVISIBLE
+        binding.audioAnimation.pauseAnimation()
+        binding.pauseOverlay.gone()
+        binding.playerProgress.gone()
+        binding.playerProgress.progress = 0
+        showCoverImage()
+    }
+
+    private fun getCurrentPlayerPosition() {
+        val exoPlayer = player ?: return
+        if (!exoPlayer.isPlaying || exoPlayer.duration <= 0) return
+        binding.playerProgress.setProgress(
+            ((exoPlayer.currentPosition.toFloat() / exoPlayer.duration) * 10000).roundToInt(),
+            true,
+        )
+        onPositionListener?.invoke(exoPlayer.currentPosition / 1000f)
+        postDelayed({ getCurrentPlayerPosition() }, POLL_INTERVAL_MS)
+    }
+
+    private fun createPlayerListener(): Player.Listener {
+        return object : Player.Listener {
+            override fun onIsPlayingChanged(isPlaying: Boolean) {
+                if (isPlaying) {
+                    if (currentMediaType == MediaType.VIDEO) {
+                        binding.coverImage.visibility = GONE
                     }
-                    postDelayed(new Runnable() { // from class: com.lolaspeak.lolaspeak.modules.chatpractice.components.RoundMediaPlayer$$ExternalSyntheticLambda0
-                        @Override // java.lang.Runnable
-                        public final void run() {
-                            RoundMediaPlayer.this.getCurrentPlayerPosition();
-                        }
-                    }, POLL_INTERVAL_MS);
+                    onPlayListener?.invoke()
+                    postDelayed({ getCurrentPlayerPosition() }, POLL_INTERVAL_MS)
+                } else {
+                    onPauseListener?.invoke()
                 }
             }
+
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState != Player.STATE_ENDED) return
+                binding.playerProgress.setProgress(10000, true)
+                postDelayed({
+                    binding.audioAnimation.pauseAnimation()
+                    binding.audioAnimation.visibility = INVISIBLE
+                    binding.playerProgress.gone()
+                    binding.playerProgress.progress = 0
+                    post { onCompleteListener?.invoke() }
+                }, 400L)
+            }
         }
     }
 
-    /* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-    /* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-    /* compiled from: RoundMediaPlayer.kt */
-    @Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\b\u0005\b\u0086\u0081\u0002\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u0001B\t\b\u0002¢\u0006\u0004\b\u0002\u0010\u0003j\u0002\b\u0004j\u0002\b\u0005¨\u0006\u0006"}, d2 = {"Lcom/lolaspeak/lolaspeak/modules/chatpractice/components/RoundMediaPlayer$MediaType;", "", "<init>", "(Ljava/lang/String;I)V", "AUDIO", "VIDEO_URL", "app_lolaspeakProdRelease"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    public static final class MediaType {
-        private static final /* synthetic */ EnumEntries $ENTRIES;
-        private static final /* synthetic */ MediaType[] $VALUES;
-        public static final MediaType AUDIO = new MediaType("AUDIO", 0);
-        public static final MediaType VIDEO = new MediaType(ShareConstants.VIDEO_URL, 1);
+    enum class MediaType {
+        AUDIO,
+        VIDEO,
+    }
 
-        private static final /* synthetic */ MediaType[] $values() {
-            return new MediaType[]{AUDIO, VIDEO};
-        }
-
-        public static EnumEntries<MediaType> getEntries() {
-            return $ENTRIES;
-        }
-
-        public static MediaType valueOf(String str) {
-            return (MediaType) Enum.valueOf(MediaType.class, str);
-        }
-
-        public static MediaType[] values() {
-            return (MediaType[]) $VALUES.clone();
-        }
-
-        private MediaType(String str, int i) {
-        }
-
-        static {
-            MediaType[] $values = $values();
-            $VALUES = $values;
-            $ENTRIES = EnumEntriesKt.enumEntries($values);
-        }
+    companion object {
+        private const val POLL_INTERVAL_MS = 40L
     }
 }
