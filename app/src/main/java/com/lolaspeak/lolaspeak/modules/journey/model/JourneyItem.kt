@@ -23,4 +23,7 @@ data class JourneyItem(
     val useReadAndSpeakMode: Boolean,
     val state: JourneyItemState = JourneyItemState.UNDEFINED,
     var started: Boolean = false,
+    val position: Int = 0,
+    val trailType: JourneyItemTrailType = JourneyItemTrailType.NONE,
+    val showChangeFilter: Boolean = false,
 )

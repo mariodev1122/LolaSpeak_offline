@@ -3,15 +3,9 @@ package com.lolaspeak.lolaspeak.services.analytics.flashfund;
 import android.content.Context;
 import android.os.Build;
 import android.provider.Settings;
-import androidx.core.app.NotificationCompat;
-import com.facebook.gamingservices.cloudgaming.internal.SDKAnalyticsEvents;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.lolaspeak.lolaspeak.BuildConfig;
-import com.revenuecat.purchases.common.diagnostics.DiagnosticsEntry;
-import io.sentry.protocol.App;
-import io.sentry.protocol.Device;
-import io.sentry.protocol.OperatingSystem;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -90,31 +84,31 @@ public final class FlashFundAnalytics implements CoroutineScope {
             Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
             jSONObject.put("event_name", StringsKt.replace$default(lowerCase, ' ', '_', false, 4, (Object) null));
             jSONObject.put("user_id", currentUserId());
-            jSONObject.put(SDKAnalyticsEvents.PARAMETER_SESSION_ID, this.sessionId);
+            jSONObject.put("session_id", this.sessionId);
             jSONObject.put("device_id", this.deviceId);
             jSONObject.put("client_time", Companion.iso8601(new Date()));
             jSONObject.put("platform", "android");
-            jSONObject.put(App.JsonKeys.APP_VERSION, BuildConfig.VERSION_NAME);
+            jSONObject.put("app_version", BuildConfig.VERSION_NAME);
             String str = Build.VERSION.RELEASE;
             String str2 = "";
             if (str == null) {
                 str = "";
             }
             jSONObject.put("os_version", str);
-            jSONObject.put(OperatingSystem.TYPE, "Android");
+            jSONObject.put("os", "Android");
             jSONObject.put("app_build_number", "607");
             String str3 = Build.MANUFACTURER;
             if (str3 == null) {
                 str3 = "";
             }
-            jSONObject.put(Device.JsonKeys.MANUFACTURER, str3);
+            jSONObject.put("manufacturer", str3);
             String str4 = Build.MODEL;
             if (str4 != null) {
                 str2 = str4;
             }
             jSONObject.put("model", str2);
             if (props != null) {
-                jSONObject.put(DiagnosticsEntry.PROPERTIES_KEY, props);
+                jSONObject.put("properties", props);
             }
             BuildersKt.launch(this, Dispatchers.getIO(), null, new FlashFundAnalytics$track$1(this, jSONObject, null), 2, null);
         } catch (Exception unused) {

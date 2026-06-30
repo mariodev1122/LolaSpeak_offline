@@ -1,67 +1,33 @@
-package com.lolaspeak.lolaspeak.modules.recent.adapters;
+package com.lolaspeak.lolaspeak.modules.recent.adapters
 
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import androidx.recyclerview.widget.RecyclerView;
-import com.lolaspeak.lolaspeak.databinding.RecentRecyclerHeaderBinding;
-import com.lolaspeak.lolaspeak.modules.recent.adapters.RecentHeaderAdapter;
-import kotlin.Metadata;
-import kotlin.Unit;
-import kotlin.jvm.functions.Function0;
-import kotlin.jvm.internal.Intrinsics;
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.lolaspeak.lolaspeak.databinding.RecentRecyclerHeaderBinding
 
-/* compiled from: RecentHeaderAdapter.kt */
-@Metadata(d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0006\u0018\u00002\b\u0012\u0004\u0012\u00020\u00020\u0001:\u0001\u0011B\u0015\u0012\f\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004¢\u0006\u0004\b\u0006\u0010\u0007J\u0018\u0010\b\u001a\u00020\u00022\u0006\u0010\t\u001a\u00020\n2\u0006\u0010\u000b\u001a\u00020\fH\u0016J\u0018\u0010\r\u001a\u00020\u00052\u0006\u0010\u000e\u001a\u00020\u00022\u0006\u0010\u000f\u001a\u00020\fH\u0016J\b\u0010\u0010\u001a\u00020\fH\u0016R\u0014\u0010\u0003\u001a\b\u0012\u0004\u0012\u00020\u00050\u0004X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0012"}, d2 = {"Lcom/lolaspeak/lolaspeak/modules/recent/adapters/RecentHeaderAdapter;", "Landroidx/recyclerview/widget/RecyclerView$Adapter;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "onCloseClickListener", "Lkotlin/Function0;", "", "<init>", "(Lkotlin/jvm/functions/Function0;)V", "onCreateViewHolder", "parent", "Landroid/view/ViewGroup;", "viewType", "", "onBindViewHolder", "holder", "position", "getItemCount", "RecentHeaderViewHolder", "app_lolaspeakProdRelease"}, k = 1, mv = {2, 2, 0}, xi = 48)
-/* loaded from: classes5.dex */
-public final class RecentHeaderAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
-    private final Function0<Unit> onCloseClickListener;
+class RecentHeaderAdapter(
+    private val onCloseClickListener: () -> Unit,
+) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
-    public int getItemCount() {
-        return 1;
+    override fun getItemCount(): Int = 1
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        val binding = RecentRecyclerHeaderBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false,
+        )
+        return RecentHeaderViewHolder(binding)
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
-    public void onBindViewHolder(RecyclerView.ViewHolder holder, int position) {
-        Intrinsics.checkNotNullParameter(holder, "holder");
-    }
+    override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) = Unit
 
-    public RecentHeaderAdapter(Function0<Unit> onCloseClickListener) {
-        Intrinsics.checkNotNullParameter(onCloseClickListener, "onCloseClickListener");
-        this.onCloseClickListener = onCloseClickListener;
-    }
+    private inner class RecentHeaderViewHolder(
+        binding: RecentRecyclerHeaderBinding,
+    ) : RecyclerView.ViewHolder(binding.root) {
 
-    @Override // androidx.recyclerview.widget.RecyclerView.Adapter
-    public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
-        Intrinsics.checkNotNullParameter(parent, "parent");
-        RecentRecyclerHeaderBinding inflate = RecentRecyclerHeaderBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
-        Intrinsics.checkNotNullExpressionValue(inflate, "inflate(...)");
-        return new RecentHeaderViewHolder(this, inflate);
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: RecentHeaderAdapter.kt */
-    @Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\b\u0082\u0004\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005¨\u0006\u0006"}, d2 = {"Lcom/lolaspeak/lolaspeak/modules/recent/adapters/RecentHeaderAdapter$RecentHeaderViewHolder;", "Landroidx/recyclerview/widget/RecyclerView$ViewHolder;", "binding", "Lcom/lolaspeak/lolaspeak/databinding/RecentRecyclerHeaderBinding;", "<init>", "(Lcom/lolaspeak/lolaspeak/modules/recent/adapters/RecentHeaderAdapter;Lcom/lolaspeak/lolaspeak/databinding/RecentRecyclerHeaderBinding;)V", "app_lolaspeakProdRelease"}, k = 1, mv = {2, 2, 0}, xi = 48)
-    final class RecentHeaderViewHolder extends RecyclerView.ViewHolder {
-        final /* synthetic */ RecentHeaderAdapter this$0;
-
-        /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-        public RecentHeaderViewHolder(final RecentHeaderAdapter recentHeaderAdapter, RecentRecyclerHeaderBinding binding) {
-            super(binding.getRoot());
-            Intrinsics.checkNotNullParameter(binding, "binding");
-            this.this$0 = recentHeaderAdapter;
-            binding.closeButton.setOnClickListener(new View.OnClickListener() { // from class: com.lolaspeak.lolaspeak.modules.recent.adapters.RecentHeaderAdapter$RecentHeaderViewHolder$$ExternalSyntheticLambda0
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view) {
-                    RecentHeaderAdapter.RecentHeaderViewHolder._init_$lambda$0(RecentHeaderAdapter.this, view);
-                }
-            });
-        }
-
-        /* JADX INFO: Access modifiers changed from: private */
-        public static final void _init_$lambda$0(RecentHeaderAdapter recentHeaderAdapter, View view) {
-            recentHeaderAdapter.onCloseClickListener.invoke();
+        init {
+            binding.closeButton.setOnClickListener { onCloseClickListener() }
         }
     }
 }

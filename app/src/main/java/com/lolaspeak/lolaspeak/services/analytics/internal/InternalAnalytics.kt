@@ -12,7 +12,6 @@ import com.lolaspeak.lolaspeak.networking.TokenAuthenticator
 import com.lolaspeak.lolaspeak.networking.TokenInterceptor
 import com.lolaspeak.lolaspeak.networking.model.common.OkResponse
 import com.revenuecat.purchases.Purchases
-import io.sentry.ProfilingTraceData
 import java.lang.ref.WeakReference
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
@@ -389,7 +388,7 @@ class InternalAnalytics(
         val locale: String,
         @SerializedName("os_version")
         val osVersion: String,
-        @SerializedName(ProfilingTraceData.JsonKeys.DEVICE_MODEL)
+        @SerializedName("device_model")
         val deviceModel: String,
         @SerializedName("timezone_offset_millis")
         val timezoneOffsetMillis: Int,
@@ -399,7 +398,7 @@ class InternalAnalytics(
         val locale: String,
         @SerializedName("os_version")
         val osVersion: String,
-        @SerializedName(ProfilingTraceData.JsonKeys.DEVICE_MODEL)
+        @SerializedName("device_model")
         val deviceModel: String,
         @SerializedName("timezone_offset_millis")
         val timezoneOffsetMillis: Int,

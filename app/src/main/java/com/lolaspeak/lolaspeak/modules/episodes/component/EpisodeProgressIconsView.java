@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import com.google.firebase.remoteconfig.RemoteConfigComponent;
@@ -65,7 +66,7 @@ public final class EpisodeProgressIconsView extends LinearLayout {
     public final void setTipsAreAvailable(boolean isAvailable) {
         LinearLayout tipsContainer = this.binding.tipsContainer;
         Intrinsics.checkNotNullExpressionValue(tipsContainer, "tipsContainer");
-        tipsContainer.setVisibility(isAvailable ? 0 : 8);
+        tipsContainer.setVisibility(isAvailable ? View.VISIBLE : View.GONE);
     }
 
     public final void activate(boolean practiceFinished, Integer quality, boolean pronunciationPassed, boolean tipsPassed) {

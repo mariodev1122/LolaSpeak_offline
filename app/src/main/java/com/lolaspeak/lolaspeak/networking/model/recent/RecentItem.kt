@@ -1,7 +1,5 @@
 package com.lolaspeak.lolaspeak.networking.model.recent
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
-import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.annotations.SerializedName
 
 data class RecentItem(
@@ -9,7 +7,7 @@ data class RecentItem(
     val cover: String,
     @SerializedName("date_time")
     val dateTime: String,
-    @SerializedName(FirebaseAnalytics.Param.ITEM_ID)
+    @SerializedName("item_id")
     val itemId: Int,
     @SerializedName("kind_of_recent")
     val kindOfRecent: String,

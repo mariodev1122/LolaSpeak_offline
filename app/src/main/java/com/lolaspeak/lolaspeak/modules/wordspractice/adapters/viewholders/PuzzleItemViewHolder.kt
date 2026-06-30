@@ -134,7 +134,7 @@ class PuzzleItemViewHolder(
     }
 
     override fun bind(item: WordsPracticeItem) {
-        setItem(item)
+        this.item = item
         selectedIds.clear()
         sourceAdapter.submitList(null)
         targetAdapter.submitList(null)
@@ -203,7 +203,7 @@ class PuzzleItemViewHolder(
             )
         }
 
-        val item = getItem()
+        val item = item
         val sourceItems = item?.data?.options?.map { option ->
             PuzzleSourceWordItem(
                 id = option.id,
@@ -231,7 +231,7 @@ class PuzzleItemViewHolder(
     }
 
     private fun getPuzzleResult(): PuzzleResult {
-        val item = getItem()
+        val item = item
         val options = selectedIds.mapNotNull { selectedId ->
             item?.data?.options?.find { it.id == selectedId }
         }
@@ -282,7 +282,7 @@ class PuzzleItemViewHolder(
                 resultContainer.correctSentenceTitle.visibility = View.GONE
                 resultContainer.correctSentenceText.visibility = View.GONE
             } else {
-                val translation = getItem()?.data?.translation
+                val translation = item?.data?.translation
                 if (!translation.isNullOrEmpty()) {
                     resultContainer.translateButton.visibility = View.VISIBLE
                     resultContainer.meaningText.text = translation
@@ -300,14 +300,14 @@ class PuzzleItemViewHolder(
                 )
                 resultContainer.correctSentenceTitle.visibility = View.VISIBLE
                 resultContainer.correctSentenceText.visibility = View.VISIBLE
-                resultContainer.correctSentenceText.text = getItem()?.data?.sentence.orEmpty()
+                resultContainer.correctSentenceText.text = item?.data?.sentence.orEmpty()
             }
         }
 
         binding.sourceRecyclerView.visibility = View.GONE
         binding.resultContainer.root.animate().alpha(1f).setDuration(250).withLayer().start()
 
-        val item = getItem()
+        val item = item
         return WordsPracticeItemResult(
             isCorrect = isCorrect,
             itemId = item?.id ?: 0,
@@ -316,19 +316,19 @@ class PuzzleItemViewHolder(
     }
 
     override fun releaseResources() {
-        if (getItem()?.kind == WordsPracticeItemKind.LISTEN_PUZZLE) {
+        if (item?.kind == WordsPracticeItemKind.LISTEN_PUZZLE) {
             binding.nativeSpeakerPlayer.releaseResources()
         }
     }
 
     override fun playAudio() {
-        if (getItem()?.kind == WordsPracticeItemKind.LISTEN_PUZZLE) {
+        if (item?.kind == WordsPracticeItemKind.LISTEN_PUZZLE) {
             binding.nativeSpeakerPlayer.play()
         }
     }
 
     override fun stopAudio() {
-        if (getItem()?.kind == WordsPracticeItemKind.LISTEN_PUZZLE) {
+        if (item?.kind == WordsPracticeItemKind.LISTEN_PUZZLE) {
             binding.nativeSpeakerPlayer.stop()
         }
     }

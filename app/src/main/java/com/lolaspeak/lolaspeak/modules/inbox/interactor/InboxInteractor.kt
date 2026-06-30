@@ -28,7 +28,13 @@ class InboxInteractor(
             val inboxResponseData = inboxNetworking.fetchInboxData() as? InboxResponseData
             if (inboxResponseData != null) {
                 val inboxItems = inboxResponseData.data.map { preview ->
-                    InboxItem(tipId = preview.id)
+                    InboxItem(
+                        tipId = preview.id,
+                        title = preview.name,
+                        description = preview.description ?: "",
+                        imageUrl = preview.cover ?: "",
+                        isViewed = preview.viewed,
+                    )
                 }
                 withContext(Dispatchers.Main) {
                     presenter.presentInboxItems(inboxItems)

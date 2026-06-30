@@ -1,15 +1,11 @@
 package com.lolaspeak.lolaspeak.networking.model.cancelsubscription
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
-import com.google.firebase.remoteconfig.RemoteConfigConstants
 import com.google.gson.annotations.SerializedName
-import io.sentry.ProfilingTraceData
-import io.sentry.protocol.App
 
 data class CancelSubscriptionFeedbackData(
-    @SerializedName(App.JsonKeys.APP_VERSION)
+    @SerializedName("app_version")
     val appVersion: String,
-    @SerializedName(ProfilingTraceData.JsonKeys.DEVICE_MODEL)
+    @SerializedName("device_model")
     val deviceModel: String,
     @SerializedName("os_version")
     val osVersion: String,

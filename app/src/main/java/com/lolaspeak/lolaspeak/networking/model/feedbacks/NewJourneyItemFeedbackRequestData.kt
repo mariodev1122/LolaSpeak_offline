@@ -1,8 +1,6 @@
 package com.lolaspeak.lolaspeak.networking.model.feedbacks
 
 import com.google.gson.annotations.SerializedName
-import io.sentry.protocol.App
-
 data class NewJourneyItemFeedbackRequestData(
     val unit: Int,
     val item: Int,
@@ -13,7 +11,7 @@ data class NewJourneyItemFeedbackRequestData(
     @SerializedName("episode_tips")
     val episodeTips: Boolean,
     val skipped: Boolean,
-    @SerializedName(App.JsonKeys.APP_VERSION)
+    @SerializedName("app_version")
     val appVersion: String,
     @SerializedName("app_name")
     val appName: String,

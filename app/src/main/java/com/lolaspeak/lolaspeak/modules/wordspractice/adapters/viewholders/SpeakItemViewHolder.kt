@@ -126,7 +126,7 @@ class SpeakItemViewHolder(
 
     private val isCorrect: Boolean
         get() {
-            val item = getItem()
+            val item = item
             val sourceText = when (item?.kind) {
                 WordsPracticeItemKind.TRANSLATE_SPEAK -> item.data.word
                 else -> item?.data?.sentence
@@ -136,7 +136,7 @@ class SpeakItemViewHolder(
         }
 
     override fun bind(item: WordsPracticeItem) {
-        setItem(item)
+        this.item = item
         recordedAudioPath = ""
         recognizedText = ""
 
@@ -207,12 +207,12 @@ class SpeakItemViewHolder(
         setUserAudioButtonState(visible = false, isPlaying = false)
         binding.cantSpeakButton.visibility = View.VISIBLE
 
-        if (getItem()?.kind == WordsPracticeItemKind.TRANSLATE_SPEAK) {
+        if (item?.kind == WordsPracticeItemKind.TRANSLATE_SPEAK) {
             binding.nativeSpeakerPlayer.visibility = View.INVISIBLE
             binding.answerTextView.visibility = View.GONE
         }
 
-        if (getItem()?.translationsEnabled == true) {
+        if (item?.translationsEnabled == true) {
             binding.translateButton.visibility = View.VISIBLE
         }
     }
@@ -240,7 +240,7 @@ class SpeakItemViewHolder(
         setUserAudioButtonState(visible = false, isPlaying = false)
         binding.cantSpeakButton.visibility = View.GONE
 
-        if (getItem()?.kind == WordsPracticeItemKind.TRANSLATE_SPEAK) {
+        if (item?.kind == WordsPracticeItemKind.TRANSLATE_SPEAK) {
             binding.nativeSpeakerPlayer.visibility = View.INVISIBLE
             binding.answerTextView.visibility = View.GONE
         }
@@ -293,7 +293,7 @@ class SpeakItemViewHolder(
         setUserAudioButtonState(visible = true, isPlaying = false)
         binding.cantSpeakButton.visibility = View.GONE
 
-        val item = getItem()
+        val item = item
         binding.translateButton.visibility = if (
             item?.translationsEnabled == true &&
             (item.kind == WordsPracticeItemKind.READ_SPEAK || !isCorrect)
@@ -307,7 +307,7 @@ class SpeakItemViewHolder(
     fun onRecognitionResult(textSource: String, hypothesis: String, indices: List<WordIndex>) {
         recognizedText = hypothesis
         recognizedIndices = indices
-        if (getItem()?.kind == WordsPracticeItemKind.READ_SPEAK && currentState == State.RECOGNITION) {
+        if (item?.kind == WordsPracticeItemKind.READ_SPEAK && currentState == State.RECOGNITION) {
             binding.answerTextView.setText(textSource, indices, R.color.text_label01)
         }
     }
@@ -317,7 +317,7 @@ class SpeakItemViewHolder(
     }
 
     fun onFinalResult() {
-        val item = getItem()
+        val item = item
         when (item?.kind) {
             WordsPracticeItemKind.READ_SPEAK -> {
                 binding.answerTextView.setText(
@@ -395,7 +395,7 @@ class SpeakItemViewHolder(
             }
         }
 
-        val item = getItem()
+        val item = item
         return WordsPracticeItemResult(
             isCorrect = isCorrect,
             itemId = item?.id ?: 0,
@@ -404,21 +404,21 @@ class SpeakItemViewHolder(
     }
 
     private fun showTranslation() {
-        if (getItem()?.kind == WordsPracticeItemKind.READ_SPEAK) {
+        if (item?.kind == WordsPracticeItemKind.READ_SPEAK) {
             binding.answerTextView.visibility = View.GONE
             binding.translationTextView.visibility = View.VISIBLE
             return
         }
-        binding.wordTextView.text = getItem()?.data?.word
+        binding.wordTextView.text = item?.data?.word
     }
 
     private fun hideTranslation() {
-        if (getItem()?.kind == WordsPracticeItemKind.READ_SPEAK) {
+        if (item?.kind == WordsPracticeItemKind.READ_SPEAK) {
             binding.answerTextView.visibility = View.VISIBLE
             binding.translationTextView.visibility = View.GONE
             return
         }
-        binding.wordTextView.text = getItem()?.data?.translation
+        binding.wordTextView.text = item?.data?.translation
     }
 
     override fun releaseResources() {

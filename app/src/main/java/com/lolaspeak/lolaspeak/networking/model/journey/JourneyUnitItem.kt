@@ -1,12 +1,10 @@
 package com.lolaspeak.lolaspeak.networking.model.journey
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
-import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.annotations.SerializedName
 
 data class JourneyUnitItem(
     @SerializedName("course_id")
-    val courseId: Integer,
+    val courseId: Int,
     @SerializedName("cover_image")
     val coverImage: String,
     @SerializedName("cover_video")
@@ -20,7 +18,7 @@ data class JourneyUnitItem(
     val isGuidedSpeaking: Boolean,
     @SerializedName("is_loscar_mode")
     val isLoscarMode: Boolean,
-    @SerializedName(FirebaseAnalytics.Param.ITEM_ID)
+    @SerializedName("item_id")
     val itemId: Int,
     @SerializedName("large_preview_image")
     val largePreviewImage: String,

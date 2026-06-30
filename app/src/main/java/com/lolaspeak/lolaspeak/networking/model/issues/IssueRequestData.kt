@@ -1,20 +1,15 @@
 package com.lolaspeak.lolaspeak.networking.model.issues
 
-import androidx.media3.exoplayer.offline.DownloadService
-import com.facebook.appevents.iap.InAppPurchaseConstants
-import com.google.firebase.remoteconfig.RemoteConfigConstants
 import com.google.gson.annotations.SerializedName
-import io.sentry.ProfilingTraceData
-import io.sentry.protocol.App
 
 data class IssueRequestData(
     @SerializedName("app_name")
     val appName: String,
-    @SerializedName(App.JsonKeys.APP_VERSION)
+    @SerializedName("app_version")
     val appVersion: String,
-    @SerializedName(DownloadService.KEY_CONTENT_ID)
+    @SerializedName("content_id")
     val contentId: Int,
-    @SerializedName(ProfilingTraceData.JsonKeys.DEVICE_MODEL)
+    @SerializedName("device_model")
     val deviceModel: String,
     @SerializedName("english_level")
     val englishLevel: String,

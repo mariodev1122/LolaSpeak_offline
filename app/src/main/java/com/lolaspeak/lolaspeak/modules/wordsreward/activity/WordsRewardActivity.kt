@@ -66,8 +66,8 @@ class WordsRewardActivity : LocalizedActivity(), WordsRewardActivityInput {
     }
 
     override fun displayShowTranslations(value: Boolean) {
-        learnedWordsAdapter.setShowTranslations(value)
-        inProgressWordsAdapter.setShowTranslations(value)
+        learnedWordsAdapter.showTranslations = value
+        inProgressWordsAdapter.showTranslations = value
     }
 
     override fun displayActivityResult(completedIds: List<Int>) {

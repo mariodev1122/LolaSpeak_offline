@@ -1,7 +1,10 @@
 package com.lolaspeak.lolaspeak.modules.firstlaunch.model
 
+import android.content.Context
 import androidx.annotation.StringRes
 import com.lolaspeak.lolaspeak.R
+
+fun FirstLaunchPageType.getHeader(context: Context): String = context.getString(headerResource)
 
 enum class FirstLaunchPageType(@StringRes val headerResource: Int) {
     HOW_DID_YOU_FIND(R.string.onboarding_how_you_find_us_header),

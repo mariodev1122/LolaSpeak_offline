@@ -1574,7 +1574,7 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
     }
 
     override fun displayMessagesEnabledState(enabled: Boolean) {
-        chatMessageAdapter.setEnabled(enabled)
+        chatMessageAdapter.isEnabled = enabled
         val itemCount = chatMessageAdapter.itemCount
         for (i in 0 until itemCount) {
             val holder = binding.chatRecyclerView.findViewHolderForAdapterPosition(i)
@@ -1588,7 +1588,7 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
     }
 
     override fun displayCurrentPlaybackSpeed(speed: ChatMessagePlaybackSpeed) {
-        chatMessageAdapter.setCurrentPlaybackSpeed(speed)
+        chatMessageAdapter.currentPlaybackSpeed = speed
     }
 
     override fun displayStopPlayingAllRecordingsExcluding(excludingIndex: Int) {

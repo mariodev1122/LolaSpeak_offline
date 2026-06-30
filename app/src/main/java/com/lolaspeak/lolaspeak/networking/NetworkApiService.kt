@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.networking
 
-import com.google.firebase.analytics.FirebaseAnalytics
 import com.lolaspeak.lolaspeak.networking.model.achievements.AchievementsProgressData
 import com.lolaspeak.lolaspeak.networking.model.activitytime.ActivityTimeResponseData
 import com.lolaspeak.lolaspeak.networking.model.cancelsubscription.CancelSubscriptionFeedbackData
@@ -450,11 +449,11 @@ interface NetworkApiService {
 
     @GET("/api/v3/journeys/words/{item_id}")
     suspend fun getJourneyWordsPracticeData(
-        @Path(FirebaseAnalytics.Param.ITEM_ID) i: Int): WordsPracticeDataResponse
+        @Path("item_id") i: Int): WordsPracticeDataResponse
 
     @GET("/api/v3/journeys/words/{item_id}")
     suspend fun getJourneyWordsToLearn(
-        @Path(FirebaseAnalytics.Param.ITEM_ID) i: Int): WordsToLearnDataResponse
+        @Path("item_id") i: Int): WordsToLearnDataResponse
 
     @GET("/api/v4/journeys/sections")
     suspend fun getJourneysSections(): JourneySectionsResponse
@@ -691,7 +690,7 @@ interface NetworkApiService {
 
     @POST("/api/v3/journeys/words/{item_id}")
     suspend fun saveJourneyWordsState(
-        @Path(FirebaseAnalytics.Param.ITEM_ID) i: Int,
+        @Path("item_id") i: Int,
         @Body journeyWordsProgressRequest: JourneyWordsProgressRequest?): OkResponse
 
     @POST("/api/v1/users_preferences/languages")
