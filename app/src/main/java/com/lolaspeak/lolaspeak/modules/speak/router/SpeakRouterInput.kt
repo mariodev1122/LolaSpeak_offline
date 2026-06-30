@@ -27,6 +27,6 @@ interface SpeakRouterInput {
     fun openSearchHistory(searchText: String, selectedTab: Int): Unit
     fun openStreakDayCompleted(streakProgress: StreakProgress): Unit
     fun openStudyBuddy(): Unit
-    fun openWordsPractice(selectedWords: List<Integer>): Unit
+    fun openWordsPractice(selectedWords: List<Int>): Unit
     fun openWordsToLearn(launcher: ActivityResultLauncher<Intent>, aiContentId: Int): Unit
 }

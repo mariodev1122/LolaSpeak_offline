@@ -26,7 +26,7 @@ class GetStartedRouter(
         if (getStartedActivity.supportFragmentManager.findFragmentByTag(UserLoginModalFragment.TAG) != null) {
             return
         }
-        UserLoginModalFragment.INSTANCE.newInstance().show(
+        UserLoginModalFragment.newInstance().show(
             getStartedActivity.supportFragmentManager,
             UserLoginModalFragment.TAG,
         )

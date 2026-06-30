@@ -47,7 +47,7 @@ interface SpeakFragmentInput {
     fun displaySkeletonVisibility(visible: Boolean): Unit
     fun displayStreakDayCompleted(streakProgress: StreakProgress): Unit
     fun displayStudyBuddy(): Unit
-    fun displayWordsPractice(selectedWords: List<Integer>): Unit
+    fun displayWordsPractice(selectedWords: List<Int>): Unit
     fun displayWordsToLearn(aiContentId: Int): Unit
     fun preloadPreviewImages(urls: List<String>): Unit
 }

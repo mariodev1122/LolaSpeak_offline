@@ -9,7 +9,7 @@ interface WordsPracticeActivityInput {
 
     fun close(): Unit
     fun displayActivityNextPracticeResult(nextPractice: GrammarNextPractice): Unit
-    fun displayActivityPackIdAndWordsResult(packId: Int, words: List<Integer>): Unit
+    fun displayActivityPackIdAndWordsResult(packId: Int, words: List<Int>): Unit
     fun displayBottomGradient(visible: Boolean, correct: Boolean): Unit
     fun displayCantSpeakHint(): Unit
     fun displayCounter(): Unit
@@ -27,7 +27,7 @@ interface WordsPracticeActivityInput {
     fun displayRecognitionProcessing(index: Int): Unit
     fun displayRecognitionResult(index: Int, textSource: String, hypothesis: String, indices: List<WordIndex>): Unit
     fun displayRecordingFinished(index: Int, filepath: String): Unit
-    fun displayRewardScreen(words: List<Integer>, correctAmount: Int, exercisesAmount: Int, wordsLearnedBeforePractice: Int, wordsInProgressBeforePractice: Int): Unit
+    fun displayRewardScreen(words: List<Int>, correctAmount: Int, exercisesAmount: Int, wordsLearnedBeforePractice: Int, wordsInProgressBeforePractice: Int): Unit
     fun displaySpacedRepetitionModal(visible: Boolean): Unit
     fun displayTextToSpeech(word: String): Unit
     fun displayTheory(theoryId: Int): Unit

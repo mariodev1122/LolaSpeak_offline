@@ -60,7 +60,7 @@ class WordsInteractor(
     private var isInitialized: Boolean = false
     private val user: UserInput = User()
     private var feedbackRequested: Boolean = false
-    private var feedbackWords: List<java.lang.Integer>? = null
+    private var feedbackWords: List<Int>? = null
     private var wordsOffsets: List<WordsOffset> = emptyList()
     private var unspeakableWordsCount: Int = 2
     private var practiceAvailable: Boolean = false
@@ -367,7 +367,7 @@ class WordsInteractor(
         )
     }
 
-    override fun requestSelectedWordsPractice(selectedWords: List<java.lang.Integer>, launchedFromWidget: Boolean) {
+    override fun requestSelectedWordsPractice(selectedWords: List<Int>, launchedFromWidget: Boolean) {
         if (launchedFromWidget && !practiceAvailable) {
             presenter.presentWordsAddedNotification()
         } else {
@@ -384,7 +384,7 @@ class WordsInteractor(
         return wordsOffsets.firstOrNull { it.isCurrent }?.analyticsDifficulty.orEmpty()
     }
 
-    override fun requestFeedback(words: List<java.lang.Integer>) {
+    override fun requestFeedback(words: List<Int>) {
         feedbackRequested = true
         feedbackWords = words
     }
@@ -394,9 +394,9 @@ class WordsInteractor(
             val data = UnspeakableItemFeedbackRequestData(
                 appName = "Lola Speak",
                 appVersion = BuildConfig.VERSION_NAME,
-                pack = java.lang.Integer(0),
+                pack = 0,
                 platform = "android",
-                rate = java.lang.Integer(result),
+                rate = result,
                 words = feedbackWords.orEmpty(),
             )
             wordsNetworking.sendUnspeakableItemFeedback(data)

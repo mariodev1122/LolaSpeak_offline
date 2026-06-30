@@ -36,7 +36,7 @@ class SettingsRouter(
 
     override fun openIssueReportModal() {
         activity.get()?.let { settingsActivity ->
-            FeedbackFragment.INSTANCE.newInstance(
+            FeedbackFragment.newInstance(
                 FeedbackDialogKind.REPORT,
                 null,
                 null,

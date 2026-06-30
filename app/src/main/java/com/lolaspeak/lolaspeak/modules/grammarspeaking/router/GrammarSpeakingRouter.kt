@@ -94,7 +94,7 @@ class GrammarSpeakingRouter(
 
     override fun openIssueReportModal(grammarSpeakingId: Int) {
         activity.get()?.let { grammarSpeakingActivity ->
-            FeedbackFragment.INSTANCE.newInstance(
+            FeedbackFragment.newInstance(
                 FeedbackDialogKind.REPORT,
                 null,
                 null,

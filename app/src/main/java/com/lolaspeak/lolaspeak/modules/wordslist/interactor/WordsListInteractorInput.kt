@@ -12,7 +12,7 @@ interface WordsListInteractorInput {
     fun requestDeleteCollection(): Unit
     fun requestDeleteCollectionAlert(): Unit
     fun requestDeleteItem(position: Int): Unit
-    fun requestFeedback(packId: Integer, words: List<Integer>): Unit
+    fun requestFeedback(packId: java.lang.Integer?, words: List<java.lang.Integer>): Unit
     fun requestPlay(position: Int): Unit
     fun requestRenameCollection(): Unit
     fun requestSort(sortKind: SortKind): Unit

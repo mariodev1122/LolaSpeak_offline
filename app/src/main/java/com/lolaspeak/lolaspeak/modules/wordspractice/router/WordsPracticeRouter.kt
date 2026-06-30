@@ -26,7 +26,7 @@ class WordsPracticeRouter(
 
     override fun openWordsIssueReportModal(contentId: Int, extendedType: String, extendedContent: String) {
         val wordsPracticeActivity = activity.get() ?: return
-        FeedbackFragment.INSTANCE.newInstance(
+        FeedbackFragment.newInstance(
             FeedbackDialogKind.REPORT,
             null,
             null,
@@ -44,7 +44,7 @@ class WordsPracticeRouter(
 
     override fun openGrammarIssueReportModal(contentId: Int) {
         val wordsPracticeActivity = activity.get() ?: return
-        FeedbackFragment.INSTANCE.newInstance(
+        FeedbackFragment.newInstance(
             FeedbackDialogKind.REPORT,
             null,
             null,
@@ -62,7 +62,7 @@ class WordsPracticeRouter(
 
     override fun openRewardScreen(
         launcher: ActivityResultLauncher<Intent>,
-        words: List<Integer>,
+        words: List<Int>,
         correctAmount: Int,
         exercisesAmount: Int,
         wordsLearnedBeforePractice: Int,
@@ -70,7 +70,7 @@ class WordsPracticeRouter(
     ) {
         val wordsPracticeActivity = activity.get() ?: return
         val intent = Intent(wordsPracticeActivity, WordsRewardActivity::class.java).apply {
-            putExtra(WordsRewardActivity.WORDS_EXTRA, words.map { it.toInt() }.toIntArray())
+            putExtra(WordsRewardActivity.WORDS_EXTRA, words.toIntArray())
             putExtra(WordsRewardActivity.CORRECT_AMOUNT_EXTRA, correctAmount)
             putExtra(WordsRewardActivity.EXERCISES_AMOUNT_EXTRA, exercisesAmount)
             putExtra(WordsRewardActivity.WORDS_LEARNED_BEFORE_PRACTICE_EXTRA, wordsLearnedBeforePractice)

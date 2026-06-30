@@ -106,7 +106,7 @@ class GrammarRouter(
 
     override fun openFeedbackModal() {
         fragment.get()?.let { grammarFragment ->
-            FeedbackFragment.INSTANCE.newInstance(
+            FeedbackFragment.newInstance(
                 FeedbackDialogKind.FEEDBACK_GRAMMAR,
                 null,
                 null,

@@ -16,7 +16,7 @@ class GrammarTheoryRouter(
 
     override fun openIssueReportModal(contentId: Int) {
         activity.get()?.let { grammarTheoryActivity ->
-            FeedbackFragment.INSTANCE.newInstance(
+            FeedbackFragment.newInstance(
                 FeedbackDialogKind.REPORT,
                 null,
                 null,

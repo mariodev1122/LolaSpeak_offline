@@ -1,4 +1,4 @@
-﻿package com.lolaspeak.lolaspeak.modules.profile.interactor
+package com.lolaspeak.lolaspeak.modules.profile.interactor
 
 import com.lolaspeak.lolaspeak.helpers.ValidationHelper
 import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementItem

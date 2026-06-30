@@ -35,6 +35,6 @@ interface CustomPracticePresenterInput {
     fun presentTopPromptItems(items: List<SearchPromptItem>): Unit
     fun presentTopPromptsVisibility(show: Boolean): Unit
     fun presentWinbackOffer(): Unit
-    fun presentWordsPractice(selectedWords: List<Integer>): Unit
+    fun presentWordsPractice(selectedWords: List<Int>): Unit
     fun presentWordsToLearn(aiContentId: Int): Unit
 }

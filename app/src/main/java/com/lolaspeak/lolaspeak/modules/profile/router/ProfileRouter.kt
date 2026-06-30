@@ -77,7 +77,7 @@ class ProfileRouter(
 
     override fun openIconChangeModal(lastAvailableIconNumber: Int) {
         activity.get()?.let { profileActivity ->
-            AppIconSelectorFragment.INSTANCE.newInstance(lastAvailableIconNumber)
+            AppIconSelectorFragment.newInstance(lastAvailableIconNumber)
                 .show(profileActivity.supportFragmentManager, AppIconSelectorFragment.TAG)
         }
     }

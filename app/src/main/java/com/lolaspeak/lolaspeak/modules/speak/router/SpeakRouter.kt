@@ -165,7 +165,7 @@ class SpeakRouter(
         }
     }
 
-    override fun openWordsPractice(selectedWords: List<Integer>) {
+    override fun openWordsPractice(selectedWords: List<Int>) {
         fragment.get()?.let { speakFragment ->
             val intent = Intent(speakFragment.activity, WordsPracticeActivity::class.java).apply {
                 putExtra("ACTIVITY_SOURCE_EXTRA", Source.SPEAK)

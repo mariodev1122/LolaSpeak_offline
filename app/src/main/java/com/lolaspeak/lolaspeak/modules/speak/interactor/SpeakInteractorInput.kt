@@ -24,6 +24,6 @@ interface SpeakInteractorInput {
     fun requestReadingChat(item: SpeakListItem): Unit
     fun requestReadingChats(): Unit
     fun requestSearchHistory(): Unit
-    fun requestSelectedWordsPractice(wordsToLearnList: List<Integer>): Unit
+    fun requestSelectedWordsPractice(wordsToLearnList: List<Int>): Unit
     fun requestStudyBuddy(): Unit
 }

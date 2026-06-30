@@ -87,7 +87,7 @@ class EpisodeInfoRouter(
 
     override fun openFeedbackModal(dialogKind: FeedbackDialogKind, episodeId: Int, courseId: Int) {
         activity.get()?.let { episodeInfoActivity ->
-            FeedbackFragment.INSTANCE.newInstance(
+            FeedbackFragment.newInstance(
                 dialogKind,
                 episodeId,
                 courseId,

@@ -43,7 +43,7 @@ class CustomPracticePresenter(
         activity.get()?.displayPhrasePack(packId)
     }
 
-    override fun presentWordsPractice(selectedWords: List<Integer>) {
+    override fun presentWordsPractice(selectedWords: List<Int>) {
         activity.get()?.displayWordsPractice(selectedWords)
     }
 

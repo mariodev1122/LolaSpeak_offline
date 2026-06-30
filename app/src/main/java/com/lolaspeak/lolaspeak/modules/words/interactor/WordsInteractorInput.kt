@@ -10,13 +10,13 @@ interface WordsInteractorInput {
     fun onResume(): Unit
     fun openAchievement(item: AchievementItem): Unit
     fun requestAlreadyLearnedWordsPractice(): Unit
-    fun requestFeedback(words: List<Integer>): Unit
+    fun requestFeedback(words: List<Int>): Unit
     fun requestGiftPurchaseScreen(): Unit
     fun requestInProgressWordsList(): Unit
     fun requestLearnedWordsList(): Unit
     fun requestPaywallFromBadge(): Unit
     fun requestProfile(): Unit
-    fun requestSelectedWordsPractice(selectedWords: List<Integer>, launchedFromWidget: Boolean): Unit
+    fun requestSelectedWordsPractice(selectedWords: List<Int>, launchedFromWidget: Boolean): Unit
     fun requestVocabularyTest(startPracticeAfter: Boolean): Unit
     fun requestWordsBuiltInPack(item: WordsPack): Unit
     fun requestWordsCollectionAdd(): Unit

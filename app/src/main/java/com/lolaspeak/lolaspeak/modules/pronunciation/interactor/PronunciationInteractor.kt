@@ -1,4 +1,4 @@
-﻿package com.lolaspeak.lolaspeak.modules.pronunciation.interactor
+package com.lolaspeak.lolaspeak.modules.pronunciation.interactor
 
 import android.media.AudioAttributes
 import android.media.MediaPlayer

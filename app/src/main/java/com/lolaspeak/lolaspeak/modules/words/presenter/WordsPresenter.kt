@@ -89,7 +89,7 @@ class WordsPresenter(
 
     override fun presentWordsPractice(
         wordsCollectionKind: WordsCollectionKind,
-        selectedWords: List<Integer>,
+        selectedWords: List<Int>,
         difficulty: String,
         wordsCount: Int,
     ) {

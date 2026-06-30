@@ -23,7 +23,7 @@ class TipsRouter(
 
     override fun openIssueReportModal(tipId: Int, contentType: IssueReportSource) {
         val tipsActivity = activity.get() ?: return
-        FeedbackFragment.INSTANCE.newInstance(
+        FeedbackFragment.newInstance(
             FeedbackDialogKind.REPORT,
             null,
             null,

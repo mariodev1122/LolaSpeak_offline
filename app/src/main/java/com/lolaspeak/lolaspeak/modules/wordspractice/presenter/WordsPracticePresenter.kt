@@ -87,7 +87,7 @@ class WordsPracticePresenter(
     }
 
     override fun presentRewardScreen(
-        words: List<Integer>,
+        words: List<Int>,
         correctAmount: Int,
         exercisesAmount: Int,
         wordsLearnedBeforePractice: Int,
@@ -106,7 +106,7 @@ class WordsPracticePresenter(
         activity.get()?.displayGrammarRewardScreen(quality, nextPracticeAvailable)
     }
 
-    override fun presentActivityPackIdAndWordsResult(packId: Int, words: List<Integer>) {
+    override fun presentActivityPackIdAndWordsResult(packId: Int, words: List<Int>) {
         activity.get()?.displayActivityPackIdAndWordsResult(packId, words)
     }
 

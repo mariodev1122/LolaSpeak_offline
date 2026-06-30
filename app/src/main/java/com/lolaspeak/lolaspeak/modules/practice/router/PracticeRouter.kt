@@ -55,7 +55,7 @@ class PracticeRouter(
 
     override fun openIssueReportModal(episodeId: Int) {
         val practiceActivity = activity.get() ?: return
-        FeedbackFragment.INSTANCE.newInstance(
+        FeedbackFragment.newInstance(
             FeedbackDialogKind.REPORT,
             null,
             null,

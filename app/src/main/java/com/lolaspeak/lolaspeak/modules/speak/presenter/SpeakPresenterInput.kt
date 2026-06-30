@@ -48,6 +48,6 @@ interface SpeakPresenterInput {
     fun presentSkeletonVisibility(visible: Boolean): Unit
     fun presentStreakDayCompleted(streakProgress: StreakProgress): Unit
     fun presentStudyBuddy(): Unit
-    fun presentWordsPractice(selectedWords: List<Integer>): Unit
+    fun presentWordsPractice(selectedWords: List<Int>): Unit
     fun presentWordsToLearn(aiContentId: Int): Unit
 }

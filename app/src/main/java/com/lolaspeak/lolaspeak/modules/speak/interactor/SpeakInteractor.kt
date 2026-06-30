@@ -377,7 +377,7 @@ class SpeakInteractor(
             AiContentType.WORDS -> {
                 val item = lastGeneratedAiContent?.aiWordsItem ?: return
                 if (item.started && item.ids != null) {
-                    presenter.presentWordsPractice(item.ids)
+                    presenter.presentWordsPractice(item.ids.map { it.toInt() })
                 } else {
                     presenter.presentWordsToLearn(item.id)
                 }
@@ -386,7 +386,7 @@ class SpeakInteractor(
         }
     }
 
-    override fun requestSelectedWordsPractice(wordsToLearnList: List<Integer>) {
+    override fun requestSelectedWordsPractice(wordsToLearnList: List<Int>) {
         if (wordsToLearnList.isEmpty()) return
         presenter.presentWordsPractice(wordsToLearnList)
     }

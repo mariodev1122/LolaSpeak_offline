@@ -163,7 +163,7 @@ class JourneyRouter(
 
     override fun openFeedbackModal(dialogKind: FeedbackDialogKind, episodeId: Int, courseId: Int) {
         fragment.get()?.let { journeyFragment ->
-            FeedbackFragment.INSTANCE.newInstance(
+            FeedbackFragment.newInstance(
                 dialogKind,
                 episodeId,
                 courseId,
@@ -182,7 +182,7 @@ class JourneyRouter(
 
     override fun openNewJourneyItemTextFeedback(feedbackData: NewJourneyItemFeedback) {
         fragment.get()?.let { journeyFragment ->
-            FeedbackFragment.INSTANCE.newInstance(
+            FeedbackFragment.newInstance(
                 FeedbackDialogKind.FEEDBACK_NEW_JOURNEY,
                 null,
                 null,

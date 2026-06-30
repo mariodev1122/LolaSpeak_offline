@@ -39,6 +39,6 @@ interface WordsPresenterInput {
     fun presentWordsCollectionList(): Unit
     fun presentWordsCountModal(wordsCountItems: List<WordsCountItem>): Unit
     fun presentWordsList(wordsCollectionKind: WordsCollectionKind, packId: Int, packTitle: String, packCover: String, packEmoji: String, difficulty: String, wordsCount: Int): Unit
-    fun presentWordsPractice(wordsCollectionKind: WordsCollectionKind, selectedWords: List<Integer>, difficulty: String, wordsCount: Int): Unit
+    fun presentWordsPractice(wordsCollectionKind: WordsCollectionKind, selectedWords: List<Int>, difficulty: String, wordsCount: Int): Unit
     fun presentWordsToLearn(useWordFromWidget: Boolean): Unit
 }

@@ -115,6 +115,7 @@
     <string name="chats.conversation.hint.pronunciation">Pronounce the below phrase</string>
     <string name="chats.conversation.hint.pronunciation.with.sounds">Pay attention to %s</string>
     <string name="chats.conversation.hint.read.and.speak">Say this phrase</string>
+    <string name="chats.conversation.hint.free.speaking.task">%1$d words — %2$s</string>
     <string name="chats.list.all.topics.header">Topics</string>
     <string name="chats.list.difficulty.hint">Change Difficulty here</string>
     <string name="chats.list.my.topics">My Topics</string>

@@ -19,7 +19,7 @@ interface CustomPracticeInteractorInput {
     fun requestLastGeneratedAiContent(): Unit
     fun requestSearchHistoryItem(item: SearchHistoryItem): Unit
     fun requestSearchQuerySubmit(text: String): Unit
-    fun requestSelectedWordsPractice(wordsToLearnList: List<Integer>): Unit
+    fun requestSelectedWordsPractice(wordsToLearnList: List<Int>): Unit
     fun searchTextChanged(text: String): Unit
     fun selectedTabChanged(position: Int): Unit
     fun updateAfterPaywall(): Unit

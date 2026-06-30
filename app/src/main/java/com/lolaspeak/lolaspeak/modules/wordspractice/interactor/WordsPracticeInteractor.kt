@@ -411,7 +411,7 @@ class WordsPracticeInteractor(
             presenter.presentGrammarRewardScreen(quality, nextPractice != null)
         } else {
             presenter.presentRewardScreen(
-                wordIds.map { Integer(it) },
+                wordIds,
                 correctAnswerIds.size,
                 practiceItems.size,
                 wordsLearnedBeforePractice,
@@ -491,12 +491,12 @@ class WordsPracticeInteractor(
         showCurrentPracticeItem()
     }
 
-    override fun closeAfterReward(completedIds: List<Integer>) {
+    override fun closeAfterReward(completedIds: List<Int>) {
         launch(Dispatchers.IO) {
             val quality = correctAnswerIds.size.toFloat() / practiceItems.size
-            internalAnalyticsV2.wordsFinish(practiceSessionId, quality, completedIds)
+            internalAnalyticsV2.wordsFinish(practiceSessionId, quality, completedIds.map { java.lang.Integer(it) })
         }
-        presenter.presentActivityPackIdAndWordsResult(packId, words)
+        presenter.presentActivityPackIdAndWordsResult(packId, words.map { it.toInt() })
         close()
     }
 

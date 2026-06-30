@@ -91,7 +91,7 @@ class ChatPracticeRouter(
 
     override fun openIssueReportModal(chatId: Int, chatDifficulty: String, isFreeSpeaking: Boolean) {
         activity.get()?.let { chatPracticeActivity ->
-            FeedbackFragment.INSTANCE.newInstance(
+            FeedbackFragment.newInstance(
                 FeedbackDialogKind.REPORT,
                 null,
                 null,

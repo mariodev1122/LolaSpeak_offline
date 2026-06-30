@@ -30,7 +30,7 @@ class FreeSpeakingCategoryRouter(
 
     override fun openFeedbackModal(topicId: Int) {
         activity.get()?.let { freeSpeakingCategoryActivity ->
-            FeedbackFragment.INSTANCE.newInstance(
+            FeedbackFragment.newInstance(
                 FeedbackDialogKind.FEEDBACK_FREE_SPEAKING,
                 null,
                 null,

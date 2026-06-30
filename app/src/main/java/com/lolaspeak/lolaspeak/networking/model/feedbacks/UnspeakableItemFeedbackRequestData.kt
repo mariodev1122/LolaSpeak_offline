@@ -10,8 +10,8 @@ data class UnspeakableItemFeedbackRequestData(
     val appName: String,
     @SerializedName(App.JsonKeys.APP_VERSION)
     val appVersion: String,
-    val pack: Integer,
+    val pack: Int,
     val platform: String,
-    val rate: Integer,
-    val words: List<Integer>
+    val rate: Int,
+    val words: List<Int>
 )

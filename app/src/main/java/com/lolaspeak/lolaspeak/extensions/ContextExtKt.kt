@@ -71,6 +71,10 @@ fun Context.getFullScreenSize(): Size {
     return Size(metrics.widthPixels, metrics.heightPixels)
 }
 
+fun Context.getSystemInsets(): androidx.core.graphics.Insets {
+    return androidx.core.graphics.Insets.of(0, getStatusBarHeight(this), 0, getNavigationBarHeight(this))
+}
+
 fun Context.isSmallScreen(): Boolean = this.resources.configuration.screenHeightDp < 720
 
 private fun getStatusBarHeight(context: Context): Int {

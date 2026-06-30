@@ -34,7 +34,7 @@ class ReadingChatsRouter(
 
     override fun openFeedbackModal(feedbackKind: FeedbackDialogKind, chatId: Int, chatDifficulty: String) {
         activity.get()?.let { readingChatsActivity ->
-            FeedbackFragment.INSTANCE.newInstance(
+            FeedbackFragment.newInstance(
                 feedbackKind,
                 null,
                 null,

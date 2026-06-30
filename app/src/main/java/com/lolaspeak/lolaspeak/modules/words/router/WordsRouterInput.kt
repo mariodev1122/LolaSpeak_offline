@@ -23,6 +23,6 @@ interface WordsRouterInput {
     fun openWordsCollectionAdd(): Unit
     fun openWordsCollectionList(): Unit
     fun openWordsList(wordsCollectionKind: WordsCollectionKind, packId: Int, packTitle: String, packCover: String, packEmoji: String, difficulty: String, wordsCount: Int): Unit
-    fun openWordsPractice(launcher: ActivityResultLauncher<Intent>, wordsCollectionKind: WordsCollectionKind, selectedWords: List<Integer>, difficulty: String, wordsCount: Int): Unit
+    fun openWordsPractice(launcher: ActivityResultLauncher<Intent>, wordsCollectionKind: WordsCollectionKind, selectedWords: List<Int>, difficulty: String, wordsCount: Int): Unit
     fun openWordsToLearn(launcher: ActivityResultLauncher<Intent>, useWordFromWidget: Boolean): Unit
 }

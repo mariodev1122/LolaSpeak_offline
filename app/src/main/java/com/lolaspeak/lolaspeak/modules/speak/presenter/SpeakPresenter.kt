@@ -136,7 +136,7 @@ class SpeakPresenter(
         fragment.get()?.displayWordsToLearn(aiContentId)
     }
 
-    override fun presentWordsPractice(selectedWords: List<Integer>) {
+    override fun presentWordsPractice(selectedWords: List<Int>) {
         fragment.get()?.displayWordsPractice(selectedWords)
     }
 

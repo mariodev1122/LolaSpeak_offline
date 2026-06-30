@@ -14,7 +14,7 @@ class FeedbackRouter(
 
     override fun openEmailDialog() {
         fragment.get()?.let { feedbackFragment ->
-            FeedbackFragment.INSTANCE.newInstance(
+            FeedbackFragment.newInstance(
                 FeedbackDialogKind.EMAIL,
                 null,
                 null,

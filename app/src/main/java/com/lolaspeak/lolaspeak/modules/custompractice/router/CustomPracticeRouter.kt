@@ -86,13 +86,13 @@ class CustomPracticeRouter(
 
     override fun openWordsPractice(
         launcher: ActivityResultLauncher<Intent>,
-        selectedWords: List<Integer>,
+        selectedWords: List<Int>,
     ) {
         activity.get()?.let { customPracticeActivity ->
             val intent = Intent(customPracticeActivity, WordsPracticeActivity::class.java)
             intent.putExtra("ACTIVITY_SOURCE_EXTRA", Source.SEARCH_HISTORY)
             intent.putExtra("WORDS_COLLECTION_KIND_EXTRA", WordsCollectionKind.DEFAULT)
-            intent.putExtra("WORDS_TO_LEARN_EXTRA", selectedWords.map { it.toInt() }.toIntArray())
+            intent.putExtra("WORDS_TO_LEARN_EXTRA", selectedWords.toIntArray())
             launcher.launch(intent)
         }
     }

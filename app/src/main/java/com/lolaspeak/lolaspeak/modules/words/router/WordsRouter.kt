@@ -91,7 +91,7 @@ class WordsRouter(
     override fun openWordsPractice(
         launcher: ActivityResultLauncher<Intent>,
         wordsCollectionKind: WordsCollectionKind,
-        selectedWords: List<Integer>,
+        selectedWords: List<Int>,
         difficulty: String,
         wordsCount: Int,
     ) {
@@ -99,7 +99,7 @@ class WordsRouter(
         val intent = Intent(wordsFragment.activity, WordsPracticeActivity::class.java).apply {
             putExtra("ACTIVITY_SOURCE_EXTRA", Source.WORDS)
             putExtra("WORDS_COLLECTION_KIND_EXTRA", wordsCollectionKind)
-            putExtra("WORDS_TO_LEARN_EXTRA", selectedWords.map { it.toInt() }.toIntArray())
+            putExtra("WORDS_TO_LEARN_EXTRA", selectedWords.toIntArray())
             putExtra("DIFFICULTY_EXTRA", difficulty)
             putExtra("WORDS_COUNT_EXTRA", wordsCount)
         }
@@ -117,7 +117,7 @@ class WordsRouter(
 
     override fun openFirstWordsFeedbackModal() {
         val wordsFragment = fragment.get() ?: return
-        FeedbackFragment.INSTANCE.newInstance(
+        FeedbackFragment.newInstance(
             FeedbackDialogKind.FEEDBACK_WORDS,
             null,
             null,

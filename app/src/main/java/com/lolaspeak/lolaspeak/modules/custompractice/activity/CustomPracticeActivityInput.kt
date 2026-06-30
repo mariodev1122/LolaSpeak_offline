@@ -35,6 +35,6 @@ interface CustomPracticeActivityInput {
     fun displayTopPromptItems(items: List<SearchPromptItem>): Unit
     fun displayTopPromptsVisibility(show: Boolean): Unit
     fun displayWinbackOffer(): Unit
-    fun displayWordsPractice(selectedWords: List<Integer>): Unit
+    fun displayWordsPractice(selectedWords: List<Int>): Unit
     fun displayWordsToLearn(aiContentId: Int): Unit
 }

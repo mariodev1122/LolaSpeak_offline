@@ -1,4 +1,4 @@
-﻿package com.lolaspeak.lolaspeak.modules.wordslist.interactor
+package com.lolaspeak.lolaspeak.modules.wordslist.interactor
 
 import com.lolaspeak.lolaspeak.BuildConfig
 import com.lolaspeak.lolaspeak.modules.languages.helpers.UserLanguageHelper
@@ -54,8 +54,8 @@ class WordsListInteractor(
         localStorage.currentLanguage != UserLanguageHelper.ENG_LANG_CODE
 
     private var feedbackRequested: Boolean = false
-    private var feedbackWords: List<java.lang.Integer>? = null
-    private var feedbackPackId: java.lang.Integer? = null
+    private var feedbackWords: List<Int>? = null
+    private var feedbackPackId: Int? = null
     private var fetchItemsJob: Job? = null
     private var wordsItems: List<WordListItem> = emptyList()
     private var practiceAvailable: Boolean = false
@@ -315,10 +315,10 @@ class WordsListInteractor(
         }
     }
 
-    override fun requestFeedback(packId: java.lang.Integer, words: List<java.lang.Integer>) {
+    override fun requestFeedback(packId: java.lang.Integer?, words: List<java.lang.Integer>) {
         feedbackRequested = true
-        feedbackPackId = packId
-        feedbackWords = words
+        feedbackPackId = packId?.toInt()
+        feedbackWords = words.map { it.toInt() }
     }
 
     override fun sendFiveStarRateResult(result: Int) {
@@ -326,9 +326,9 @@ class WordsListInteractor(
             val data = UnspeakableItemFeedbackRequestData(
                 appName = "Lola Speak",
                 appVersion = BuildConfig.VERSION_NAME,
-                pack = feedbackPackId ?: java.lang.Integer(packId),
+                pack = feedbackPackId ?: packId,
                 platform = "android",
-                rate = java.lang.Integer(result),
+                rate = result,
                 words = feedbackWords.orEmpty(),
             )
             networking.sendUnspeakableItemFeedback(data)

@@ -12,6 +12,6 @@ interface CustomPracticeRouterInput {
     fun openPaywall(launcher: ActivityResultLauncher<Intent>): Unit
     fun openPhrasePack(launcher: ActivityResultLauncher<Intent>, packId: Int): Unit
     fun openWinbackOffer(launcher: ActivityResultLauncher<Intent>): Unit
-    fun openWordsPractice(launcher: ActivityResultLauncher<Intent>, selectedWords: List<Integer>): Unit
+    fun openWordsPractice(launcher: ActivityResultLauncher<Intent>, selectedWords: List<Int>): Unit
     fun openWordsToLearn(launcher: ActivityResultLauncher<Intent>, aiContentId: Int): Unit
 }

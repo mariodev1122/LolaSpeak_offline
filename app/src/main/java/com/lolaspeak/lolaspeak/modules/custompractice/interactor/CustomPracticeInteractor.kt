@@ -140,9 +140,7 @@ class CustomPracticeInteractor(
                 AiContentType.GRAMMAR_SPEAKING -> presenter.presentGrammarSpeaking(item.id)
                 AiContentType.WORDS -> {
                     if (item.started && item.ids.isNotEmpty()) {
-                        val wordIds: List<java.lang.Integer> =
-                            item.ids.map { java.lang.Integer(it) }
-                        presenter.presentWordsPractice(wordIds)
+                        presenter.presentWordsPractice(item.ids)
                     } else {
                         presenter.presentWordsToLearn(item.id)
                     }
@@ -154,7 +152,7 @@ class CustomPracticeInteractor(
         showPaywall()
     }
 
-    override fun requestSelectedWordsPractice(wordsToLearnList: List<Integer>) {
+    override fun requestSelectedWordsPractice(wordsToLearnList: List<Int>) {
         if (wordsToLearnList.isEmpty()) return
         presenter.presentWordsPractice(wordsToLearnList)
     }
@@ -436,7 +434,7 @@ class CustomPracticeInteractor(
                 AiContentType.WORDS -> {
                     val item = lastGeneratedAiContent?.aiWordsItem ?: return
                     if (item.started && item.ids.isNotEmpty()) {
-                        presenter.presentWordsPractice(item.ids)
+                        presenter.presentWordsPractice(item.ids.map { it.toInt() })
                     } else {
                         presenter.presentWordsToLearn(item.id)
                     }

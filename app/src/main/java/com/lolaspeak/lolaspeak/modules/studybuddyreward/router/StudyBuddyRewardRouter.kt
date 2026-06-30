@@ -37,7 +37,7 @@ class StudyBuddyRewardRouter(
 
     override fun openIssueReportModal() {
         val studyBuddyRewardActivity = activity.get() ?: return
-        FeedbackFragment.INSTANCE.newInstance(
+        FeedbackFragment.newInstance(
             FeedbackDialogKind.REPORT,
             null,
             null,
@@ -55,7 +55,7 @@ class StudyBuddyRewardRouter(
 
     override fun openFeedbackModal() {
         val studyBuddyRewardActivity = activity.get() ?: return
-        FeedbackFragment.INSTANCE.newInstance(
+        FeedbackFragment.newInstance(
             FeedbackDialogKind.FEEDBACK_STUDY_BUDDY,
             null,
             null,

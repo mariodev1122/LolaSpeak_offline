@@ -16,7 +16,7 @@ class WordsToLearnRouter(
 
     override fun openIssueReportModal(wordId: Int) {
         val wordsToLearnActivity = activity.get() ?: return
-        FeedbackFragment.INSTANCE.newInstance(
+        FeedbackFragment.newInstance(
             FeedbackDialogKind.REPORT,
             null,
             null,

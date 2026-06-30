@@ -16,7 +16,7 @@ class ReviewRouter(
 
     override fun openIssueReportModal(episodeId: Int) {
         activity.get()?.let { reviewActivity ->
-            FeedbackFragment.INSTANCE.newInstance(
+            FeedbackFragment.newInstance(
                 FeedbackDialogKind.REPORT,
                 null,
                 null,

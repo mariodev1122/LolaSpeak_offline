@@ -11,7 +11,7 @@ interface WordsPracticePresenterInput {
     fun hideLoader(): Unit
     fun playCongratulationAudio(): Unit
     fun presentActivityNextPracticeResult(nextPractice: GrammarNextPractice): Unit
-    fun presentActivityPackIdAndWordsResult(packId: Int, words: List<Integer>): Unit
+    fun presentActivityPackIdAndWordsResult(packId: Int, words: List<Int>): Unit
     fun presentBottomGradient(visible: Boolean, correct: Boolean): Unit
     fun presentCantSpeakHint(): Unit
     fun presentCounter(): Unit
@@ -29,7 +29,7 @@ interface WordsPracticePresenterInput {
     fun presentRecognitionProcessing(index: Int): Unit
     fun presentRecognitionResult(index: Int, textSource: String, hypothesis: String, indices: List<WordIndex>): Unit
     fun presentRecordingFinished(index: Int, filepath: String): Unit
-    fun presentRewardScreen(words: List<Integer>, correctAmount: Int, exercisesAmount: Int, wordsLearnedBeforePractice: Int, wordsInProgressBeforePractice: Int): Unit
+    fun presentRewardScreen(words: List<Int>, correctAmount: Int, exercisesAmount: Int, wordsLearnedBeforePractice: Int, wordsInProgressBeforePractice: Int): Unit
     fun presentSpacedRepetitionModal(visible: Boolean): Unit
     fun presentTextToSpeech(word: String): Unit
     fun presentTheory(theoryId: Int): Unit

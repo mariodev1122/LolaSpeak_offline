@@ -25,7 +25,7 @@ class PronunciationRouter(
 
     override fun openIssueReportModal(phraseId: Int) {
         activity.get()?.let { pronunciationActivity ->
-            FeedbackFragment.INSTANCE.newInstance(
+            FeedbackFragment.newInstance(
                 FeedbackDialogKind.REPORT,
                 null,
                 null,

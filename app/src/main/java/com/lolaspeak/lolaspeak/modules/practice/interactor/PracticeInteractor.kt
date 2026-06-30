@@ -1,4 +1,4 @@
-﻿package com.lolaspeak.lolaspeak.modules.practice.interactor
+package com.lolaspeak.lolaspeak.modules.practice.interactor
 
 import android.util.Log
 import com.danikula.videocache.HttpProxyCacheServer

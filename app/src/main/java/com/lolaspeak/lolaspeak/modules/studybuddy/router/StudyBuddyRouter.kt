@@ -89,7 +89,7 @@ class StudyBuddyRouter(
 
     override fun openIssueReportModal(wordId: Integer, phraseId: Integer) {
         val studyBuddyActivity = activity.get() ?: return
-        FeedbackFragment.INSTANCE.newInstance(
+        FeedbackFragment.newInstance(
             FeedbackDialogKind.REPORT,
             null,
             null,

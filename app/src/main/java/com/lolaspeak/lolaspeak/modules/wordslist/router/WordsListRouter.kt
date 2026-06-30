@@ -29,7 +29,7 @@ class WordsListRouter(
 
     override fun openSortModal(sortOptions: List<SortKindItem>) {
         val wordsListActivity = activity.get() ?: return
-        SortKindSelectorFragment.INSTANCE.newInstance(sortOptions)
+        SortKindSelectorFragment.newInstance(sortOptions)
             .show(wordsListActivity.supportFragmentManager, SortKindSelectorFragment.TAG)
     }
 
@@ -64,7 +64,7 @@ class WordsListRouter(
 
     override fun openFirstWordsFeedbackModal(packId: Int) {
         val wordsListActivity = activity.get() ?: return
-        FeedbackFragment.INSTANCE.newInstance(
+        FeedbackFragment.newInstance(
             FeedbackDialogKind.FEEDBACK_WORDS,
             null,
             null,
