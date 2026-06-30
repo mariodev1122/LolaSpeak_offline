@@ -3,6 +3,7 @@ package com.lolaspeak.lolaspeak.modules.words.fragment
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -261,8 +262,13 @@ class WordsFragment : Fragment(), WordsFragmentInput, BadgesAwareComponent {
         }
 
         childFragmentManager.setFragmentResultListener(WordsCountModal.WORDS_COUNT_RESULT_KEY, viewLifecycleOwner) { _, bundle ->
-            val item = bundle.getParcelable(WordsCountModal.SELECTED_WORDS_COUNT_ITEM_PARAM, WordsCountItem::class.java)
-                ?: WordsCountItem(available = true, count = 2, selected = true)
+            val item =
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    bundle.getParcelable(WordsCountModal.SELECTED_WORDS_COUNT_ITEM_PARAM, WordsCountItem::class.java)
+                } else {
+                    bundle.getParcelable(WordsCountModal.SELECTED_WORDS_COUNT_ITEM_PARAM) as? WordsCountItem
+                }
+                    ?: WordsCountItem(available = true, count = 2, selected = true)
             interactor.requestWordsCount(item)
         }
         childFragmentManager.setFragmentResultListener(FiveStarRateModal.FIVE_STAR_RATE_MODAL_RESULT_KEY, viewLifecycleOwner) { _, bundle ->

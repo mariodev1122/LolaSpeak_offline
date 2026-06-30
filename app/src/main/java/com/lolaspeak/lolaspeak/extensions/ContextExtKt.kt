@@ -39,7 +39,7 @@ fun Context.readFileFromAssets(fileName: String): String? {
 }
 
 fun Context.getSafeScreenSize(): Size {
-    val wm = this.getSystemService("window") as WindowManager
+    val wm = this.getSystemService(Context.WINDOW_SERVICE) as WindowManager
     if (Build.VERSION.SDK_INT >= 30) {
         val windowInsets: WindowInsets = wm.currentWindowMetrics.getWindowInsets()
         val insetsIgnoringVisibility: Insets =
@@ -61,7 +61,7 @@ fun Context.getSafeScreenSize(): Size {
 }
 
 fun Context.getFullScreenSize(): Size {
-    val wm: WindowManager = this.getSystemService("window") as WindowManager
+    val wm: WindowManager = this.getSystemService(Context.WINDOW_SERVICE) as WindowManager
     if (Build.VERSION.SDK_INT >= 30) {
         val bounds: Rect = wm.currentWindowMetrics.bounds
         return Size(bounds.width(), bounds.height())
@@ -72,7 +72,18 @@ fun Context.getFullScreenSize(): Size {
 }
 
 fun Context.getSystemInsets(): androidx.core.graphics.Insets {
-    return androidx.core.graphics.Insets.of(0, getStatusBarHeight(this), 0, getNavigationBarHeight(this))
+    val windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        val windowInsets = windowManager.currentWindowMetrics.windowInsets
+        val insets = windowInsets.getInsetsIgnoringVisibility(
+            WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()
+        )
+
+        androidx.core.graphics.Insets.of(insets.left, insets.top, insets.right, insets.bottom)
+    } else {
+        androidx.core.graphics.Insets.of(0, getStatusBarHeight(this), 0, getNavigationBarHeight(this))
+    }
 }
 
 fun Context.isSmallScreen(): Boolean = this.resources.configuration.screenHeightDp < 720
@@ -93,7 +104,6 @@ private fun getNavigationBarHeight(ctx: Context): Int {
     }
     return 0
 }
-
 
 fun Context.copyRawFileToInternalStorage(id: Int, destinationPath: String): Boolean {
     try {
