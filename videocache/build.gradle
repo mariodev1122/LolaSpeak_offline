@@ -1,0 +1,44 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+//        classpath "com.novoda:bintray-release:0.4.0"
+    }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'idea'
+//apply plugin: 'bintray-release'
+
+android {
+    namespace "com.danikula.videocache"
+
+    compileSdkVersion 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        minSdkVersion 9
+        targetSdkVersion 36
+        versionCode 22
+        versionName '2.7.1'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+idea {
+    module {
+        downloadJavadoc = true
+        downloadSources = true
+    }
+}
+
+dependencies {
+    implementation "org.slf4j:slf4j-android:1.7.21"
+}

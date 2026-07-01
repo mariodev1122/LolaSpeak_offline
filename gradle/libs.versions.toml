@@ -122,8 +122,8 @@ permissionx = { group = "com.guolindev.permissionx", name = "permissionx", versi
 balloon = { group = "com.github.skydoves", name = "balloon", version.ref = "balloon" }
 slidr = { group = "com.github.r0adkll", name = "slidr", version.ref = "slidr" }
 ffmpeg = { group = "com.github.VineshChauhan24", name = "ffmpeg-kit-android-16kb-lts-full-gpl", version.ref = "ffmpeg" }
-videocache = { group = "com.danikula", name = "videocache", version.ref = "videocache" }
-slf4j-android = { group = "org.slf4j", name = "slf4j-android", version.ref = "slf4j" }
+#videocache = { group = "com.danikula", name = "videocache", version.ref = "videocache" }
+#slf4j-android = { group = "org.slf4j", name = "slf4j-android", version.ref = "slf4j" }
 youtube-player = { group = "com.pierfrancescosoffritti.androidyoutubeplayer", name = "core", version.ref = "youtubePlayer" }
 looping-viewpager = { group = "com.asksira.android", name = "loopingviewpager", version.ref = "loopingViewPager" }
 swipe = { group = "com.github.aitsuki", name = "SwipeMenuRecyclerView", version.ref = "swipe" }
