@@ -452,7 +452,7 @@ class WordsPracticeInteractor(
                     GrammarTopicResultRequest(
                         exerciseItem = result.itemId,
                         trainTotal = 1,
-                        mistakeTotal = if (result.isCorrect) Integer(0) else Integer(1),
+                        mistakeTotal = if (result.isCorrect) 0 else 1,
                     ),
                 )
             } else {
@@ -460,7 +460,7 @@ class WordsPracticeInteractor(
                     WordsPracticeResultRequest(
                         word = result.wordId,
                         trainTotal = 1,
-                        mistakeTotal = if (result.isCorrect) Integer(0) else Integer(1),
+                        mistakeTotal = if (result.isCorrect) 0 else 1,
                     ),
                 )
             }

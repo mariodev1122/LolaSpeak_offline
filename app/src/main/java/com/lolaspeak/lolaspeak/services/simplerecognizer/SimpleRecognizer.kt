@@ -36,7 +36,7 @@ class SimpleRecognizer(context: Context) : SimpleRecognizerType {
         VoskModelHelper.initModel(context, null)
     }
 
-    override fun setOnRecognitionHypothesisListener(listener: Function1<String, Unit>) {
+    override fun setOnRecognitionHypothesisListener(listener: (String) -> Unit) {
         onRecognitionHypothesisListener = { listener.invoke(it) }
     }
 

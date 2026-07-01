@@ -235,8 +235,8 @@ class PronunciationDetailsInteractor(
             val word = currentWord ?: return@launch
             val wordId = word.wordId ?: return@launch
             val result = when (wordsCollectionKind) {
-                WordsCollectionKind.FAVORITES -> networking.addWordToFavorites(wordId) as? OkResponse
-                WordsCollectionKind.USER_PACKS -> networking.addWordToCollection(wordsUserPackId, wordId) as? OkResponse
+                WordsCollectionKind.FAVORITES -> networking.addWordToFavorites(wordId)
+                WordsCollectionKind.USER_PACKS -> networking.addWordToCollection(wordsUserPackId, wordId)
                 else -> return@launch
             }
             if (result?.ok == true) {

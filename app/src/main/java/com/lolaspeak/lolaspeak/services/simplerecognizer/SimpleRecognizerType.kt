@@ -6,10 +6,10 @@ import kotlin.jvm.functions.Function1
 
 interface SimpleRecognizerType {
 
-    fun cancel(): Unit
-    fun release(): Unit
-    fun setOnRecognitionHypothesisListener(listener: Function1<String, Unit>): Unit
-    fun start(): Unit
-    fun start(targetWords: List<String>): Unit
-    fun stop(): Unit
+    fun cancel()
+    fun release()
+    fun setOnRecognitionHypothesisListener(listener: (String) -> Unit)
+    fun start()
+    fun start(targetWords: List<String>)
+    fun stop()
 }

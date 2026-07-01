@@ -74,7 +74,7 @@ class FavoritesAddInteractor(
                 phraseText,
                 phraseId ?: 0,
                 englishLevel.orEmpty(),
-            ) as? SentenceToWordsResponse
+            )
             if (sentenceToWordsResponse == null) {
                 withContext(Dispatchers.Main) { close() }
                 return@launch
@@ -182,9 +182,9 @@ class FavoritesAddInteractor(
             val itemToAdd = currentWordItem ?: return@launch
             val result = when (wordsCollectionKind) {
                 WordsCollectionKind.FAVORITES ->
-                    favoritesAddNetworking.addWordToFavorites(itemToAdd.id) as? OkResponse
+                    favoritesAddNetworking.addWordToFavorites(itemToAdd.id)
                 WordsCollectionKind.USER_PACKS ->
-                    favoritesAddNetworking.addWordToCollection(wordsUserPackId, itemToAdd.id) as? OkResponse
+                    favoritesAddNetworking.addWordToCollection(wordsUserPackId, itemToAdd.id)
                 else -> null
             }
             if (result?.ok == true) {
