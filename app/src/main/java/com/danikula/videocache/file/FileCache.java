@@ -34,21 +34,24 @@ public class FileCache implements Cache {
 
     @Override // com.danikula.videocache.Cache
     public synchronized long available() throws ProxyCacheException {
-        try {
-        } catch (IOException e) {
-            throw new ProxyCacheException("Error reading length of file " + this.file, e);
+        synchronized(this) {
+            try {
+                return this.dataFile.length();
+            }
+            catch(IOException e) {
+                throw new ProxyCacheException("Error reading length of file " + this.file, e);
+            }
         }
-        return (int) this.dataFile.length();
     }
 
     @Override // com.danikula.videocache.Cache
     public synchronized int read(byte[] bArr, long j, int i) throws ProxyCacheException {
         try {
             this.dataFile.seek(j);
+            return this.dataFile.read(bArr, 0, i);
         } catch (IOException e) {
             throw new ProxyCacheException(String.format("Error reading %d bytes with offset %d from file[%d bytes] to buffer[%d bytes]", Integer.valueOf(i), Long.valueOf(j), Long.valueOf(available()), Integer.valueOf(bArr.length)), e);
         }
-        return this.dataFile.read(bArr, 0, i);
     }
 
     @Override // com.danikula.videocache.Cache

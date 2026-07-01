@@ -33,25 +33,27 @@ class Pinger {
         this.port = i;
     }
 
-    boolean ping(int i, int i2) {
-        Preconditions.checkArgument(i >= 1);
-        Preconditions.checkArgument(i2 > 0);
-        int i3 = 0;
-        while (i3 < i) {
+    boolean ping(int i, int timeout) {
+        //Preconditions.checkArgument(i >= 1);
+        //Preconditions.checkArgument(timeout > 0);
+        int attempt = 0;
+        while (attempt < i) {
             try {
+                if (this.pingExecutor.submit(new PingCallable()).get(timeout, TimeUnit.MILLISECONDS)) {
+                    return true;
+                }
+                attempt++;
+                timeout *= 2;
             } catch (InterruptedException | ExecutionException e) {
                 LOG.error("Error pinging server due to unexpected error", e);
             } catch (TimeoutException unused) {
-                LOG.warn("Error pinging server (attempt: " + i3 + ", timeout: " + i2 + "). ");
+                LOG.warn("Error pinging server (attempt: " + attempt + ", timeout: " + timeout + "). ");
             }
-            if (((Boolean) this.pingExecutor.submit(new PingCallable()).get(i2, TimeUnit.MILLISECONDS)).booleanValue()) {
-                return true;
-            }
-            i3++;
-            i2 *= 2;
         }
-        String format = String.format(Locale.US, "Error pinging server (attempts: %d, max timeout: %d). If you see this message, please, report at https://github.com/danikula/AndroidVideoCache/issues/134. Default proxies are: %s", Integer.valueOf(i3), Integer.valueOf(i2 / 2), getDefaultProxies());
-        LOG.error(format, (Throwable) new ProxyCacheException(format));
+        String format = String.format(Locale.US, "Error pinging server (attempts: %d, max timeout: %d)." +
+                " If you see this message, please, report " +
+                "at https://github.com/danikula/AndroidVideoCache/issues/134. Default proxies are: %s", attempt, timeout / 2, getDefaultProxies());
+        LOG.error(format, new ProxyCacheException(format));
         return false;
     }
 
