@@ -212,13 +212,13 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
             WizardAnimationListener(binding.subtitlesSettingsWizardText),
         )
 
-        binding.audioWaveIndicator.setOnProgressListener(object : OnProgressListener {
+        binding.audioWaveIndicator.onProgressListener = object : OnProgressListener {
             override fun onProgressChanged(progress: Float, fromUser: Boolean) = Unit
             override fun onStartTracking(progress: Float) = Unit
             override fun onStopTracking(progress: Float) {
                 audioService?.seekToPercent(progress)
             }
-        })
+        }
 
         binding.playAudioButton.setOnClickListener {
             if (audioService?.isPlaying() == true) return@setOnClickListener
@@ -838,7 +838,7 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
     }
 
     override fun displayAudioProgress(progress: Int) {
-        binding.audioWaveIndicator.setProgress(progress.coerceIn(0, 100).toFloat())
+        binding.audioWaveIndicator.progress = progress.coerceIn(0, 100).toFloat()
     }
 
     override fun displayHiddenWords(indices: List<WordIndex>) = setHiddenWords(indices)
@@ -894,7 +894,7 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
 
                 override fun onCompleted() {
                     interactor?.requestPauseAudio()
-                    binding.audioWaveIndicator.setProgress(0f)
+                    binding.audioWaveIndicator.progress = 0f
                 }
             },
         )

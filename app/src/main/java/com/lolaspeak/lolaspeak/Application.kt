@@ -61,9 +61,9 @@ open class Application : android.app.Application(), CoroutineScope by MainScope(
 
     override fun onCreate() {
         super.onCreate()
-        FirebaseAuth.getInstance().currentUser?.let { firebaseUser ->
-            Sentry.setUser(User().apply { id = firebaseUser.uid })
-        }
+//        FirebaseAuth.getInstance().currentUser?.let { firebaseUser ->
+//            Sentry.setUser(User().apply { id = firebaseUser.uid })
+//        }
         registerActivityLifecycleCallbacks(activityLifecycleCallbacks)
         val defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
@@ -73,7 +73,7 @@ open class Application : android.app.Application(), CoroutineScope by MainScope(
             defaultHandler?.uncaughtException(thread, throwable)
         }
         NetworkApi.INSTANCE.onConnectionError = ::onConnectionError
-        initializeFCM()
+        //initializeFCM()
     }
 
     private fun initializeFCM() {

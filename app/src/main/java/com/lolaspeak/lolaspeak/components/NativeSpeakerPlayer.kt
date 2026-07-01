@@ -166,7 +166,7 @@ class NativeSpeakerPlayer @JvmOverloads constructor(
     }
 
     private fun setupWaveView() {
-        binding.waveView.setOnStopTracking { progress ->
+        binding.waveView.onStopTracking = { progress ->
             requestedProgress = progress
             when (currentState) {
                 PlayerState.PAUSED_IN_NORMAL_MODE -> setCurrentState(PlayerState.PLAYING_NORMALLY)
@@ -174,7 +174,7 @@ class NativeSpeakerPlayer @JvmOverloads constructor(
                 else -> Unit
             }
         }
-        binding.waveView.setOnStartTracking {
+        binding.waveView.onStartTracking = {
             when (currentState) {
                 PlayerState.PLAYING_NORMALLY -> setCurrentState(PlayerState.PAUSED_IN_NORMAL_MODE)
                 PlayerState.PLAYING_SLOWLY -> setCurrentState(PlayerState.PAUSED_IN_SLOW_MODE)

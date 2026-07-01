@@ -19,21 +19,21 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
 
-       buildConfigField "String", "FLAVOR", "lolaspeakProd"
-       buildConfigField "String", "FLAVOR_backend", "prod"
-       buildConfigField "String", "FLAVOR_product", "lolaspeak"
-       buildConfigField "boolean", "IS_CHALLENGE_APP", "false"
-       buildConfigField "boolean", "IS_DEV_BACKEND", "false"
-       buildConfigField "boolean", "IS_LOLA_SPEAK_APP", "true"
-       buildConfigField "String", "AUTH_DOMAIN", "lolaspeak.page.link"
-       buildConfigField "String", "AUTH_LINK", "https://lolaspeak.page.link/NLtk"
-       buildConfigField "String", "FLASHFUND_API_KEY", "4075edae2cc3664a0382a3b38d6721d3f2e549080978a97608d6982499962906"
-       buildConfigField "String", "FLASHFUND_BASE_URL", "https://flashfundme.com"
-       buildConfigField "String", "MIXPANEL_TOKEN", "a2c41319d673e7b2e9ee492b6c3ab20b"
-       buildConfigField "String", "NOTIFICATION_CHANNEL_ID", "lola.lola.local"
-       buildConfigField "String", "NOTIFICATION_CHANNEL_NAME", "Lola Speak"
-       buildConfigField "String", "SERVER_URL", "https://lolametaverse.com:88"
-       buildConfigField "String", "TERMS_LINK", "https://lolaspeak.com/terms"
+        buildConfigField "boolean", "IS_CHALLENGE_APP", "false"
+        buildConfigField "boolean", "IS_DEV_BACKEND", "false"
+        buildConfigField "boolean", "IS_LOLA_SPEAK_APP", "true"
+        buildConfigField "String", "FLAVOR", "\"lolaspeakProd\""
+        buildConfigField "String", "FLAVOR_backend", "\"prod\""
+        buildConfigField "String", "FLAVOR_product", "\"lolaspeak\""
+        buildConfigField "String", "AUTH_DOMAIN", "\"lolaspeak.page.link\""
+        buildConfigField "String", "AUTH_LINK", "\"https://lolaspeak.page.link/NLtk\""
+        buildConfigField "String", "FLASHFUND_API_KEY", "\"4075edae2cc3664a0382a3b38d6721d3f2e549080978a97608d6982499962906\""
+        buildConfigField "String", "FLASHFUND_BASE_URL", "\"https://flashfundme.com\""
+        buildConfigField "String", "MIXPANEL_TOKEN", "\"a2c41319d673e7b2e9ee492b6c3ab20b\""
+        buildConfigField "String", "NOTIFICATION_CHANNEL_ID", "\"lola.lola.local\""
+        buildConfigField "String", "NOTIFICATION_CHANNEL_NAME", "\"Lola Speak\""
+        buildConfigField "String", "SERVER_URL", "\"https://lolametaverse.com:88\""
+        buildConfigField "String", "TERMS_LINK", "\"https://lolaspeak.com/terms\""
     }
 
     buildTypes {
@@ -43,6 +43,7 @@ android {
     }
 
     buildFeatures {
+        buildConfig true
         viewBinding true
         dataBinding false
     }
@@ -126,6 +127,8 @@ dependencies {
     implementation libs.vosk
     implementation libs.flexbox
     implementation libs.play.review
+    implementation project(':videocache')
+    implementation libs.audiowave
 //    implementation libs.slf4j.android
 //    implementation libs.videocache
 

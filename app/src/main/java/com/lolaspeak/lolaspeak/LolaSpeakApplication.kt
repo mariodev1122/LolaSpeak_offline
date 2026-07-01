@@ -71,14 +71,14 @@ class LolaSpeakApplication : Application() {
         Purchases.sharedInstance.collectDeviceIdentifiers()
         Purchases.sharedInstance.setAppsflyerID(appsFlyerId)
 
-        Firebase.analytics.setConsent(
-            mapOf(
-                FirebaseAnalytics.ConsentType.ANALYTICS_STORAGE to FirebaseAnalytics.ConsentStatus.GRANTED,
-                FirebaseAnalytics.ConsentType.AD_STORAGE to FirebaseAnalytics.ConsentStatus.GRANTED,
-                FirebaseAnalytics.ConsentType.AD_USER_DATA to FirebaseAnalytics.ConsentStatus.GRANTED,
-                FirebaseAnalytics.ConsentType.AD_PERSONALIZATION to FirebaseAnalytics.ConsentStatus.GRANTED,
-            ),
-        )
+//        Firebase.analytics.setConsent(
+//            mapOf(
+//                FirebaseAnalytics.ConsentType.ANALYTICS_STORAGE to FirebaseAnalytics.ConsentStatus.GRANTED,
+//                FirebaseAnalytics.ConsentType.AD_STORAGE to FirebaseAnalytics.ConsentStatus.GRANTED,
+//                FirebaseAnalytics.ConsentType.AD_USER_DATA to FirebaseAnalytics.ConsentStatus.GRANTED,
+//                FirebaseAnalytics.ConsentType.AD_PERSONALIZATION to FirebaseAnalytics.ConsentStatus.GRANTED,
+//            ),
+//        )
     }
 
     private fun saveActivityTimeToDatabase() {
