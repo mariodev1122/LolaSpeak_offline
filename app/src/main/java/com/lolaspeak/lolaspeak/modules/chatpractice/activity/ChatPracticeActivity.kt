@@ -137,11 +137,11 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
         }
 
     private val resultMeaningBalloon: Balloon by lazy {
-        ResultHintBalloon.INSTANCE.create(this, this)
+        ResultHintBalloon.create(this, this)
     }
 
     private val resultGrammarBalloon: Balloon by lazy {
-        ResultHintBalloon.INSTANCE.create(this, this)
+        ResultHintBalloon.create(this, this)
     }
 
     
@@ -205,13 +205,13 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
     }
 
     private fun configureView() {
-        freeSpeakingErrorAnswerBackground = BackgroundFactory.INSTANCE.chatFreeSpeakingErrorAnswer(this, 0f, 0f)
-        freeSpeakingTaskContainerNormal = BackgroundFactory.INSTANCE.chatTaskContainerNormal(this, 0f, 0f)
-        readingChatTaskContainerNormal = BackgroundFactory.INSTANCE.chatTaskContainerNormal(this, 0f, 0f)
-        meaningResultNormalBackground = BackgroundFactory.INSTANCE.secondaryButton(this, 16f, 1f)
-        meaningResultSelectedBackground = BackgroundFactory.INSTANCE.greenButton(this, 16f, 1f)
-        grammarResultNormalBackground = BackgroundFactory.INSTANCE.secondaryButton(this, 16f, 1f)
-        grammarResultSelectedBackground = BackgroundFactory.INSTANCE.greenButton(this, 16f, 1f)
+        freeSpeakingErrorAnswerBackground = BackgroundFactory.chatFreeSpeakingErrorAnswer(this, 0f, 0f)
+        freeSpeakingTaskContainerNormal = BackgroundFactory.chatTaskContainerNormal(this, 0f, 0f)
+        readingChatTaskContainerNormal = BackgroundFactory.chatTaskContainerNormal(this, 0f, 0f)
+        meaningResultNormalBackground = BackgroundFactory.secondaryButton(this, 16f, 1f)
+        meaningResultSelectedBackground = BackgroundFactory.greenButton(this, 16f, 1f)
+        grammarResultNormalBackground = BackgroundFactory.secondaryButton(this, 16f, 1f)
+        grammarResultSelectedBackground = BackgroundFactory.greenButton(this, 16f, 1f)
 
         hintsTextToSpeech = TextToSpeech(this) { status ->
             if (status != TextToSpeech.ERROR) {
@@ -293,8 +293,8 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
             insets
         }
 
-        val segmentedProgressNormal = BackgroundFactory.INSTANCE.segmentedProgressNormal(this, 0f, 0f)
-        val segmentedProgressCurrent = BackgroundFactory.INSTANCE.segmentedProgressCurrent(this, 0f, 0f)
+        val segmentedProgressNormal = BackgroundFactory.segmentedProgressNormal(this, 0f, 0f)
+        val segmentedProgressCurrent = BackgroundFactory.segmentedProgressCurrent(this, 0f, 0f)
         binding.segmentedProgressBar.setNormalBackground(segmentedProgressNormal)
         binding.segmentedProgressBar.setCurrentBackground(segmentedProgressCurrent)
         binding.segmentedProgressBar.setPassedBackground(segmentedProgressCurrent)
@@ -315,19 +315,19 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
             }
         }
 
-        binding.partnerIsMessagingView.setBackground(BackgroundFactory.INSTANCE.chatInfoItem(this))
+        binding.partnerIsMessagingView.setBackground(BackgroundFactory.chatInfoItem(this))
         binding.partnerIsMessagingAnimation.setAnimation("Messaging.json")
         binding.partnerIsMessagingAnimation.repeatMode = 1
         binding.partnerIsMessagingAnimation.repeatCount = -1
         binding.partnerIsMessagingAnimation.playAnimation()
 
-        binding.continueView.setBackground(BackgroundFactory.INSTANCE.chatBottomPanel(this))
-        binding.continueButton.setBackground(BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f))
-        binding.startOverButton.setBackground(BackgroundFactory.INSTANCE.secondaryButton(this, 0f, 0f))
+        binding.continueView.setBackground(BackgroundFactory.chatBottomPanel(this))
+        binding.continueButton.setBackground(BackgroundFactory.primaryButton(this, 0f, 0f))
+        binding.startOverButton.setBackground(BackgroundFactory.secondaryButton(this, 0f, 0f))
         binding.startOverButton.setOnClickListener { interactor.startOverClicked() }
 
         binding.userInputControlsView.apply {
-            userInputControlsContainer.setBackground(BackgroundFactory.INSTANCE.chatBottomPanel(this@ChatPracticeActivity))
+            userInputControlsContainer.setBackground(BackgroundFactory.chatBottomPanel(this@ChatPracticeActivity))
             meaningResultButton.setBackground(meaningResultNormalBackground)
             grammarResultButton.setBackground(grammarResultNormalBackground)
 
@@ -394,7 +394,7 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
                 view.onTouchEvent(event)
             }
             userInputHint.userInputHintButton.setBackground(
-                BackgroundFactory.INSTANCE.chatHintButton(this@ChatPracticeActivity, 0f, 0f),
+                BackgroundFactory.chatHintButton(this@ChatPracticeActivity, 0f, 0f),
             )
             userInputHint.userInputHintButton.setOnClickListener {
                 it.performHapticFeedback()
@@ -403,7 +403,7 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
             tryAgainTooltip.root.translationX =
                 (getFullScreenSize().width / 2f) * resources.layoutDirectionSign
             freeSpeakingGrammarButton.setBackground(
-                BackgroundFactory.INSTANCE.greenButton(this@ChatPracticeActivity, 0f, 0f),
+                BackgroundFactory.greenButton(this@ChatPracticeActivity, 0f, 0f),
             )
             freeSpeakingGrammarButton.setOnClickListener {
                 it.performHapticFeedback()

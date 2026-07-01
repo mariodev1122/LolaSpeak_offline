@@ -50,10 +50,10 @@ class WordsRewardActivity : LocalizedActivity(), WordsRewardActivityInput {
     private fun configureView() {
         fillingProgressAudioPlayer = MediaPlayer.create(this, R.raw.filling_progress)
         fillingProgressCompletedAudioPlayer = MediaPlayer.create(this, R.raw.success)
-        binding.learnedWordsContainer.background = BackgroundFactory.INSTANCE.cardViewNormal(this, 24f, 1f)
-        binding.inProgressWordsContainer.background = BackgroundFactory.INSTANCE.cardViewNormal(this, 24f, 1f)
+        binding.learnedWordsContainer.background = BackgroundFactory.cardViewNormal(this, 24f, 1f)
+        binding.inProgressWordsContainer.background = BackgroundFactory.cardViewNormal(this, 24f, 1f)
         binding.closeButton.setOnClickListener { interactor.requestToClose() }
-        binding.continueButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.continueButton.setOnClickListener { interactor.requestToClose() }
         binding.learnedWordsRecyclerView.layoutManager = LinearLayoutManager(this)
         binding.learnedWordsRecyclerView.adapter = learnedWordsAdapter

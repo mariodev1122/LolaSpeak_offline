@@ -80,7 +80,7 @@ class PronunciationPhrasesAdapter(
 
         init {
             itemView.context?.let { context ->
-                itemView.background = BackgroundFactory.INSTANCE.cardViewNormal(context, 0f, 0f)
+                itemView.background = BackgroundFactory.cardViewNormal(context, 0f, 0f)
             }
             binding.favoritesButton.setOnClickListener {
                 onFavoritesClicked?.invoke()

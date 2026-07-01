@@ -130,7 +130,7 @@ class WordsFragment : Fragment(), WordsFragmentInput, BadgesAwareComponent {
     override fun onResume() {
         super.onResume()
         if (context != null) {
-            interactor.setCanShowWidgetPicker(DailyWordsWidget.INSTANCE.canShowWidgetPicker(requireContext()))
+            interactor.setCanShowWidgetPicker(DailyWordsWidget.canShowWidgetPicker(requireContext()))
         }
         interactor.onResume()
     }
@@ -194,10 +194,10 @@ class WordsFragment : Fragment(), WordsFragmentInput, BadgesAwareComponent {
                 it.performHapticFeedback()
                 interactor.requestWordsCountModal()
             }
-            practiceUi.startButton.background = BackgroundFactory.INSTANCE.primaryButton(context, 0f, 0f)
-            practiceUi.wordsCountButton.background = BackgroundFactory.INSTANCE.secondaryButton(context, 0f, 0f)
-            practiceUi.learnedButton.background = BackgroundFactory.INSTANCE.secondaryButton(context, 0f, 0f)
-            practiceUi.inProgressButton.background = BackgroundFactory.INSTANCE.secondaryButton(context, 0f, 0f)
+            practiceUi.startButton.background = BackgroundFactory.primaryButton(context, 0f, 0f)
+            practiceUi.wordsCountButton.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
+            practiceUi.learnedButton.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
+            practiceUi.inProgressButton.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
             practiceUi.startButton.setOnClickListener {
                 it.performHapticFeedback()
                 interactor.requestWordsToLearn()
@@ -205,7 +205,7 @@ class WordsFragment : Fragment(), WordsFragmentInput, BadgesAwareComponent {
         }
 
         wordsUserCollectionsAdapter = ViewBindingAdapter(WordsUserCollectionsViewBinding::inflate) { collectionsBinding ->
-            collectionsBinding.seeAllButton.background = BackgroundFactory.INSTANCE.secondaryButton(context, 16f, 1f)
+            collectionsBinding.seeAllButton.background = BackgroundFactory.secondaryButton(context, 16f, 1f)
             collectionsBinding.seeAllButton.setOnClickListener {
                 it.performHapticFeedback()
                 interactor.requestWordsCollectionList()
@@ -255,7 +255,7 @@ class WordsFragment : Fragment(), WordsFragmentInput, BadgesAwareComponent {
             wordsCategoryAdapter,
         )
         fragmentBinding.startVocabularyTestButton.background =
-            BackgroundFactory.INSTANCE.primaryButton(context, 0f, 0f)
+            BackgroundFactory.primaryButton(context, 0f, 0f)
         fragmentBinding.startVocabularyTestButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestVocabularyTest(false)

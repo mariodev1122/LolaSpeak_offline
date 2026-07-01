@@ -48,7 +48,7 @@ class GrammarRewardActivity : LocalizedActivity(), GrammarRewardActivityInput {
         binding.tryAgain.setOnClickListener {
             interactor.requestToRepeat()
         }
-        binding.continueButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.continueButton.setOnClickListener {
             interactor.requestToContinue()
         }
@@ -61,7 +61,7 @@ class GrammarRewardActivity : LocalizedActivity(), GrammarRewardActivityInput {
 
     override fun displayQuality(quality: Int) {
         binding.progressBar.setListener(progressAnimationListener)
-        binding.progressBar.setDuration(2100)
+        binding.progressBar.duration = 2100
         binding.progressBar.setProgress(quality)
         fillingProgressAudioPlayer?.start()
     }

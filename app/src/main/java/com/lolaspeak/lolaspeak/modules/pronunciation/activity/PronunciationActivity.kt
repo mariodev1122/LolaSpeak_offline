@@ -114,8 +114,8 @@ class PronunciationActivity : LocalizedActivity(), PronunciationActivityInput {
     }
 
     private fun configureView() {
-        yellowButtonBackground = BackgroundFactory.INSTANCE.primaryButton(this, 36f, 2f)
-        gradientButtonBackground = BackgroundFactory.INSTANCE.gradientButton(this, 36f, 1f)
+        yellowButtonBackground = BackgroundFactory.primaryButton(this, 36f, 2f)
+        gradientButtonBackground = BackgroundFactory.gradientButton(this, 36f, 1f)
 
         player = ExoPlayer.Builder(this).build().also { exoPlayer ->
             exoPlayer.repeatMode = Player.REPEAT_MODE_ONE
@@ -130,8 +130,8 @@ class PronunciationActivity : LocalizedActivity(), PronunciationActivityInput {
 
         scale = AnimationUtils.loadAnimation(this, R.anim.pulse_animation)
 
-        val segmentedProgressNormal = BackgroundFactory.INSTANCE.segmentedProgressNormal(this, 0f, 0f)
-        val segmentedProgressCurrent = BackgroundFactory.INSTANCE.segmentedProgressCurrent(this, 0f, 0f)
+        val segmentedProgressNormal = BackgroundFactory.segmentedProgressNormal(this, 0f, 0f)
+        val segmentedProgressCurrent = BackgroundFactory.segmentedProgressCurrent(this, 0f, 0f)
         binding.segmentedProgressBar.setNormalBackground(segmentedProgressNormal)
         binding.segmentedProgressBar.setCurrentBackground(segmentedProgressCurrent)
         binding.segmentedProgressBar.setPassedBackground(segmentedProgressCurrent)
@@ -152,10 +152,10 @@ class PronunciationActivity : LocalizedActivity(), PronunciationActivityInput {
 
         binding.bottomButtonsContainer.layoutTransition.enableTransitionType(LayoutTransition.CHANGING)
 
-        binding.nextButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.nextButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.nextButton.setOnClickListener { interactor.requestNextPhrase() }
 
-        binding.prevButton.background = BackgroundFactory.INSTANCE.secondaryButton(this, 0f, 0f)
+        binding.prevButton.background = BackgroundFactory.secondaryButton(this, 0f, 0f)
         binding.prevButton.setOnClickListener { interactor.requestPrevPhrase() }
 
         binding.recordButton.background = yellowButtonBackground
@@ -216,7 +216,7 @@ class PronunciationActivity : LocalizedActivity(), PronunciationActivityInput {
         }
         binding.wizardClose.setOnClickListener { interactor.requestDifficultyWizardClose() }
         binding.wizardButton.setOnClickListener { interactor.requestNormalDifficultyWizard() }
-        binding.wizardButton.background = BackgroundFactory.INSTANCE.listItemNormal(this, 16f, 1f)
+        binding.wizardButton.background = BackgroundFactory.listItemNormal(this, 16f, 1f)
         binding.detailsButton.setOnClickListener {
             binding.detailsButton.clearAnimation()
             interactor.requestPronunciationDetails()
@@ -590,14 +590,14 @@ class PronunciationActivity : LocalizedActivity(), PronunciationActivityInput {
     override fun displayDifficulty(isBeginnerModel: Boolean) {
         if (isBeginnerModel) {
             binding.regularDifficultyView.setTextColor(getColor(R.color.interface_int02))
-            binding.regularDifficultyView.background = BackgroundFactory.INSTANCE.listItemSelected(this, 16f, 1f)
+            binding.regularDifficultyView.background = BackgroundFactory.listItemSelected(this, 16f, 1f)
             binding.advancedDifficultyView.setTextColor(getColor(R.color.interface_int03))
-            binding.advancedDifficultyView.background = BackgroundFactory.INSTANCE.listItemNormal(this, 16f, 1f)
+            binding.advancedDifficultyView.background = BackgroundFactory.listItemNormal(this, 16f, 1f)
         } else {
             binding.regularDifficultyView.setTextColor(getColor(R.color.interface_int03))
-            binding.regularDifficultyView.background = BackgroundFactory.INSTANCE.listItemNormal(this, 16f, 1f)
+            binding.regularDifficultyView.background = BackgroundFactory.listItemNormal(this, 16f, 1f)
             binding.advancedDifficultyView.setTextColor(getColor(R.color.interface_int02))
-            binding.advancedDifficultyView.background = BackgroundFactory.INSTANCE.listItemSelected(this, 16f, 1f)
+            binding.advancedDifficultyView.background = BackgroundFactory.listItemSelected(this, 16f, 1f)
         }
     }
 

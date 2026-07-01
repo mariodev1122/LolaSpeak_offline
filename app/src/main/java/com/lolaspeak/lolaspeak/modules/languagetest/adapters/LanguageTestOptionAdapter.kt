@@ -55,9 +55,9 @@ class LanguageTestOptionAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         private val normalBackground =
-            BackgroundFactory.INSTANCE.listItemNormal(itemView.context, 0f, 0f)
+            BackgroundFactory.listItemNormal(itemView.context, 0f, 0f)
         private val selectedBackground =
-            BackgroundFactory.INSTANCE.listItemSelected(itemView.context, 0f, 0f)
+            BackgroundFactory.listItemSelected(itemView.context, 0f, 0f)
 
         fun bind(item: LanguageTestOption) {
             itemView.setOnClickListener { onOptionSelected(item) }
@@ -72,9 +72,9 @@ class LanguageTestOptionAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         private val normalBackground =
-            BackgroundFactory.INSTANCE.listItemNormal(itemView.context, 0f, 0f)
+            BackgroundFactory.listItemNormal(itemView.context, 0f, 0f)
         private val selectedBackground =
-            BackgroundFactory.INSTANCE.listItemSelected(itemView.context, 0f, 0f)
+            BackgroundFactory.listItemSelected(itemView.context, 0f, 0f)
 
         fun bind(item: LanguageTestOption) {
             val context = itemView.context ?: return

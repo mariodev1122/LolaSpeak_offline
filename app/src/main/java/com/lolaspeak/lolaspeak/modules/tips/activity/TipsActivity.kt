@@ -310,7 +310,7 @@ class TipsActivity : LocalizedActivity(), TipsActivityInput, FeedbackFragment.Di
     }
 
     override fun displayRecognitionProgress(progress: Float) {
-        binding.arcProgress.setProgress(progress)
+        binding.arcProgress.progress = progress
     }
 
     override fun displayRecognitionAnimation(isHear: Boolean) {
@@ -449,7 +449,7 @@ class TipsActivity : LocalizedActivity(), TipsActivityInput, FeedbackFragment.Di
     }
 
     override fun bindNextVideoModalData(nextVideo: TipsNextVideo) {
-        DownloadImageTask.INSTANCE.preload(this, nextVideo.coverImage)
+        DownloadImageTask.preload(this, nextVideo.coverImage)
         DownloadImageTask(binding.nextVideoContainer.nextVideoCoverImage)
             .execute(nextVideo.coverImage, false, null)
         binding.nextVideoContainer.nextVideoPackTitle.text = nextVideo.packTitle

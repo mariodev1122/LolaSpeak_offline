@@ -1,73 +1,32 @@
-package com.lolaspeak.lolaspeak.modules.onboarding.model;
+package com.lolaspeak.lolaspeak.modules.onboarding.model
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
+class OnboardingEpisodeItem(
+    episode: OnboardingEpisode,
+) {
+    var backgroundImage: String? = episode.backgroundImage
+    var courseId: String? = episode.courseId
+    var description: String? = episode.description
+    var duration: Float = episode.duration
+    var episodeCoverImage_80_124: String? = episode.episodeCoverImage_80_124
+    var id: String? = episode.id
+    var name: String? = episode.name
+    var nextEpisodeImage: String? = episode.nextEpisodeImage
+    var originalSoundTrack: String? = episode.originalSoundTrack
+    var originalSoundtrackWithoutNative: String? = episode.originalSoundtrackWithoutNative
+    var timeline: List<OnboardingSegmentItem> = OnboardingSegmentItem.createList(episode.timeline)
+    var tipsCount: Int = episode.tipsCount
+    var tipsWithProgress: Int = episode.tipsWithProgress
+    var video: String? = episode.video
+    var finished: Boolean = false
+    var quality: Int = -1
+    var tipsPassed: Boolean = false
+    var hasRecordingFiles: Boolean = false
+    var pronunciationPassed: Boolean = episode.pronunciationPassed
+    var pronunciationScore: Int = episode.pronunciationScore
+    var readAndSpeakOnly: Boolean = episode.readAndSpeakOnly
 
-/* loaded from: classes5.dex */
-public class OnboardingEpisodeItem {
-    public String backgroundImage;
-    public String courseId;
-    public String description;
-    public float duration;
-    public String episodeCoverImage_80_124;
-    public String id;
-    public String name;
-    public String nextEpisodeImage;
-    public String originalSoundTrack;
-    public String originalSoundtrackWithoutNative;
-    public boolean pronunciationPassed;
-    public int pronunciationScore;
-    public boolean readAndSpeakOnly;
-    public List<OnboardingSegmentItem> timeline;
-    public int tipsCount;
-    public int tipsWithProgress;
-    public String video;
-    public boolean finished = false;
-    public int quality = -1;
-    public boolean tipsPassed = false;
-    public boolean hasRecordingFiles = false;
-
-    public OnboardingEpisodeItem(OnboardingEpisode onboardingEpisode) {
-        this.timeline = new ArrayList();
-        this.pronunciationPassed = false;
-        this.pronunciationScore = 0;
-        this.readAndSpeakOnly = false;
-        this.video = onboardingEpisode.video;
-        this.id = onboardingEpisode.id;
-        this.name = onboardingEpisode.name;
-        this.backgroundImage = onboardingEpisode.backgroundImage;
-        this.courseId = onboardingEpisode.courseId;
-        this.duration = onboardingEpisode.duration;
-        this.timeline = OnboardingSegmentItem.createList(onboardingEpisode.timeline);
-        this.originalSoundTrack = onboardingEpisode.originalSoundTrack;
-        this.description = onboardingEpisode.description;
-        this.episodeCoverImage_80_124 = onboardingEpisode.episodeCoverImage_80_124;
-        this.nextEpisodeImage = onboardingEpisode.nextEpisodeImage;
-        this.originalSoundtrackWithoutNative = onboardingEpisode.originalSoundtrackWithoutNative;
-        this.tipsCount = onboardingEpisode.tipsCount;
-        this.tipsWithProgress = onboardingEpisode.tipsWithProgress;
-        this.pronunciationPassed = onboardingEpisode.pronunciationPassed;
-        this.pronunciationScore = onboardingEpisode.pronunciationScore;
-        this.readAndSpeakOnly = onboardingEpisode.readAndSpeakOnly;
-    }
-
-    public int getPhrasesOffset(String str) {
-        OnboardingSegmentItem onboardingSegmentItem;
-        Iterator<OnboardingSegmentItem> it = this.timeline.iterator();
-        while (true) {
-            if (!it.hasNext()) {
-                onboardingSegmentItem = null;
-                break;
-            }
-            onboardingSegmentItem = it.next();
-            if (onboardingSegmentItem.wizardID.equals(str)) {
-                break;
-            }
-        }
-        if (onboardingSegmentItem != null) {
-            return this.timeline.indexOf(onboardingSegmentItem);
-        }
-        return 0;
+    fun getPhrasesOffset(wizardId: String): Int {
+        val segment = timeline.find { it.wizardID == wizardId } ?: return 0
+        return timeline.indexOf(segment)
     }
 }

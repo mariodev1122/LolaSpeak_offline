@@ -75,7 +75,7 @@ class SpeakListItemAdapter(
         init {
             itemView.context?.let { context ->
                 binding.backgroundView.background =
-                    BackgroundFactory.INSTANCE.normalTextInput(context, 44f, 1f)
+                    BackgroundFactory.normalTextInput(context, 44f, 1f)
             }
         }
 

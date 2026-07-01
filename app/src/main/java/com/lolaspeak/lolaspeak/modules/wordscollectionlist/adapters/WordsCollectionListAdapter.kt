@@ -39,8 +39,8 @@ class WordsCollectionListAdapter(
 
         init {
             val context = itemView.context
-            normalBackground = BackgroundFactory.INSTANCE.secondaryButton(context, 0f, 0f)
-            newItemBackground = BackgroundFactory.INSTANCE.highlightedButton(context, 0f, 0f)
+            normalBackground = BackgroundFactory.secondaryButton(context, 0f, 0f)
+            newItemBackground = BackgroundFactory.highlightedButton(context, 0f, 0f)
         }
 
         fun bind(item: WordsCollectionListItem) {

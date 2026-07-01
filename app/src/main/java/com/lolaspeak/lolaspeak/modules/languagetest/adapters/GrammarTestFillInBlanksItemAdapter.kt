@@ -46,7 +46,7 @@ class GrammarTestFillInBlanksItemAdapter :
     ) : RecyclerView.ViewHolder(binding.root) {
 
         init {
-            binding.blankBackground.background = BackgroundFactory.INSTANCE.listItemNormal(
+            binding.blankBackground.background = BackgroundFactory.listItemNormal(
                 itemView.context,
                 8f,
                 1f,

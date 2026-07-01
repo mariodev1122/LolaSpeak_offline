@@ -204,7 +204,7 @@ class FeedbackInteractor(
     }
 
     private fun updateUserEmail(email: String) {
-        if (ValidationHelper.INSTANCE.isValidEmail(email)) {
+        if (ValidationHelper.isValidEmail(email)) {
             launch(Dispatchers.IO) {
                 feedbackNetworking.sendEmail(UsersEmailRequestData(email))
             }

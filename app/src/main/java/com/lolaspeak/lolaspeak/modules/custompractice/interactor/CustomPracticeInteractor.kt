@@ -134,7 +134,7 @@ class CustomPracticeInteractor(
             mixpanelAnalytics.SPEAK_SEARCH_START_PRACTICE(item.type.typeForAnalytics)
             when (item.type) {
                 AiContentType.AI_CHAT ->
-                    presenter.presentChatPractice(item.id, localStorage.getSelectedChatDifficulty().toString())
+                    presenter.presentChatPractice(item.id, localStorage.selectedChatDifficulty.toString())
                 AiContentType.PHRASES -> presenter.presentPhrasePack(item.id)
                 AiContentType.GRAMMAR_EXERCISE -> presenter.presentGrammarExercise(item.id)
                 AiContentType.GRAMMAR_SPEAKING -> presenter.presentGrammarSpeaking(item.id)
@@ -416,7 +416,7 @@ class CustomPracticeInteractor(
                     val chatItem = lastGeneratedAiContent?.aiChatItem ?: return
                     presenter.presentChatPractice(
                         chatItem.id,
-                        localStorage.getSelectedChatDifficulty().toString(),
+                        localStorage.selectedChatDifficulty.toString(),
                     )
                 }
                 AiContentType.PHRASES -> {

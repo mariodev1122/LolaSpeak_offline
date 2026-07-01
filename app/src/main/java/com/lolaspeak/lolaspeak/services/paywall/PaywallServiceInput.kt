@@ -1,26 +1,28 @@
 package com.lolaspeak.lolaspeak.services.paywall
 
 import android.app.Activity
-import com.google.firebase.remoteconfig.RemoteConfigConstants
 import com.lolaspeak.lolaspeak.services.paywall.model.ConsumablePurchaseResult
 import com.lolaspeak.lolaspeak.services.paywall.model.PaywallInfo
 import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionData
 import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionPurchaseResult
 import com.revenuecat.purchases.Package
 import java.text.NumberFormat
-import kotlin.Unit
-import kotlin.coroutines.Continuation
 
 interface PaywallServiceInput {
 
     val countryCode: String
     fun getCurrentPaywallInfo(): PaywallInfo?
-    suspend fun cancelPersonalOffer(): Any
-    suspend fun fetchCurrentPaywallInfo(): Any
+    suspend fun cancelPersonalOffer()
+    suspend fun fetchCurrentPaywallInfo()
     fun getPriceFormatter(currentLanguage: String): NumberFormat
-    suspend fun getSubscriptionData(): Any
-    suspend fun notifyWasSubscribed(): Any
-    suspend fun purchaseConsumable(activity: Activity, r2: Package): Any
-    suspend fun purchaseSubscription(activity: Activity, r2: Package, z: Boolean, str: String): Any
-    suspend fun startWinbackTimer(): Any
+    suspend fun getSubscriptionData(): SubscriptionData
+    suspend fun notifyWasSubscribed(): Boolean
+    suspend fun purchaseConsumable(activity: Activity, aPackage: Package): ConsumablePurchaseResult
+    suspend fun purchaseSubscription(
+        activity: Activity,
+        aPackage: Package,
+        notificationRequired: Boolean,
+        paywallSessionId: String,
+    ): SubscriptionPurchaseResult
+    suspend fun startWinbackTimer()
 }

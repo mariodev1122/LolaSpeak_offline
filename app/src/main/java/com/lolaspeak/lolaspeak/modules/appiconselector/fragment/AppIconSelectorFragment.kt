@@ -67,7 +67,7 @@ class AppIconSelectorFragment : EdgeToEdgeBottomSheetDialogFragment(), AppIconSe
     private fun configureView() {
         context?.let {
             binding.applyIconButton.background =
-                BackgroundFactory.INSTANCE.primaryButton(it, 16f, 1f)
+                BackgroundFactory.primaryButton(it, 16f, 1f)
         }
         binding.applyIconButton.setOnClickListener {
             interactor.applySelectedIcon()

@@ -22,7 +22,7 @@ class FamilyPlanAddInteractor(
     override fun requestAddAccount(text: String) {
         if (requestInProgress.get()) return
         val email = text.trim()
-        if (ValidationHelper.INSTANCE.isValidEmail(email)) {
+        if (ValidationHelper.isValidEmail(email)) {
             presenter.presentButtonLoader(true)
             presenter.presentHideKeyboard()
             launch(Dispatchers.IO) {

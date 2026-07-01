@@ -1,132 +1,90 @@
-package com.lolaspeak.lolaspeak.modules.onboarding.model;
+package com.lolaspeak.lolaspeak.modules.onboarding.model
 
-import com.lolaspeak.lolaspeak.modules.practice.model.PracticeMode;
-import com.lolaspeak.lolaspeak.networking.model.practice.WordIndex;
-import com.revenuecat.purchases.common.Constants;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.regex.Pattern;
+import com.lolaspeak.lolaspeak.modules.practice.model.PracticeMode
+import com.lolaspeak.lolaspeak.networking.model.practice.WordIndex
+import java.util.regex.Pattern
 
-/* loaded from: classes5.dex */
-public class OnboardingSegmentItem {
-    public String endTime;
-    public String hiddenWords;
-    public String id;
-    public String listenAndSpeak;
-    public boolean recognition;
-    public String startTime;
-    public String subtitleAudio;
-    public String subtitlesSource;
-    public String subtitlesTarget;
-    public String wizardID;
-    public int startMilliseconds = getMillisecondsOfStartTime();
-    public int endMilliseconds = getMillisecondsOfEndTime();
+class OnboardingSegmentItem {
+    var endTime: String? = null
+    var hiddenWords: String? = null
+    var id: String? = null
+    var listenAndSpeak: String? = null
+    var recognition: Boolean = false
+    var startTime: String? = null
+    var subtitleAudio: String? = null
+    var subtitlesSource: String? = null
+    var subtitlesTarget: String? = null
+    var wizardID: String? = null
+    var startMilliseconds: Int = 0
+    var endMilliseconds: Int = 0
 
-    public OnboardingSegmentItem(OnboardingSegment onboardingSegment) {
-        this.id = onboardingSegment.id;
-        this.startTime = onboardingSegment.startTime;
-        this.endTime = onboardingSegment.endTime;
-        this.recognition = onboardingSegment.recognition;
-        this.subtitlesSource = onboardingSegment.subtitlesSource;
-        this.subtitlesTarget = onboardingSegment.subtitlesTarget;
-        this.wizardID = onboardingSegment.wizardID;
-        if (onboardingSegment.listenAndSpeak != null) {
-            this.listenAndSpeak = onboardingSegment.listenAndSpeak;
-        } else {
-            this.listenAndSpeak = "";
-        }
-        if (onboardingSegment.hiddenWords != null) {
-            this.hiddenWords = onboardingSegment.hiddenWords;
-        } else {
-            this.hiddenWords = "";
-        }
-        if (onboardingSegment.subtitleAudio == null) {
-            this.subtitleAudio = "";
-        } else {
-            this.subtitleAudio = onboardingSegment.subtitleAudio;
-        }
+    constructor(segment: OnboardingSegment) {
+        id = segment.id
+        startTime = segment.startTime
+        endTime = segment.endTime
+        recognition = segment.recognition
+        subtitlesSource = segment.subtitlesSource
+        subtitlesTarget = segment.subtitlesTarget
+        wizardID = segment.wizardID
+        listenAndSpeak = segment.listenAndSpeak ?: ""
+        hiddenWords = segment.hiddenWords ?: ""
+        subtitleAudio = segment.subtitleAudio ?: ""
+        startMilliseconds = parseTimeToMilliseconds(startTime, "Start time")
+        endMilliseconds = parseTimeToMilliseconds(endTime, "End time")
     }
 
-    public static List<OnboardingSegmentItem> createList(List<OnboardingSegment> list) {
-        if (list == null) {
-            return new ArrayList();
-        }
-        ArrayList arrayList = new ArrayList();
-        Iterator<OnboardingSegment> it = list.iterator();
-        while (it.hasNext()) {
-            arrayList.add(new OnboardingSegmentItem(it.next()));
-        }
-        return arrayList;
-    }
-
-    private int getMillisecondsOfStartTime() throws IllegalArgumentException {
-        String str = this.startTime;
-        if (str == null || str.isEmpty()) {
-            throw new IllegalArgumentException("Start time must not be null.");
-        }
-        String[] split = this.startTime.split(Constants.SUBS_ID_BASE_PLAN_ID_SEPARATOR);
-        if (split.length != 3) {
-            throw new IllegalArgumentException("Illegal format on start time.");
-        }
-        String[] split2 = split[2].split(",");
-        if (split2.length != 2) {
-            split2 = split[2].split("\\.");
-        }
-        if (split2.length != 2) {
-            throw new IllegalArgumentException("Illegal format on start time.");
-        }
-        return (Integer.parseInt(split[0]) * 3600000) + (Integer.parseInt(split[1]) * 60000) + (Integer.parseInt(split2[0]) * 1000) + Integer.parseInt(split2[1]);
-    }
-
-    private int getMillisecondsOfEndTime() throws IllegalArgumentException {
-        String str = this.endTime;
-        if (str == null || str.isEmpty()) {
-            throw new IllegalArgumentException("End time must not be null.");
-        }
-        String[] split = this.endTime.split(Constants.SUBS_ID_BASE_PLAN_ID_SEPARATOR);
-        if (split.length != 3) {
-            throw new IllegalArgumentException("Illegal format on end time.");
-        }
-        String[] split2 = split[2].split(",");
-        if (split2.length != 2) {
-            split2 = split[2].split("\\.");
-        }
-        if (split2.length != 2) {
-            throw new IllegalArgumentException("Illegal format on end time.");
-        }
-        return (Integer.parseInt(split[0]) * 3600000) + (Integer.parseInt(split[1]) * 60000) + (Integer.parseInt(split2[0]) * 1000) + Integer.parseInt(split2[1]);
-    }
-
-    public List<WordIndex> getHiddenWordsIndexes(PracticeMode practiceMode) {
-        String[] split;
-        int length;
-        ArrayList arrayList = new ArrayList();
-        if (practiceMode == PracticeMode.LISTEN_SPEAK) {
-            split = this.listenAndSpeak.toLowerCase().replaceAll("’", "'").split(",");
+    fun getHiddenWordsIndexes(practiceMode: PracticeMode): List<WordIndex> {
+        val hiddenWordList = if (practiceMode == PracticeMode.LISTEN_SPEAK) {
+            listenAndSpeak!!.lowercase().replace('’', '\'').split(",")
         } else {
-            split = this.hiddenWords.toLowerCase().replaceAll("’", "'").split(",");
+            hiddenWords!!.lowercase().replace('’', '\'').split(",")
         }
-        String[] split2 = this.subtitlesSource.toLowerCase().replaceAll("’", "'").split(" ");
-        for (String str : split) {
-            Pattern compile = Pattern.compile("(\\W|^)(" + str.trim() + ")(\\W|$)");
-            int i = 0;
-            for (int i2 = 0; i2 < split2.length; i2++) {
-                if (compile.matcher(split2[i2]).matches()) {
-                    if (this.subtitlesSource.length() > split2[i2].length() + i) {
-                        arrayList.add(new WordIndex(i, split2[i2].length() + i + 1));
-                    } else if (this.subtitlesSource.length() == split2[i2].length() + i) {
-                        arrayList.add(new WordIndex(i, split2[i2].length() + i));
+        val sourceWords = subtitlesSource!!.lowercase().replace('’', '\'').split(" ")
+        val result = ArrayList<WordIndex>()
+        for (word in hiddenWordList) {
+            val trimmed = word.trim()
+            val pattern = Pattern.compile("(\\W|^)($trimmed)(\\W|$)")
+            var offset = 0
+            for (i in sourceWords.indices) {
+                if (pattern.matcher(sourceWords[i]).matches()) {
+                    val endIndex = offset + sourceWords[i].length
+                    if (subtitlesSource!!.length > endIndex) {
+                        result.add(WordIndex(offset, endIndex + 1))
+                    } else if (subtitlesSource!!.length == endIndex) {
+                        result.add(WordIndex(offset, endIndex))
                     }
                 }
-                if (i2 == 0) {
-                    length = split2[i2].length();
-                } else {
-                    length = split2[i2].length() + 1;
-                }
-                i += length;
+                offset += if (i == 0) sourceWords[i].length else sourceWords[i].length + 1
             }
         }
-        return arrayList;
+        return result
+    }
+
+    companion object {
+        fun createList(segments: List<OnboardingSegment>?): List<OnboardingSegmentItem> {
+            if (segments == null) return ArrayList()
+            return segments.map { OnboardingSegmentItem(it) }
+        }
+
+        private fun parseTimeToMilliseconds(time: String?, label: String): Int {
+            if (time.isNullOrEmpty()) {
+                throw IllegalArgumentException("$label must not be null.")
+            }
+            val parts = time.split(":")
+            if (parts.size != 3) {
+                throw IllegalArgumentException("Illegal format on ${label.lowercase()}.")
+            }
+            var fractionParts = parts[2].split(",")
+            if (fractionParts.size != 2) {
+                fractionParts = parts[2].split(".")
+            }
+            if (fractionParts.size != 2) {
+                throw IllegalArgumentException("Illegal format on ${label.lowercase()}.")
+            }
+            return parts[0].toInt() * 3600000 +
+                parts[1].toInt() * 60000 +
+                fractionParts[0].toInt() * 1000 +
+                fractionParts[1].toInt()
+        }
     }
 }

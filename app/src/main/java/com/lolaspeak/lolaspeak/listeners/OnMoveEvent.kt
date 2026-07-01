@@ -1,46 +1,45 @@
-package com.lolaspeak.lolaspeak.listeners;
+package com.lolaspeak.lolaspeak.listeners
 
-import android.view.MotionEvent;
-import android.view.View;
+import android.view.MotionEvent
+import android.view.View
 
-/* loaded from: classes3.dex */
-public class OnMoveEvent implements View.OnTouchListener {
-    private final Callback callback;
-    private Float startPositionX;
-    private Float startPositionY;
-
-    public interface Callback {
-        void onMove(float f, float f2);
-
-        void onMoveEnd(float f, float f2);
+class OnMoveEvent(private val callback: Callback) : View.OnTouchListener {
+    interface Callback {
+        fun onMove(dx: Float, dy: Float)
+        fun onMoveEnd(x: Float, y: Float)
     }
 
-    public OnMoveEvent(Callback callback) {
-        this.callback = callback;
+    private var startPositionX: Float? = null
+    private var startPositionY: Float? = null
+
+    fun breakMotion() {
+        startPositionX = null
+        startPositionY = null
     }
 
-    public void breakMotion() {
-        this.startPositionY = null;
-        this.startPositionX = null;
-    }
-
-    @Override // android.view.View.OnTouchListener
-    public boolean onTouch(View view, MotionEvent motionEvent) {
-        int action = motionEvent.getAction();
-        if (action == 0) {
-            this.startPositionY = Float.valueOf(motionEvent.getY());
-            this.startPositionX = Float.valueOf(motionEvent.getX());
-        } else if (action == 1) {
-            this.startPositionY = null;
-            this.startPositionX = null;
-            this.callback.onMoveEnd(motionEvent.getX(), motionEvent.getY());
-        } else if (action == 2 && this.startPositionY != null && this.startPositionX != null) {
-            float y = motionEvent.getY();
-            float x = motionEvent.getX();
-            this.callback.onMove(this.startPositionX.floatValue() - x, this.startPositionY.floatValue() - y);
-            this.startPositionX = Float.valueOf(x);
-            this.startPositionY = Float.valueOf(y);
+    override fun onTouch(view: View, motionEvent: MotionEvent): Boolean {
+        when (motionEvent.action) {
+            MotionEvent.ACTION_DOWN -> {
+                startPositionY = motionEvent.y
+                startPositionX = motionEvent.x
+            }
+            MotionEvent.ACTION_UP -> {
+                startPositionY = null
+                startPositionX = null
+                callback.onMoveEnd(motionEvent.x, motionEvent.y)
+            }
+            MotionEvent.ACTION_MOVE -> {
+                val startX = startPositionX
+                val startY = startPositionY
+                if (startX != null && startY != null) {
+                    val x = motionEvent.x
+                    val y = motionEvent.y
+                    callback.onMove(startX - x, startY - y)
+                    startPositionX = x
+                    startPositionY = y
+                }
+            }
         }
-        return true;
+        return true
     }
 }

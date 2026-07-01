@@ -1,10 +1,9 @@
-package com.lolaspeak.lolaspeak.helpers;
+package com.lolaspeak.lolaspeak.helpers
 
-import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.ThreadLocalRandom
 
-/* loaded from: classes3.dex */
-public class StringRandomizer {
-    public static String getRandom(String[] strArr) {
-        return strArr[ThreadLocalRandom.current().nextInt(0, strArr.length)];
-    }
+object StringRandomizer {
+    @JvmStatic
+    fun getRandom(options: Array<String>): String =
+        options[ThreadLocalRandom.current().nextInt(options.size)]
 }

@@ -39,7 +39,7 @@ class FreeSpeakingProgramSectionAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         private val itemBackground =
-            BackgroundFactory.INSTANCE.secondaryButton(itemView.context, 24f, 2f)
+            BackgroundFactory.secondaryButton(itemView.context, 24f, 2f)
 
         init {
             itemView.context?.let { context ->

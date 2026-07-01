@@ -32,7 +32,7 @@ class FreeSpeakingPartnerViewHolder(
     init {
         itemView.context?.let { context ->
             binding.textMessageContainer.background =
-                BackgroundFactory.INSTANCE.chatPartnerMessage(context)
+                BackgroundFactory.chatPartnerMessage(context)
         }
         binding.playMediaButton.setOnClickListener {
             binding.playMediaButton.performHapticFeedback()

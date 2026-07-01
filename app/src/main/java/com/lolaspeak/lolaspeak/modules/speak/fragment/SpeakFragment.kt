@@ -147,7 +147,7 @@ class SpeakFragment : Fragment(), SpeakFragmentInput, BadgesAwareComponent {
         b.pronunciationSection.setOnAllClickListener { interactor.requestPhrasePackList() }
         b.pronunciationSection.setOnItemClickListener { interactor.requestPhrasePack(it) }
         b.headerSearchContainer.startGeneratedAiContentButton.background =
-            BackgroundFactory.INSTANCE.primaryButton(context, 0f, 0f)
+            BackgroundFactory.primaryButton(context, 0f, 0f)
         b.headerSearchContainer.generatedAiContentClickableArea.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestLastGeneratedAiContent()
@@ -186,7 +186,7 @@ class SpeakFragment : Fragment(), SpeakFragmentInput, BadgesAwareComponent {
     override fun preloadPreviewImages(urls: List<String>) {
         val context = context ?: return
         urls.forEach { url ->
-            DownloadImageTask.INSTANCE.preload(context, url)
+            DownloadImageTask.preload(context, url)
         }
     }
 

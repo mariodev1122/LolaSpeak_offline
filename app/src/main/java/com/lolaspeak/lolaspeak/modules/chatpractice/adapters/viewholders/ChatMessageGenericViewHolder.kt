@@ -51,9 +51,9 @@ class ChatMessageGenericViewHolder(
     ChatMessageAdapter.ShowAudioOnlyChatItemViewHolder {
 
     private val partnerBackground: Drawable =
-        BackgroundFactory.INSTANCE.chatPartnerMessage(itemView.context)
+        BackgroundFactory.chatPartnerMessage(itemView.context)
     private val userBackground: Drawable =
-        BackgroundFactory.INSTANCE.chatUserMessage(itemView.context)
+        BackgroundFactory.chatUserMessage(itemView.context)
     private val subtitlesViews: List<TextView> =
         listOf(binding.subtitlesView1, binding.subtitlesView2)
     private val mainHandler = Handler(Looper.getMainLooper())

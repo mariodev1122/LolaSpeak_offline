@@ -87,7 +87,7 @@ class PaywallInteractor(
             requestClose()
             return
         }
-        val priceFormatter = paywallService.getPriceFormatter(localStorage.getCurrentLanguage())
+        val priceFormatter = paywallService.getPriceFormatter(localStorage.currentLanguage)
         val annualFreeTrialAvailable = currentPaywallInfo.annualFreeTrial.isAvailable
         val weeklyThreeMonthVariant = isWeeklyThreeMonthTest && annualFreeTrialAvailable
         val shortPrice = when (currentPaywallInfo.paywallType) {
@@ -315,7 +315,7 @@ class PaywallInteractor(
     override fun requestPriceAndDurationTextUpdate(offerDuration: OfferDuration) {
         val currentPaywallInfo = paywallService.getCurrentPaywallInfo()
         if (currentPaywallInfo?.paywallType != PaywallType.FREE_TRIAL) return
-        val priceFormatter = paywallService.getPriceFormatter(localStorage.getCurrentLanguage())
+        val priceFormatter = paywallService.getPriceFormatter(localStorage.currentLanguage)
         val priceText = when (offerDuration) {
             OfferDuration.WEEKLY -> priceFormatter.format(currentPaywallInfo.prices.baseWeeklyPrice)
             OfferDuration.MONTHLY -> priceFormatter.format(currentPaywallInfo.prices.baseMonthlyPrice)

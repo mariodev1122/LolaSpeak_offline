@@ -42,7 +42,7 @@ class GuidedSpeakingRewardActivity : LocalizedActivity(), GuidedSpeakingRewardAc
 
     private fun configureView() {
         binding.closeButton.setOnClickListener { interactor.requestToClose() }
-        binding.continueButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.continueButton.setOnClickListener { interactor.requestToClose() }
         binding.tryAgain.setOnClickListener { interactor.requestToRepeat() }
         fillingProgressAudioPlayer = MediaPlayer.create(this, R.raw.filling_progress)
@@ -89,7 +89,7 @@ class GuidedSpeakingRewardActivity : LocalizedActivity(), GuidedSpeakingRewardAc
             this.duration = duration
             addUpdateListener { animator ->
                 val animatedScore = animator.animatedValue as Float
-                binding.totalProgress.setProgress(animatedScore)
+                binding.totalProgress.progress = animatedScore
                 val rounded = animatedScore.roundToInt()
                 binding.totalScore.text = if (resources.isRtl) "%$rounded" else "$rounded%"
             }

@@ -56,7 +56,7 @@ class LanguagesActivity : LocalizedActivity(), LanguagesActivityInput {
             binding.skipTextView.performHapticFeedback()
             interactor.requestClose()
         }
-        binding.continueButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.continueButton.setOnClickListener {
             binding.continueButton.performHapticFeedback()
             interactor.requestApply()

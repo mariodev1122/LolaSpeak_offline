@@ -156,7 +156,7 @@ class JourneyFragment : Fragment(), JourneyFragmentInput, BadgesAwareComponent {
     override fun onResume() {
         super.onResume()
         context?.let {
-            interactor.setCanShowWidgetPicker(DailyWordsWidget.INSTANCE.canShowWidgetPicker(requireContext()))
+            interactor.setCanShowWidgetPicker(DailyWordsWidget.canShowWidgetPicker(requireContext()))
         }
         interactor.onResume()
         player?.play()
@@ -521,7 +521,7 @@ class JourneyFragment : Fragment(), JourneyFragmentInput, BadgesAwareComponent {
     override fun preloadPreviewImages(imageUrls: List<String>) {
         val context = context ?: return
         imageUrls.forEach { url ->
-            DownloadImageTask.INSTANCE.preload(context, url)
+            DownloadImageTask.preload(context, url)
         }
     }
 

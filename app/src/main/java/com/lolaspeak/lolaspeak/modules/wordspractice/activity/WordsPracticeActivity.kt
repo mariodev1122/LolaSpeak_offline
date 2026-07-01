@@ -131,8 +131,8 @@ class WordsPracticeActivity : LocalizedActivity(), WordsPracticeActivityInput {
             })
         }
 
-        val segmentedProgressNormal = BackgroundFactory.INSTANCE.segmentedProgressNormal(this, 0f, 0f)
-        val segmentedProgressCurrent = BackgroundFactory.INSTANCE.segmentedProgressCurrent(this, 0f, 0f)
+        val segmentedProgressNormal = BackgroundFactory.segmentedProgressNormal(this, 0f, 0f)
+        val segmentedProgressCurrent = BackgroundFactory.segmentedProgressCurrent(this, 0f, 0f)
         binding.segmentedProgressBar.setNormalBackground(segmentedProgressNormal)
         binding.segmentedProgressBar.setCurrentBackground(segmentedProgressCurrent)
         binding.segmentedProgressBar.setPassedBackground(segmentedProgressCurrent)
@@ -160,12 +160,12 @@ class WordsPracticeActivity : LocalizedActivity(), WordsPracticeActivityInput {
             MarginPageTransformer((24 * resources.displayMetrics.density).roundToInt()),
         )
 
-        binding.nextButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.nextButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.nextButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestNextItem()
         }
-        binding.theoryButton.background = BackgroundFactory.INSTANCE.secondaryButton(this, 20f, 1f)
+        binding.theoryButton.background = BackgroundFactory.secondaryButton(this, 20f, 1f)
         binding.theoryButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestTheory()
@@ -175,7 +175,7 @@ class WordsPracticeActivity : LocalizedActivity(), WordsPracticeActivityInput {
             interactor.doNotShowSpeakItems()
         }
 
-        binding.spacedRepetitionModal.startButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.spacedRepetitionModal.startButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         setupBackPressedHandler()
     }
 

@@ -41,7 +41,7 @@ class WordsToLearnItemAdapter(
 
         init {
             binding.root.background =
-                BackgroundFactory.INSTANCE.cardViewNormal(itemView.context, 0f, 0f)
+                BackgroundFactory.cardViewNormal(itemView.context, 0f, 0f)
         }
 
         fun bind(item: WordsToLearnItem) {

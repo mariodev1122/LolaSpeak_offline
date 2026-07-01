@@ -24,7 +24,7 @@ class PictureViewHolder(
     init {
         itemView.context?.let { context ->
             binding.continueButton.background =
-                BackgroundFactory.INSTANCE.primaryButton(context, 0f, 0f)
+                BackgroundFactory.primaryButton(context, 0f, 0f)
         }
     }
 
@@ -35,7 +35,7 @@ class PictureViewHolder(
             .into(object : CustomTarget<Drawable>() {
                 override fun onResourceReady(resource: Drawable, transition: Transition<in Drawable>?) {
                     val context = binding.pictureImageView.context ?: return
-                    val (width, height) = UIHelper.INSTANCE.calculateSizeToFit(
+                    val (width, height) = UIHelper.calculateSizeToFit(
                         UIHelper.dip2px(context, resource.intrinsicWidth.toFloat()),
                         UIHelper.dip2px(context, resource.intrinsicHeight.toFloat()),
                         UIHelper.dip2px(context, 300f),

@@ -41,9 +41,9 @@ class FreeSpeakingRewardActivity : LocalizedActivity(), FreeSpeakingRewardActivi
 
     private fun configureView() {
         binding.closeButton.setOnClickListener { interactor.requestToClose() }
-        binding.continueButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.continueButton.setOnClickListener { interactor.requestToClose() }
-        binding.startOverButton.background = BackgroundFactory.INSTANCE.secondaryButton(this, 24f, 1f)
+        binding.startOverButton.background = BackgroundFactory.secondaryButton(this, 24f, 1f)
         binding.startOverButton.setOnClickListener { interactor.requestToRepeat() }
         fillingProgressAudioPlayer = MediaPlayer.create(this, R.raw.filling_progress)
         fillingProgressCompletedAudioPlayer = MediaPlayer.create(this, R.raw.success)

@@ -34,7 +34,7 @@ class FreeSpeakingCategoryTopicItemAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         init {
-            itemView.background = BackgroundFactory.INSTANCE.listItemNormal(
+            itemView.background = BackgroundFactory.listItemNormal(
                 itemView.context,
                 0f,
                 0f,

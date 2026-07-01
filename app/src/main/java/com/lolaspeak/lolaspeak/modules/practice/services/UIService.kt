@@ -1,173 +1,169 @@
-package com.lolaspeak.lolaspeak.modules.practice.services;
+package com.lolaspeak.lolaspeak.modules.practice.services
 
-import android.graphics.Color;
-import com.lolaspeak.lolaspeak.R;
-import com.lolaspeak.lolaspeak.databinding.ActivityPracticeBinding;
-import com.lolaspeak.lolaspeak.modules.practice.model.PracticeMode;
-import com.lolaspeak.lolaspeak.modules.practice.model.PracticeState;
+import android.graphics.Color
+import android.view.View
+import com.lolaspeak.lolaspeak.R
+import com.lolaspeak.lolaspeak.databinding.ActivityPracticeBinding
+import com.lolaspeak.lolaspeak.modules.practice.model.PracticeMode
+import com.lolaspeak.lolaspeak.modules.practice.model.PracticeState
 
-/* loaded from: classes5.dex */
-public class UIService implements UIServiceInput {
-    private final ActivityPracticeBinding binding;
-    private TitleState titleState = TitleState.HIDDEN;
-    private TitleState translationState = TitleState.HIDDEN;
-    private PracticeMode currentPracticeMode = PracticeMode.READ_SPEAK;
-    private PracticeState currentPracticeState = PracticeState.PLAYING;
-    private boolean nonePauseMode = false;
-    private final int shuffleWidth = 0;
-    private final int ANIMATION_DURATION = 300;
+class UIService(
+    private val binding: ActivityPracticeBinding,
+) : UIServiceInput {
 
-    public UIService(ActivityPracticeBinding activityPracticeBinding) {
-        this.binding = activityPracticeBinding;
-        applyModifiers();
+    private var titleState = TitleState.HIDDEN
+    private var translationState = TitleState.HIDDEN
+    private var currentPracticeMode = PracticeMode.READ_SPEAK
+    private var currentPracticeState = PracticeState.PLAYING
+    private var nonePauseMode = false
+
+    init {
+        applyModifiers()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.practice.services.UIServiceInput
-    public void setState(PracticeState practiceState) {
-        if (this.currentPracticeState == practiceState) {
-            return;
-        }
-        this.currentPracticeState = practiceState;
-        applyModifiers();
+    override fun setState(practiceState: PracticeState) {
+        if (currentPracticeState == practiceState) return
+        currentPracticeState = practiceState
+        applyModifiers()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.practice.services.UIServiceInput
-    public void setMode(PracticeMode practiceMode) {
-        if (this.currentPracticeMode == practiceMode) {
-            return;
-        }
-        this.currentPracticeMode = practiceMode;
-        applyModifiers();
+    override fun setMode(practiceMode: PracticeMode) {
+        if (currentPracticeMode == practiceMode) return
+        currentPracticeMode = practiceMode
+        applyModifiers()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.practice.services.UIServiceInput
-    public void setNonePauseMode(boolean z) {
-        if (this.nonePauseMode == z) {
-            return;
-        }
-        this.nonePauseMode = z;
-        applyModifiers();
+    override fun setNonePauseMode(nonePauseMode: Boolean) {
+        if (this.nonePauseMode == nonePauseMode) return
+        this.nonePauseMode = nonePauseMode
+        applyModifiers()
     }
 
-    @Override // com.lolaspeak.lolaspeak.modules.practice.services.UIServiceInput
-    public void setSubtitlesState(TitleState titleState, TitleState titleState2) {
-        if (this.titleState == titleState && this.translationState == titleState2) {
-            return;
-        }
-        this.titleState = titleState;
-        this.translationState = titleState2;
-        applyModifiers();
+    override fun setSubtitlesState(titleState: TitleState, translationState: TitleState) {
+        if (this.titleState == titleState && this.translationState == translationState) return
+        this.titleState = titleState
+        this.translationState = translationState
+        applyModifiers()
     }
 
-    private void applyModifiers() {
-        updateMic();
-        updateTitles();
-        updateFavoritesButton();
-        updateAudioPlayInTitle();
-        updateAudioWaveContainer();
-        updateRecognitionProgressView();
-        setRewindForwardState();
-        updateModeLabel();
-        updatePLayButton();
+    private fun applyModifiers() {
+        updateMic()
+        updateTitles()
+        updateFavoritesButton()
+        updateAudioPlayInTitle()
+        updateAudioWaveContainer()
+        updateRecognitionProgressView()
+        setRewindForwardState()
+        updateModeLabel()
+        updatePlayButton()
     }
 
-    private void updatePLayButton() {
-        if (this.currentPracticeState == PracticeState.PAUSED) {
-            this.binding.playButton.setVisibility(0);
+    private fun updatePlayButton() {
+        binding.playButton.visibility = if (currentPracticeState == PracticeState.PAUSED) {
+            View.VISIBLE
         } else {
-            this.binding.playButton.setVisibility(8);
+            View.GONE
         }
     }
 
-    private void updateModeLabel() {
-        if (!this.nonePauseMode) {
-            this.binding.modeLabel.setText(this.binding.modeLabel.getContext().getResources().getString(this.currentPracticeMode.getStringResource()).replaceAll("\n", ""));
+    private fun updateModeLabel() {
+        if (nonePauseMode) {
+            binding.modeLabel.visibility = View.GONE
         } else {
-            this.binding.modeLabel.setVisibility(8);
+            binding.modeLabel.text = binding.modeLabel.context.resources
+                .getString(currentPracticeMode.getStringResource())
+                .replace("\n", "")
         }
     }
 
-    private void updateRecognitionProgressView() {
-        if (this.currentPracticeState == PracticeState.RECOGNITION) {
-            this.binding.recognitionProgressContainer.setVisibility(0);
-            this.binding.micAnimationContainer.setVisibility(0);
+    private fun updateRecognitionProgressView() {
+        if (currentPracticeState == PracticeState.RECOGNITION) {
+            binding.recognitionProgressContainer.visibility = View.VISIBLE
+            binding.micAnimationContainer.visibility = View.VISIBLE
         } else {
-            this.binding.recognitionProgressContainer.setVisibility(4);
-            this.binding.micAnimationContainer.setVisibility(4);
+            binding.recognitionProgressContainer.visibility = View.INVISIBLE
+            binding.micAnimationContainer.visibility = View.INVISIBLE
         }
     }
 
-    private void updateAudioWaveContainer() {
-        if (this.currentPracticeState == PracticeState.WAITING_FOR_RECOGNITION && this.currentPracticeMode == PracticeMode.LISTEN_SPEAK) {
-            this.binding.audioWaveContainer.setVisibility(0);
+    private fun updateAudioWaveContainer() {
+        binding.audioWaveContainer.visibility = if (
+            currentPracticeState == PracticeState.WAITING_FOR_RECOGNITION &&
+            currentPracticeMode == PracticeMode.LISTEN_SPEAK
+        ) {
+            View.VISIBLE
         } else {
-            this.binding.audioWaveContainer.setVisibility(8);
+            View.GONE
         }
     }
 
-    private void updateAudioPlayInTitle() {
-        if (this.currentPracticeState == PracticeState.WAITING_FOR_RECOGNITION && !this.nonePauseMode && this.currentPracticeMode != PracticeMode.LISTEN_SPEAK) {
-            this.binding.playAudioButton.setVisibility(0);
-            this.binding.playAudioButton.setEnabled(true);
-            this.binding.subtitleView.setEnabled(true);
+    private fun updateAudioPlayInTitle() {
+        if (
+            currentPracticeState == PracticeState.WAITING_FOR_RECOGNITION &&
+            !nonePauseMode &&
+            currentPracticeMode != PracticeMode.LISTEN_SPEAK
+        ) {
+            binding.playAudioButton.visibility = View.VISIBLE
+            binding.playAudioButton.isEnabled = true
+            binding.subtitleView.isEnabled = true
         } else {
-            this.binding.playAudioButton.setVisibility(4);
-            this.binding.playAudioButton.setEnabled(false);
-            this.binding.subtitleView.setEnabled(false);
+            binding.playAudioButton.visibility = View.INVISIBLE
+            binding.playAudioButton.isEnabled = false
+            binding.subtitleView.isEnabled = false
         }
     }
 
-    private void updateTitles() {
-        if (this.titleState == TitleState.HIDDEN || (this.currentPracticeMode == PracticeMode.LISTEN_SPEAK && this.currentPracticeState == PracticeState.WAITING_FOR_RECOGNITION)) {
-            this.binding.subtitleContainer.setVisibility(8);
+    private fun updateTitles() {
+        if (
+            titleState == TitleState.HIDDEN ||
+            (currentPracticeMode == PracticeMode.LISTEN_SPEAK &&
+                currentPracticeState == PracticeState.WAITING_FOR_RECOGNITION)
+        ) {
+            binding.subtitleContainer.visibility = View.GONE
         } else {
-            this.binding.subtitleContainer.setVisibility(0);
-            if (this.titleState == TitleState.USER) {
-                this.binding.subtitleContainer.setBackgroundResource(R.drawable.subtitles_background_white);
-                this.binding.subtitleView.setTextColor(Color.parseColor("#121212"));
+            binding.subtitleContainer.visibility = View.VISIBLE
+            if (titleState == TitleState.USER) {
+                binding.subtitleContainer.setBackgroundResource(R.drawable.subtitles_background_white)
+                binding.subtitleView.setTextColor(Color.parseColor("#121212"))
             } else {
-                this.binding.subtitleContainer.setBackgroundResource(R.drawable.subtitles_background_black);
-                this.binding.subtitleView.setTextColor(Color.parseColor("#808080"));
+                binding.subtitleContainer.setBackgroundResource(R.drawable.subtitles_background_black)
+                binding.subtitleView.setTextColor(Color.parseColor("#808080"))
             }
         }
-        if (this.translationState == TitleState.HIDDEN) {
-            this.binding.subtitleTranslation.setVisibility(8);
+        binding.subtitleTranslation.visibility = if (translationState == TitleState.HIDDEN) {
+            View.GONE
         } else {
-            this.binding.subtitleTranslation.setVisibility(0);
+            View.VISIBLE
         }
     }
 
-    private void updateMic() {
-        if (this.currentPracticeState == PracticeState.WAITING_FOR_RECOGNITION) {
-            this.binding.micButton.setVisibility(0);
-            this.binding.micButton.setEnabled(true);
+    private fun updateMic() {
+        if (currentPracticeState == PracticeState.WAITING_FOR_RECOGNITION) {
+            binding.micButton.visibility = View.VISIBLE
+            binding.micButton.isEnabled = true
         } else {
-            this.binding.micButton.setVisibility(8);
-            this.binding.micButton.setEnabled(false);
+            binding.micButton.visibility = View.GONE
+            binding.micButton.isEnabled = false
         }
     }
 
-    private void updateFavoritesButton() {
-        if (this.titleState == TitleState.USER) {
-            if (this.currentPracticeState == PracticeState.WAITING_FOR_RECOGNITION) {
-                this.binding.favoritesButton.setImageResource(R.drawable.ic_favorites_add_practice_black_24);
-                this.binding.favoritesButton.setEnabled(true);
-                return;
+    private fun updateFavoritesButton() {
+        if (titleState == TitleState.USER) {
+            if (currentPracticeState == PracticeState.WAITING_FOR_RECOGNITION) {
+                binding.favoritesButton.setImageResource(R.drawable.ic_favorites_add_practice_black_24)
+                binding.favoritesButton.isEnabled = true
             } else {
-                this.binding.favoritesButton.setImageResource(R.drawable.ic_favorites_add_practice_gray_24);
-                this.binding.favoritesButton.setEnabled(false);
-                return;
+                binding.favoritesButton.setImageResource(R.drawable.ic_favorites_add_practice_gray_24)
+                binding.favoritesButton.isEnabled = false
             }
+        } else {
+            binding.favoritesButton.setImageResource(R.drawable.ic_favorites_add_practice_white_24)
+            binding.favoritesButton.isEnabled = true
         }
-        this.binding.favoritesButton.setImageResource(R.drawable.ic_favorites_add_practice_white_24);
-        this.binding.favoritesButton.setEnabled(true);
     }
 
-    private void setRewindForwardState() {
-        if (this.currentPracticeState == PracticeState.RECOGNITION || this.currentPracticeState == PracticeState.WAITING_FOR_RECOGNITION) {
-            this.binding.rewindForward.setEnabled(false);
-        } else {
-            this.binding.rewindForward.setEnabled(true);
-        }
+    private fun setRewindForwardState() {
+        binding.rewindForward.isEnabled = currentPracticeState != PracticeState.RECOGNITION &&
+            currentPracticeState != PracticeState.WAITING_FOR_RECOGNITION
     }
 }

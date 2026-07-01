@@ -86,7 +86,7 @@ class FiveStarRateModal : EdgeToEdgeBottomSheetDialogFragment() {
 
         context?.let {
             binding.settingsButton.background =
-                BackgroundFactory.INSTANCE.secondaryButton(requireContext(), 16f, 1f)
+                BackgroundFactory.secondaryButton(requireContext(), 16f, 1f)
         }
         binding.settingsButton.setOnClickListener { view ->
             view.performHapticFeedback()
@@ -100,7 +100,7 @@ class FiveStarRateModal : EdgeToEdgeBottomSheetDialogFragment() {
 
         context?.let {
             binding.continueButton.background =
-                BackgroundFactory.INSTANCE.primaryButton(requireContext(), 16f, 1f)
+                BackgroundFactory.primaryButton(requireContext(), 16f, 1f)
         }
         binding.continueButton.setOnClickListener { view ->
             view.performHapticFeedback()

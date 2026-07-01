@@ -37,9 +37,9 @@ class FreeSpeakingProgramItemAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         private val normalBackground =
-            BackgroundFactory.INSTANCE.secondaryButton(itemView.context, 24f, 1f)
+            BackgroundFactory.secondaryButton(itemView.context, 24f, 1f)
         private val currentBackground =
-            BackgroundFactory.INSTANCE.highlightedButton(itemView.context, 24f, 1f)
+            BackgroundFactory.highlightedButton(itemView.context, 24f, 1f)
 
         fun bind(item: FreeSpeakingProgramItem) {
             val context = binding.root.context ?: return

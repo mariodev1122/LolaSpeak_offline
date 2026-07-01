@@ -58,12 +58,12 @@ class StudyBuddyRewardActivity : LocalizedActivity(), StudyBuddyRewardActivityIn
             it.performHapticFeedback()
             interactor.reportIssue()
         }
-        binding.nextPracticeButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.nextPracticeButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.nextPracticeButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestNextPractice()
         }
-        binding.tryAgainButton.background = BackgroundFactory.INSTANCE.secondaryButton(this, 24f, 1f)
+        binding.tryAgainButton.background = BackgroundFactory.secondaryButton(this, 24f, 1f)
         binding.tryAgainButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestTryAgain()
@@ -71,7 +71,7 @@ class StudyBuddyRewardActivity : LocalizedActivity(), StudyBuddyRewardActivityIn
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
         binding.recyclerView.itemAnimator = null
         binding.recyclerView.addItemDecoration(
-            RecyclerViewSpacerItemDecoration(UIHelper.dip2px(this, 24f), 0, false, 6, null),
+            RecyclerViewSpacerItemDecoration(UIHelper.dip2px(this, 24f), 0, false),
         )
         setupNestedContainerMinHeight()
     }

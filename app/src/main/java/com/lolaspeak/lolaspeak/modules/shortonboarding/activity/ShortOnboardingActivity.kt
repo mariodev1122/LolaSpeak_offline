@@ -37,12 +37,12 @@ class ShortOnboardingActivity : LocalizedActivity(), ShortOnboardingActivityInpu
     }
 
     private fun configureView() {
-        val normalBackground = BackgroundFactory.INSTANCE.segmentedProgressNormal(this, 24f, 1f)
-        val currentBackground = BackgroundFactory.INSTANCE.segmentedProgressCurrent(this, 24f, 1f)
+        val normalBackground = BackgroundFactory.segmentedProgressNormal(this, 24f, 1f)
+        val currentBackground = BackgroundFactory.segmentedProgressCurrent(this, 24f, 1f)
         binding.progressBar.setNormalBackground(normalBackground)
         binding.progressBar.setCurrentBackground(currentBackground)
         binding.progressBar.setPassedBackground(currentBackground)
-        binding.nextButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.nextButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.nextButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.requestNextPage()

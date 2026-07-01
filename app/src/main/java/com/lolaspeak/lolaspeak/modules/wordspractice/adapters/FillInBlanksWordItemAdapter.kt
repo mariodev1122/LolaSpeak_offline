@@ -44,7 +44,7 @@ class FillInBlanksWordItemAdapter :
     ) : RecyclerView.ViewHolder(binding.root) {
 
         init {
-            binding.blankBackground.background = BackgroundFactory.INSTANCE.listItemNormal(
+            binding.blankBackground.background = BackgroundFactory.listItemNormal(
                 itemView.context,
                 16f,
                 1f,

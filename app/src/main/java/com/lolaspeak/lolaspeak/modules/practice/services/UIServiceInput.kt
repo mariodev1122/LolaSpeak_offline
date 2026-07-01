@@ -1,15 +1,14 @@
-package com.lolaspeak.lolaspeak.modules.practice.services;
+package com.lolaspeak.lolaspeak.modules.practice.services
 
-import com.lolaspeak.lolaspeak.modules.practice.model.PracticeMode;
-import com.lolaspeak.lolaspeak.modules.practice.model.PracticeState;
+import com.lolaspeak.lolaspeak.modules.practice.model.PracticeMode
+import com.lolaspeak.lolaspeak.modules.practice.model.PracticeState
 
-/* loaded from: classes5.dex */
-public interface UIServiceInput {
-    void setMode(PracticeMode practiceMode);
+interface UIServiceInput {
+    fun setMode(practiceMode: PracticeMode)
 
-    void setNonePauseMode(boolean z);
+    fun setNonePauseMode(nonePauseMode: Boolean)
 
-    void setState(PracticeState practiceState);
+    fun setState(practiceState: PracticeState)
 
-    void setSubtitlesState(TitleState titleState, TitleState titleState2);
+    fun setSubtitlesState(titleState: TitleState, translationState: TitleState)
 }

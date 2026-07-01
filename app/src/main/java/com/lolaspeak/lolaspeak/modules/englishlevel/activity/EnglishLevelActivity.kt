@@ -47,12 +47,12 @@ class EnglishLevelActivity : LocalizedActivity(), EnglishLevelActivityInput {
         binding.closeButton.setOnClickListener {
             interactor.requestToClose()
         }
-        binding.nextButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.nextButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.nextButton.setOnClickListener {
             binding.nextButton.performHapticFeedback()
             interactor.applySelectedEnglishLevel()
         }
-        binding.finishButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.finishButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.finishButton.setOnClickListener {
             binding.finishButton.performHapticFeedback()
             interactor.requestToClose()

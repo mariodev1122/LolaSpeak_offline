@@ -38,9 +38,9 @@ class GrammarSpeakingTaskItemAdapter(
 
         init {
             val context = itemView.context
-            taskBackground = BackgroundFactory.INSTANCE.grammarSpeakingChatTask(context, 0f, 0f)
-            correctBackground = BackgroundFactory.INSTANCE.grammarSpeakingChatCorrect(context, 0f, 0f)
-            incorrectBackground = BackgroundFactory.INSTANCE.grammarSpeakingChatIncorrect(context, 0f, 0f)
+            taskBackground = BackgroundFactory.grammarSpeakingChatTask(context, 0f, 0f)
+            correctBackground = BackgroundFactory.grammarSpeakingChatCorrect(context, 0f, 0f)
+            incorrectBackground = BackgroundFactory.grammarSpeakingChatIncorrect(context, 0f, 0f)
         }
 
         fun bind(item: GrammarSpeakingTaskItem) {

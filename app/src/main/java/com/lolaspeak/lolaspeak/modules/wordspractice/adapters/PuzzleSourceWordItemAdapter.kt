@@ -53,8 +53,8 @@ class PuzzleSourceWordItemAdapter(
 
         init {
             val context = itemView.context
-            normalBackground = BackgroundFactory.INSTANCE.listItemNormal(context, 16f, 1f)
-            selectedBackground = BackgroundFactory.INSTANCE.listItemSelected(context, 16f, 1f)
+            normalBackground = BackgroundFactory.listItemNormal(context, 16f, 1f)
+            selectedBackground = BackgroundFactory.listItemSelected(context, 16f, 1f)
         }
 
         fun bind(item: PuzzleSourceWordItem) {

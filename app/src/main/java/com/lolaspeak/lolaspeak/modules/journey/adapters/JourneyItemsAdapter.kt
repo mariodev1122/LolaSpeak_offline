@@ -244,7 +244,7 @@ class JourneyItemsAdapter(
                     binding.startButtonLockIcon.visibility = View.GONE
                     binding.startButtonText.setText(R.string.personalizing_button_start)
                 }
-                binding.startButton.background = BackgroundFactory.INSTANCE.primaryButton(context, 0f, 0f)
+                binding.startButton.background = BackgroundFactory.primaryButton(context, 0f, 0f)
                 binding.startButton.visibility = View.VISIBLE
             } else {
                 binding.itemBorder.visibility = View.GONE
@@ -288,7 +288,7 @@ class JourneyItemsAdapter(
 
         init {
             itemView.context?.let { context ->
-                binding.startButton.background = BackgroundFactory.INSTANCE.primaryButton(context, 0f, 0f)
+                binding.startButton.background = BackgroundFactory.primaryButton(context, 0f, 0f)
             }
         }
 

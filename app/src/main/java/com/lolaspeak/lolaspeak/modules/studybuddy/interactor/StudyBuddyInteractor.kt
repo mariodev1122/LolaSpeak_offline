@@ -237,10 +237,10 @@ class StudyBuddyInteractor(
                 val step = currentStep ?: return
                 if (step is StudyBuddyWordStep) {
                     if (step.isAnswered) return
-                    step.setAnswered(true)
+                    step.isAnswered = true
                     checkWordStepWhisper(step)
                 } else if (step is StudyBuddyPhraseStep) {
-                    step.setAnswered(true)
+                    step.isAnswered = true
                     checkPhraseStep(step)
                 }
             }
@@ -265,19 +265,19 @@ class StudyBuddyInteractor(
         val target = wordStep.word.word.cleaned.noPunctuation.lowercase(Locale.ROOT)
         if (tokens.contains(target)) {
             lastRecognizedText = wordStep.word.word
-            wordStep.setCorrect(true)
-            wordStep.setAnswered(true)
-            wordStep.setAnswerText(wordStep.word.word)
-            wordStep.setAnswerId(wordStep.word.id)
+            wordStep.isCorrect = true
+            wordStep.isAnswered = true
+            wordStep.answerText = wordStep.word.word
+            wordStep.answerId = wordStep.word.id
         } else {
             val synonym = wordStep.word.synonyms.firstOrNull { syn ->
                 tokens.contains(syn.word.cleaned.noPunctuation.lowercase(Locale.ROOT))
             } ?: return
             lastRecognizedText = synonym.word
-            wordStep.setCorrect(true)
-            wordStep.setAnswered(true)
-            wordStep.setAnswerText(synonym.word)
-            wordStep.setAnswerId(synonym.id)
+            wordStep.isCorrect = true
+            wordStep.isAnswered = true
+            wordStep.answerText = synonym.word
+            wordStep.answerId = synonym.id
         }
         nextActionJob = launch(Dispatchers.Main) {
             delay(STATE_TRANSITION_TIMEOUT_SHORT)
@@ -299,21 +299,21 @@ class StudyBuddyInteractor(
                 withContext(Dispatchers.Main) {
                     val target = wordStep.word.word.cleaned.noPunctuation.lowercase(Locale.ROOT)
                     if (lastRecognizedText == target) {
-                        wordStep.setCorrect(true)
-                        wordStep.setAnswerText(wordStep.word.word)
-                        wordStep.setAnswerId(wordStep.word.id)
+                        wordStep.isCorrect = true
+                        wordStep.answerText = wordStep.word.word
+                        wordStep.answerId = wordStep.word.id
                     } else {
                         val synonym = wordStep.word.synonyms.firstOrNull { syn ->
                             lastRecognizedText == syn.word.cleaned.noPunctuation.lowercase(Locale.ROOT)
                         }
                         if (synonym != null) {
-                            wordStep.setCorrect(true)
-                            wordStep.setAnswerText(synonym.word)
-                            wordStep.setAnswerId(synonym.id)
+                            wordStep.isCorrect = true
+                            wordStep.answerText = synonym.word
+                            wordStep.answerId = synonym.id
                         } else {
-                            wordStep.setCorrect(false)
-                            wordStep.setAnswerText(wordStep.word.word)
-                            wordStep.setAnswerId(wordStep.word.id)
+                            wordStep.isCorrect = false
+                            wordStep.answerText = wordStep.word.word
+                            wordStep.answerId = wordStep.word.id
                             presenter.presentAnswerIsIncorrect("", false)
                             nextActionJob = launch(Dispatchers.Main) {
                                 delay(STATE_TRANSITION_TIMEOUT_NORMAL)
@@ -359,8 +359,8 @@ class StudyBuddyInteractor(
                     if (!isGood) {
                         handleIncorrectPhraseAnswer(phraseStep)
                     } else {
-                        phraseStep.setCorrect(true)
-                        phraseStep.setAnswerText(lastRecognizedText)
+                        phraseStep.isCorrect = true
+                        phraseStep.answerText = lastRecognizedText
                         presenter.presentAnswerIsCorrect(lastRecognizedText)
                         nextActionJob = launch(Dispatchers.Main) {
                             delay(STATE_TRANSITION_TIMEOUT_NORMAL)
@@ -377,7 +377,7 @@ class StudyBuddyInteractor(
     }
 
     private fun handleIncorrectPhraseAnswer(phraseStep: StudyBuddyPhraseStep) {
-        phraseStep.setAnswerText(phraseStep.phrase.text)
+        phraseStep.answerText = phraseStep.phrase.text
         presenter.presentAnswerIsIncorrect(lastRecognizedText, true)
         nextActionJob = launch(Dispatchers.Main) {
             delay(C.DEFAULT_MAX_SEEK_TO_PREVIOUS_POSITION_MS)
@@ -404,7 +404,7 @@ class StudyBuddyInteractor(
             return
         }
         isPaused = false
-        step.setAnswered(false)
+        step.isAnswered = false
         when (step) {
             is StudyBuddyMessageStep -> presenter.presentMessageStep(step)
             is StudyBuddyWordStep -> presenter.presentWordStep(step, isRepeatAfterMistake)
@@ -562,7 +562,7 @@ class StudyBuddyInteractor(
 
     override fun requestToRepeatTask() {
         currentStep?.let { step ->
-            step.setRepeatAfterError(step.repeatAfterError + 1)
+            step.repeatAfterError = step.repeatAfterError + 1
             nextActionJob = launch(Dispatchers.Main) {
                 delay(STATE_TRANSITION_TIMEOUT_SHORT)
                 startCurrentStep(isRepeatAfterMistake = true)
@@ -592,7 +592,7 @@ class StudyBuddyInteractor(
             if (step.isCorrect) {
                 goToNexStep()
             } else if (step.repeatAfterError < MAX_REPEAT_AFTER_ERROR) {
-                step.setRepeatAfterError(step.repeatAfterError + 1)
+                step.repeatAfterError = step.repeatAfterError + 1
                 startCurrentStep(isRepeatAfterMistake = false)
             } else {
                 goToNexStep()
@@ -623,7 +623,7 @@ class StudyBuddyInteractor(
         }
         if (text != null) {
             val favoritesAvailable = step !is StudyBuddyWordStep || step.favoritesAvailable
-            step.setHintViewed(true)
+            step.hintViewed = true
             presenter.presentHint(text, favoritesAvailable)
         }
     }
@@ -706,7 +706,7 @@ class StudyBuddyInteractor(
     }
 
     override fun requestSkip() {
-        currentStep?.setSkipped(true)
+        currentStep?.skipped = true
         goToNexStep()
     }
 

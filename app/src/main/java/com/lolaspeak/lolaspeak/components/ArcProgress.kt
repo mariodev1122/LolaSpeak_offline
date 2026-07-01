@@ -1,424 +1,366 @@
-package com.lolaspeak.lolaspeak.components;
+package com.lolaspeak.lolaspeak.components
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.Typeface;
-import android.os.Bundle;
-import android.os.Parcelable;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.util.AttributeSet;
-import android.view.View;
-import com.lolaspeak.lolaspeak.R;
-import com.lolaspeak.lolaspeak.helpers.UIHelper;
+import android.content.Context
+import android.content.res.TypedArray
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.RectF
+import android.graphics.Shader
+import android.graphics.Typeface
+import android.os.Bundle
+import android.os.Parcelable
+import android.text.TextPaint
+import android.text.TextUtils
+import android.util.AttributeSet
+import android.view.View
+import com.lolaspeak.lolaspeak.R
+import com.lolaspeak.lolaspeak.helpers.UIHelper
+import kotlin.math.cos
+open class ArcProgress @JvmOverloads constructor(
+    context: Context,
+    attrs: AttributeSet? = null,
+    defStyleAttr: Int = 0,
+) : View(context, attrs, defStyleAttr) {
 
-/* loaded from: classes3.dex */
-public class ArcProgress extends View {
-    private static final String INSTANCE_ARC_ANGLE = "arc_angle";
-    private static final String INSTANCE_BOTTOM_TEXT = "bottom_text";
-    private static final String INSTANCE_BOTTOM_TEXT_SIZE = "bottom_text_size";
-    private static final String INSTANCE_FINISHED_GRADIENT_CENTER_COLOR = "finished_gradient_center_color";
-    private static final String INSTANCE_FINISHED_GRADIENT_END_COLOR = "finished_gradient_end_color";
-    private static final String INSTANCE_FINISHED_GRADIENT_START_COLOR = "finished_gradient_start_color";
-    private static final String INSTANCE_FINISHED_STROKE_COLOR = "finished_stroke_color";
-    private static final String INSTANCE_MAX = "max";
-    private static final String INSTANCE_PROGRESS = "progress";
-    private static final String INSTANCE_STATE = "saved_instance";
-    private static final String INSTANCE_STROKE_WIDTH = "stroke_width";
-    private static final String INSTANCE_SUFFIX = "suffix";
-    private static final String INSTANCE_SUFFIX_TEXT_PADDING = "suffix_text_padding";
-    private static final String INSTANCE_SUFFIX_TEXT_SIZE = "suffix_text_size";
-    private static final String INSTANCE_TEXT_COLOR = "text_color";
-    private static final String INSTANCE_TEXT_SIZE = "text_size";
-    private static final String INSTANCE_UNFINISHED_STROKE_COLOR = "unfinished_stroke_color";
-    private float arcAngle;
-    private float arcBottomHeight;
-    private String bottomText;
-    private float bottomTextSize;
-    private final int currentProgress;
-    private final float default_arc_angle;
-    private final float default_bottom_text_size;
-    private final int default_finished_color;
-    private final int default_max;
-    private final float default_stroke_width;
-    private final float default_suffix_padding;
-    private final String default_suffix_text;
-    private final float default_suffix_text_size;
-    private final int default_text_color;
-    private float default_text_size;
-    private final int default_unfinished_color;
-    private int finishedGradientCenterColor;
-    private int finishedGradientEndColor;
-    private int finishedGradientStartColor;
-    private int finishedStrokeColor;
-    private int fontResourceId;
-    private LinearGradient gradient;
-    private int max;
-    private final int min_size;
-    private Paint paint;
-    private float progress;
-    private final RectF rectF;
-    private float strokeWidth;
-    private String suffixText;
-    private float suffixTextPadding;
-    private float suffixTextSize;
-    private String text;
-    private int textColor;
-    protected Paint textPaint;
-    private float textSize;
-    private Typeface typeFace;
-    private int unfinishedStrokeColor;
-
-    public ArcProgress(Context context) {
-        this(context, null);
-    }
-
-    public ArcProgress(Context context, AttributeSet attributeSet) {
-        this(context, attributeSet, 0);
-    }
-
-    public ArcProgress(Context context, AttributeSet attributeSet, int i) {
-        super(context, attributeSet, i);
-        this.rectF = new RectF();
-        this.currentProgress = 0;
-        this.progress = 0.0f;
-        this.suffixText = "%";
-        this.default_finished_color = -1;
-        this.default_unfinished_color = Color.rgb(72, 106, 176);
-        this.default_text_color = Color.rgb(66, 145, 241);
-        this.default_max = 100;
-        this.default_arc_angle = 288.0f;
-        this.default_text_size = UIHelper.dip2px(context, 18.0f);
-        this.min_size = UIHelper.dip2px(context, 100.0f);
-        this.default_text_size = UIHelper.dip2px(context, 40.0f);
-        this.default_suffix_text_size = UIHelper.dip2px(context, 15.0f);
-        this.default_suffix_padding = UIHelper.dip2px(context, 4.0f);
-        this.default_suffix_text = "%";
-        this.default_bottom_text_size = UIHelper.dip2px(context, 10.0f);
-        this.default_stroke_width = UIHelper.dip2px(context, 4.0f);
-        TypedArray obtainStyledAttributes = context.getTheme().obtainStyledAttributes(attributeSet, R.styleable.ArcProgress, i, 0);
-        initByAttributes(obtainStyledAttributes);
-        obtainStyledAttributes.recycle();
-        initPainters();
-    }
-
-    protected void initByAttributes(TypedArray typedArray) {
-        this.finishedStrokeColor = typedArray.getColor(R.styleable.ArcProgress_arc_finished_color, -1);
-        this.finishedGradientStartColor = typedArray.getColor(R.styleable.ArcProgress_arc_finished_gradient_start, -1);
-        this.finishedGradientCenterColor = typedArray.getColor(R.styleable.ArcProgress_arc_finished_gradient_center, -1);
-        this.finishedGradientEndColor = typedArray.getColor(R.styleable.ArcProgress_arc_finished_gradient_end, -1);
-        this.unfinishedStrokeColor = typedArray.getColor(R.styleable.ArcProgress_arc_unfinished_color, this.default_unfinished_color);
-        this.textColor = typedArray.getColor(R.styleable.ArcProgress_arc_text_color, this.default_text_color);
-        this.textSize = typedArray.getDimension(R.styleable.ArcProgress_arc_text_size, this.default_text_size);
-        this.arcAngle = typedArray.getFloat(R.styleable.ArcProgress_arc_angle, 288.0f);
-        setMax(typedArray.getInt(R.styleable.ArcProgress_arc_max, 100));
-        setProgress(typedArray.getFloat(R.styleable.ArcProgress_arc_progress, 0.0f));
-        this.strokeWidth = typedArray.getDimension(R.styleable.ArcProgress_arc_stroke_width, this.default_stroke_width);
-        this.suffixTextSize = typedArray.getDimension(R.styleable.ArcProgress_arc_suffix_text_size, this.default_suffix_text_size);
-        this.suffixText = TextUtils.isEmpty(typedArray.getString(R.styleable.ArcProgress_arc_suffix_text)) ? this.default_suffix_text : typedArray.getString(R.styleable.ArcProgress_arc_suffix_text);
-        this.suffixTextPadding = typedArray.getDimension(R.styleable.ArcProgress_arc_suffix_text_padding, this.default_suffix_padding);
-        this.bottomTextSize = typedArray.getDimension(R.styleable.ArcProgress_arc_bottom_text_size, this.default_bottom_text_size);
-        this.bottomText = typedArray.getString(R.styleable.ArcProgress_arc_bottom_text);
-        initTypeFace(typedArray);
-    }
-
-    private void initTypeFace(TypedArray typedArray) {
-        this.typeFace = typedArray.getFont(R.styleable.ArcProgress_arc_suffix_text_font);
-    }
-
-    protected void initPainters() {
-        TextPaint textPaint = new TextPaint();
-        this.textPaint = textPaint;
-        textPaint.setColor(this.textColor);
-        this.textPaint.setTextSize(this.textSize);
-        this.textPaint.setAntiAlias(true);
-        Paint paint = new Paint();
-        this.paint = paint;
-        paint.setColor(this.default_unfinished_color);
-        this.paint.setAntiAlias(true);
-        this.paint.setStrokeWidth(this.strokeWidth);
-        this.paint.setStyle(Paint.Style.STROKE);
-        this.paint.setStrokeCap(Paint.Cap.ROUND);
-    }
-
-    @Override // android.view.View
-    public void invalidate() {
-        initPainters();
-        super.invalidate();
-    }
-
-    @Override // android.view.View
-    protected void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        initGradientShader();
-    }
-
-    private void initGradientShader() {
-        int i;
-        int i2;
-        float[] fArr;
-        int[] iArr;
-        if (getWidth() <= 0 || (i = this.finishedGradientStartColor) == -1 || (i2 = this.finishedGradientEndColor) == -1) {
-            return;
+    private val rectF = RectF()
+    var progress: Float = 0f
+        set(value) {
+            field = value
+            invalidate()
         }
-        int i3 = this.finishedGradientCenterColor;
-        if (i3 != -1) {
-            fArr = new float[]{0.0f, 0.5f, 1.0f};
-            iArr = new int[]{i, i3, i2};
+    private var suffixText = "%"
+    private val defaultFinishedColor = Color.WHITE
+    private val defaultUnfinishedColor = Color.rgb(72, 106, 176)
+    private val defaultTextColor = Color.rgb(66, 145, 241)
+    private val defaultMax = 100
+    private val defaultArcAngle = 288f
+    private var defaultTextSize = UIHelper.dip2px(context, 18f).toFloat()
+    private val minSize = UIHelper.dip2px(context, 100f)
+    private val defaultSuffixTextSize = UIHelper.dip2px(context, 15f).toFloat()
+    private val defaultSuffixPadding = UIHelper.dip2px(context, 4f).toFloat()
+    private val defaultSuffixText = "%"
+    private val defaultBottomTextSize = UIHelper.dip2px(context, 10f).toFloat()
+    private val defaultStrokeWidth = UIHelper.dip2px(context, 4f).toFloat()
+
+    private var finishedStrokeColor = defaultFinishedColor
+    private var finishedGradientStartColor = -1
+    private var finishedGradientCenterColor = -1
+    private var finishedGradientEndColor = -1
+    private var unfinishedStrokeColor = defaultUnfinishedColor
+    private var textColor = defaultTextColor
+    private var textSize = defaultTextSize
+    private var arcAngle = defaultArcAngle
+    private var max = defaultMax
+    private var strokeWidth = defaultStrokeWidth
+    private var suffixTextSize = defaultSuffixTextSize
+    private var suffixTextPadding = defaultSuffixPadding
+    private var bottomTextSize = defaultBottomTextSize
+    private var bottomText: String? = null
+    private var text: String? = null
+    private var typeFace: Typeface? = null
+    private var gradient: LinearGradient? = null
+    private var arcBottomHeight = 0f
+
+    protected lateinit var textPaint: TextPaint
+    protected lateinit var paint: Paint
+
+    init {
+        defaultTextSize = UIHelper.dip2px(context, 40f).toFloat()
+        textSize = defaultTextSize
+        context.theme.obtainStyledAttributes(attrs, R.styleable.ArcProgress, defStyleAttr, 0).use { typedArray ->
+            initByAttributes(typedArray)
+        }
+        initPainters()
+    }
+
+    protected open fun initByAttributes(typedArray: TypedArray) {
+        finishedStrokeColor = typedArray.getColor(R.styleable.ArcProgress_arc_finished_color, defaultFinishedColor)
+        finishedGradientStartColor =
+            typedArray.getColor(R.styleable.ArcProgress_arc_finished_gradient_start, -1)
+        finishedGradientCenterColor =
+            typedArray.getColor(R.styleable.ArcProgress_arc_finished_gradient_center, -1)
+        finishedGradientEndColor =
+            typedArray.getColor(R.styleable.ArcProgress_arc_finished_gradient_end, -1)
+        unfinishedStrokeColor =
+            typedArray.getColor(R.styleable.ArcProgress_arc_unfinished_color, defaultUnfinishedColor)
+        textColor = typedArray.getColor(R.styleable.ArcProgress_arc_text_color, defaultTextColor)
+        textSize = typedArray.getDimension(R.styleable.ArcProgress_arc_text_size, defaultTextSize)
+        arcAngle = typedArray.getFloat(R.styleable.ArcProgress_arc_angle, defaultArcAngle)
+        max = typedArray.getInt(R.styleable.ArcProgress_arc_max, defaultMax)
+        progress = typedArray.getFloat(R.styleable.ArcProgress_arc_progress, 0f)
+        strokeWidth = typedArray.getDimension(R.styleable.ArcProgress_arc_stroke_width, defaultStrokeWidth)
+        suffixTextSize =
+            typedArray.getDimension(R.styleable.ArcProgress_arc_suffix_text_size, defaultSuffixTextSize)
+        suffixText = typedArray.getString(R.styleable.ArcProgress_arc_suffix_text)
+            ?.takeUnless { TextUtils.isEmpty(it) }
+            ?: defaultSuffixText
+        suffixTextPadding =
+            typedArray.getDimension(R.styleable.ArcProgress_arc_suffix_text_padding, defaultSuffixPadding)
+        bottomTextSize =
+            typedArray.getDimension(R.styleable.ArcProgress_arc_bottom_text_size, defaultBottomTextSize)
+        bottomText = typedArray.getString(R.styleable.ArcProgress_arc_bottom_text)
+        typeFace = typedArray.getFont(R.styleable.ArcProgress_arc_suffix_text_font)
+    }
+
+    protected open fun initPainters() {
+        textPaint = TextPaint().apply {
+            color = textColor
+            textSize = this@ArcProgress.textSize
+            isAntiAlias = true
+        }
+        paint = Paint().apply {
+            color = defaultUnfinishedColor
+            isAntiAlias = true
+            strokeWidth = this@ArcProgress.strokeWidth
+            style = Paint.Style.STROKE
+            strokeCap = Paint.Cap.ROUND
+        }
+    }
+
+    override fun invalidate() {
+        initPainters()
+        super.invalidate()
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        initGradientShader()
+    }
+
+    private fun initGradientShader() {
+        val startColor = finishedGradientStartColor
+        val endColor = finishedGradientEndColor
+        if (width <= 0 || startColor == -1 || endColor == -1) {
+            return
+        }
+        val centerColor = finishedGradientCenterColor
+        val (positions, colors) = if (centerColor != -1) {
+            floatArrayOf(0f, 0.5f, 1f) to intArrayOf(startColor, centerColor, endColor)
         } else {
-            fArr = new float[]{0.0f, 1.0f};
-            iArr = new int[]{i, i2};
+            floatArrayOf(0f, 1f) to intArrayOf(startColor, endColor)
         }
-        this.gradient = new LinearGradient(0.0f, 0.0f, getWidth(), 0.0f, iArr, fArr, Shader.TileMode.CLAMP);
+        gradient = LinearGradient(
+            0f,
+            0f,
+            width.toFloat(),
+            0f,
+            colors,
+            positions,
+            Shader.TileMode.CLAMP,
+        )
     }
 
-    public float getStrokeWidth() {
-        return this.strokeWidth;
+    fun getStrokeWidth(): Float = strokeWidth
+
+    fun setStrokeWidth(value: Float) {
+        strokeWidth = value
+        invalidate()
     }
 
-    public void setStrokeWidth(float f) {
-        this.strokeWidth = f;
-        invalidate();
+    fun getSuffixTextSize(): Float = suffixTextSize
+
+    fun setSuffixTextSize(value: Float) {
+        suffixTextSize = value
+        invalidate()
     }
 
-    public float getSuffixTextSize() {
-        return this.suffixTextSize;
+    fun getBottomText(): String? = bottomText
+
+    fun setBottomText(value: String?) {
+        bottomText = value
+        invalidate()
     }
 
-    public void setSuffixTextSize(float f) {
-        this.suffixTextSize = f;
-        invalidate();
-    }
+    fun getMax(): Int = max
 
-    public String getBottomText() {
-        return this.bottomText;
-    }
-
-    public void setBottomText(String str) {
-        this.bottomText = str;
-        invalidate();
-    }
-
-    public float getProgress() {
-        return this.progress;
-    }
-
-    public void setProgress(float f) {
-        this.progress = f;
-        invalidate();
-    }
-
-    public int getMax() {
-        return this.max;
-    }
-
-    public void setMax(int i) {
-        if (i > 0) {
-            this.max = i;
-            invalidate();
+    fun setMax(value: Int) {
+        if (value > 0) {
+            max = value
+            invalidate()
         }
     }
 
-    public float getBottomTextSize() {
-        return this.bottomTextSize;
+    fun getBottomTextSize(): Float = bottomTextSize
+
+    fun setBottomTextSize(value: Float) {
+        bottomTextSize = value
+        invalidate()
     }
 
-    public void setBottomTextSize(float f) {
-        this.bottomTextSize = f;
-        invalidate();
+    fun getText(): String? = text
+
+    fun setText(value: String?) {
+        text = value
+        invalidate()
     }
 
-    public String getText() {
-        return this.text;
+    fun setDefaultText() {
+        text = progress.toString()
+        invalidate()
     }
 
-    public void setText(String str) {
-        this.text = str;
-        invalidate();
+    fun getTextSize(): Float = textSize
+
+    fun setTextSize(value: Float) {
+        textSize = value
+        invalidate()
     }
 
-    public void setDefaultText() {
-        this.text = String.valueOf(getProgress());
-        invalidate();
+    fun getTextColor(): Int = textColor
+
+    fun setTextColor(value: Int) {
+        textColor = value
+        invalidate()
     }
 
-    public float getTextSize() {
-        return this.textSize;
+    fun getFinishedStrokeColor(): Int = finishedStrokeColor
+
+    fun setFinishedStrokeColor(value: Int) {
+        finishedStrokeColor = value
+        invalidate()
     }
 
-    public void setTextSize(float f) {
-        this.textSize = f;
-        invalidate();
+    fun getFinishedGradientStartColor(): Int = finishedGradientStartColor
+
+    fun setFinishedGradientStartColor(value: Int) {
+        finishedGradientStartColor = value
+        invalidate()
     }
 
-    public int getTextColor() {
-        return this.textColor;
+    fun getFinishedGradientCenterColor(): Int = finishedGradientCenterColor
+
+    fun setFinishedGradientCenterColor(value: Int) {
+        finishedGradientCenterColor = value
+        invalidate()
     }
 
-    public void setTextColor(int i) {
-        this.textColor = i;
-        invalidate();
+    fun getFinishedGradientEndColor(): Int = finishedGradientEndColor
+
+    fun setFinishedGradientEndColor(value: Int) {
+        finishedGradientEndColor = value
+        invalidate()
     }
 
-    public int getFinishedStrokeColor() {
-        return this.finishedStrokeColor;
+    fun getUnfinishedStrokeColor(): Int = unfinishedStrokeColor
+
+    fun setUnfinishedStrokeColor(value: Int) {
+        unfinishedStrokeColor = value
+        invalidate()
     }
 
-    public void setFinishedStrokeColor(int i) {
-        this.finishedStrokeColor = i;
-        invalidate();
+    fun getArcAngle(): Float = arcAngle
+
+    fun setArcAngle(value: Float) {
+        arcAngle = value
+        invalidate()
     }
 
-    public int getFinishedGradientStartColor() {
-        return this.finishedGradientStartColor;
+    fun getSuffixText(): String = suffixText
+
+    fun setSuffixText(value: String) {
+        suffixText = value
+        invalidate()
     }
 
-    public void setFinishedGradientStartColor(int i) {
-        this.finishedGradientStartColor = i;
-        invalidate();
+    fun getSuffixTextPadding(): Float = suffixTextPadding
+
+    fun setSuffixTextPadding(value: Float) {
+        suffixTextPadding = value
+        invalidate()
     }
 
-    public int getFinishedGradientCenterColor() {
-        return this.finishedGradientCenterColor;
+    override fun getSuggestedMinimumHeight(): Int = minSize
+
+    override fun getSuggestedMinimumWidth(): Int = minSize
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        setMeasuredDimension(widthMeasureSpec, heightMeasureSpec)
+        val size = MeasureSpec.getSize(widthMeasureSpec)
+        val halfStroke = strokeWidth / 2f
+        rectF.set(halfStroke, halfStroke, size - halfStroke, MeasureSpec.getSize(widthMeasureSpec) - halfStroke)
+        arcBottomHeight = (size / 2f) * (1f - cos(Math.toRadians(((360f - arcAngle) / 2f).toDouble()))).toFloat()
     }
 
-    public void setFinishedGradientCenterColor(int i) {
-        this.finishedGradientCenterColor = i;
-        invalidate();
-    }
-
-    public int getFinishedGradientEndColor() {
-        return this.finishedGradientEndColor;
-    }
-
-    public void setFinishedGradientEndColor(int i) {
-        this.finishedGradientEndColor = i;
-        invalidate();
-    }
-
-    public int getUnfinishedStrokeColor() {
-        return this.unfinishedStrokeColor;
-    }
-
-    public void setUnfinishedStrokeColor(int i) {
-        this.unfinishedStrokeColor = i;
-        invalidate();
-    }
-
-    public float getArcAngle() {
-        return this.arcAngle;
-    }
-
-    public void setArcAngle(float f) {
-        this.arcAngle = f;
-        invalidate();
-    }
-
-    public String getSuffixText() {
-        return this.suffixText;
-    }
-
-    public void setSuffixText(String str) {
-        this.suffixText = str;
-        invalidate();
-    }
-
-    public float getSuffixTextPadding() {
-        return this.suffixTextPadding;
-    }
-
-    public void setSuffixTextPadding(float f) {
-        this.suffixTextPadding = f;
-        invalidate();
-    }
-
-    @Override // android.view.View
-    protected int getSuggestedMinimumHeight() {
-        return this.min_size;
-    }
-
-    @Override // android.view.View
-    protected int getSuggestedMinimumWidth() {
-        return this.min_size;
-    }
-
-    @Override // android.view.View
-    protected void onMeasure(int i, int i2) {
-        setMeasuredDimension(i, i2);
-        int size = View.MeasureSpec.getSize(i);
-        RectF rectF = this.rectF;
-        float f = this.strokeWidth;
-        float f2 = size;
-        rectF.set(f / 2.0f, f / 2.0f, f2 - (f / 2.0f), View.MeasureSpec.getSize(i2) - (this.strokeWidth / 2.0f));
-        this.arcBottomHeight = (f2 / 2.0f) * ((float) (1.0d - Math.cos((((360.0f - this.arcAngle) / 2.0f) / 180.0f) * 3.141592653589793d)));
-    }
-
-    @Override // android.view.View
-    protected void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float f = 270.0f - (this.arcAngle / 2.0f);
-        float max = (this.progress / getMax()) * this.arcAngle;
-        this.paint.setShader(null);
-        this.paint.setColor(this.unfinishedStrokeColor);
-        canvas.drawArc(this.rectF, f, this.arcAngle, false, this.paint);
-        this.paint.setShader(this.gradient);
-        this.paint.setColor(this.finishedStrokeColor);
-        canvas.drawArc(this.rectF, f, max, false, this.paint);
-        if (this.arcBottomHeight == 0.0f) {
-            this.arcBottomHeight = (getWidth() / 2.0f) * ((float) (1.0d - Math.cos((((360.0f - this.arcAngle) / 2.0f) / 180.0f) * 3.141592653589793d)));
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        val startAngle = 270f - arcAngle / 2f
+        val sweepAngle = (progress / max) * arcAngle
+        paint.shader = null
+        paint.color = unfinishedStrokeColor
+        canvas.drawArc(rectF, startAngle, arcAngle, false, paint)
+        paint.shader = gradient
+        paint.color = finishedStrokeColor
+        canvas.drawArc(rectF, startAngle, sweepAngle, false, paint)
+        if (arcBottomHeight == 0f) {
+            arcBottomHeight = (width / 2f) * (1f - cos(Math.toRadians(((360f - arcAngle) / 2f).toDouble()))).toFloat()
         }
     }
 
-    @Override // android.view.View
-    protected Parcelable onSaveInstanceState() {
-        Bundle bundle = new Bundle();
-        bundle.putParcelable(INSTANCE_STATE, super.onSaveInstanceState());
-        bundle.putFloat(INSTANCE_STROKE_WIDTH, getStrokeWidth());
-        bundle.putFloat(INSTANCE_SUFFIX_TEXT_SIZE, getSuffixTextSize());
-        bundle.putFloat(INSTANCE_SUFFIX_TEXT_PADDING, getSuffixTextPadding());
-        bundle.putFloat(INSTANCE_BOTTOM_TEXT_SIZE, getBottomTextSize());
-        bundle.putString(INSTANCE_BOTTOM_TEXT, getBottomText());
-        bundle.putFloat(INSTANCE_TEXT_SIZE, getTextSize());
-        bundle.putInt(INSTANCE_TEXT_COLOR, getTextColor());
-        bundle.putFloat("progress", getProgress());
-        bundle.putInt(INSTANCE_MAX, getMax());
-        bundle.putInt(INSTANCE_FINISHED_STROKE_COLOR, getFinishedStrokeColor());
-        bundle.putInt(INSTANCE_FINISHED_GRADIENT_START_COLOR, getFinishedGradientStartColor());
-        bundle.putInt(INSTANCE_FINISHED_GRADIENT_CENTER_COLOR, getFinishedGradientCenterColor());
-        bundle.putInt(INSTANCE_FINISHED_GRADIENT_END_COLOR, getFinishedGradientEndColor());
-        bundle.putInt(INSTANCE_UNFINISHED_STROKE_COLOR, getUnfinishedStrokeColor());
-        bundle.putFloat(INSTANCE_ARC_ANGLE, getArcAngle());
-        bundle.putString(INSTANCE_SUFFIX, getSuffixText());
-        return bundle;
+    override fun onSaveInstanceState(): Parcelable {
+        return Bundle().apply {
+            putParcelable(INSTANCE_STATE, super.onSaveInstanceState())
+            putFloat(INSTANCE_STROKE_WIDTH, strokeWidth)
+            putFloat(INSTANCE_SUFFIX_TEXT_SIZE, suffixTextSize)
+            putFloat(INSTANCE_SUFFIX_TEXT_PADDING, suffixTextPadding)
+            putFloat(INSTANCE_BOTTOM_TEXT_SIZE, bottomTextSize)
+            putString(INSTANCE_BOTTOM_TEXT, bottomText)
+            putFloat(INSTANCE_TEXT_SIZE, textSize)
+            putInt(INSTANCE_TEXT_COLOR, textColor)
+            putFloat(INSTANCE_PROGRESS, progress)
+            putInt(INSTANCE_MAX, max)
+            putInt(INSTANCE_FINISHED_STROKE_COLOR, finishedStrokeColor)
+            putInt(INSTANCE_FINISHED_GRADIENT_START_COLOR, finishedGradientStartColor)
+            putInt(INSTANCE_FINISHED_GRADIENT_CENTER_COLOR, finishedGradientCenterColor)
+            putInt(INSTANCE_FINISHED_GRADIENT_END_COLOR, finishedGradientEndColor)
+            putInt(INSTANCE_UNFINISHED_STROKE_COLOR, unfinishedStrokeColor)
+            putFloat(INSTANCE_ARC_ANGLE, arcAngle)
+            putString(INSTANCE_SUFFIX, suffixText)
+        }
     }
 
-    @Override // android.view.View
-    protected void onRestoreInstanceState(Parcelable parcelable) {
-        if (parcelable instanceof Bundle) {
-            Bundle bundle = (Bundle) parcelable;
-            this.strokeWidth = bundle.getFloat(INSTANCE_STROKE_WIDTH);
-            this.suffixTextSize = bundle.getFloat(INSTANCE_SUFFIX_TEXT_SIZE);
-            this.suffixTextPadding = bundle.getFloat(INSTANCE_SUFFIX_TEXT_PADDING);
-            this.bottomTextSize = bundle.getFloat(INSTANCE_BOTTOM_TEXT_SIZE);
-            this.bottomText = bundle.getString(INSTANCE_BOTTOM_TEXT);
-            this.textSize = bundle.getFloat(INSTANCE_TEXT_SIZE);
-            this.textColor = bundle.getInt(INSTANCE_TEXT_COLOR);
-            setMax(bundle.getInt(INSTANCE_MAX));
-            setProgress(bundle.getFloat("progress"));
-            this.finishedStrokeColor = bundle.getInt(INSTANCE_FINISHED_STROKE_COLOR);
-            this.finishedGradientStartColor = bundle.getInt(INSTANCE_FINISHED_GRADIENT_START_COLOR);
-            this.finishedGradientCenterColor = bundle.getInt(INSTANCE_FINISHED_GRADIENT_CENTER_COLOR);
-            this.finishedGradientEndColor = bundle.getInt(INSTANCE_FINISHED_GRADIENT_END_COLOR);
-            this.unfinishedStrokeColor = bundle.getInt(INSTANCE_UNFINISHED_STROKE_COLOR);
-            this.suffixText = bundle.getString(INSTANCE_SUFFIX);
-            initPainters();
-            super.onRestoreInstanceState(bundle.getParcelable(INSTANCE_STATE));
+    override fun onRestoreInstanceState(state: Parcelable?) {
+        if (state is Bundle) {
+            strokeWidth = state.getFloat(INSTANCE_STROKE_WIDTH)
+            suffixTextSize = state.getFloat(INSTANCE_SUFFIX_TEXT_SIZE)
+            suffixTextPadding = state.getFloat(INSTANCE_SUFFIX_TEXT_PADDING)
+            bottomTextSize = state.getFloat(INSTANCE_BOTTOM_TEXT_SIZE)
+            bottomText = state.getString(INSTANCE_BOTTOM_TEXT)
+            textSize = state.getFloat(INSTANCE_TEXT_SIZE)
+            textColor = state.getInt(INSTANCE_TEXT_COLOR)
+            setMax(state.getInt(INSTANCE_MAX))
+            progress = state.getFloat(INSTANCE_PROGRESS)
+            finishedStrokeColor = state.getInt(INSTANCE_FINISHED_STROKE_COLOR)
+            finishedGradientStartColor = state.getInt(INSTANCE_FINISHED_GRADIENT_START_COLOR)
+            finishedGradientCenterColor = state.getInt(INSTANCE_FINISHED_GRADIENT_CENTER_COLOR)
+            finishedGradientEndColor = state.getInt(INSTANCE_FINISHED_GRADIENT_END_COLOR)
+            unfinishedStrokeColor = state.getInt(INSTANCE_UNFINISHED_STROKE_COLOR)
+            suffixText = state.getString(INSTANCE_SUFFIX) ?: suffixText
+            initPainters()
+            super.onRestoreInstanceState(state.getParcelable(INSTANCE_STATE))
+        } else {
+            super.onRestoreInstanceState(state)
         }
+    }
+
+    companion object {
+        private const val INSTANCE_STATE = "saved_instance"
+        private const val INSTANCE_STROKE_WIDTH = "stroke_width"
+        private const val INSTANCE_SUFFIX_TEXT_SIZE = "suffix_text_size"
+        private const val INSTANCE_SUFFIX_TEXT_PADDING = "suffix_text_padding"
+        private const val INSTANCE_BOTTOM_TEXT_SIZE = "bottom_text_size"
+        private const val INSTANCE_BOTTOM_TEXT = "bottom_text"
+        private const val INSTANCE_TEXT_SIZE = "text_size"
+        private const val INSTANCE_TEXT_COLOR = "text_color"
+        private const val INSTANCE_PROGRESS = "progress"
+        private const val INSTANCE_MAX = "max"
+        private const val INSTANCE_FINISHED_STROKE_COLOR = "finished_stroke_color"
+        private const val INSTANCE_FINISHED_GRADIENT_START_COLOR = "finished_gradient_start_color"
+        private const val INSTANCE_FINISHED_GRADIENT_CENTER_COLOR = "finished_gradient_center_color"
+        private const val INSTANCE_FINISHED_GRADIENT_END_COLOR = "finished_gradient_end_color"
+        private const val INSTANCE_UNFINISHED_STROKE_COLOR = "unfinished_stroke_color"
+        private const val INSTANCE_ARC_ANGLE = "arc_angle"
+        private const val INSTANCE_SUFFIX = "suffix"
     }
 }

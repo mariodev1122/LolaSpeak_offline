@@ -64,8 +64,8 @@ class WordsToLearnActivity : LocalizedActivity(), WordsToLearnActivityInput {
                 },
             )
         }
-        val normalProgress = BackgroundFactory.INSTANCE.segmentedProgressNormal(this, 0f, 0f)
-        val currentProgress = BackgroundFactory.INSTANCE.segmentedProgressCurrent(this, 0f, 0f)
+        val normalProgress = BackgroundFactory.segmentedProgressNormal(this, 0f, 0f)
+        val currentProgress = BackgroundFactory.segmentedProgressCurrent(this, 0f, 0f)
         binding.segmentedProgressBar.apply {
             setNormalBackground(normalProgress)
             setCurrentBackground(currentProgress)
@@ -73,14 +73,14 @@ class WordsToLearnActivity : LocalizedActivity(), WordsToLearnActivityInput {
         }
         binding.closeButton.setOnClickListener { interactor.requestToClose() }
         binding.issueButton.setOnClickListener { interactor.reportIssue() }
-        binding.skipButton.background = BackgroundFactory.INSTANCE.secondaryButton(this, 0f, 0f)
+        binding.skipButton.background = BackgroundFactory.secondaryButton(this, 0f, 0f)
         binding.skipButton.setOnClickListener {
             if (binding.skipButton.alpha == 1f) {
                 binding.skipButton.performHapticFeedback()
             }
             interactor.skipCurrentWord()
         }
-        binding.learnButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.learnButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.learnButton.setOnClickListener {
             if (binding.learnButton.alpha == 1f) {
                 binding.learnButton.performHapticFeedback()
@@ -98,7 +98,7 @@ class WordsToLearnActivity : LocalizedActivity(), WordsToLearnActivityInput {
         )
         binding.wordsPager.adapter = wordsAdapter
         binding.noMoreWordsModal.continueButton.background =
-            BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+            BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.noMoreWordsModal.continueButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestPracticeIfNoMoreWords()

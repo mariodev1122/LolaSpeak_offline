@@ -1,25 +1,23 @@
-package com.lolaspeak.lolaspeak.modules.practice.services;
+package com.lolaspeak.lolaspeak.modules.practice.services
 
-import rm.com.audiowave.AudioWaveView;
+import rm.com.audiowave.AudioWaveView
 
-/* loaded from: classes5.dex */
-public interface AudioServiceInput {
+interface AudioServiceInput {
 
-    public interface Callback {
-        void onCompleted();
-
-        void onProgress(int i, int i2);
+    interface Callback {
+        fun onCompleted()
+        fun onProgress(currentPosition: Int, duration: Int)
     }
 
-    void drawWave(AudioWaveView audioWaveView, int i);
+    fun drawWave(audioWaveView: AudioWaveView, trackIndex: Int)
 
-    boolean isPlaying();
+    fun isPlaying(): Boolean
 
-    void pause();
+    fun pause()
 
-    void play(int i);
+    fun play(trackIndex: Int)
 
-    void seekToPercent(float f);
+    fun seekToPercent(percent: Float)
 
-    void stop();
+    fun stop()
 }

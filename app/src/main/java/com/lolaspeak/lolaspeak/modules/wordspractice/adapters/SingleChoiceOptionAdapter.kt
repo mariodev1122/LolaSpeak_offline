@@ -64,10 +64,10 @@ class SingleChoiceOptionAdapter(
 
         init {
             val context = itemView.context
-            normalBackground = BackgroundFactory.INSTANCE.listItemNormal(context, 0f, 0f)
-            selectedBackground = BackgroundFactory.INSTANCE.listItemSelected(context, 0f, 0f)
-            correctBackground = BackgroundFactory.INSTANCE.listItemCorrect(context, 0f, 0f)
-            incorrectBackground = BackgroundFactory.INSTANCE.listItemIncorrect(context, 0f, 0f)
+            normalBackground = BackgroundFactory.listItemNormal(context, 0f, 0f)
+            selectedBackground = BackgroundFactory.listItemSelected(context, 0f, 0f)
+            correctBackground = BackgroundFactory.listItemCorrect(context, 0f, 0f)
+            incorrectBackground = BackgroundFactory.listItemIncorrect(context, 0f, 0f)
         }
 
         fun bind(item: SingleChoiceOption) {

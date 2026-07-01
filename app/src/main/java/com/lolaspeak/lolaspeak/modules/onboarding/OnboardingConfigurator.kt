@@ -29,7 +29,7 @@ object OnboardingConfigurator {
                 activity.getOutputDirectory()!!.absolutePath,
                 activity.readFileFromAssets("onboarding_intro.json"),
                 activity.readFileFromAssets("onboarding_review.json"),
-                activity.getVideoFilePath(Onboarding.REVIEW.getFileName()),
+                activity.getVideoFilePath(Onboarding.REVIEW.fileName),
             ),
             onboardingRouter,
         )

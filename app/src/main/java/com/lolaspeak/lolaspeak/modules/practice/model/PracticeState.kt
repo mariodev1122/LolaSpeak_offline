@@ -1,9 +1,8 @@
-package com.lolaspeak.lolaspeak.modules.practice.model;
+package com.lolaspeak.lolaspeak.modules.practice.model
 
-/* loaded from: classes5.dex */
-public enum PracticeState {
+enum class PracticeState {
     PLAYING,
     PAUSED,
     WAITING_FOR_RECOGNITION,
-    RECOGNITION
+    RECOGNITION,
 }

@@ -146,9 +146,9 @@ class LexicalTestPageAdapter(
 
         init {
             binding.firstImageBg.background =
-                BackgroundFactory.INSTANCE.listItemNormal(itemView.context, 16f, 1f)
+                BackgroundFactory.listItemNormal(itemView.context, 16f, 1f)
             binding.secondImageBg.background =
-                BackgroundFactory.INSTANCE.listItemNormal(itemView.context, 16f, 1f)
+                BackgroundFactory.listItemNormal(itemView.context, 16f, 1f)
         }
 
         fun bind(item: LexicalTestItem) {

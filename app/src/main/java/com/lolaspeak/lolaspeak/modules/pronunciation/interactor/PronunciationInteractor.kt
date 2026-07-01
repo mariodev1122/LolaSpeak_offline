@@ -93,7 +93,7 @@ class PronunciationInteractor(
     override fun initialize() {
         presenter.presentDifficulty(localStorage.isBeginnerModel)
         val serverUrl = (remoteConfigService as? RemoteConfigService)
-            ?.androidPronunciationServers
+            ?.getAndroidPronunciationServers()
             ?.randomOrNull(Random)
             .orEmpty()
         pronunciationService.setServerUrl(serverUrl)

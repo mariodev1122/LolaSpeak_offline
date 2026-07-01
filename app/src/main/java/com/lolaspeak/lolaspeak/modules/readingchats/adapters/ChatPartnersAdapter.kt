@@ -35,7 +35,7 @@ class ChatPartnersAdapter(
         init {
             itemView.context?.let { context ->
                 binding.bottomLine.background =
-                    BackgroundFactory.INSTANCE.segmentedProgressCurrent(context, 3f, 1f)
+                    BackgroundFactory.segmentedProgressCurrent(context, 3f, 1f)
             }
         }
 

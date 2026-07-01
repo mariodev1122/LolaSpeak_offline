@@ -37,7 +37,7 @@ class PhrasePackListItemAdapter(
         init {
             itemView.context?.let { context ->
                 binding.progressBackgroundView.background =
-                    BackgroundFactory.INSTANCE.normalTextInput(context, 3f, 1f)
+                    BackgroundFactory.normalTextInput(context, 3f, 1f)
             }
         }
 

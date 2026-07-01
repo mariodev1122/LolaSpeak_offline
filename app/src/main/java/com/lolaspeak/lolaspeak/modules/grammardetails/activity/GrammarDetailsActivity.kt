@@ -64,7 +64,7 @@ class GrammarDetailsActivity : LocalizedActivity(), GrammarDetailsActivityInput 
         binding.grammarDetailsRecyclerView.layoutManager = LinearLayoutManager(this)
         binding.grammarDetailsRecyclerView.itemAnimator = null
         binding.grammarDetailsRecyclerView.addItemDecoration(
-            RecyclerViewSpacerItemDecoration(UIHelper.dip2px(this, 16f), 0, true, 2, null),
+            RecyclerViewSpacerItemDecoration(UIHelper.dip2px(this, 16f), 0, true),
         )
     }
 

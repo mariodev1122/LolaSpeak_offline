@@ -42,8 +42,8 @@ class WatchPackItemVideoAdapter(
 
         init {
             val context = itemView.context
-            isViewedBackground = BackgroundFactory.INSTANCE.listItemNormal(context, 0f, 0f)
-            newItemBackground = BackgroundFactory.INSTANCE.listItemGradientBorder(context, 0f, 0f)
+            isViewedBackground = BackgroundFactory.listItemNormal(context, 0f, 0f)
+            newItemBackground = BackgroundFactory.listItemGradientBorder(context, 0f, 0f)
         }
 
         fun bind(item: WatchPackItemVideo) {

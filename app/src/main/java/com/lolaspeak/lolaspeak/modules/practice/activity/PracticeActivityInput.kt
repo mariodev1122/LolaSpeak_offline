@@ -1,95 +1,78 @@
-package com.lolaspeak.lolaspeak.modules.practice.activity;
+package com.lolaspeak.lolaspeak.modules.practice.activity
 
-import com.lolaspeak.lolaspeak.modules.favoritesadd.model.FavoritesWordsAddedSource;
-import com.lolaspeak.lolaspeak.modules.practice.model.PracticeMode;
-import com.lolaspeak.lolaspeak.modules.practice.model.PracticeState;
-import com.lolaspeak.lolaspeak.modules.practice.services.SubtitlesService;
-import com.lolaspeak.lolaspeak.modules.words.model.WordsCollectionKind;
-import com.lolaspeak.lolaspeak.networking.model.practice.WordIndex;
-import java.util.List;
-import java.util.Map;
+import com.lolaspeak.lolaspeak.modules.favoritesadd.model.FavoritesWordsAddedSource
+import com.lolaspeak.lolaspeak.modules.practice.model.PracticeMode
+import com.lolaspeak.lolaspeak.modules.practice.model.PracticeState
+import com.lolaspeak.lolaspeak.modules.practice.services.SubtitlesService
+import com.lolaspeak.lolaspeak.modules.words.model.WordsCollectionKind
+import com.lolaspeak.lolaspeak.networking.model.practice.WordIndex
 
-/* loaded from: classes5.dex */
-public interface PracticeActivityInput {
-    void backToEpisodeInfo();
-
-    void congratulate();
-
-    void destroy();
-
-    void displayActivityResult(int i);
-
-    void displayAlignedText(int i);
-
-    void displayAudioProgress(int i);
-
-    void displayAudioWave(int i);
-
-    void displayCloseMenu(boolean z);
-
-    void displayCounter(String str, String str2);
-
-    void displayCurrentProgress(int i);
-
-    void displayCurrentState(PracticeState practiceState, PracticeMode practiceMode);
-
-    void displayFavoritesButton(boolean z);
-
-    void displayFavoritesScreen(int i, String str, String str2, FavoritesWordsAddedSource favoritesWordsAddedSource, int i2, String str3, WordsCollectionKind wordsCollectionKind, int i3);
-
-    void displayFirstEpisodeLocalVideo();
-
-    void displayHiddenWords(List<WordIndex> list);
-
-    void displayIssueReportModal(int i);
-
-    void displayMode(PracticeMode practiceMode);
-
-    void displayModeLabel(PracticeMode practiceMode);
-
-    void displayModesSetting(boolean z);
-
-    void displayPracticeModeTooltip();
-
-    void displayPressToSpeakWizard(boolean z);
-
-    void displayRateState(boolean z);
-
-    void displayRecognitionPhrase(List<WordIndex> list, List<WordIndex> list2);
-
-    void displayRewardActivity(int i, String str, int i2, boolean z, boolean z2, int i3, int i4, String str2, int i5, int i6, int i7);
-
-    void displaySegmentProgress(float f);
-
-    void displaySettingMenu(boolean z, boolean z2, boolean z3, boolean z4);
-
-    void displayShuffleMode(boolean z);
-
-    void displaySpeakAnimation(boolean z);
-
-    void displaySubtitles(SubtitlesService.Subtitles subtitles);
-
-    void displaySubtitlesSettingsWizard();
-
-    void displayTooFastWizard(boolean z);
-
-    void displayVideo(String str);
-
-    void displayWordsCollectionSelector();
-
-    void leaveEpisode();
-
-    void pauseAudio();
-
-    void playAudio(int i);
-
-    void prepareAudioTracks(Map<Integer, String> map);
-
-    void repeatEpisode();
-
-    void seekVideoTo(int i);
-
-    void setTextToSpeechEnabled(Boolean bool);
-
-    void textToSpeech(String str);
+interface PracticeActivityInput {
+    fun backToEpisodeInfo()
+    fun congratulate()
+    fun destroy()
+    fun displayActivityResult(result: Int)
+    fun displayAlignedText(position: Int)
+    fun displayAudioProgress(progress: Int)
+    fun displayAudioWave(amplitude: Int)
+    fun displayCloseMenu(visible: Boolean)
+    fun displayCounter(current: String, total: String)
+    fun displayCurrentProgress(progress: Int)
+    fun displayCurrentState(state: PracticeState, mode: PracticeMode)
+    fun displayFavoritesButton(visible: Boolean)
+    fun displayFavoritesScreen(
+        episodeId: Int,
+        phraseId: String,
+        phraseText: String,
+        source: FavoritesWordsAddedSource,
+        wordId: Int,
+        wordText: String,
+        collectionKind: WordsCollectionKind,
+        collectionId: Int,
+    )
+    fun displayFirstEpisodeLocalVideo()
+    fun displayHiddenWords(words: List<WordIndex>)
+    fun displayIssueReportModal(episodeId: Int)
+    fun displayMode(mode: PracticeMode)
+    fun displayModeLabel(mode: PracticeMode)
+    fun displayModesSetting(visible: Boolean)
+    fun displayPracticeModeTooltip()
+    fun displayPressToSpeakWizard(visible: Boolean)
+    fun displayRateState(visible: Boolean)
+    fun displayRecognitionPhrase(correct: List<WordIndex>, incorrect: List<WordIndex>)
+    fun displayRewardActivity(
+        episodeId: Int,
+        episodeName: String,
+        quality: Int,
+        finished: Boolean,
+        tipsPassed: Boolean,
+        tipsCount: Int,
+        tipsWithProgress: Int,
+        courseId: String,
+        pronunciationScore: Int,
+        pronunciationPassed: Int,
+        readAndSpeakOnly: Int,
+    )
+    fun displaySegmentProgress(progress: Float)
+    fun displaySettingMenu(
+        subtitlesVisible: Boolean,
+        audioVisible: Boolean,
+        modesVisible: Boolean,
+        shuffleVisible: Boolean,
+    )
+    fun displayShuffleMode(enabled: Boolean)
+    fun displaySpeakAnimation(visible: Boolean)
+    fun displaySubtitles(subtitles: SubtitlesService.Subtitles)
+    fun displaySubtitlesSettingsWizard()
+    fun displayTooFastWizard(visible: Boolean)
+    fun displayVideo(url: String)
+    fun displayWordsCollectionSelector()
+    fun leaveEpisode()
+    fun pauseAudio()
+    fun playAudio(trackIndex: Int)
+    fun prepareAudioTracks(tracks: Map<Int, String>)
+    fun repeatEpisode()
+    fun seekVideoTo(positionMs: Int)
+    fun setTextToSpeechEnabled(enabled: Boolean?)
+    fun textToSpeech(text: String)
 }

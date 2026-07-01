@@ -163,8 +163,8 @@ class ChatPracticeInteractor(
 
     private val translationsEnabled: Boolean
         get() {
-            if (localStorage.getCurrentLanguage() != UserLanguageHelper.ENG_LANG_CODE) return true
-            val secondLanguage = localStorage.getSecondLanguage()
+            if (localStorage.currentLanguage != UserLanguageHelper.ENG_LANG_CODE) return true
+            val secondLanguage = localStorage.secondLanguage
             return secondLanguage.isNotEmpty() && !isFreeSpeaking
         }
 
@@ -177,8 +177,8 @@ class ChatPracticeInteractor(
         }
 
     override fun checkSecondLanguage() {
-            if (localStorage.getCurrentLanguage() == UserLanguageHelper.ENG_LANG_CODE) {
-            val secondLanguage = localStorage.getSecondLanguage()
+            if (localStorage.currentLanguage == UserLanguageHelper.ENG_LANG_CODE) {
+            val secondLanguage = localStorage.secondLanguage
             if (secondLanguage.isEmpty() &&
                 chatDifficulty == ChatDifficulty.GUIDED_SPEAKING.toString() &&
                 !localStorage.getSecondLanguageGuidedSpeakingShown(user.id)
@@ -281,7 +281,7 @@ class ChatPracticeInteractor(
     private fun presentChatStarted(messages: List<ChatMessageItem>, isNewChat: Boolean) {
         presenter.presentLoaderState(false)
         presenter.presentMessages(chatMessages)
-        presenter.presentCurrentPlaybackSpeed(localStorage.getChatMessagePlaybackSpeed())
+        presenter.presentCurrentPlaybackSpeed(localStorage.chatMessagePlaybackSpeed)
         if (isFreeSpeaking) {
             presenter.presentFreeSpeakingHeader(freeSpeakingTotalTasks, freeSpeakingCompletedTasks)
             presenter.presentFreeSpeakingVoice(freeSpeakingPartnerVoice)
@@ -881,7 +881,18 @@ class ChatPracticeInteractor(
                 recognizedText,
                 recognizedIndices,
                 processed,
-                currentGrammarResult,
+                currentGrammarResult ?: GrammarResult(
+                    similarity = 0f,
+                    correctedSentence = recognizedText,
+                    inserts = emptyList(),
+                    deletions = emptyList(),
+                    replaces = emptyList(),
+                    equals = emptyList(),
+                    recognizedSentenceList = emptyList(),
+                    improvedSentenceList = emptyList(),
+                    nativeness = null,
+                    goalCompleted = null,
+                ),
                 quality,
             ),
         )
@@ -1079,7 +1090,7 @@ class ChatPracticeInteractor(
 
     override fun startGuidedSpeakingFromReward() {
         clearScreenBeforeStartOver()
-        localStorage.setSelectedChatDifficulty(ChatDifficulty.GUIDED_SPEAKING)
+        localStorage.selectedChatDifficulty = ChatDifficulty.GUIDED_SPEAKING
         chatDifficulty = ChatDifficulty.GUIDED_SPEAKING.toString()
         chatDataService.setChatDifficulty(ChatDifficulty.GUIDED_SPEAKING)
         launch(Dispatchers.IO) { startChat() }
@@ -1206,7 +1217,7 @@ class ChatPracticeInteractor(
     }
 
     override fun saveMessagePlaybackSpeed(speed: ChatMessagePlaybackSpeed) {
-        localStorage.setChatMessagePlaybackSpeed(speed)
+        localStorage.chatMessagePlaybackSpeed = speed
     }
 
     override fun onUserAnswerFavoritesClicked() {

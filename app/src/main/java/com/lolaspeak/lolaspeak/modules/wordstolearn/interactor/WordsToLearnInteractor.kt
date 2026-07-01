@@ -47,7 +47,7 @@ class WordsToLearnInteractor(
     private var isLoading = AtomicBoolean(false)
     @Suppress("unused")
     private val showTranslation =
-        localStorage.getCurrentLanguage() != UserLanguageHelper.ENG_LANG_CODE
+        localStorage.currentLanguage != UserLanguageHelper.ENG_LANG_CODE
     private val wordAlgoModel = NewOldTestVariant.entries.random(Random)
 
     private val currentWord: WordsToLearnItem?
@@ -83,7 +83,7 @@ class WordsToLearnInteractor(
                     if (!localStorage.getWordsToLearnTooltipsShown(user.id)) {
                         localStorage.setWordsToLearnTooltipsShown(user.id, true)
                         val showTranslationTooltip =
-                            localStorage.getCurrentLanguage() != UserLanguageHelper.ENG_LANG_CODE
+                            localStorage.currentLanguage != UserLanguageHelper.ENG_LANG_CODE
                         presenter.presentWordsToLearnTooltips(showTranslationTooltip)
                     }
                 }

@@ -37,7 +37,7 @@ class GiftActivationActivity : LocalizedActivity(), GiftActivationActivityInput 
         binding.closeButton.setOnClickListener {
             interactor.close()
         }
-        binding.codeInput.background = BackgroundFactory.INSTANCE.textInput(this, 24f, 1f)
+        binding.codeInput.background = BackgroundFactory.textInput(this, 24f, 1f)
         binding.codeInput.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 processActivationCode()
@@ -46,7 +46,7 @@ class GiftActivationActivity : LocalizedActivity(), GiftActivationActivityInput 
                 true
             }
         }
-        binding.applyButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.applyButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.applyButton.setOnClickListener {
             processActivationCode()
         }

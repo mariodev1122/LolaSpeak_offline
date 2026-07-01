@@ -1,17 +1,16 @@
-package com.lolaspeak.lolaspeak.modules.onboarding.model;
+package com.lolaspeak.lolaspeak.modules.onboarding.model
 
-/* loaded from: classes5.dex */
-public class OnboardingSegment {
-    public int endMillis;
-    public String endTime;
-    public String hiddenWords;
-    public String id;
-    public String listenAndSpeak;
-    public boolean recognition;
-    public int startMillis;
-    public String startTime;
-    public String subtitleAudio;
-    public String subtitlesSource;
-    public String subtitlesTarget;
-    public String wizardID;
+class OnboardingSegment {
+    var endMillis: Int = 0
+    var endTime: String? = null
+    var hiddenWords: String? = null
+    var id: String? = null
+    var listenAndSpeak: String? = null
+    var recognition: Boolean = false
+    var startMillis: Int = 0
+    var startTime: String? = null
+    var subtitleAudio: String? = null
+    var subtitlesSource: String? = null
+    var subtitlesTarget: String? = null
+    var wizardID: String? = null
 }

@@ -134,7 +134,7 @@ class ModeChooserComponent @JvmOverloads constructor(
         if (shuffleMode) {
             binding.titleLabel.setText(R.string.screen_practice_mode_selector_shuffle_title)
             toggles.forEach { toggle ->
-                toggle.toggle.background = BackgroundFactory.INSTANCE.secondaryButton(context, 32f, 2f)
+                toggle.toggle.background = BackgroundFactory.secondaryButton(context, 32f, 2f)
                 toggle.toggle.isEnabled = false
                 toggle.toggle.isClickable = false
                 toggle.image.setColorFilter(ContextCompat.getColor(context, R.color.interface_int04))
@@ -157,11 +157,11 @@ class ModeChooserComponent @JvmOverloads constructor(
         toggles.forEachIndexed { toggleIndex, toggle ->
             toggle.image.colorFilter = null
             if (toggleIndex != index) {
-                toggle.toggle.background = BackgroundFactory.INSTANCE.listItemNormal(context, 32f, 1f)
+                toggle.toggle.background = BackgroundFactory.listItemNormal(context, 32f, 1f)
                 toggle.toggle.isChecked = false
                 toggle.label.alpha = 0.4f
             } else {
-                toggle.toggle.background = BackgroundFactory.INSTANCE.highlightedButton(context, 32f, 1f)
+                toggle.toggle.background = BackgroundFactory.highlightedButton(context, 32f, 1f)
                 toggle.label.alpha = 1f
             }
         }

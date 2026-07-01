@@ -102,9 +102,9 @@ class SpeakItemViewHolder(
         }
 
         itemView.context?.let { context ->
-            binding.cantSpeakButton.background = BackgroundFactory.INSTANCE.secondaryButton(context, 24f, 1f)
-            yellowButtonBackground = BackgroundFactory.INSTANCE.primaryButton(context, 36f, 2f)
-            gradientButtonBackground = BackgroundFactory.INSTANCE.gradientButton(context, 36f, 1f)
+            binding.cantSpeakButton.background = BackgroundFactory.secondaryButton(context, 24f, 1f)
+            yellowButtonBackground = BackgroundFactory.primaryButton(context, 36f, 2f)
+            gradientButtonBackground = BackgroundFactory.gradientButton(context, 36f, 1f)
         }
 
         binding.cantSpeakButton.setOnClickListener {

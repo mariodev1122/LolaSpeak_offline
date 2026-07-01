@@ -1,8 +1,7 @@
-package com.lolaspeak.lolaspeak.modules.practice.services;
+package com.lolaspeak.lolaspeak.modules.practice.services
 
-/* loaded from: classes5.dex */
-public enum TitleState {
+enum class TitleState {
     HIDDEN,
     PARENT,
-    USER
+    USER,
 }

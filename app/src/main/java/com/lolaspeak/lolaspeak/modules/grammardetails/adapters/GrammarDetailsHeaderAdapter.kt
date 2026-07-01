@@ -51,7 +51,7 @@ class GrammarDetailsHeaderAdapter(
             }
             itemView.context?.let { context ->
                 binding.favoritesButton.background =
-                    BackgroundFactory.INSTANCE.secondaryButton(context, 0f, 0f)
+                    BackgroundFactory.secondaryButton(context, 0f, 0f)
             }
         }
 

@@ -64,7 +64,7 @@ class OnboardingInteractor(
         mixpanelAnalytics.ONBOARDING_STARTED()
         subtitlesService.setActorSubtitlesEnabledSetting(true)
         setRecognizerListener()
-        localStorage.setOnboardingVideoCompleted(false)
+        localStorage.onboardingVideoCompleted = false
         val introStr = onboardingIntroStr
         val reviewStr = onboardingReviewStr
         if (introStr.isNullOrEmpty() || reviewStr.isNullOrEmpty()) {
@@ -160,7 +160,7 @@ class OnboardingInteractor(
             return
         }
         currentPracticeState = PracticeState.RECOGNITION
-        recognizer.start("${segment.id}-$currentIndex", currentIndex, false, segment.subtitlesSource)
+        recognizer.start("${segment.id.orEmpty()}-$currentIndex", currentIndex, false, segment.subtitlesSource.orEmpty())
         presenter.presentCurrentState(currentPracticeState)
         presenter.presentPressToSpeakTooltip(false)
     }
@@ -205,7 +205,7 @@ class OnboardingInteractor(
                 }
             }
             Onboarding.REVIEW -> {
-                localStorage.setOnboardingVideoCompleted(true)
+                localStorage.onboardingVideoCompleted = true
                 requestClose()
                 mixpanelAnalytics.ONBOARDING_COMPLETED()
                 launch(Dispatchers.IO) {
@@ -245,13 +245,13 @@ class OnboardingInteractor(
                     recognizedPhrases[index] = hypothesis
                     if (currentIndex == index) {
                         presenter.presentRecognitionPhrase(
-                            segment.subtitlesSource.getRecognizedWordsIndices(hypothesis),
+                            segment.subtitlesSource.orEmpty().getRecognizedWordsIndices(hypothesis),
                         )
                         if (onboardingState == Onboarding.INTRO) {
-                            val recognizedCount = segment.subtitlesSource
+                            val recognizedCount = segment.subtitlesSource.orEmpty()
                                 .getRecognizedWordsIndices(hypothesis)
                                 .size
-                            val expectedWordCount = segment.subtitlesSource
+                            val expectedWordCount = segment.subtitlesSource.orEmpty()
                                 .trim()
                                 .split(Regex("\\s+"))
                                 .count { it.isNotEmpty() }
@@ -376,16 +376,16 @@ class OnboardingInteractor(
         }
         subtitlesService.setSubtitles(
             SubtitlesService.Subtitles(
-                segment.subtitlesSource,
-                segment.subtitlesTarget,
-                segment.recognition,
-                segment.subtitleAudio,
-                segment.getHiddenWordsIndexes(PracticeMode.HIDDEN_WORDS),
+                original = segment.subtitlesSource.orEmpty(),
+                translation = segment.subtitlesTarget.orEmpty(),
+                isInteractive = segment.recognition,
+                audioTrack = segment.subtitleAudio.orEmpty(),
+                hiddenIndexes = segment.getHiddenWordsIndexes(PracticeMode.HIDDEN_WORDS),
             ),
         )
         currentPracticeState = if (segment.recognition) {
             if (onboardingState == Onboarding.REVIEW) {
-                val subtitlesSource = timeline[currentIndex].subtitlesSource
+                val subtitlesSource = timeline[currentIndex].subtitlesSource.orEmpty()
                 val phrasesOffset = Onboarding.INTRO.data.getPhrasesOffset(START_PRACTICE_WIZARD_ID)
                 val mappedPhrases = Onboarding.introMapToReview(recognizedPhrases, phrasesOffset)
                 val hypothesis = mappedPhrases[currentIndex].orEmpty()
@@ -403,7 +403,7 @@ class OnboardingInteractor(
             PracticeState.PLAYING -> recognizer.stop()
             PracticeState.RECOGNITION -> {
                 presenter.presentSpeakAnimation(false)
-                recognizer.start("${segment.id}-$currentIndex", currentIndex, false, segment.subtitlesSource)
+                recognizer.start("${segment.id.orEmpty()}-$currentIndex", currentIndex, false, segment.subtitlesSource.orEmpty())
             }
             PracticeState.WAITING_FOR_RECOGNITION, PracticeState.PAUSED -> recognizer.stop()
         }

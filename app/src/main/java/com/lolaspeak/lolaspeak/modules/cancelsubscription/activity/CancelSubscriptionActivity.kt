@@ -91,11 +91,11 @@ class CancelSubscriptionActivity : LocalizedActivity(), CancelSubscriptionActivi
             interactor.reasonSelected(item)
         }
         binding.reasonsRecyclerView.adapter = reasonAdapter
-        binding.reasonTextInput.background = BackgroundFactory.INSTANCE.textInput(this, 0f, 0f)
+        binding.reasonTextInput.background = BackgroundFactory.textInput(this, 0f, 0f)
         binding.reasonTextInput.doOnTextChanged { text, _, _, _ ->
             interactor.reasonTextChanged(text?.toString().orEmpty())
         }
-        binding.continueButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.continueButton.setOnClickListener {
             binding.reasonTextInput.hideKeyboard()
             binding.continueButton.performHapticFeedback()

@@ -229,8 +229,8 @@ class PracticeInteractor(
             shuffleMode = false
             presenter.presentModesSetting(false)
         } else {
-            currentPracticeMode = localStorage.getCurrentPracticeMode()
-            shuffleMode = localStorage.getShufflePracticeMode()
+            currentPracticeMode = localStorage.currentPracticeMode
+            shuffleMode = localStorage.shufflePracticeMode
         }
         presenter.presentCurrentMode(currentPracticeMode)
         presenter.presentShuffleMode(shuffleMode)
@@ -239,7 +239,7 @@ class PracticeInteractor(
     override fun setPracticeMode(mode: PracticeMode) {
         if (mode == currentPracticeMode) return
         currentPracticeMode = mode
-        localStorage.setCurrentPracticeMode(mode)
+        localStorage.currentPracticeMode = mode
         subtitlesService.setMode(currentPracticeMode)
         presenter.presentCurrentMode(currentPracticeMode)
         if (currentPracticeState == PracticeState.RECOGNITION) {
@@ -412,8 +412,8 @@ class PracticeInteractor(
         }
         presenter.presentSettingMenu(
             settingMenuOpened,
-            subtitlesService.isTranslationSubtitlesEnabled,
-            subtitlesService.isSubtitlesEnabled,
+            subtitlesService.isTranslationSubtitlesEnabled(),
+            subtitlesService.isSubtitlesEnabled(),
             localStorage.currentLanguage != UserLanguageHelper.ENG_LANG_CODE,
         )
     }
@@ -577,7 +577,7 @@ class PracticeInteractor(
     override fun toggleShuffleMode() {
         shuffleMode = !shuffleMode
         Log.d("toggleShuffleMode", shuffleMode.toString())
-        localStorage.setShufflePracticeMode(shuffleMode)
+        localStorage.shufflePracticeMode = shuffleMode
         presenter.presentCurrentMode(currentPracticeMode)
         presenter.presentShuffleMode(shuffleMode)
         if (shuffleMode) {
@@ -636,7 +636,7 @@ class PracticeInteractor(
         presenter.seekVideoTo(milliseconds)
         presenter.presentRecognitionPhrase(
             emptyList(),
-            subtitlesService.visibleSubtitles.hiddenIndexes,
+            subtitlesService.getVisibleSubtitles().hiddenIndexes,
         )
     }
 
@@ -673,7 +673,7 @@ class PracticeInteractor(
                     val recognizedWords = segmentData.subtitlesSource.getRecognizedWordsIndices(hypothesis)
                     presenter.presentRecognitionPhrase(
                         recognizedWords,
-                        subtitlesService.visibleSubtitles.hiddenIndexes,
+                        subtitlesService.getVisibleSubtitles().hiddenIndexes,
                     )
                     val words = segmentData.subtitlesSource
                         .split(Regex(" "))
@@ -870,7 +870,7 @@ class PracticeInteractor(
             if (hypothesis != null) {
                 presenter.presentRecognitionPhrase(
                     segment.subtitlesSource.getRecognizedWordsIndices(hypothesis),
-                    subtitlesService.visibleSubtitles.hiddenIndexes,
+                    subtitlesService.getVisibleSubtitles().hiddenIndexes,
                 )
             } else {
                 presenter.presentRecognitionPhrase(emptyList(), hiddenIndexes)

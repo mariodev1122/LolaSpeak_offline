@@ -90,7 +90,7 @@ class PaywallActivity : LocalizedActivity(), PaywallActivityInput {
         }
 
         binding.mainOfferScreen.continueButton.background =
-            BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+            BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.mainOfferScreen.continueButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.resetOfferDuration()
@@ -115,7 +115,7 @@ class PaywallActivity : LocalizedActivity(), PaywallActivityInput {
         }
 
         binding.trialGuideScreen.continueButton.background =
-            BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+            BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.trialGuideScreen.continueButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.resetOfferDuration()
@@ -212,7 +212,7 @@ class PaywallActivity : LocalizedActivity(), PaywallActivityInput {
             binding.mainOfferScreen.fullPriceOfferScreen.cheaperThanTutorText.visibility = View.VISIBLE
             binding.mainOfferScreen.fullPriceOfferScreen.notificationSwitch.visibility = View.VISIBLE
             binding.mainOfferScreen.fullPriceOfferScreen.notificationSwitch.background =
-                BackgroundFactory.INSTANCE.secondaryButton(this, 28f, 1f)
+                BackgroundFactory.secondaryButton(this, 28f, 1f)
 
             binding.mainOfferScreen.fullPriceOfferScreen.trialPromoAnimationContainer.layoutParams =
                 binding.mainOfferScreen.fullPriceOfferScreen.trialPromoAnimationContainer.layoutParams.apply {

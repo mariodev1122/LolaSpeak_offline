@@ -62,7 +62,7 @@ class UnitCompletedActivity : LocalizedActivity(), UnitCompletedActivityInput {
                 interactor.onPageSelected(position)
             }
         })
-        binding.continueButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.continueButton.setOnClickListener {
             val pageCount = binding.viewPager.adapter?.count ?: 0
             val currentIndex = if (resources.isRtl) {
@@ -110,7 +110,7 @@ class UnitCompletedActivity : LocalizedActivity(), UnitCompletedActivityInput {
         val topInset = getSystemInsets().top
         return when (page.type) {
             UnitCompletedPageType.UNIT_COMPLETED -> page.unitData?.let { unitData ->
-                UnitCompletedComponent(this, null, 0, 6, null).apply {
+                UnitCompletedComponent(this).apply {
                     setPadding(paddingLeft, topInset, paddingRight, paddingBottom)
                     setCountText(unitData.unitNumber)
                     setOnShareClickListener {
@@ -119,13 +119,13 @@ class UnitCompletedActivity : LocalizedActivity(), UnitCompletedActivityInput {
                 }
             }
             UnitCompletedPageType.SECTION_COMPLETED -> page.sectionData?.let { sectionData ->
-                SectionCompletedComponent(this, null, 0, 6, null).apply {
+                SectionCompletedComponent(this).apply {
                     setPadding(paddingLeft, topInset, paddingRight, paddingBottom)
                     setData(sectionData)
                 }
             }
             UnitCompletedPageType.EARNED_AWARD -> page.earnedAward?.let { award ->
-                AchievementComponent(this, null, 0, 6, null).apply {
+                AchievementComponent(this).apply {
                     setPadding(paddingLeft, topInset, paddingRight, paddingBottom)
                     showShareButton(true)
                     setOnShareClickListener { interactor.shareAchievement(award) }
@@ -138,14 +138,14 @@ class UnitCompletedActivity : LocalizedActivity(), UnitCompletedActivityInput {
             }
             UnitCompletedPageType.AWARDS_IN_PROGRESS -> {
                 if (page.awardsInProgress.isEmpty()) null else {
-                    AwardProgressComponent(this, null, 0, 6, null).apply {
+                    AwardProgressComponent(this).apply {
                         setPadding(paddingLeft, topInset, paddingRight, paddingBottom)
                         setData(page.awardsInProgress)
                     }
                 }
             }
             UnitCompletedPageType.LEADERBOARD -> page.leaderboardData?.let { data ->
-                LeaderboardComponent(this, null, 0, 6, null).apply {
+                LeaderboardComponent(this).apply {
                     setTopPadding(topInset)
                     initCollapsableHeader()
                     setData(

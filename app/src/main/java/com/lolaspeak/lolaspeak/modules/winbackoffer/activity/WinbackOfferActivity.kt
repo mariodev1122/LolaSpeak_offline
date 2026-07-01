@@ -88,7 +88,7 @@ class WinbackOfferActivity : LocalizedActivity(), WinbackOfferActivityInput {
             interactor.trackCloseEvent()
             interactor.close()
         }
-        binding.winBackStartScreen.nextButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.winBackStartScreen.nextButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.winBackStartScreen.nextButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestFeedbackScreen()
@@ -99,11 +99,11 @@ class WinbackOfferActivity : LocalizedActivity(), WinbackOfferActivityInput {
             interactor.reasonSelected(item)
         }
         binding.winBackFeedbackScreen.reasonsRecyclerView.adapter = reasonAdapter
-        binding.winBackFeedbackScreen.reasonTextInput.background = BackgroundFactory.INSTANCE.textInput(this, 0f, 0f)
+        binding.winBackFeedbackScreen.reasonTextInput.background = BackgroundFactory.textInput(this, 0f, 0f)
         binding.winBackFeedbackScreen.reasonTextInput.doOnTextChanged { text, _, _, _ ->
             interactor.reasonTextChanged(text?.toString().orEmpty())
         }
-        binding.winBackFeedbackScreen.nextButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.winBackFeedbackScreen.nextButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.winBackFeedbackScreen.nextButton.setOnClickListener {
             it.performHapticFeedback()
             binding.winBackFeedbackScreen.reasonTextInput.hideKeyboard()
@@ -115,7 +115,7 @@ class WinbackOfferActivity : LocalizedActivity(), WinbackOfferActivityInput {
         binding.winBackSubscriptionScreen.termsConditionsView.setTermsAndConditionsClickListener {
             interactor.requestTermsAndConditions()
         }
-        binding.winBackSubscriptionScreen.nextButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.winBackSubscriptionScreen.nextButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.winBackSubscriptionScreen.nextButton.setOnClickListener {
             interactor.requestPayment(this)
         }

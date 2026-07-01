@@ -54,7 +54,7 @@ class PuzzleTargetWordItemAdapter(
         private var startY = 0f
 
         init {
-            binding.wordBackground.background = BackgroundFactory.INSTANCE.listItemNormal(
+            binding.wordBackground.background = BackgroundFactory.listItemNormal(
                 itemView.context,
                 12f,
                 1f,

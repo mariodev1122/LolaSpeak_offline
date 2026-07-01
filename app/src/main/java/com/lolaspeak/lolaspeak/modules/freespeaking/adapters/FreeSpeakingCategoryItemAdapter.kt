@@ -47,7 +47,7 @@ class FreeSpeakingCategoryItemAdapter(
 
         init {
             itemView.context?.let { context ->
-                itemView.background = BackgroundFactory.INSTANCE.highlightedButton(context, 0f, 0f)
+                itemView.background = BackgroundFactory.highlightedButton(context, 0f, 0f)
             }
         }
 
@@ -63,9 +63,9 @@ class FreeSpeakingCategoryItemAdapter(
 
         init {
             itemView.context?.let { context ->
-                itemView.background = BackgroundFactory.INSTANCE.secondaryButton(context, 0f, 0f)
+                itemView.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
                 binding.progressBackgroundView.background =
-                    BackgroundFactory.INSTANCE.normalTextInput(context, 6f, 1f)
+                    BackgroundFactory.normalTextInput(context, 6f, 1f)
             }
         }
 

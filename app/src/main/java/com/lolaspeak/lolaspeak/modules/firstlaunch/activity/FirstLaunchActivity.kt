@@ -95,7 +95,7 @@ class FirstLaunchActivity : LocalizedActivity(), FirstLaunchActivityInput {
                 }
             },
         )
-        binding.continueButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.continueButton.setOnClickListener {
             binding.continueButton.hideKeyboard()
             binding.continueButton.performHapticFeedback()
@@ -110,9 +110,9 @@ class FirstLaunchActivity : LocalizedActivity(), FirstLaunchActivityInput {
             binding.prevButton.performHapticFeedback()
             interactor.prevStep()
         }
-        binding.progressBar.setNormalBackground(BackgroundFactory.INSTANCE.segmentedProgressNormal(this, 0f, 0f))
-        binding.progressBar.setCurrentBackground(BackgroundFactory.INSTANCE.segmentedProgressCurrent(this, 0f, 0f))
-        binding.progressBar.setPassedBackground(BackgroundFactory.INSTANCE.segmentedProgressCurrent(this, 0f, 0f))
+        binding.progressBar.setNormalBackground(BackgroundFactory.segmentedProgressNormal(this, 0f, 0f))
+        binding.progressBar.setCurrentBackground(BackgroundFactory.segmentedProgressCurrent(this, 0f, 0f))
+        binding.progressBar.setPassedBackground(BackgroundFactory.segmentedProgressCurrent(this, 0f, 0f))
         ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { _, insets ->
             val imeVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
             val imeBottom = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
@@ -199,12 +199,12 @@ class FirstLaunchActivity : LocalizedActivity(), FirstLaunchActivityInput {
         binding.continueButton.isVisible = false
         binding.progressBar.isVisible = false
         topics.forEach { topic ->
-            DownloadImageTask.INSTANCE.preload(this, topic.coverImage)
+            DownloadImageTask.preload(this, topic.coverImage)
         }
         (getViewHolder(position) as? FirstLaunchPersonalizationViewHolder)?.startPersonalizing(topics)
         Handler(Looper.getMainLooper()).postDelayed({
             try {
-                InAppReviewHelper.INSTANCE.launchReviewFlow(this) {}
+                InAppReviewHelper.launchReviewFlow(this) {}
             } catch (e: Exception) {
                 e.printStackTrace()
             }

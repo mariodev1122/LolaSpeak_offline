@@ -14,7 +14,7 @@ class GoalsAchievedViewHolder(
 
     init {
         itemView.context?.let { context ->
-            binding.itemDataContainer.background = BackgroundFactory.INSTANCE.chatInfoItem(context)
+            binding.itemDataContainer.background = BackgroundFactory.chatInfoItem(context)
         }
     }
 

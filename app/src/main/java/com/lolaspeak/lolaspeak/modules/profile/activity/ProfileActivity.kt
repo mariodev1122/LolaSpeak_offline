@@ -60,8 +60,8 @@ class ProfileActivity : LocalizedActivity(), ProfileActivityInput {
             it.performHapticFeedback()
             interactor.openSettings()
         }
-        binding.loginButton.root.background = BackgroundFactory.INSTANCE.secondaryButton(this, 0f, 0f)
-        binding.loginButton.textEdit.background = BackgroundFactory.INSTANCE.textInput(this, 12f, 1f)
+        binding.loginButton.root.background = BackgroundFactory.secondaryButton(this, 0f, 0f)
+        binding.loginButton.textEdit.background = BackgroundFactory.textInput(this, 12f, 1f)
         binding.loginButton.textEdit.setOnEditorActionListener { _, actionId, _ ->
             if (actionId != EditorInfo.IME_ACTION_DONE) return@setOnEditorActionListener false
             submitEmail()
@@ -69,19 +69,19 @@ class ProfileActivity : LocalizedActivity(), ProfileActivityInput {
         }
         binding.loginButton.arrowIcon.setOnClickListener { submitEmail() }
         binding.leaderboardUserDataContainer.userAvatarView.background =
-            BackgroundFactory.INSTANCE.secondaryButton(this, 16f, 1f)
+            BackgroundFactory.secondaryButton(this, 16f, 1f)
         binding.leaderboardUserDataContainer.editUserDataView.background =
-            BackgroundFactory.INSTANCE.secondaryButton(this, 16f, 1f)
+            BackgroundFactory.secondaryButton(this, 16f, 1f)
         binding.leaderboardUserDataContainer.root.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestLeaderboardUserEdit()
         }
         binding.leaderboardButtonContainer.root.background =
-            BackgroundFactory.INSTANCE.secondaryButton(this, 0f, 0f)
+            BackgroundFactory.secondaryButton(this, 0f, 0f)
         binding.leaderboardButtonContainer.leaguePlace.background =
-            BackgroundFactory.INSTANCE.normalTextInput(this, 12f, 1f)
+            BackgroundFactory.normalTextInput(this, 12f, 1f)
         binding.leaderboardButtonContainer.startText.background =
-            BackgroundFactory.INSTANCE.primaryButton(this, 12f, 1f)
+            BackgroundFactory.primaryButton(this, 12f, 1f)
         binding.usersStreak.setOnShareClickListener {
             binding.usersStreak.performHapticFeedback()
             interactor.requestShareStreak()
@@ -91,9 +91,9 @@ class ProfileActivity : LocalizedActivity(), ProfileActivityInput {
             interactor.requestChangeIcon()
         }
         binding.hallOfFameContainer.root.background =
-            BackgroundFactory.INSTANCE.cardViewNormal(this, 0f, 0f)
+            BackgroundFactory.cardViewNormal(this, 0f, 0f)
         binding.hallOfFameContainer.allButton.background =
-            BackgroundFactory.INSTANCE.secondaryButton(this, 16f, 1f)
+            BackgroundFactory.secondaryButton(this, 16f, 1f)
         binding.hallOfFameContainer.allButton.setOnClickListener { interactor.requestHallOfFame() }
         hallOfFameCarousel = HallOfFameCarouselComponent(binding.hallOfFameContainer.itemsRecyclerView)
         hallOfFameCarousel.setOnItemClick { item ->
@@ -109,31 +109,31 @@ class ProfileActivity : LocalizedActivity(), ProfileActivityInput {
             hallOfFameCarousel.scrollToNext()
         }
         binding.socialContainer.facebookButton.background =
-            BackgroundFactory.INSTANCE.secondaryButton(this, 0f, 0f)
+            BackgroundFactory.secondaryButton(this, 0f, 0f)
         binding.socialContainer.facebookButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestFacebook()
         }
         binding.socialContainer.instagramButton.background =
-            BackgroundFactory.INSTANCE.secondaryButton(this, 0f, 0f)
+            BackgroundFactory.secondaryButton(this, 0f, 0f)
         binding.socialContainer.instagramButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestInstagram()
         }
         binding.socialContainer.tiktokButton.background =
-            BackgroundFactory.INSTANCE.secondaryButton(this, 0f, 0f)
+            BackgroundFactory.secondaryButton(this, 0f, 0f)
         binding.socialContainer.tiktokButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestTiktok()
         }
         binding.socialContainer.youtubeButton.background =
-            BackgroundFactory.INSTANCE.secondaryButton(this, 0f, 0f)
+            BackgroundFactory.secondaryButton(this, 0f, 0f)
         binding.socialContainer.youtubeButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestYoutube()
         }
-        binding.subscriptionContainer.background = BackgroundFactory.INSTANCE.cardViewNormal(this, 0f, 0f)
-        binding.subscriptionButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 12f, 1f)
+        binding.subscriptionContainer.background = BackgroundFactory.cardViewNormal(this, 0f, 0f)
+        binding.subscriptionButton.background = BackgroundFactory.primaryButton(this, 12f, 1f)
         binding.subscriptionButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestPaywall()
@@ -308,7 +308,7 @@ class ProfileActivity : LocalizedActivity(), ProfileActivityInput {
             dialogBinding.root.paddingRight,
             getSystemInsets().bottom,
         )
-        dialogBinding.openEmail.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        dialogBinding.openEmail.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         dialogBinding.openEmail.setOnClickListener {
             try {
                 startActivity(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_EMAIL))

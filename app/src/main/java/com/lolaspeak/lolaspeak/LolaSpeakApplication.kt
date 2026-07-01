@@ -32,7 +32,7 @@ class LolaSpeakApplication : Application() {
         override fun onActivityStarted(activity: Activity) {
             activityReferences++
             if (activityReferences == 1 && !isActivityChangingConfigurations) {
-                localStorage.setUserSessionStartTime(System.currentTimeMillis() / 1000)
+                localStorage.userSessionStartTime = System.currentTimeMillis() / 1000
                 saveActivityTimeToDatabase()
             }
         }
@@ -51,16 +51,15 @@ class LolaSpeakApplication : Application() {
             activityReferences--
             if (activityReferences == 0 && !isActivityChangingConfigurations) {
                 val sessionStart = localStorage.userSessionStartTime
-                localStorage.setUserSessionDuration(
-                    (System.currentTimeMillis() / 1000 - sessionStart).toInt(),
-                )
+                localStorage.userSessionDuration =
+                    (System.currentTimeMillis() / 1000 - sessionStart).toInt()
             }
         }
     }
 
     override fun onCreate() {
         super.onCreate()
-        localStorage.setLastLaunchTimeMillis(System.currentTimeMillis())
+        localStorage.lastLaunchTimeMillis = System.currentTimeMillis()
         registerActivityLifecycleCallbacks(sessionLifecycleCallbacks)
 
         AppsFlyerLib.getInstance().init(AF_DEV_KEY, null, this)
@@ -86,7 +85,7 @@ class LolaSpeakApplication : Application() {
         launch(Dispatchers.IO) {
             val timeToAdd = localStorage.userSessionDuration
             if (timeToAdd == 0) return@launch
-            localStorage.setUserSessionDuration(0)
+            localStorage.userSessionDuration = 0
             NetworkApi.INSTANCE.service.increaseActivityTime(ActivityTimeResponseData(timeToAdd))
         }
     }

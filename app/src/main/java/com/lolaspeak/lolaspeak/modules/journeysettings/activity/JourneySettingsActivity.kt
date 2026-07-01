@@ -41,7 +41,7 @@ class JourneySettingsActivity : LocalizedActivity(), JourneySettingsActivityInpu
         binding.closeButton.setOnClickListener {
             interactor.close(withAnalyticsEvent = true)
         }
-        binding.saveButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.saveButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.saveButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.saveJourneyItemTypes()

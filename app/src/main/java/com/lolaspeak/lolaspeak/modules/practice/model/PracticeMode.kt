@@ -1,94 +1,39 @@
-package com.lolaspeak.lolaspeak.modules.practice.model;
+package com.lolaspeak.lolaspeak.modules.practice.model
 
-import com.lolaspeak.lolaspeak.R;
+import com.lolaspeak.lolaspeak.R
 
-/* loaded from: classes5.dex */
-public enum PracticeMode {
+enum class PracticeMode {
     READ_SPEAK,
     LISTEN_SPEAK,
     HIDDEN_WORDS;
 
-    public int backgroundResource(boolean z, boolean z2) {
-        if (z) {
-            return R.drawable.button_mode_active;
+    fun backgroundResource(isActive: Boolean, isDark: Boolean): Int =
+        if (isActive) R.drawable.button_mode_active else R.drawable.button_mode
+
+    val modeIndex: Int
+        get() = when (this) {
+            READ_SPEAK -> 0
+            LISTEN_SPEAK -> 1
+            HIDDEN_WORDS -> 2
         }
-        return R.drawable.button_mode;
+
+    fun getStringResource(): Int = when (this) {
+        READ_SPEAK -> R.string.screen_practice_header_mode_read_and_speak
+        LISTEN_SPEAK -> R.string.screen_practice_header_mode_listen_and_speak
+        HIDDEN_WORDS -> R.string.screen_practice_header_mode_hidden_words
     }
 
-    public static PracticeMode getItem(int i) {
-        if (i == 0) {
-            return READ_SPEAK;
-        }
-        if (i == 1) {
-            return LISTEN_SPEAK;
-        }
-        return HIDDEN_WORDS;
+    fun imageResource(isActive: Boolean): Int = when (this) {
+        READ_SPEAK -> if (isActive) R.drawable.ic_read_speak_active else R.drawable.ic_read_speak
+        LISTEN_SPEAK -> if (isActive) R.drawable.ic_listen_speak_active else R.drawable.ic_listen_speak
+        HIDDEN_WORDS -> if (isActive) R.drawable.ic_hidden_words_active else R.drawable.ic_hidden_words
     }
 
-    /* renamed from: com.lolaspeak.lolaspeak.modules.practice.model.PracticeMode$1, reason: invalid class name */
-    static /* synthetic */ class AnonymousClass1 {
-        static final /* synthetic */ int[] $SwitchMap$com$lolaspeak$lolaspeak$modules$practice$model$PracticeMode;
-
-        static {
-            int[] iArr = new int[PracticeMode.values().length];
-            $SwitchMap$com$lolaspeak$lolaspeak$modules$practice$model$PracticeMode = iArr;
-            try {
-                iArr[PracticeMode.READ_SPEAK.ordinal()] = 1;
-            } catch (NoSuchFieldError unused) {
-            }
-            try {
-                $SwitchMap$com$lolaspeak$lolaspeak$modules$practice$model$PracticeMode[PracticeMode.LISTEN_SPEAK.ordinal()] = 2;
-            } catch (NoSuchFieldError unused2) {
-            }
-            try {
-                $SwitchMap$com$lolaspeak$lolaspeak$modules$practice$model$PracticeMode[PracticeMode.HIDDEN_WORDS.ordinal()] = 3;
-            } catch (NoSuchFieldError unused3) {
-            }
+    companion object {
+        fun getItem(index: Int): PracticeMode = when (index) {
+            0 -> READ_SPEAK
+            1 -> LISTEN_SPEAK
+            else -> HIDDEN_WORDS
         }
-    }
-
-    public int getModeIndex() {
-        int i = AnonymousClass1.$SwitchMap$com$lolaspeak$lolaspeak$modules$practice$model$PracticeMode[ordinal()];
-        if (i != 1) {
-            return i != 2 ? 2 : 1;
-        }
-        return 0;
-    }
-
-    public int getStringResource() {
-        int i = AnonymousClass1.$SwitchMap$com$lolaspeak$lolaspeak$modules$practice$model$PracticeMode[ordinal()];
-        if (i == 1) {
-            return R.string.screen_practice_header_mode_read_and_speak;
-        }
-        if (i == 2) {
-            return R.string.screen_practice_header_mode_listen_and_speak;
-        }
-        if (i == 3) {
-            return R.string.screen_practice_header_mode_hidden_words;
-        }
-        return R.string.screen_practice_header_mode_read_and_speak;
-    }
-
-    public int imageResource(boolean z) {
-        int i = AnonymousClass1.$SwitchMap$com$lolaspeak$lolaspeak$modules$practice$model$PracticeMode[ordinal()];
-        if (i == 1) {
-            if (z) {
-                return R.drawable.ic_read_speak_active;
-            }
-            return R.drawable.ic_read_speak;
-        }
-        if (i == 2) {
-            if (z) {
-                return R.drawable.ic_listen_speak_active;
-            }
-            return R.drawable.ic_listen_speak;
-        }
-        if (i != 3) {
-            return 0;
-        }
-        if (z) {
-            return R.drawable.ic_hidden_words_active;
-        }
-        return R.drawable.ic_hidden_words;
     }
 }

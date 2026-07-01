@@ -28,7 +28,7 @@ class RecommendedVideosAdapter(
             false,
         )
         binding.startButton.background =
-            BackgroundFactory.INSTANCE.primaryButton(container.context, 0f, 0f)
+            BackgroundFactory.primaryButton(container.context, 0f, 0f)
         return binding.root
     }
 

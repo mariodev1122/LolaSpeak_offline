@@ -87,7 +87,7 @@ class UniversalFeedbackActivity : LocalizedActivity(), UniversalFeedbackActivity
             interactor.reasonSelected(item)
         }
         binding.reasonsRecyclerView.adapter = reasonAdapter
-        binding.reasonTextInput.background = BackgroundFactory.INSTANCE.textInput(this, 24f, 1f)
+        binding.reasonTextInput.background = BackgroundFactory.textInput(this, 24f, 1f)
         binding.reasonTextInput.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -95,7 +95,7 @@ class UniversalFeedbackActivity : LocalizedActivity(), UniversalFeedbackActivity
             }
             override fun afterTextChanged(s: Editable?) = Unit
         })
-        binding.continueButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.continueButton.setOnClickListener {
             binding.reasonTextInput.hideKeyboard()
             it.performHapticFeedback()

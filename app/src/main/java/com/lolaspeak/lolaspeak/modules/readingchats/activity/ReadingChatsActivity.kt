@@ -75,7 +75,7 @@ class ReadingChatsActivity : LocalizedActivity(), ReadingChatsActivityInput {
             interactor.selectChatPartner(partner)
         }
         binding.partnersRecyclerView.adapter = chatPartnersAdapter
-        binding.startChatButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.startChatButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.startChatButton.setOnClickListener {
             binding.startChatButton.performHapticFeedback()
             interactor.startSelectedChat()

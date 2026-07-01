@@ -123,7 +123,7 @@ class PuzzleItemViewHolder(
         }
 
         if (context != null) {
-            binding.checkButton.background = BackgroundFactory.INSTANCE.primaryButton(context, 24f, 1f)
+            binding.checkButton.background = BackgroundFactory.primaryButton(context, 24f, 1f)
         }
 
         binding.checkButton.setOnClickListener {

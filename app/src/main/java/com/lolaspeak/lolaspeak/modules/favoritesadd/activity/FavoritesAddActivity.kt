@@ -70,7 +70,7 @@ class FavoritesAddActivity : LocalizedActivity(), FavoritesAddActivityInput {
             )
         }
         binding.closeButton.setOnClickListener { interactor.close() }
-        binding.addButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.addButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.addButton.setOnClickListener {
             binding.addButton.groupEnabled = false
             interactor.requestAdd()

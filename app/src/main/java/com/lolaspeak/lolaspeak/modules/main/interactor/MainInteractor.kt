@@ -104,10 +104,10 @@ class MainInteractor(
     private suspend fun checkSoftAndForceUpdate() {
         remoteConfigService.fetch()
         val remoteConfig = remoteConfigService as RemoteConfigService
-        mixpanelAnalytics.setInactiveEvents(remoteConfig.inactiveEvents)
+        mixpanelAnalytics.setInactiveEvents(remoteConfig.getInactiveEvents())
         mixpanelAnalytics.setMixpanelEnabled(remoteConfigService.isMixpanelEnabled())
         withContext(Dispatchers.Main) {
-            val updateStatus = remoteConfig.updateStatus
+            val updateStatus = remoteConfig.getUpdateStatus()
             val currentVersion = UpdateStatus.INSTANCE.getAppVersionFromString(BuildConfig.VERSION_NAME)
             when {
                 updateStatus.minimalVersion > currentVersion -> {
@@ -404,7 +404,7 @@ class MainInteractor(
 
     override fun requestDailyWidgetUpdate() {
         launch(Dispatchers.IO) {
-            DailyWordsWidget.INSTANCE.updateWidgetsData(localStorage)
+            DailyWordsWidget.updateWidgetsData(localStorage)
             withContext(Dispatchers.Main) {
                 presenter.presentDailyWidgetUpdate()
             }

@@ -102,7 +102,7 @@ class RewardActivity : LocalizedActivity(), RewardActivityInput {
             pronunciationScoreScreen.apply {
                 skipPronunciationTextView.setOnClickListener { interactor.requestToSkipPronunciation() }
                 improvePronunciationButton.background =
-                    BackgroundFactory.INSTANCE.primaryButton(this@RewardActivity, 24f, 1f)
+                    BackgroundFactory.primaryButton(this@RewardActivity, 24f, 1f)
                 improvePronunciationButton.setOnClickListener { interactor.openPronunciation() }
                 pronunciationScoreContinueButton.setOnClickListener { interactor.requestToCloseActivity() }
             }

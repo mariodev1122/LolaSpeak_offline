@@ -34,9 +34,9 @@ class EnglishLevelItemAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         private val normalBackground: Drawable =
-            BackgroundFactory.INSTANCE.listItemNormal(itemView.context, 0f, 0f)
+            BackgroundFactory.listItemNormal(itemView.context, 0f, 0f)
         private val selectedBackground: Drawable =
-            BackgroundFactory.INSTANCE.listItemSelected(itemView.context, 0f, 0f)
+            BackgroundFactory.listItemSelected(itemView.context, 0f, 0f)
 
         fun bind(item: EnglishLevelItem) {
             itemView.setOnClickListener {

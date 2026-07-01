@@ -22,7 +22,7 @@ class WatchVideoViewHolder(
     init {
         itemView.context?.let { context ->
             binding.continueButton.background =
-                BackgroundFactory.INSTANCE.primaryButton(context, 0f, 0f)
+                BackgroundFactory.primaryButton(context, 0f, 0f)
         }
         hideComponents()
     }

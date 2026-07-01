@@ -99,8 +99,8 @@ class GrammarSpeakingActivity : LocalizedActivity(), GrammarSpeakingActivityInpu
     }
 
     private fun configureView() {
-        correctAnswerBackground = BackgroundFactory.INSTANCE.grammarSpeakingCurrentTaskCorrect(this, 0f, 0f)
-        incorrectAnswerBackground = BackgroundFactory.INSTANCE.grammarSpeakingCurrentTaskIncorrect(this, 0f, 0f)
+        correctAnswerBackground = BackgroundFactory.grammarSpeakingCurrentTaskCorrect(this, 0f, 0f)
+        incorrectAnswerBackground = BackgroundFactory.grammarSpeakingCurrentTaskIncorrect(this, 0f, 0f)
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
             val systemInsets = insets.getInsets(
@@ -136,8 +136,8 @@ class GrammarSpeakingActivity : LocalizedActivity(), GrammarSpeakingActivityInpu
             interactor.requestWordsCollectionSelector(item)
         }
 
-        val segmentedProgressNormal = BackgroundFactory.INSTANCE.segmentedProgressNormal(this, 0f, 0f)
-        val segmentedProgressCurrent = BackgroundFactory.INSTANCE.segmentedProgressCurrent(this, 0f, 0f)
+        val segmentedProgressNormal = BackgroundFactory.segmentedProgressNormal(this, 0f, 0f)
+        val segmentedProgressCurrent = BackgroundFactory.segmentedProgressCurrent(this, 0f, 0f)
         binding.segmentedProgressBar.setNormalBackground(segmentedProgressNormal)
         binding.segmentedProgressBar.setCurrentBackground(segmentedProgressCurrent)
         binding.segmentedProgressBar.setPassedBackground(segmentedProgressCurrent)
@@ -147,13 +147,13 @@ class GrammarSpeakingActivity : LocalizedActivity(), GrammarSpeakingActivityInpu
             it.performHapticFeedback()
             interactor.requestIssue()
         }
-        binding.theoryButton.background = BackgroundFactory.INSTANCE.secondaryButton(this, 20f, 1f)
+        binding.theoryButton.background = BackgroundFactory.secondaryButton(this, 20f, 1f)
         binding.theoryButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestTheory()
         }
-        binding.continueButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 16f, 1f)
-        binding.startOverButton.background = BackgroundFactory.INSTANCE.secondaryButton(this, 16f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this, 16f, 1f)
+        binding.startOverButton.background = BackgroundFactory.secondaryButton(this, 16f, 1f)
         binding.startOverButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.startOverClicked()
@@ -184,7 +184,7 @@ class GrammarSpeakingActivity : LocalizedActivity(), GrammarSpeakingActivityInpu
             }
             view.onTouchEvent(motionEvent)
         }
-        binding.grammarButton.background = BackgroundFactory.INSTANCE.greenButton(this, 0f, 0f)
+        binding.grammarButton.background = BackgroundFactory.greenButton(this, 0f, 0f)
         binding.grammarButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestGrammar()

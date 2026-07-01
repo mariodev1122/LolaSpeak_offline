@@ -80,16 +80,16 @@ class FeedbackFragment : KeyboardAwareBottomSheetDialogFragment(), FeedbackFragm
 
     private fun configureView() {
         val context = context ?: return
-        reactionNormalBackground = BackgroundFactory.INSTANCE.secondaryButton(context, 0f, 0f)
-        reactionSelectedBackground = BackgroundFactory.INSTANCE.highlightedButton(context, 0f, 0f)
+        reactionNormalBackground = BackgroundFactory.secondaryButton(context, 0f, 0f)
+        reactionSelectedBackground = BackgroundFactory.highlightedButton(context, 0f, 0f)
         binding.apply {
-            reactionMehBackground.background = BackgroundFactory.INSTANCE.secondaryButton(context, 0f, 0f)
-            reactionOkayBackground.background = BackgroundFactory.INSTANCE.secondaryButton(context, 0f, 0f)
-            reactionSuperBackground.background = BackgroundFactory.INSTANCE.secondaryButton(context, 0f, 0f)
+            reactionMehBackground.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
+            reactionOkayBackground.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
+            reactionSuperBackground.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
             reactionMeh.setOnClickListener { selectReaction(FeedbackEmoji.MEH) }
             reactionOkay.setOnClickListener { selectReaction(FeedbackEmoji.OKAY) }
             reactionSuper.setOnClickListener { selectReaction(FeedbackEmoji.SUPER) }
-            messageInput.background = BackgroundFactory.INSTANCE.textInput(context, 16f, 1f)
+            messageInput.background = BackgroundFactory.textInput(context, 16f, 1f)
             messageInput.setOnTouchListener { v, event ->
                 v.parent.requestDisallowInterceptTouchEvent(true)
                 if (event.action and MotionEvent.ACTION_MASK == MotionEvent.ACTION_UP) {
@@ -123,7 +123,7 @@ class FeedbackFragment : KeyboardAwareBottomSheetDialogFragment(), FeedbackFragm
                 }
                 false
             }
-            emailInput.background = BackgroundFactory.INSTANCE.textInput(context, 16f, 1f)
+            emailInput.background = BackgroundFactory.textInput(context, 16f, 1f)
             emailInput.setOnTouchListener { v, event ->
                 v.parent.requestDisallowInterceptTouchEvent(true)
                 if (event.action and MotionEvent.ACTION_MASK == MotionEvent.ACTION_UP) {
@@ -135,7 +135,7 @@ class FeedbackFragment : KeyboardAwareBottomSheetDialogFragment(), FeedbackFragm
                 textInputsClearFocus()
                 interactor.skipFeedback(selectedReaction ?: FeedbackEmoji.MEH, messageInput.text.toString())
             }
-            sendButton.background = BackgroundFactory.INSTANCE.primaryButton(context, 16f, 1f)
+            sendButton.background = BackgroundFactory.primaryButton(context, 16f, 1f)
         }
     }
 
@@ -155,9 +155,9 @@ class FeedbackFragment : KeyboardAwareBottomSheetDialogFragment(), FeedbackFragm
             binding.reactionSuperBackground,
         ).forEach { frame ->
             frame.background = if (frame == selectedBackground) {
-                BackgroundFactory.INSTANCE.highlightedButton(context, 0f, 0f)
+                BackgroundFactory.highlightedButton(context, 0f, 0f)
             } else {
-                BackgroundFactory.INSTANCE.secondaryButton(context, 0f, 0f)
+                BackgroundFactory.secondaryButton(context, 0f, 0f)
             }
         }
         val selectedText = binding.run {
@@ -291,7 +291,7 @@ class FeedbackFragment : KeyboardAwareBottomSheetDialogFragment(), FeedbackFragm
 
     override fun displayInAppReview() {
         try {
-            InAppReviewHelper.INSTANCE.launchReviewFlow(requireActivity()) {}
+            InAppReviewHelper.launchReviewFlow(requireActivity()) {}
         } catch (_: Exception) {
         }
     }

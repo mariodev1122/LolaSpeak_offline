@@ -1,84 +1,72 @@
-package com.lolaspeak.lolaspeak.listeners;
+package com.lolaspeak.lolaspeak.listeners
 
-import android.content.Context;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import android.view.View;
+import android.content.Context
+import android.view.GestureDetector
+import android.view.MotionEvent
+import android.view.View
+import kotlin.math.abs
 
-/* loaded from: classes3.dex */
-public class OnSwipeTouchListener implements View.OnTouchListener {
-    private final GestureDetector gestureDetector;
+open class OnSwipeTouchListener(context: Context) : View.OnTouchListener {
+    private val gestureDetector = GestureDetector(context, GestureListener())
 
-    public void onSingleTap(MotionEvent motionEvent) {
-    }
+    open fun onSingleTap(motionEvent: MotionEvent) = Unit
+    open fun onSwipeBottom() = Unit
+    open fun onSwipeLeft() = Unit
+    open fun onSwipeRight() = Unit
+    open fun onSwipeTop() = Unit
 
-    public void onSwipeBottom() {
-    }
+    override fun onTouch(view: View, motionEvent: MotionEvent): Boolean =
+        gestureDetector.onTouchEvent(motionEvent)
 
-    public void onSwipeLeft() {
-    }
+    private inner class GestureListener : GestureDetector.SimpleOnGestureListener() {
+        override fun onDown(motionEvent: MotionEvent): Boolean = true
 
-    public void onSwipeRight() {
-    }
-
-    public void onSwipeTop() {
-    }
-
-    public OnSwipeTouchListener(Context context) {
-        this.gestureDetector = new GestureDetector(context, new GestureListener());
-    }
-
-    @Override // android.view.View.OnTouchListener
-    public boolean onTouch(View view, MotionEvent motionEvent) {
-        return this.gestureDetector.onTouchEvent(motionEvent);
-    }
-
-    private final class GestureListener extends GestureDetector.SimpleOnGestureListener {
-        private static final int SWIPE_THRESHOLD = 100;
-        private static final int SWIPE_VELOCITY_THRESHOLD = 100;
-
-        @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-        public boolean onDown(MotionEvent motionEvent) {
-            return true;
+        override fun onSingleTapUp(motionEvent: MotionEvent): Boolean {
+            onSingleTap(motionEvent)
+            return true
         }
 
-        private GestureListener() {
-        }
-
-        @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-        public boolean onSingleTapUp(MotionEvent motionEvent) {
-            OnSwipeTouchListener.this.onSingleTap(motionEvent);
-            return true;
-        }
-
-        @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
-        public boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-            try {
-                float y = motionEvent2.getY() - motionEvent.getY();
-                float x = motionEvent2.getX() - motionEvent.getX();
-                if (Math.abs(x) > Math.abs(y)) {
-                    if (Math.abs(x) <= 100.0f || Math.abs(f) <= 100.0f) {
-                        return false;
+        override fun onFling(
+            e1: MotionEvent?,
+            e2: MotionEvent,
+            velocityX: Float,
+            velocityY: Float,
+        ): Boolean {
+            if (e1 == null) {
+                return false
+            }
+            return try {
+                val deltaY = e2.y - e1.y
+                val deltaX = e2.x - e1.x
+                if (abs(deltaX) > abs(deltaY)) {
+                    if (abs(deltaX) <= SWIPE_THRESHOLD || abs(velocityX) <= SWIPE_VELOCITY_THRESHOLD) {
+                        return false
                     }
-                    if (x > 0.0f) {
-                        OnSwipeTouchListener.this.onSwipeRight();
+                    if (deltaX > 0) {
+                        onSwipeRight()
                     } else {
-                        OnSwipeTouchListener.this.onSwipeLeft();
+                        onSwipeLeft()
                     }
-                    return true;
-                }
-                if (Math.abs(y) <= 100.0f || Math.abs(f2) <= 100.0f) {
-                    return false;
-                }
-                if (y > 0.0f) {
-                    OnSwipeTouchListener.this.onSwipeBottom();
+                    true
                 } else {
-                    OnSwipeTouchListener.this.onSwipeTop();
+                    if (abs(deltaY) <= SWIPE_THRESHOLD || abs(velocityY) <= SWIPE_VELOCITY_THRESHOLD) {
+                        return false
+                    }
+                    if (deltaY > 0) {
+                        onSwipeBottom()
+                    } else {
+                        onSwipeTop()
+                    }
+                    true
                 }
-                return true;
-            } catch (Exception unused) {
-                return false;
+            } catch (_: Exception) {
+                false
             }
         }
+    }
+
+    private companion object {
+        const val SWIPE_THRESHOLD = 100
+        const val SWIPE_VELOCITY_THRESHOLD = 100
     }
 }

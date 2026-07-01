@@ -388,7 +388,7 @@ class MainActivity : LocalizedActivity(), MainActivityInput {
     }
 
     override fun displayDailyWidgetUpdate() {
-        DailyWordsWidget.INSTANCE.redrawWidgets(this)
+        DailyWordsWidget.redrawWidgets(this)
     }
 
     override fun displaySuccessScreen(successVideoUrl: String) {

@@ -59,7 +59,7 @@ class WordsCollectionDataActivity : LocalizedActivity(), WordsCollectionDataActi
         }
         binding.closeButton.setOnClickListener { interactor.requestClose() }
         binding.collectionTitleInput.background =
-            BackgroundFactory.INSTANCE.textInput(this, 16f, 1f)
+            BackgroundFactory.textInput(this, 16f, 1f)
         binding.collectionTitleInput.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 processUserPackData()
@@ -75,10 +75,10 @@ class WordsCollectionDataActivity : LocalizedActivity(), WordsCollectionDataActi
             }
             override fun afterTextChanged(s: Editable?) = Unit
         })
-        binding.saveButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.saveButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.saveButton.setOnClickListener { processUserPackData() }
         binding.collectionEmojiView.background =
-            BackgroundFactory.INSTANCE.secondaryButton(this, 16f, 1f)
+            BackgroundFactory.secondaryButton(this, 16f, 1f)
         binding.collectionEmojiView.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestEmojiPicker()

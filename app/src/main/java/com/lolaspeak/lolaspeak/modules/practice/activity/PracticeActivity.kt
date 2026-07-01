@@ -221,7 +221,7 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
         })
 
         binding.playAudioButton.setOnClickListener {
-            if (audioService?.isPlaying == true) return@setOnClickListener
+            if (audioService?.isPlaying() == true) return@setOnClickListener
             interactor?.requestPlayAudio()
         }
         binding.audioWavePlayAnimation.setOnClickListener { toggleAudioPlayback() }
@@ -230,7 +230,7 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
             if (binding.videoView.isPlaying) interactor?.requestPause() else interactor?.requestPlay()
         }
         binding.micButton.setOnClickListener {
-            if (audioService?.isPlaying == true) interactor?.requestPauseAudio()
+            if (audioService?.isPlaying() == true) interactor?.requestPauseAudio()
             binding.micButton.performHapticFeedback()
             interactor?.requestRecognition()
         }
@@ -247,7 +247,7 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
 
     private fun toggleAudioPlayback() {
         val service = audioService ?: return
-        if (service.isPlaying) interactor?.requestPauseAudio() else interactor?.requestPlayAudio()
+        if (service.isPlaying()) interactor?.requestPauseAudio() else interactor?.requestPlayAudio()
     }
 
     private fun updateTopMargin(view: View, margin: Int) {
@@ -433,7 +433,7 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
         dialogBinding.dismissCloseMenuButton.setOnClickListener { interactor?.requestToggleCloseMenu() }
         dialogBinding.buttonDismiss.setOnClickListener { interactor?.requestToggleCloseMenu() }
         dialogBinding.leavingEpisode.setOnClickListener { interactor?.requestLeavingEpisode() }
-        dialogBinding.leavingEpisode.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        dialogBinding.leavingEpisode.background = BackgroundFactory.primaryButton(this, 24f, 1f)
 
         val dialog = AlertDialog.Builder(this, R.style.FullscreenDialogBlack)
             .setView(dialogBinding.root)
@@ -767,7 +767,7 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
     }
 
     override fun displaySegmentProgress(progress: Float) {
-        binding.arcProgress.setProgress(progress)
+        binding.arcProgress.progress = progress
     }
 
     override fun seekVideoTo(position: Int) {

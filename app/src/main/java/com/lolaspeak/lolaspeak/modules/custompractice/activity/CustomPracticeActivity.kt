@@ -159,13 +159,13 @@ class CustomPracticeActivity : LocalizedActivity(), CustomPracticeActivityInput 
         }
 
         binding.closeButton.setOnClickListener { interactor.close() }
-        binding.historyButton.background = BackgroundFactory.INSTANCE.greenButton(this, 16f, 1f)
+        binding.historyButton.background = BackgroundFactory.greenButton(this, 16f, 1f)
         binding.historyButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.onHistoryButtonClicked()
         }
         binding.startGeneratedAiContentButton.background =
-            BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+            BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.generatedAiContentClickableArea.setOnClickListener { interactor.requestLastGeneratedAiContent() }
         binding.startGeneratedAiContentButton.setOnClickListener { interactor.requestLastGeneratedAiContent() }
 

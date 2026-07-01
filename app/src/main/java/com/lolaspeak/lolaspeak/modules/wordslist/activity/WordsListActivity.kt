@@ -84,7 +84,7 @@ class WordsListActivity : LocalizedActivity(), WordsListActivityInput {
 
     override fun onResume() {
         super.onResume()
-        interactor.setCanShowWidgetPicker(DailyWordsWidget.INSTANCE.canShowWidgetPicker(this))
+        interactor.setCanShowWidgetPicker(DailyWordsWidget.canShowWidgetPicker(this))
         interactor.initialize()
     }
 
@@ -121,7 +121,7 @@ class WordsListActivity : LocalizedActivity(), WordsListActivityInput {
             )
             insets
         }
-        binding.startButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.startButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.startButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestWordsPractice()

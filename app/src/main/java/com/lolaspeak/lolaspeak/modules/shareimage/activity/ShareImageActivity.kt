@@ -32,7 +32,7 @@ class ShareImageActivity : LocalizedActivity(), ShareImageActivityInput {
 
     private fun configureView() {
         binding.continueButton.background =
-            BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+            BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.continueButton.setOnClickListener {
             interactor.requestShareImage()
         }

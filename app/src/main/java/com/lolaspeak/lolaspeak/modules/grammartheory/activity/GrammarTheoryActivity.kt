@@ -41,7 +41,7 @@ class GrammarTheoryActivity : LocalizedActivity(), GrammarTheoryActivityInput {
         binding.closeButton.setOnClickListener {
             interactor.requestClose()
         }
-        binding.nextButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.nextButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.nextButton.setOnClickListener {
             interactor.requestNextPractice()
         }

@@ -106,7 +106,7 @@ class UserLoginModalFragment : KeyboardAwareBottomSheetDialogFragment(), UserLog
 
     private fun configureView() {
         val binding = binding ?: return
-        binding.textEdit.background = BackgroundFactory.INSTANCE.textInput(requireActivity(), 24f, 1f)
+        binding.textEdit.background = BackgroundFactory.textInput(requireActivity(), 24f, 1f)
         binding.textEdit.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 submitEmail()
@@ -116,7 +116,7 @@ class UserLoginModalFragment : KeyboardAwareBottomSheetDialogFragment(), UserLog
             }
         }
         binding.actionButton.background =
-            BackgroundFactory.INSTANCE.primaryButton(requireActivity(), 24f, 1f)
+            BackgroundFactory.primaryButton(requireActivity(), 24f, 1f)
         binding.actionButton.setOnClickListener {
             submitEmail()
         }
@@ -151,13 +151,13 @@ class UserLoginModalFragment : KeyboardAwareBottomSheetDialogFragment(), UserLog
         binding?.let { b ->
             if (visible) {
                 b.actionButton.background =
-                    BackgroundFactory.INSTANCE.primaryButtonLoading(requireActivity(), 24f, 1f)
+                    BackgroundFactory.primaryButtonLoading(requireActivity(), 24f, 1f)
                 b.progressButton.visibility = View.VISIBLE
                 b.actionButton.isEnabled = false
                 b.actionButton.text = ""
             } else {
                 b.actionButton.background =
-                    BackgroundFactory.INSTANCE.primaryButton(requireActivity(), 24f, 1f)
+                    BackgroundFactory.primaryButton(requireActivity(), 24f, 1f)
                 b.progressButton.visibility = View.GONE
                 b.actionButton.isEnabled = true
                 b.actionButton.setText(getActionButtonText(isLolaSpeakApp))
@@ -189,7 +189,7 @@ class UserLoginModalFragment : KeyboardAwareBottomSheetDialogFragment(), UserLog
             .setView(dialogBinding.root)
             .create()
         dialogBinding.openEmail.background =
-            BackgroundFactory.INSTANCE.primaryButton(requireContext(), 24f, 1f)
+            BackgroundFactory.primaryButton(requireContext(), 24f, 1f)
         dialogBinding.openEmail.setOnClickListener {
             try {
                 startActivity(

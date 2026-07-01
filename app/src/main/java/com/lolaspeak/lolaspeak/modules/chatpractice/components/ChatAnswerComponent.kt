@@ -30,8 +30,8 @@ class ChatAnswerComponent @JvmOverloads constructor(
     private val binding: ChatAnswerComponentBinding =
         ChatAnswerComponentBinding.inflate(LayoutInflater.from(context), this)
 
-    private val yellowButtonBackground = BackgroundFactory.INSTANCE.primaryButton(context, 40f, 2f)
-    private val gradientButtonBackground = BackgroundFactory.INSTANCE.gradientButton(context, 40f, 1f)
+    private val yellowButtonBackground = BackgroundFactory.primaryButton(context, 40f, 2f)
+    private val gradientButtonBackground = BackgroundFactory.gradientButton(context, 40f, 1f)
     private var currentState = State.IDLE
     private var onRecordingStartListener: (() -> Unit)? = null
     private var onRecordingEndListener: (() -> Unit)? = null
@@ -62,7 +62,7 @@ class ChatAnswerComponent @JvmOverloads constructor(
             width = sendButtonSize
             height = sendButtonSize
         }
-        binding.sendButton.background = BackgroundFactory.INSTANCE.primaryButton(context, sendButtonRadiusDp, 2f)
+        binding.sendButton.background = BackgroundFactory.primaryButton(context, sendButtonRadiusDp, 2f)
         binding.sendButton.setOnClickListener { setSentState() }
         binding.actionButton.setOnClickListener { actionButtonClicked() }
         binding.actionButton.setOnTouchListener(object : LongTapAndReleaseListener() {

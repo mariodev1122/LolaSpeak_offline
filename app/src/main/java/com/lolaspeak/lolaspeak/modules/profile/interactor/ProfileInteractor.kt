@@ -1,4 +1,4 @@
-package com.lolaspeak.lolaspeak.modules.profile.interactor
+﻿package com.lolaspeak.lolaspeak.modules.profile.interactor
 
 import com.lolaspeak.lolaspeak.helpers.ValidationHelper
 import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementItem
@@ -57,7 +57,7 @@ class ProfileInteractor(
     private var isInitialized: Boolean = false
 
     private val isAnonymousUser: Boolean
-        get() = localStorage.getReviewAccountEmail().isEmpty() && user.email.isEmpty()
+        get() = localStorage.reviewAccountEmail.isEmpty() && user.email.isEmpty()
 
     override fun initialize() {
         mixpanelAnalytics.PROGRESS_VIEW()
@@ -112,11 +112,11 @@ class ProfileInteractor(
     private suspend fun trackCurrentActivityTime() {
         val secondsDivisor = 1000L
         val currentTimeMillis = (
-            (System.currentTimeMillis() / secondsDivisor) - localStorage.getUserSessionStartTime()
+            (System.currentTimeMillis() / secondsDivisor) - localStorage.userSessionStartTime
             ).toInt()
         if (currentTimeMillis != 0) {
-            localStorage.setUserSessionDuration(0)
-            localStorage.setUserSessionStartTime(System.currentTimeMillis() / secondsDivisor)
+            localStorage.userSessionDuration = 0
+            localStorage.userSessionStartTime = System.currentTimeMillis() / secondsDivisor
             profileNetworking.increaseActivityTime(ActivityTimeResponseData(currentTimeMillis))
         }
     }
@@ -216,7 +216,7 @@ class ProfileInteractor(
 
     override fun requestCurrentIconUpdate() {
         presenter.presentUserStreakIconButtonShow(
-            AppIconSelectorHelper.INSTANCE.getIconData(localStorage.getCurrentIconId()).iconResource,
+            AppIconSelectorHelper.INSTANCE.getIconData(localStorage.currentIconId).iconResource,
         )
     }
 
@@ -242,7 +242,7 @@ class ProfileInteractor(
     }
 
     override fun requestAuthorization(email: String, packageName: String) {
-        if (!ValidationHelper.INSTANCE.isValidEmail(email)) return
+        if (!ValidationHelper.isValidEmail(email)) return
         presenter.presentLoginButtonEnabled(false)
         val trimmedEmail = email.trim().lowercase(Locale.ROOT)
         val reviewAccount = (remoteConfigService as RemoteConfigService)
@@ -251,7 +251,7 @@ class ProfileInteractor(
                 account.email.lowercase(Locale.ROOT) == trimmedEmail
             }
         if (reviewAccount != null) {
-            localStorage.setReviewAccountEmail(reviewAccount.email)
+            localStorage.reviewAccountEmail = reviewAccount.email
             presenter.presentMainActivity(false)
             return
         }
@@ -260,7 +260,7 @@ class ProfileInteractor(
             packageName,
             object : UserInput.AuthorizationCallback {
                 override fun success() {
-                    localStorage.setEmailLinkAuthorization(email)
+                    localStorage.emailLinkAuthorization = email
                     presenter.presentLoginButtonEnabled(true)
                     presenter.presentSuccessEmailSent(email)
                     launch(Dispatchers.IO) {

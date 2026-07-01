@@ -58,7 +58,7 @@ class GiftPurchaseActivity : LocalizedActivity(), GiftPurchaseActivityInput {
                 threeMonthsOption.performHapticFeedback()
                 interactor.requestOfferByDuration(OfferDuration.THREE_MONTH)
             }
-            continueButton.background = BackgroundFactory.INSTANCE.primaryButton(this@GiftPurchaseActivity, 0f, 0f)
+            continueButton.background = BackgroundFactory.primaryButton(this@GiftPurchaseActivity, 0f, 0f)
             continueButton.setOnClickListener {
                 continueButton.performHapticFeedback()
                 interactor.requestPayment(this@GiftPurchaseActivity)
@@ -66,10 +66,10 @@ class GiftPurchaseActivity : LocalizedActivity(), GiftPurchaseActivityInput {
         }
         binding.giftShareScreen.apply {
             shareCloseButton.setOnClickListener { interactor.close() }
-            copyIcon.background = BackgroundFactory.INSTANCE.normalTextInput(this@GiftPurchaseActivity, 12f, 1f)
-            copyCodeButton.background = BackgroundFactory.INSTANCE.secondaryButton(this@GiftPurchaseActivity, 0f, 0f)
+            copyIcon.background = BackgroundFactory.normalTextInput(this@GiftPurchaseActivity, 12f, 1f)
+            copyCodeButton.background = BackgroundFactory.secondaryButton(this@GiftPurchaseActivity, 0f, 0f)
             copyCodeButton.setOnClickListener { interactor.requestActivationCodeCopy() }
-            shareButton.background = BackgroundFactory.INSTANCE.primaryButton(this@GiftPurchaseActivity, 0f, 0f)
+            shareButton.background = BackgroundFactory.primaryButton(this@GiftPurchaseActivity, 0f, 0f)
             shareButton.setOnClickListener { interactor.requestActivationCodeShare() }
         }
     }

@@ -170,7 +170,7 @@ class GrammarFragment : Fragment(), GrammarFragmentInput, BadgesAwareComponent {
             it.performHapticFeedback()
             interactor.requestSearchOpen()
         }
-        b.searchTextInput.background = BackgroundFactory.INSTANCE.textInput(context, 16f, 1f)
+        b.searchTextInput.background = BackgroundFactory.textInput(context, 16f, 1f)
         b.searchCancelButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestSearchClose()
@@ -239,7 +239,7 @@ class GrammarFragment : Fragment(), GrammarFragmentInput, BadgesAwareComponent {
                 }
             }
         })
-        b.currentTopicBanner.root.background = BackgroundFactory.INSTANCE.cardViewGreen(context, 0f, 0f)
+        b.currentTopicBanner.root.background = BackgroundFactory.cardViewGreen(context, 0f, 0f)
         b.topicsRecyclerView.layoutManager = object : LinearLayoutManager(context) {
             override fun onScrollStateChanged(state: Int) {
                 super.onScrollStateChanged(state)

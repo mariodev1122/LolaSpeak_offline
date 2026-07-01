@@ -74,12 +74,12 @@ class FreeSpeakingActivity : LocalizedActivity(), FreeSpeakingActivityInput {
             insets
         }
         binding.closeButton.setOnClickListener { interactor.close() }
-        binding.programButton.background = BackgroundFactory.INSTANCE.listItemSelected(this, 16f, 1f)
+        binding.programButton.background = BackgroundFactory.listItemSelected(this, 16f, 1f)
         binding.programButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestFreeSpeakingProgram()
         }
-        binding.topicsButton.background = BackgroundFactory.INSTANCE.listItemNormal(this, 16f, 1f)
+        binding.topicsButton.background = BackgroundFactory.listItemNormal(this, 16f, 1f)
         binding.topicsButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestFreeSpeakingTopics()
@@ -138,7 +138,7 @@ class FreeSpeakingActivity : LocalizedActivity(), FreeSpeakingActivityInput {
             }
         }
         binding.freeSpeakingSelectedTopicItemPager.adapter = freeSpeakingSelectedTopicItemAdapter
-        binding.startTopicItemButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.startTopicItemButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.startTopicItemButton.setOnClickListener {
             binding.startTopicItemButton.performHapticFeedback()
             interactor.startSelectedTopicItem()
@@ -215,17 +215,17 @@ class FreeSpeakingActivity : LocalizedActivity(), FreeSpeakingActivityInput {
     override fun displayFreeSpeakingProgram() {
         binding.mainPager.currentItem = 0
         binding.programButton.setTextColor(getColor(R.color.interface_int02))
-        binding.programButton.background = BackgroundFactory.INSTANCE.listItemSelected(this, 16f, 1f)
+        binding.programButton.background = BackgroundFactory.listItemSelected(this, 16f, 1f)
         binding.topicsButton.setTextColor(getColor(R.color.interface_int03))
-        binding.topicsButton.background = BackgroundFactory.INSTANCE.listItemNormal(this, 16f, 1f)
+        binding.topicsButton.background = BackgroundFactory.listItemNormal(this, 16f, 1f)
     }
 
     override fun displayFreeSpeakingTopics() {
         binding.mainPager.currentItem = 1
         binding.programButton.setTextColor(getColor(R.color.interface_int03))
-        binding.programButton.background = BackgroundFactory.INSTANCE.listItemNormal(this, 16f, 1f)
+        binding.programButton.background = BackgroundFactory.listItemNormal(this, 16f, 1f)
         binding.topicsButton.setTextColor(getColor(R.color.interface_int02))
-        binding.topicsButton.background = BackgroundFactory.INSTANCE.listItemSelected(this, 16f, 1f)
+        binding.topicsButton.background = BackgroundFactory.listItemSelected(this, 16f, 1f)
     }
 
     override fun displayProgramSections(

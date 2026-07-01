@@ -96,13 +96,13 @@ class PronunciationDetailsActivity : LocalizedActivity(), PronunciationDetailsAc
         })
 
         binding.segmentedProgressBar.setNormalBackground(
-            BackgroundFactory.INSTANCE.segmentedProgressNormal(this, 0f, 0f),
+            BackgroundFactory.segmentedProgressNormal(this, 0f, 0f),
         )
         binding.segmentedProgressBar.setCurrentBackground(
-            BackgroundFactory.INSTANCE.segmentedProgressCurrent(this, 0f, 0f),
+            BackgroundFactory.segmentedProgressCurrent(this, 0f, 0f),
         )
         binding.segmentedProgressBar.setPassedBackground(
-            BackgroundFactory.INSTANCE.segmentedProgressCurrent(this, 0f, 0f),
+            BackgroundFactory.segmentedProgressCurrent(this, 0f, 0f),
         )
 
         binding.closeButton.setOnClickListener { interactor.close() }

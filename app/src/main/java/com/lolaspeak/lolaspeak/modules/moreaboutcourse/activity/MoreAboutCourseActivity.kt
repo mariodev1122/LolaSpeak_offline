@@ -40,7 +40,7 @@ class MoreAboutCourseActivity : LocalizedActivity(), MoreAboutCourseActivityInpu
         binding.closeButton.setOnClickListener {
             interactor.close()
         }
-        binding.continueButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.continueButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.close()

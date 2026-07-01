@@ -42,7 +42,7 @@ class LeaderboardResultActivity : LocalizedActivity(), LeaderboardResultActivity
     }
 
     private fun configureView() {
-        binding.continueButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.continueButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.requestClose()

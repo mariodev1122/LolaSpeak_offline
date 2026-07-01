@@ -66,13 +66,13 @@ class UsersStreakComponent @JvmOverloads constructor(
 
         val (flameSize, streakTopMargin, recyclerTopMargin) = when (displayMode) {
             DisplayMode.PROFILE -> {
-                binding.root.background = BackgroundFactory.INSTANCE.cardViewNormal(context, 24f, 1f)
+                binding.root.background = BackgroundFactory.cardViewNormal(context, 24f, 1f)
                 binding.freezeContainer.visibility = VISIBLE
                 binding.daysOnStreak.textSize = 40f
                 binding.shareStreakButtonCenter.visibility = GONE
                 binding.shareStreakButtonTop.visibility = VISIBLE
                 binding.shareStreakButtonTop.background =
-                    BackgroundFactory.INSTANCE.secondaryButton(context, 12f, 1f)
+                    BackgroundFactory.secondaryButton(context, 12f, 1f)
                 binding.shareStreakButtonTop.setOnClickListener {
                     onShareClickListener?.invoke()
                 }

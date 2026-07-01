@@ -107,7 +107,7 @@ class GrammarExerciseItemAdapter(
 
             if (item.state == GrammarExerciseState.CURRENT) {
                 binding.startText.background =
-                    BackgroundFactory.INSTANCE.primaryButton(context, 12f, 1f)
+                    BackgroundFactory.primaryButton(context, 12f, 1f)
                 binding.startText.visibility = View.VISIBLE
             } else {
                 binding.startText.visibility = View.GONE

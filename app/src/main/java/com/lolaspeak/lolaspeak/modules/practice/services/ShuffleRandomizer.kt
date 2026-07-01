@@ -1,31 +1,21 @@
-package com.lolaspeak.lolaspeak.modules.practice.services;
+package com.lolaspeak.lolaspeak.modules.practice.services
 
-import com.lolaspeak.lolaspeak.modules.practice.model.PracticeMode;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.concurrent.ThreadLocalRandom;
+import com.lolaspeak.lolaspeak.modules.practice.model.PracticeMode
+import kotlin.random.Random
 
-/* loaded from: classes5.dex */
-public class ShuffleRandomizer {
-    private final List<PracticeMode> arr;
-    private final List<PracticeMode> modes;
+class ShuffleRandomizer {
+    private val modes = listOf(
+        PracticeMode.READ_SPEAK,
+        PracticeMode.HIDDEN_WORDS,
+        PracticeMode.LISTEN_SPEAK,
+    )
+    private val remaining = modes.toMutableList()
 
-    public ShuffleRandomizer() {
-        List<PracticeMode> asList = Arrays.asList(PracticeMode.READ_SPEAK, PracticeMode.HIDDEN_WORDS, PracticeMode.LISTEN_SPEAK);
-        this.modes = asList;
-        ArrayList arrayList = new ArrayList();
-        this.arr = arrayList;
-        arrayList.addAll(asList);
-    }
-
-    public PracticeMode next() {
-        if (this.arr.isEmpty()) {
-            this.arr.addAll(this.modes);
+    fun next(): PracticeMode {
+        if (remaining.isEmpty()) {
+            remaining.addAll(modes)
         }
-        int nextInt = ThreadLocalRandom.current().nextInt(0, this.arr.size());
-        PracticeMode practiceMode = this.arr.get(nextInt);
-        this.arr.remove(nextInt);
-        return practiceMode;
+        val index = Random.nextInt(remaining.size)
+        return remaining.removeAt(index)
     }
 }

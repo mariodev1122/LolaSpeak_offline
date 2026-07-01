@@ -101,18 +101,18 @@ class SettingsInteractor(
     }
 
     private fun presentMenu() {
-        var email = localStorage.getReviewAccountEmail()
+        var email = localStorage.reviewAccountEmail
         if (email.isEmpty()) {
             email = user.email
         }
         val isAuthorized = email.isNotEmpty()
-        val notificationEnabled = localStorage.getNotificationIsEnabled() && notificationsPermissionGranted
+        val notificationEnabled = localStorage.notificationIsEnabled && notificationsPermissionGranted
         presenter.presentMenu(
             menuType,
             isAuthorized,
             email,
             notificationEnabled,
-            localStorage.getDailyNotificationTime(),
+            localStorage.dailyNotificationTime,
             BuildConfig.VERSION_NAME,
             607,
             user.id,
@@ -124,7 +124,7 @@ class SettingsInteractor(
     }
 
     override fun requestAuthorization(email: String, packageName: String) {
-        if (!ValidationHelper.INSTANCE.isValidEmail(email)) return
+        if (!ValidationHelper.isValidEmail(email)) return
         presenter.presentButtonLoader(true)
         val trimmedEmail = email.trim()
         val reviewAccount = (remoteConfigService as RemoteConfigService)
@@ -133,7 +133,7 @@ class SettingsInteractor(
                 account.email.equals(trimmedEmail, ignoreCase = true)
             }
         if (reviewAccount != null) {
-            localStorage.setReviewAccountEmail(reviewAccount.email)
+            localStorage.reviewAccountEmail = reviewAccount.email
             presenter.presentMainActivity(false)
             return
         }
@@ -142,7 +142,7 @@ class SettingsInteractor(
             packageName,
             object : UserInput.AuthorizationCallback {
                 override fun success() {
-                    localStorage.setEmailLinkAuthorization(email)
+                    localStorage.emailLinkAuthorization = email
                     presenter.presentButtonLoader(false)
                     presenter.presentSuccessEmailSent(email)
                     launch(Dispatchers.IO) {
@@ -187,7 +187,7 @@ class SettingsInteractor(
 
     private suspend fun performLogout() {
         val token = internalAnalytics.getTokenForUserIdChanging() ?: ""
-        localStorage.setTokenForUserIdChanging(token)
+        localStorage.tokenForUserIdChanging = token
         user.logout(
             object : UserInput.AuthorizationCallback {
                 override fun success() {
@@ -296,7 +296,7 @@ class SettingsInteractor(
             presenter.requestNotification()
             return
         }
-        localStorage.setNotificationIsEnabled(false)
+        localStorage.notificationIsEnabled = false
         presenter.disableNotification()
         launch(Dispatchers.IO) {
             saveNotifications()
@@ -304,8 +304,8 @@ class SettingsInteractor(
     }
 
     override fun requestNotificationTimeChanged(time: DailyNotificationTime) {
-        localStorage.setDailyNotificationTime(time)
-        if (localStorage.getNotificationIsEnabled()) {
+        localStorage.dailyNotificationTime = time
+        if (localStorage.notificationIsEnabled) {
             presenter.disableNotification()
             presenter.requestNotification()
         }
@@ -313,7 +313,7 @@ class SettingsInteractor(
 
     override fun notificationPermissionCompleted(granted: Boolean) {
         notificationsPermissionGranted = granted
-        localStorage.setNotificationIsEnabled(granted)
+        localStorage.notificationIsEnabled = granted
         presentMenu()
         launch(Dispatchers.IO) {
             saveNotifications()
@@ -323,8 +323,8 @@ class SettingsInteractor(
 
     private suspend fun saveNotifications() {
         settingsNetworking.saveNotifications(
-            localStorage.getNotificationIsEnabled(),
-            localStorage.getDailyNotificationTime().toString(),
+            localStorage.notificationIsEnabled,
+            localStorage.dailyNotificationTime.toString(),
         )
     }
 

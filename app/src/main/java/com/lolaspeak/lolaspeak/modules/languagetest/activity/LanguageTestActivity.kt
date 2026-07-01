@@ -135,7 +135,7 @@ class LanguageTestActivity : LocalizedActivity(), LanguageTestActivityInput {
         }
 
         binding.closeButton.setOnClickListener { interactor.requestToClose() }
-        binding.nextButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 0f, 0f)
+        binding.nextButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
         binding.nextButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.requestNextPage()
@@ -404,7 +404,7 @@ class LanguageTestActivity : LocalizedActivity(), LanguageTestActivityInput {
                 fillingProgressCompletedAudioPlayer?.start()
             }
         })
-        binding.lexicalTestResults.progressBar.setDuration(2100)
+        binding.lexicalTestResults.progressBar.duration = 2100
         binding.lexicalTestResults.progressBar.setProgress(quality)
         fillingProgressAudioPlayer?.start()
         binding.lexicalTestResults.secondsNumber.text = seconds.toString()

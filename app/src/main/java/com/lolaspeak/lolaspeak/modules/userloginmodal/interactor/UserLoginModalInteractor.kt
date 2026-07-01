@@ -29,7 +29,7 @@ class UserLoginModalInteractor(
     }
 
     override fun requestAuthorization(email: String, packageName: String) {
-        if (!ValidationHelper.INSTANCE.isValidEmail(email)) {
+        if (!ValidationHelper.isValidEmail(email)) {
             presenter.presentIncorrectEmail()
             return
         }
@@ -50,7 +50,7 @@ class UserLoginModalInteractor(
             packageName,
             object : UserInput.AuthorizationCallback {
                 override fun success() {
-                    localStorage.setEmailLinkAuthorization(email)
+                    localStorage.emailLinkAuthorization = email
                     presenter.presentButtonLoader(false, isLolaSpeakApp)
                     presenter.presentSuccessEmailSent(email)
                 }
@@ -66,7 +66,7 @@ class UserLoginModalInteractor(
         launch(Dispatchers.IO) {
             val success = user.authorize()
             if (success) {
-                localStorage.setReviewAccountEmail(reviewAccount.email)
+                localStorage.reviewAccountEmail = reviewAccount.email
                 withContext(Dispatchers.Main) {
                     presenter.presentMainActivity()
                 }

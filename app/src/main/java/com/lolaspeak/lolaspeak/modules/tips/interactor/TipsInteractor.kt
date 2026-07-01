@@ -59,7 +59,7 @@ class TipsInteractor(
     private var progress = 0
     private var subtitlesEnabled = localStorage.subtitlesEnabled()
     private var translationsEnabled = localStorage.translationsEnabled() &&
-        localStorage.getCurrentLanguage() != UserLanguageHelper.ENG_LANG_CODE
+        localStorage.currentLanguage != UserLanguageHelper.ENG_LANG_CODE
     private var lastCongratulatedIndex: Int? = null
     private val recognizedPhrases = mutableMapOf<Int, String>()
     private val finishedTips = mutableSetOf<Int>()
@@ -453,7 +453,7 @@ class TipsInteractor(
         presenter.presentSettingsMenu(
             localStorage.subtitlesEnabled(),
             localStorage.translationsEnabled(),
-            localStorage.getCurrentLanguage() != UserLanguageHelper.ENG_LANG_CODE,
+            localStorage.currentLanguage != UserLanguageHelper.ENG_LANG_CODE,
         )
     }
 

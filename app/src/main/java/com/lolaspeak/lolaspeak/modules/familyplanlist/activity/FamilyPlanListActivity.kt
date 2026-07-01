@@ -65,7 +65,7 @@ class FamilyPlanListActivity : LocalizedActivity(), FamilyPlanListActivityInput 
         }
         binding.accountsDataRecyclerView.layoutManager = LinearLayoutManager(this)
         binding.accountsDataRecyclerView.adapter = familyPlanAccountItemAdapter
-        binding.addButton.background = BackgroundFactory.INSTANCE.primaryButton(this, 24f, 1f)
+        binding.addButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
         binding.addButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.requestAddAccount()
