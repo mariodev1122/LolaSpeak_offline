@@ -2,6 +2,7 @@ package com.lolaspeak.lolaspeak.modules.leaderboard.networking
 
 import com.lolaspeak.lolaspeak.networking.NetworkApiService
 import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardAvatarRequest
+import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardMyXpResponse
 import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardUsernameRequest
 
 class LeaderboardNetworking(
@@ -40,12 +41,12 @@ class LeaderboardNetworking(
         }) as Any
     }
 
-    override suspend fun getLeaderboardMyXp(): Any {
+    override suspend fun getLeaderboardMyXp(): LeaderboardMyXpResponse? {
         return (try {
             apiService.getLeaderboardMyXp()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
     override suspend fun notifyLeaderboardResultSeen(): Any {

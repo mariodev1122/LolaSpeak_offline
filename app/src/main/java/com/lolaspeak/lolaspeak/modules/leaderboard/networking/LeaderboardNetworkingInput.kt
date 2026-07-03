@@ -13,7 +13,7 @@ interface LeaderboardNetworkingInput {
     suspend fun generateLeaderboardAvatar(): Any
     suspend fun generateLeaderboardUsername(): Any
     suspend fun getLeaderboard(): Any
-    suspend fun getLeaderboardMyXp(): Any
+    suspend fun getLeaderboardMyXp(): LeaderboardMyXpResponse?
     suspend fun notifyLeaderboardResultSeen(): Any
     suspend fun saveLeaderboardAvatar(str: String): Any
     suspend fun saveLeaderboardUsername(str: String): Any

@@ -113,10 +113,10 @@ class JourneyInteractor(
         isJourneyScreenVisible = true
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val leaderboardMyXp = leaderboardNetworking.getLeaderboardMyXp() as? LeaderboardMyXpResponse
+            val leaderboardMyXp = leaderboardNetworking.getLeaderboardMyXp()
             if (leaderboardMyXp != null) {
                 val previousXp = leaderboardMyXpService.myXpData?.userXp
-                val currentXp = leaderboardMyXp.data.userXp
+                val currentXp = leaderboardMyXp.data?.userXp
                 val xpDelta = if (previousXp != null && currentXp != null && currentXp > previousXp) {
                     currentXp - previousXp
                 } else {

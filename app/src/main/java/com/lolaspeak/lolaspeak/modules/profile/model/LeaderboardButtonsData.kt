@@ -28,13 +28,13 @@ data class LeaderboardButtonsData(
 
     constructor(response: LeaderboardMyXpResponse) : this(
         assigned = response.assigned,
-        xp = response.data.userXp,
-        position = response.data.userPosition,
-        zone = LeaderboardZone.parse(response.data.zone),
-        username = response.data.username,
-        avatar = response.data.avatar,
-        leagueName = response.data.league.name,
-        leagueImage = response.data.league.image,
-        leagueBackground = response.data.league.background,
+        xp = response.data?.userXp ?: 0,
+        position = response.data?.userPosition ?: 0,
+        zone = LeaderboardZone.parse(response.data?.zone ?: ""),
+        username = response.data?.username ?: "",
+        avatar = response.data?.avatar ?: "",
+        leagueName = response.data?.league?.name ?: "",
+        leagueImage = response.data?.league?.image ?: "",
+        leagueBackground = response.data?.league?.background ?: "",
     )
 }

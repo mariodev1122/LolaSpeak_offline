@@ -3,7 +3,6 @@ package com.lolaspeak.lolaspeak.services.user
 import android.net.Uri
 import android.util.Log
 import com.google.firebase.auth.ActionCodeSettings
-import com.google.firebase.auth.AuthResult
 import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.lolaspeak.lolaspeak.BuildConfig
