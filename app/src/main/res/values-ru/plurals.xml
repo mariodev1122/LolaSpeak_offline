@@ -168,12 +168,6 @@
         <item quantity="many">%1$d/%2$d эпизодов</item>
         <item quantity="other">%1$d/%2$d эпизодов</item>
     </plurals>
-    <plurals name="mtrl_badge_content_description">
-        <item quantity="one">%d новое уведомление</item>
-        <item quantity="few">%d новых уведомления</item>
-        <item quantity="many">%d новых уведомлений</item>
-        <item quantity="other">%d нового уведомления</item>
-    </plurals>
     <plurals name="practice.goal.minutes">
         <item quantity="one">%d минут в день</item>
         <item quantity="few">%d минут в день</item>

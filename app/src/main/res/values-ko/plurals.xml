@@ -84,10 +84,6 @@
     <plurals name="episode.reward.oscar.success.higlighted">
         <item quantity="other">%1$d/%2$d 에피소드</item>
     </plurals>
-    <plurals name="mtrl_badge_content_description">
-        <item quantity="one">새 알림 %d개</item>
-        <item quantity="other">새 알림 %d개</item>
-    </plurals>
     <plurals name="practice.goal.minutes">
         <item quantity="other">하루에 %d분</item>
     </plurals>

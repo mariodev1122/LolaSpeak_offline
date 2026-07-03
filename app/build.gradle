@@ -20,6 +20,7 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
+        resConfigs "en", "ru", "ja", "ko", "zh"
 
         buildConfigField "boolean", "IS_CHALLENGE_APP", "false"
         buildConfigField "boolean", "IS_DEV_BACKEND", "false"

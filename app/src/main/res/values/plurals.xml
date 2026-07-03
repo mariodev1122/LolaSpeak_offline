@@ -224,10 +224,6 @@
         <item quantity="many">%1$d/%2$d episodes</item>
         <item quantity="other">%1$d/%2$d episodes</item>
     </plurals>
-    <plurals name="mtrl_badge_content_description">
-        <item quantity="one">%d new notification</item>
-        <item quantity="other">%d new notifications</item>
-    </plurals>
     <plurals name="practice.goal.minutes">
         <item quantity="zero">%d minute per day</item>
         <item quantity="one">%d minute per day</item>
