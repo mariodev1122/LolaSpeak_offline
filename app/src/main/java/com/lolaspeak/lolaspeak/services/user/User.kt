@@ -1,7 +1,9 @@
 package com.lolaspeak.lolaspeak.services.user
 
 import android.net.Uri
+import android.util.Log
 import com.google.firebase.auth.ActionCodeSettings
+import com.google.firebase.auth.AuthResult
 import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.FirebaseAuth
 import com.lolaspeak.lolaspeak.BuildConfig
@@ -24,8 +26,11 @@ class User : UserInput {
     override suspend fun authorize(): Boolean {
         return try {
             val result = FirebaseAuth.getInstance().signInAnonymously().await()
+            Log.e("APP", "Auth Result user = ${result.user}")
+            Log.e("APP", "Auth Current user = ${FirebaseAuth.getInstance().currentUser}")
             result.user != null
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.e("APP", "Auth Anonymous sign-in failed", e)
             false
         }
     }

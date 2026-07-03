@@ -3,6 +3,8 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.google.services)
+    //alias(libs.plugins.firebase.crashlytics)
 }
 
 android {
@@ -65,6 +67,7 @@ android {
 }
 
 dependencies {
+    implementation project(':videocache')
     implementation libs.kotlin.stdlib
     implementation libs.kotlinx.coroutines.android
     implementation libs.kotlinx.coroutines.play.services
@@ -127,7 +130,6 @@ dependencies {
     implementation libs.vosk
     implementation libs.flexbox
     implementation libs.play.review
-    implementation project(':videocache')
     implementation libs.audiowave
 //    implementation libs.slf4j.android
 //    implementation libs.videocache

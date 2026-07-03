@@ -4,6 +4,7 @@ import android.app.Activity
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import com.danikula.videocache.HttpProxyCacheServer
 import com.facebook.login.widget.ToolTipPopup
 import com.google.firebase.auth.FirebaseAuth
@@ -15,8 +16,6 @@ import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalytics
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorage
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
-import io.sentry.Sentry
-import io.sentry.protocol.User
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
@@ -61,9 +60,14 @@ open class Application : android.app.Application(), CoroutineScope by MainScope(
 
     override fun onCreate() {
         super.onCreate()
-//        FirebaseAuth.getInstance().currentUser?.let { firebaseUser ->
-//            Sentry.setUser(User().apply { id = firebaseUser.uid })
-//        }
+        FirebaseAuth.getInstance().addAuthStateListener { auth ->
+            val user = auth.currentUser
+            Log.e("APP", "Auth User = $user")
+        }
+        FirebaseAuth.getInstance().currentUser?.let { firebaseUser ->
+            Log.e("APP", "Firebase User ID: ${firebaseUser.uid}, Email: ${firebaseUser.email}")
+            //Sentry.setUser(User().apply { id = firebaseUser.uid })
+        }
         registerActivityLifecycleCallbacks(activityLifecycleCallbacks)
         val defaultHandler = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->

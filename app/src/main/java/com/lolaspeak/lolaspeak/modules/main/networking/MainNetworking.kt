@@ -1,6 +1,7 @@
 package com.lolaspeak.lolaspeak.modules.main.networking
 
 import com.lolaspeak.lolaspeak.networking.NetworkApiService
+import com.lolaspeak.lolaspeak.networking.model.main.HealthCheckResponse
 import java.time.ZonedDateTime
 
 class MainNetworking(
@@ -15,12 +16,12 @@ class MainNetworking(
         }) as Any
     }
 
-    override suspend fun healthCheck(): Any {
+    override suspend fun healthCheck(): HealthCheckResponse? {
         return (try {
             apiService.healthCheck(ZonedDateTime.now().offset.totalSeconds)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
     override suspend fun prepareUnspeakable(): Any {
