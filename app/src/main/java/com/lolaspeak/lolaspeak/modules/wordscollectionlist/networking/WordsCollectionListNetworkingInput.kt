@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface WordsCollectionListNetworkingInput {
 
-    suspend fun getWordsCollectionsData(): Any
+    suspend fun getWordsCollectionsData(): WordsCollectionsDataResponse?
 }

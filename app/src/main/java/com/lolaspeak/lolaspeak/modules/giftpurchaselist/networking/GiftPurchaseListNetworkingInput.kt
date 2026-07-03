@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface GiftPurchaseListNetworkingInput {
 
-    suspend fun getGiftPurchaseList(): Any
+    suspend fun getGiftPurchaseList(): GiftPurchaseListResponse?
 }

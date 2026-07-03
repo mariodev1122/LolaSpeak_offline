@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface RecentNetworkingInput {
 
-    suspend fun fetchRecentData(): Any
+    suspend fun fetchRecentData(): RecentData?
 }

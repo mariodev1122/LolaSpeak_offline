@@ -17,20 +17,19 @@ class ProfileNetworking(
         }
     }
 
-    override suspend fun getProgressData(): Any {
+    override suspend fun getProgressData(): ProgressData? {
         return (try {
             apiService.getProgressData()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun increaseActivityTime(activityTimeResponseData: ActivityTimeResponseData): Any {
-        return (try {
+    override suspend fun increaseActivityTime(activityTimeResponseData: ActivityTimeResponseData) {
+        try {
             apiService.increaseActivityTime(activityTimeResponseData)
         } catch (e: Exception) {
-            null
-        }) as Any
+        }
     }
 
 }

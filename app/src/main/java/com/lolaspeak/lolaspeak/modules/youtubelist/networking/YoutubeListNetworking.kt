@@ -7,12 +7,12 @@ class YoutubeListNetworking(
     private val apiService: NetworkApiService,
 ) : YoutubeListNetworkingInput {
 
-    override suspend fun getYoutubeVideos(): Any {
+    override suspend fun getYoutubeVideos(): YoutubeVideoData? {
         return (try {
             apiService.getYoutubeVideos()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
 }

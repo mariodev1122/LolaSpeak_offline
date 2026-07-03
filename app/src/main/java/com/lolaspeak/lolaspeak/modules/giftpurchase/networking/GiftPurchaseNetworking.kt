@@ -8,12 +8,12 @@ class GiftPurchaseNetworking(
     private val apiService: NetworkApiService,
 ) : GiftPurchaseNetworkingInput {
 
-    override suspend fun generateGiftCode(str: String, giftCodeGenerationParams: GiftCodeGenerationParams): Any {
+    override suspend fun generateGiftCode(str: String, giftCodeGenerationParams: GiftCodeGenerationParams): GiftCodeGenerationResponse? {
         return (try {
             apiService.generateGiftCode(str, giftCodeGenerationParams)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
 }

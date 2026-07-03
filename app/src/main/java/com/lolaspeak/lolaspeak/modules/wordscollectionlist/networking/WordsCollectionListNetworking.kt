@@ -7,12 +7,12 @@ class WordsCollectionListNetworking(
     private val apiService: NetworkApiService,
 ) : WordsCollectionListNetworkingInput {
 
-    override suspend fun getWordsCollectionsData(): Any {
+    override suspend fun getWordsCollectionsData(): WordsCollectionsDataResponse? {
         return (try {
             apiService.getWordsCollectionsData()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
 }

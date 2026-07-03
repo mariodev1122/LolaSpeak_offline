@@ -247,7 +247,7 @@ class WordsInteractor(
         if (selectedWordsCount.count == unspeakableWordsCount) return
         if (selectedWordsCount.available) {
             launch(Dispatchers.IO) {
-                val saved = wordsNetworking.saveDailyWordsCount(selectedWordsCount.count) as? Boolean
+                val saved = wordsNetworking.saveDailyWordsCount(selectedWordsCount.count)
                 if (saved == true) {
                     updateWordsProgress()
                     mixpanelAnalytics.WORDS_CHANGE_DAILY(getDifficultyForAnalytics(), unspeakableWordsCount)

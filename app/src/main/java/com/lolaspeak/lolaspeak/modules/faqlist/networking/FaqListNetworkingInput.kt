@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface FaqListNetworkingInput {
 
-    suspend fun getFaq(): Any
+    suspend fun getFaq(): FaqResponse?
 }

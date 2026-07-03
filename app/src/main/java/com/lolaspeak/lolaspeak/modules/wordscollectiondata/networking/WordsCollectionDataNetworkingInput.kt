@@ -6,6 +6,6 @@ import kotlin.coroutines.Continuation
 
 interface WordsCollectionDataNetworkingInput {
 
-    suspend fun createWordsUserPack(wordsUserPackDataRequest: WordsUserPackDataRequest): Any
-    suspend fun updateWordsUserPack(i: Int, wordsUserPackDataRequest: WordsUserPackDataRequest): Any
+    suspend fun createWordsUserPack(wordsUserPackDataRequest: WordsUserPackDataRequest): WordsUserPackDataResponse?
+    suspend fun updateWordsUserPack(i: Int, wordsUserPackDataRequest: WordsUserPackDataRequest): WordsUserPackDataResponse?
 }

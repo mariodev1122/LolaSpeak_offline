@@ -6,5 +6,5 @@ import kotlin.coroutines.Continuation
 
 interface FamilyPlanAddNetworkingInput {
 
-    suspend fun addFamilyPlanAccount(familyPlanAccountRequest: FamilyPlanAccountRequest): Any
+    suspend fun addFamilyPlanAccount(familyPlanAccountRequest: FamilyPlanAccountRequest): OkResponse?
 }

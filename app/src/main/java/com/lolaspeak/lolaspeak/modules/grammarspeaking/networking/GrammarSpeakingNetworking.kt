@@ -13,52 +13,52 @@ class GrammarSpeakingNetworking(
     private val apiService: NetworkApiService,
 ) : GrammarSpeakingNetworkingInput {
 
-    override suspend fun deleteGrammarSpeaking(i: Int): Any {
+    override suspend fun deleteGrammarSpeaking(i: Int): OkResponse? {
         return (try {
             apiService.deleteGrammarSpeaking(i)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun getGrammarSpeaking(i: Int, i2: Int): Any {
+    override suspend fun getGrammarSpeaking(i: Int, i2: Int): GrammarSpeakingResponse? {
         return (try {
             apiService.getGrammarSpeaking(i)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun getGrammarSpeaking(i: Int): Any {
+    override suspend fun getGrammarSpeaking(i: Int): GrammarSpeakingResponse? {
         return (try {
             apiService.getGrammarSpeaking(i)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun postGrammarHistory(grammarHistoryRequest: GrammarHistoryRequest): Any {
+    override suspend fun postGrammarHistory(request: GrammarHistoryRequest): OkResponse? {
         return (try {
-            apiService.postGrammarHistory(grammarHistoryRequest)
+            apiService.postGrammarHistory(request)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun postGrammarSpeakingProgress(i: Int, grammarSpeakingProgressRequest: GrammarSpeakingProgressRequest): Any {
+    override suspend fun postGrammarSpeakingProgress(i: Int, request: GrammarSpeakingProgressRequest): GrammarSpeakingProgressResponse? {
         return (try {
-            apiService.postGrammarSpeakingProgress(i, grammarSpeakingProgressRequest)
+            apiService.postGrammarSpeakingProgress(i, request)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun putGrammarSpeakingCompare(i: Int, grammarSpeakingCompareRequest: GrammarSpeakingCompareRequest): Any {
+    override suspend fun putGrammarSpeakingCompare(i: Int, request: GrammarSpeakingCompareRequest): GrammarSpeakingCompareResponse? {
         return (try {
-            apiService.putGrammarSpeakingCompare(i, grammarSpeakingCompareRequest)
+            apiService.putGrammarSpeakingCompare(i, request)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
 }

@@ -7,12 +7,12 @@ class SpeakNetworking(
     private val apiService: NetworkApiService,
 ) : SpeakNetworkingInput {
 
-    override suspend fun getSpeakData(): Any {
+    override suspend fun getSpeakData(): SpeakResponse? {
         return (try {
             apiService.getSpeakData()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
 }

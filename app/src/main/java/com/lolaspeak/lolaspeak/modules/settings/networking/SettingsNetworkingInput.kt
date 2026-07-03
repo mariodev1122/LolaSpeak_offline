@@ -5,6 +5,6 @@ import kotlin.coroutines.Continuation
 
 interface SettingsNetworkingInput {
 
-    suspend fun deleteAccount(): Any
-    suspend fun saveNotifications(z: Boolean, str: String): Any
+    suspend fun deleteAccount()
+    suspend fun saveNotifications(z: Boolean, str: String)
 }

@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface JourneySectionsListNetworkingInput {
 
-    suspend fun getJourneySections(): Any
+    suspend fun getJourneySections(): JourneySectionsResponse?
 }

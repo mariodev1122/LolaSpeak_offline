@@ -6,6 +6,6 @@ import kotlin.coroutines.Continuation
 
 interface FreeSpeakingNetworkingInput {
 
-    suspend fun getFreeSpeakingByTopics(): Any
-    suspend fun getFreeSpeakingProgram(): Any
+    suspend fun getFreeSpeakingByTopics(): FreeSpeakingByTopicsResponse?
+    suspend fun getFreeSpeakingProgram(): FreeSpeakingProgramResponse?
 }

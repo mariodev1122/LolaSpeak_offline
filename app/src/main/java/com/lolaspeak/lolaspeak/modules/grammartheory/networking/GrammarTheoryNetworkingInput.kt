@@ -7,9 +7,9 @@ import kotlin.coroutines.Continuation
 
 interface GrammarTheoryNetworkingInput {
 
-    suspend fun getGrammarTheoryByAiContentId(i: Int): Any
-    suspend fun getGrammarTheoryById(i: Int): Any
-    suspend fun getGrammarTheoryByIdAndProgramId(i: Int, i2: Int): Any
-    suspend fun postGrammarHistory(grammarHistoryRequest: GrammarHistoryRequest): Any
-    suspend fun postGrammarTheoryProgress(i: Int): Any
+    suspend fun getGrammarTheoryByAiContentId(i: Int): GrammarTheoryResponse?
+    suspend fun getGrammarTheoryById(i: Int): GrammarTheoryResponse?
+    suspend fun getGrammarTheoryByIdAndProgramId(i: Int, i2: Int): GrammarTheoryResponse?
+    suspend fun postGrammarHistory(grammarHistoryRequest: GrammarHistoryRequest): OkResponse?
+    suspend fun postGrammarTheoryProgress(i: Int): OkResponse?
 }

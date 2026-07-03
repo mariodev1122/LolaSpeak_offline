@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface GrammarNetworkingInput {
 
-    suspend fun getGrammarProgram(): Any
+    suspend fun getGrammarProgram(): GrammarProgramResponse?
 }

@@ -8,20 +8,20 @@ class FamilyPlanListNetworking(
     private val apiService: NetworkApiService,
 ) : FamilyPlanListNetworkingInput {
 
-    override suspend fun deleteFamilyPlanAccount(i: Int): Any {
+    override suspend fun deleteFamilyPlanAccount(i: Int): OkResponse? {
         return (try {
             apiService.deleteFamilyPlanAccount(i)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun getFamilyplanData(): Any {
+    override suspend fun getFamilyplanData(): FamilyPlanDataResponse? {
         return (try {
             apiService.getFamilyplanData()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
 }

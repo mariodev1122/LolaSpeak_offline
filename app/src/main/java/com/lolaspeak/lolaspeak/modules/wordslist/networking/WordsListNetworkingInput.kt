@@ -12,13 +12,13 @@ import kotlin.coroutines.Continuation
 
 interface WordsListNetworkingInput {
 
-    suspend fun deleteCollection(i: Int): Any
-    suspend fun deleteWordFromCollection(i: Int, i2: Int): Any
-    suspend fun deleteWordFromFavorites(i: Int): Any
-    suspend fun getBuiltInWordsPack(i: Int, sortKind: SortKind): Any
-    suspend fun getCompletedWords(sortKind: SortKind): Any
-    suspend fun getFavoriteWordsPack(sortKind: SortKind): Any
-    suspend fun getInProgressWords(sortKind: SortKind): Any
-    suspend fun getUserWordsPack(i: Int, sortKind: SortKind): Any
+    suspend fun deleteCollection(i: Int): OkResponse?
+    suspend fun deleteWordFromCollection(i: Int, i2: Int): OkResponse?
+    suspend fun deleteWordFromFavorites(i: Int): OkResponse?
+    suspend fun getBuiltInWordsPack(i: Int, sortKind: SortKind): WordsBuiltInPackResponse?
+    suspend fun getCompletedWords(sortKind: SortKind): WordsCompletedPackResponse?
+    suspend fun getFavoriteWordsPack(sortKind: SortKind): WordsUserPackResponse?
+    suspend fun getInProgressWords(sortKind: SortKind): WordsInProgressPackResponse?
+    suspend fun getUserWordsPack(i: Int, sortKind: SortKind): WordsUserPackResponse?
     suspend fun sendUnspeakableItemFeedback(unspeakableItemFeedbackRequestData: UnspeakableItemFeedbackRequestData): Any
 }

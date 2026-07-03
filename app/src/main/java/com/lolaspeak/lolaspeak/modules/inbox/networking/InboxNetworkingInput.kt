@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface InboxNetworkingInput {
 
-    suspend fun fetchInboxData(): Any
+    suspend fun fetchInboxData(): InboxResponseData?
 }

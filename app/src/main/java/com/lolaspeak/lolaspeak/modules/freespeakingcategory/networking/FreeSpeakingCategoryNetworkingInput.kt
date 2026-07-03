@@ -6,6 +6,6 @@ import kotlin.coroutines.Continuation
 
 interface FreeSpeakingCategoryNetworkingInput {
 
-    suspend fun getFreeSpeakingTopics(i: Int): Any
-    suspend fun getGeneratedAiChatList(): Any
+    suspend fun getFreeSpeakingTopics(categoryId: Int): FreeSpeakingCategoryTopicsResponse?
+    suspend fun getGeneratedAiChatList(): GeneratedAiChatListResponse?
 }

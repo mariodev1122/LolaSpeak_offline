@@ -7,12 +7,11 @@ class UniversalFeedbackNetworking(
     private val apiService: NetworkApiService,
 ) : UniversalFeedbackNetworkingInput {
 
-    override suspend fun sendFeedback(universalFeedbackRequestData: UniversalFeedbackRequestData): Any {
-        return (try {
-            apiService.sendUniversalFeedback(universalFeedbackRequestData)
+    override suspend fun sendFeedback(data: UniversalFeedbackRequestData) {
+        try {
+            apiService.sendUniversalFeedback(data)
         } catch (e: Exception) {
-            null
-        }) as Any
+        }
     }
 
 }

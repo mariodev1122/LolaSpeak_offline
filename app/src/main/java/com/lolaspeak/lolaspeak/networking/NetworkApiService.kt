@@ -175,7 +175,7 @@ interface NetworkApiService {
     ): OkResponse
 
     @POST("/api/v1/favorites/{id}")
-    suspend fun addWordToFavorites(@Path("id") id: Int): OkResponse?
+    suspend fun addWordToFavorites(@Path("id") id: Int): OkResponse
 
     @DELETE("/api/v1/personal_offers")
     suspend fun cancelPersonalOffer(): PersonalOffersData
@@ -379,8 +379,8 @@ interface NetworkApiService {
 
     @GET("/api/v6/free_speaking/{topic_id}")
     suspend fun getFreeSpeakingChatDetails(
-        @Path("topic_id") i: Int,
-        @Query("is_user") i2: Int): FreeSpeakingChatDetails
+        @Path("topic_id") topicId: Int,
+        @Query("is_user") isUser: Int): FreeSpeakingChatDetails
 
     @GET("/api/v1/free_speaking/program")
     suspend fun getFreeSpeakingProgram(): FreeSpeakingProgramResponse
@@ -578,7 +578,7 @@ interface NetworkApiService {
 
     @GET("/api/v1/health_check")
     suspend fun healthCheck(
-        @Query("secs_from_gmt") i: Int): HealthCheckResponse?
+        @Query("secs_from_gmt") i: Int): HealthCheckResponse
 
     @POST("/api/v1/activity_time")
     suspend fun increaseActivityTime(
@@ -619,7 +619,7 @@ interface NetworkApiService {
     @PUT("api/v1/grammar/speaking/task/compare/{task_id}")
     suspend fun putGrammarSpeakingCompare(
         @Path("task_id") i: Int,
-        @Body grammarSpeakingCompareRequest: GrammarSpeakingCompareRequest): GrammarSpeakingCompareResponse
+        @Body request: GrammarSpeakingCompareRequest): GrammarSpeakingCompareResponse
 
     @POST("/api/v1/push_notifications")
     suspend fun registerFcmToken(

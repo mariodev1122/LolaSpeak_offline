@@ -1,22 +1,28 @@
 package com.lolaspeak.lolaspeak.modules.journey.networking
 
+import com.lolaspeak.lolaspeak.modules.journey.model.JourneyFlowData
+import com.lolaspeak.lolaspeak.networking.model.common.OkResponse
 import com.lolaspeak.lolaspeak.networking.model.feedbacks.JourneyItemFeedbackRequestData
 import com.lolaspeak.lolaspeak.networking.model.feedbacks.NewJourneyItemFeedbackRequestData
+import com.lolaspeak.lolaspeak.networking.model.journey.JourneyResponse
+import com.lolaspeak.lolaspeak.networking.model.journey.JourneyUpdates
 import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
 import com.lolaspeak.lolaspeak.networking.model.journey_v4.JourneyItemTypeData
+import com.lolaspeak.lolaspeak.networking.model.journey_v4.JourneyResponseV4
+import com.lolaspeak.lolaspeak.networking.model.progress.CourseCompletedInfo
 
 interface JourneyNetworkingInput {
 
-    suspend fun checkCourseIsCompleted(i: Int): Any
-    suspend fun checkJourneyUpdates(i: Int, str: String, str2: String): Any
-    suspend fun getJourneyFlowVersion(): Any
-    suspend fun getJourneysNewFlow(i: Int): Any
-    suspend fun getJourneysNewFlow(): Any
-    suspend fun getJourneysOldFlow(): Any
-    suspend fun saveJourneyItemType(journeyItemTypeData: JourneyItemTypeData): Any
-    suspend fun saveJourneyV3ItemProgress(i: Int, z: Boolean): Any
-    suspend fun saveJourneyWordsState(i: Int, request: JourneyWordsProgressRequest): Any
-    suspend fun sendJourneyItemFeedback(journeyItemFeedbackRequestData: JourneyItemFeedbackRequestData): Any
-    suspend fun sendNewJourneyItemFeedback(newJourneyItemFeedbackRequestData: NewJourneyItemFeedbackRequestData): Any
-    suspend fun startStreakChallenge(): Any
+    suspend fun checkCourseIsCompleted(i: Int): CourseCompletedInfo?
+    suspend fun checkJourneyUpdates(i: Int, str: String, str2: String): JourneyUpdates?
+    suspend fun getJourneyFlowVersion(): JourneyFlowData?
+    suspend fun getJourneysNewFlow(i: Int): JourneyResponseV4?
+    suspend fun getJourneysNewFlow(): JourneyResponseV4?
+    suspend fun getJourneysOldFlow(): JourneyResponse?
+    suspend fun saveJourneyItemType(data: JourneyItemTypeData): OkResponse?
+    suspend fun saveJourneyV3ItemProgress(i: Int, z: Boolean): OkResponse?
+    suspend fun saveJourneyWordsState(i: Int, request: JourneyWordsProgressRequest): OkResponse?
+    suspend fun sendJourneyItemFeedback(request: JourneyItemFeedbackRequestData)
+    suspend fun sendNewJourneyItemFeedback(request: NewJourneyItemFeedbackRequestData)
+    suspend fun startStreakChallenge(): OkResponse?
 }

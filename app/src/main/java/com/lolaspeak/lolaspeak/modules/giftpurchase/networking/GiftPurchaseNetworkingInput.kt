@@ -6,5 +6,5 @@ import kotlin.coroutines.Continuation
 
 interface GiftPurchaseNetworkingInput {
 
-    suspend fun generateGiftCode(str: String, giftCodeGenerationParams: GiftCodeGenerationParams): Any
+    suspend fun generateGiftCode(str: String, giftCodeGenerationParams: GiftCodeGenerationParams): GiftCodeGenerationResponse?
 }

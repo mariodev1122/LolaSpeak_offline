@@ -8,20 +8,20 @@ class FreeSpeakingNetworking(
     private val apiService: NetworkApiService,
 ) : FreeSpeakingNetworkingInput {
 
-    override suspend fun getFreeSpeakingByTopics(): Any {
+    override suspend fun getFreeSpeakingByTopics(): FreeSpeakingByTopicsResponse? {
         return (try {
             apiService.getFreeSpeakingByTopics()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun getFreeSpeakingProgram(): Any {
+    override suspend fun getFreeSpeakingProgram(): FreeSpeakingProgramResponse? {
         return (try {
             apiService.getFreeSpeakingProgram()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
 }

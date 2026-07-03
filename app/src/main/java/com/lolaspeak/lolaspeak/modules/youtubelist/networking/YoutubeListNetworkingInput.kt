@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface YoutubeListNetworkingInput {
 
-    suspend fun getYoutubeVideos(): Any
+    suspend fun getYoutubeVideos(): YoutubeVideoData?
 }

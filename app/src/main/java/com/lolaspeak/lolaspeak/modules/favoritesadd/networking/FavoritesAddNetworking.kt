@@ -26,27 +26,28 @@ class FavoritesAddNetworking(
         }
     }
 
-    override suspend fun deleteWordFromCollection(i: Int, i2: Int): Any {
+    override suspend fun deleteWordFromCollection(i: Int, i2: Int): OkResponse? {
         return (try {
             apiService.deleteWordFromCollection(i, i2)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun deleteWordFromFavorites(i: Int): Any {
+    override suspend fun deleteWordFromFavorites(i: Int): OkResponse? {
         return (try {
             apiService.deleteWordFromFavorites(i)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
     override suspend fun sentenceToWords(sentence: String, phraseId: Int?, engLevel: String?): SentenceToWordsResponse? {
-        try {
-            return apiService.sentenceToWords(
+        return try {
+             apiService.sentenceToWords(
                 SentenceToWordsRequest(engLevel, phraseId, sentence))
-        } catch (_: Exception) {}
-        return null
+        } catch (_: Exception) {
+            null
+        }
     }
 }

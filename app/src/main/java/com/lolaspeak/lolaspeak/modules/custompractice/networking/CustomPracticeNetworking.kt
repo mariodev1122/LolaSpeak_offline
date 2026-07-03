@@ -3,14 +3,18 @@ package com.lolaspeak.lolaspeak.modules.custompractice.networking
 import com.lolaspeak.lolaspeak.networking.NetworkApiService
 import com.lolaspeak.lolaspeak.modules.custompractice.model.AiTabLayoutItemType
 import com.lolaspeak.lolaspeak.networking.model.speak.aicontent.AiContentGenerateRequest
+import com.lolaspeak.lolaspeak.networking.model.speak.aicontent.AiContentGenerateResponse
+import com.lolaspeak.lolaspeak.networking.model.speak.aicontent.AiContentSearchPromptsResponse
+import com.lolaspeak.lolaspeak.networking.model.speak.aicontent.AiSearchHistoryResponse
+import com.lolaspeak.lolaspeak.networking.model.speak.aicontent.GeneratedAiContentResponse
 
 class CustomPracticeNetworking(
     private val apiService: NetworkApiService,
 ) : CustomPracticeNetworkingInput {
 
-    override suspend fun generateAiContent(str: String, aiTabLayoutItemType: AiTabLayoutItemType): Any {
+    override suspend fun generateAiContent(str: String, aiTabLayoutItemType: AiTabLayoutItemType): AiContentGenerateResponse? {
         return (try {
-            val request = AiContentGenerateRequest(java.lang.Integer(0), "", str)
+            val request = AiContentGenerateRequest(0, "", str)
             when (aiTabLayoutItemType) {
                 AiTabLayoutItemType.AI_CHAT -> apiService.generateAiChat(request)
                 AiTabLayoutItemType.ACCENT -> apiService.generateAiPronunciation(request)
@@ -19,30 +23,30 @@ class CustomPracticeNetworking(
             }
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun getAiContentSearchPrompts(): Any {
+    override suspend fun getAiContentSearchPrompts(): AiContentSearchPromptsResponse? {
         return (try {
             apiService.getAiContentSearchPrompts()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun getAiSearchHistory(i: Int): Any {
+    override suspend fun getAiSearchHistory(i: Int): AiSearchHistoryResponse? {
         return (try {
             apiService.getAiSearchHistory(i)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun getLastGeneratedAiContent(): Any {
+    override suspend fun getLastGeneratedAiContent(): GeneratedAiContentResponse? {
         return (try {
             apiService.getLastGeneratedAiContent()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 }

@@ -7,6 +7,6 @@ import kotlin.coroutines.Continuation
 
 interface JourneySettingsNetworkingInput {
 
-    suspend fun getJourneyItemTypes(): Any
-    suspend fun saveJourneyItemTypes(journeySaveItemTypesRequest: JourneySaveItemTypesRequest): Any
+    suspend fun getJourneyItemTypes(): JourneyItemTypesResponse?
+    suspend fun saveJourneyItemTypes(journeySaveItemTypesRequest: JourneySaveItemTypesRequest): OkResponse?
 }

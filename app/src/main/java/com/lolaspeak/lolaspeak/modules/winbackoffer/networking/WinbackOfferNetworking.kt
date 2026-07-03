@@ -7,12 +7,11 @@ class WinbackOfferNetworking(
     private val apiService: NetworkApiService,
 ) : WinbackOfferNetworkingInput {
 
-    override suspend fun sendSubscriptionCancellationFeedback(cancelSubscriptionFeedbackData: CancelSubscriptionFeedbackData): Any {
-        return (try {
-            apiService.sendSubscriptionCancellationFeedback(cancelSubscriptionFeedbackData)
+    override suspend fun sendSubscriptionCancellationFeedback(data: CancelSubscriptionFeedbackData) {
+        try {
+            apiService.sendSubscriptionCancellationFeedback(data)
         } catch (e: Exception) {
-            null
-        }) as Any
+        }
     }
 
 }

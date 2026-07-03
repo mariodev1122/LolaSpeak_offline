@@ -3,6 +3,7 @@ package com.lolaspeak.lolaspeak.modules.languages.networking
 import com.lolaspeak.lolaspeak.networking.NetworkApiService
 import com.lolaspeak.lolaspeak.networking.model.languages.LanguageRequest
 import com.lolaspeak.lolaspeak.networking.model.languages.SecondLanguageRequest
+import com.lolaspeak.lolaspeak.networking.model.languages.SelectedLanguagesResponse
 import com.lolaspeak.lolaspeak.networking.model.languages.SupportedLanguagesResponse
 
 class LanguagesNetworking(
@@ -16,12 +17,12 @@ class LanguagesNetworking(
             null
         }
 
-    override suspend fun getSelectedLanguages(): Any {
+    override suspend fun getSelectedLanguages(): SelectedLanguagesResponse? {
         return (try {
             apiService.getSelectedLanguages()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
     override suspend fun getSupportedLanguages(): SupportedLanguagesResponse? {
@@ -32,8 +33,8 @@ class LanguagesNetworking(
         })
     }
 
-    override suspend fun saveLanguage(currentLanguageId: Int, isFirstStart: Boolean): Any {
-        return (try {
+    override suspend fun saveLanguage(currentLanguageId: Int, isFirstStart: Boolean) {
+        try {
             apiService.saveLanguage(
                 LanguageRequest(
                     language = currentLanguageId,
@@ -41,15 +42,13 @@ class LanguagesNetworking(
                 ),
             )
         } catch (e: Exception) {
-            null
-        }) as Any
+        }
     }
 
-    override suspend fun saveSecondLanguage(currentLanguageId: Int): Any {
-        return (try {
+    override suspend fun saveSecondLanguage(currentLanguageId: Int) {
+        try {
             apiService.saveSecondLanguage(SecondLanguageRequest(secondLanguage = currentLanguageId))
         } catch (e: Exception) {
-            null
-        }) as Any
+        }
     }
 }

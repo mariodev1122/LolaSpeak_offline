@@ -8,10 +8,10 @@ import kotlin.coroutines.Continuation
 
 interface TipsNetworkingInput {
 
-    suspend fun getEpisodeTips(i: Int): Any
-    suspend fun getEpisodeTipsFromJourney(i: Int, i2: Int): Any
-    suspend fun getTip(i: Int): Any
-    suspend fun getWatchVideo(i: Int): Any
-    suspend fun saveTipProgress(tipsProgressRequestData: TipsProgressRequestData): Any
-    suspend fun saveWatchProgress(watchVideoProgressRequestData: WatchVideoProgressRequestData): Any
+    suspend fun getEpisodeTips(episodeId: Int): TipsData?
+    suspend fun getEpisodeTipsFromJourney(episodeId: Int, unitId: Int): TipsData?
+    suspend fun getTip(tipId: Int): TipsData?
+    suspend fun getWatchVideo(videoId: Int): TipsData?
+    suspend fun saveTipProgress(tipsProgressRequestData: TipsProgressRequestData)
+    suspend fun saveWatchProgress(watchVideoProgressRequestData: WatchVideoProgressRequestData)
 }

@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface SpeakNetworkingInput {
 
-    suspend fun getSpeakData(): Any
+    suspend fun getSpeakData(): SpeakResponse?
 }

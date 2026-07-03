@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface ReviewNetworkingInput {
 
-    suspend fun getEpisodeData(i: Int): Any
+    suspend fun getEpisodeData(episodeId: Int): EpisodeData?
 }

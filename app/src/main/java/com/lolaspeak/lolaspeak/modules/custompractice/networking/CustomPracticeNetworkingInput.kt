@@ -9,8 +9,8 @@ import kotlin.coroutines.Continuation
 
 interface CustomPracticeNetworkingInput {
 
-    suspend fun generateAiContent(str: String, aiTabLayoutItemType: AiTabLayoutItemType): Any
-    suspend fun getAiContentSearchPrompts(): Any
-    suspend fun getAiSearchHistory(i: Int): Any
-    suspend fun getLastGeneratedAiContent(): Any
+    suspend fun generateAiContent(str: String, aiTabLayoutItemType: AiTabLayoutItemType): AiContentGenerateResponse?
+    suspend fun getAiContentSearchPrompts(): AiContentSearchPromptsResponse?
+    suspend fun getAiSearchHistory(i: Int): AiSearchHistoryResponse?
+    suspend fun getLastGeneratedAiContent(): GeneratedAiContentResponse?
 }

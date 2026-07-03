@@ -7,12 +7,12 @@ class WatchNetworking(
     private val apiService: NetworkApiService,
 ) : WatchNetworkingInput {
 
-    override suspend fun getWatchPacks(): Any {
+    override suspend fun getWatchPacks(): WatchPacksData? {
         return (try {
             apiService.getWatchPacks()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
 }

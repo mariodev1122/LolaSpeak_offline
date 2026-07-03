@@ -26,9 +26,9 @@ class MainNetworking(
     }
 
     override suspend fun prepareUnspeakable() {
-        (try {
+        try {
             apiService.prepareUnspeakable()
         } catch (_: Exception) {
-        })
+        }
     }
 }

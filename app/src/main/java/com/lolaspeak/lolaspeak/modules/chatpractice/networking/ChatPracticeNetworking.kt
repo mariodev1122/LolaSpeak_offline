@@ -5,10 +5,15 @@ import com.google.gson.reflect.TypeToken
 import com.lolaspeak.lolaspeak.networking.NetworkApiService
 import com.lolaspeak.lolaspeak.modules.chatpractice.model.FreeSpeakingChatProgressRequestParams
 import com.lolaspeak.lolaspeak.modules.chatpractice.model.RegularChatProgressRequestParams
+import com.lolaspeak.lolaspeak.networking.model.chatpractice.ChatDetails
 import com.lolaspeak.lolaspeak.networking.model.chatpractice.ChatPhraseProgress
 import com.lolaspeak.lolaspeak.networking.model.chatpractice.ChatPhraseProgressResponse
+import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingChatDetails
 import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingHintRequest
+import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingProgressResponse
 import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingTranslateRequest
+import com.lolaspeak.lolaspeak.networking.model.common.OkResponse
+import com.lolaspeak.lolaspeak.networking.model.common.StringResponse
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -21,71 +26,71 @@ class ChatPracticeNetworking(
     private val apiService: NetworkApiService,
 ) : ChatPracticeNetworkingInput {
 
-    override suspend fun deleteChat(i: Int, str: String): Any {
+    override suspend fun deleteChat(i: Int, str: String): OkResponse? {
         return (try {
             apiService.deleteChat(i, str)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun deleteFreeSpeakingChat(i: Int, z: Boolean): Any {
+    override suspend fun deleteFreeSpeakingChat(topicId: Int, isUser: Boolean): OkResponse? {
         return (try {
-            apiService.deleteFreeSpeakingChat(i, if (z) 1 else 0)
+            apiService.deleteFreeSpeakingChat(topicId, if (isUser) 1 else 0)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun freeSpeakingHint(freeSpeakingHintRequest: FreeSpeakingHintRequest, z: Boolean): Any {
+    override suspend fun freeSpeakingHint(request: FreeSpeakingHintRequest, z: Boolean): StringResponse? {
         return (try {
-            apiService.freeSpeakingHint(freeSpeakingHintRequest, if (z) 1 else 0)
+            apiService.freeSpeakingHint(request, if (z) 1 else 0)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun freeSpeakingTranslate(freeSpeakingTranslateRequest: FreeSpeakingTranslateRequest): Any {
+    override suspend fun freeSpeakingTranslate(request: FreeSpeakingTranslateRequest): StringResponse? {
         return (try {
-            apiService.freeSpeakingTranslate(freeSpeakingTranslateRequest)
+            apiService.freeSpeakingTranslate(request)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun getChatDetails(i: Int, str: String): Any {
+    override suspend fun getChatDetails(i: Int, str: String): ChatDetails? {
         return (try {
             apiService.getChatDetails(i, str)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun getFreeSpeakingChatDetails(i: Int, z: Boolean): Any {
+    override suspend fun getFreeSpeakingChatDetails(topicId: Int, isUser: Boolean): FreeSpeakingChatDetails? {
         return try {
-            apiService.getFreeSpeakingChatDetails(i, if (z) 1 else 0)
+            apiService.getFreeSpeakingChatDetails(topicId, if (isUser) 1 else 0)
         } catch (e: Exception) {
             e.printStackTrace()
             null
-        } as Any
+        }
     }
 
-    override suspend fun saveChatPhraseProgress(regularChatProgressRequestParams: RegularChatProgressRequestParams): ChatPhraseProgressResponse? {
+    override suspend fun saveChatPhraseProgress(params: RegularChatProgressRequestParams): ChatPhraseProgressResponse? {
         return try {
             val gson = Gson()
             val mediaTypeTextPlain = "text/plain".toMediaType()
-            val progress = buildChatPhraseProgress(regularChatProgressRequestParams)
+            val progress = buildChatPhraseProgress(params)
             val paramsMap = progressToPartMap(gson, mediaTypeTextPlain, progress)
-            regularChatProgressRequestParams.challengeId?.let { challengeId ->
+            params.challengeId?.let { challengeId ->
                 paramsMap["challenge_id"] = challengeId.toString().toRequestBody(mediaTypeTextPlain)
             }
-            val audioPart = createFilePart("audio_file", regularChatProgressRequestParams.audioPath)
-            val videoPart = createFilePart("video_file", regularChatProgressRequestParams.videoPath)
-            val previewPart = createFilePart("preview", regularChatProgressRequestParams.previewPath)
-            val intonationPart = createFilePart("intonation_image", regularChatProgressRequestParams.intonationImagePath)
+            val audioPart = createFilePart("audio_file", params.audioPath)
+            val videoPart = createFilePart("video_file", params.videoPath)
+            val previewPart = createFilePart("preview", params.previewPath)
+            val intonationPart = createFilePart("intonation_image", params.intonationImagePath)
             apiService.saveChatPhraseProgress(
-                regularChatProgressRequestParams.phraseId,
-                regularChatProgressRequestParams.chatDifficulty,
+                params.phraseId,
+                params.chatDifficulty,
                 audioPart,
                 videoPart,
                 previewPart,
@@ -97,17 +102,17 @@ class ChatPracticeNetworking(
         }
     }
 
-    override suspend fun saveFreeSpeakingProgress(freeSpeakingChatProgressRequestParams: FreeSpeakingChatProgressRequestParams): Any {
+    override suspend fun saveFreeSpeakingProgress(params: FreeSpeakingChatProgressRequestParams): FreeSpeakingProgressResponse? {
         return try {
             val gson = Gson()
             val mediaTypeTextPlain = "text/plain".toMediaType()
-            val progress = buildFreeSpeakingProgress(freeSpeakingChatProgressRequestParams)
+            val progress = buildFreeSpeakingProgress(params)
             val paramsMap = progressToPartMap(gson, mediaTypeTextPlain, progress)
-            val audioPart = createFilePart("audio_file", freeSpeakingChatProgressRequestParams.audioPath)
-            val videoPart = createFilePart("video_file", freeSpeakingChatProgressRequestParams.videoPath)
-            val previewPart = createFilePart("preview", freeSpeakingChatProgressRequestParams.previewPath)
+            val audioPart = createFilePart("audio_file", params.audioPath)
+            val videoPart = createFilePart("video_file", params.videoPath)
+            val previewPart = createFilePart("preview", params.previewPath)
             apiService.saveFreeSpeakingProgress(
-                freeSpeakingChatProgressRequestParams.chatId,
+                params.chatId,
                 audioPart,
                 videoPart,
                 previewPart,
@@ -115,7 +120,7 @@ class ChatPracticeNetworking(
             )
         } catch (e: Exception) {
             null
-        } as Any
+        }
     }
 
     private fun buildChatPhraseProgress(params: RegularChatProgressRequestParams): ChatPhraseProgress {
@@ -130,14 +135,14 @@ class ChatPracticeNetworking(
             createdAt = Instant.now().toString(),
             pronunciationResult = params.pronunciationResult,
             phonemesProbabilities = params.phonemesProbabilities,
-            guidedSpeakingCorrectedText = grammar.correctedSentence,
-            guidedSpeakingSimilarity = grammar.similarity,
-            guidedSpeakingInserts = grammar.inserts,
-            guidedSpeakingDeletions = grammar.deletions,
-            guidedSpeakingReplaces = grammar.replaces,
-            guidedSpeakingEquals = grammar.equals,
-            guidedSpeakingRecognizedSentenceList = grammar.recognizedSentenceList,
-            guidedSpeakingImprovedSentenceList = grammar.improvedSentenceList,
+            guidedSpeakingCorrectedText = grammar?.correctedSentence,
+            guidedSpeakingSimilarity = grammar?.similarity,
+            guidedSpeakingInserts = grammar?.inserts,
+            guidedSpeakingDeletions = grammar?.deletions,
+            guidedSpeakingReplaces = grammar?.replaces,
+            guidedSpeakingEquals = grammar?.equals,
+            guidedSpeakingRecognizedSentenceList = grammar?.recognizedSentenceList,
+            guidedSpeakingImprovedSentenceList = grammar?.improvedSentenceList,
         )
     }
 

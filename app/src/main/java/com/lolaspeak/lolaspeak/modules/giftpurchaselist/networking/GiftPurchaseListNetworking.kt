@@ -7,12 +7,12 @@ class GiftPurchaseListNetworking(
     private val apiService: NetworkApiService,
 ) : GiftPurchaseListNetworkingInput {
 
-    override suspend fun getGiftPurchaseList(): Any {
+    override suspend fun getGiftPurchaseList(): GiftPurchaseListResponse? {
         return (try {
             apiService.getGiftPurchaseList()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
 }

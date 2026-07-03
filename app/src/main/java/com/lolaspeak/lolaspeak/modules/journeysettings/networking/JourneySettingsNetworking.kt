@@ -9,20 +9,20 @@ class JourneySettingsNetworking(
     private val apiService: NetworkApiService,
 ) : JourneySettingsNetworkingInput {
 
-    override suspend fun getJourneyItemTypes(): Any {
+    override suspend fun getJourneyItemTypes(): JourneyItemTypesResponse? {
         return (try {
             apiService.getJourneyItemTypes()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun saveJourneyItemTypes(journeySaveItemTypesRequest: JourneySaveItemTypesRequest): Any {
+    override suspend fun saveJourneyItemTypes(journeySaveItemTypesRequest: JourneySaveItemTypesRequest): OkResponse? {
         return (try {
             apiService.saveJourneyItemTypes(journeySaveItemTypesRequest)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
 }

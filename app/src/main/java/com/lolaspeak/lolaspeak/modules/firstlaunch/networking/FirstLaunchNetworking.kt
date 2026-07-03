@@ -2,9 +2,13 @@ package com.lolaspeak.lolaspeak.modules.firstlaunch.networking
 
 import android.util.Log
 import com.lolaspeak.lolaspeak.networking.NetworkApiService
+import com.lolaspeak.lolaspeak.networking.model.common.OkResponse
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.AgeRequest
+import com.lolaspeak.lolaspeak.networking.model.firstlaunch.FirstLaunchResponse
+import com.lolaspeak.lolaspeak.networking.model.firstlaunch.HowDidYouFindAndAgeResponse
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.HowDidYouFindRequest
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.HowsRequest
+import com.lolaspeak.lolaspeak.networking.model.firstlaunch.HowsResponse
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.NotificationRequest
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.PracticeGoalRequest
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.StruggleResponse
@@ -13,41 +17,42 @@ import com.lolaspeak.lolaspeak.networking.model.firstlaunch.TopicsRequest
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.UsernameRequest
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.UsersLevelRequest
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.WhysRequest
+import com.lolaspeak.lolaspeak.networking.model.firstlaunch.WhysResponse
 
 class FirstLaunchNetworking(
     private val apiService: NetworkApiService,
 ) : FirstLaunchNetworkingInput {
 
-    override suspend fun getData(): Any {
+    override suspend fun getData(): FirstLaunchResponse? {
         return (try {
             apiService.getFirstLaunchData()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun getFirstLaunchHows(): Any {
+    override suspend fun getFirstLaunchHows(): HowsResponse? {
         return (try {
             apiService.getFirstLaunchHows()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun getFirstLaunchWhys(): Any {
+    override suspend fun getFirstLaunchWhys(): WhysResponse? {
         return (try {
             apiService.getFirstLaunchWhys()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun getHowDidYouFindAndAge(): Any {
+    override suspend fun getHowDidYouFindAndAge(): HowDidYouFindAndAgeResponse? {
         return (try {
             apiService.getHowDidYouFindAndAge()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
     override suspend fun getStruggles(): StruggleResponse? {
@@ -106,7 +111,7 @@ class FirstLaunchNetworking(
         return
     }
 
-    override suspend fun saveOnboardingFinished(str: String): Any {
+    override suspend fun saveOnboardingFinished(str: String): OkResponse? {
         return try {
             val response = apiService.saveOnboardingFinished()
             Log.d(">>>>>", "saveOnboardingFinished sent, id: $str, ok: ${response.ok}")
@@ -114,7 +119,7 @@ class FirstLaunchNetworking(
         } catch (e: Exception) {
             Log.d(">>>>>", "saveOnboardingFinished failed, id: $str, error: ${e.message}")
             null
-        } as Any
+        }
     }
 
     override suspend fun savePracticeGoal(str: String) {
@@ -141,11 +146,10 @@ class FirstLaunchNetworking(
         return
     }
 
-    override suspend fun saveUsersLevel(str: String): Any {
+    override suspend fun saveUsersLevel(str: String) {
         try {
             apiService.saveUsersLevel(UsersLevelRequest(str))
         } catch (_: Exception) {
         }
-        return Unit as Any
     }
 }

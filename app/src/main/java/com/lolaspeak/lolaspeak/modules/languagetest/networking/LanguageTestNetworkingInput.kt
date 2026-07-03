@@ -9,8 +9,8 @@ import kotlin.coroutines.Continuation
 
 interface LanguageTestNetworkingInput {
 
-    suspend fun getGrammarTestData(): Any
-    suspend fun getLexicalTestData(): Any
-    suspend fun getVocabularyTestData(): Any
-    suspend fun saveVocabularyTestResult(vocabularyTestResult: VocabularyTestResult): Any
+    suspend fun getGrammarTestData(): GrammarTestDataResponse?
+    suspend fun getLexicalTestData(): LexicalTestDataResponse?
+    suspend fun getVocabularyTestData(): VocabularyTestDataResponse?
+    suspend fun saveVocabularyTestResult(vocabularyTestResult: VocabularyTestResult)
 }

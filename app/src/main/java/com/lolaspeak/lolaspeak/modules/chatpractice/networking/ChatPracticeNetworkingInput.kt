@@ -10,16 +10,15 @@ import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingProgres
 import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingTranslateRequest
 import com.lolaspeak.lolaspeak.networking.model.common.OkResponse
 import com.lolaspeak.lolaspeak.networking.model.common.StringResponse
-import kotlin.coroutines.Continuation
 
 interface ChatPracticeNetworkingInput {
 
-    suspend fun deleteChat(i: Int, str: String): Any
-    suspend fun deleteFreeSpeakingChat(i: Int, z: Boolean): Any
-    suspend fun freeSpeakingHint(freeSpeakingHintRequest: FreeSpeakingHintRequest, z: Boolean): Any
-    suspend fun freeSpeakingTranslate(freeSpeakingTranslateRequest: FreeSpeakingTranslateRequest): Any
-    suspend fun getChatDetails(i: Int, str: String): Any
-    suspend fun getFreeSpeakingChatDetails(i: Int, z: Boolean): Any
-    suspend fun saveChatPhraseProgress(regularChatProgressRequestParams: RegularChatProgressRequestParams): ChatPhraseProgressResponse?
-    suspend fun saveFreeSpeakingProgress(freeSpeakingChatProgressRequestParams: FreeSpeakingChatProgressRequestParams): Any
+    suspend fun deleteChat(i: Int, str: String): OkResponse?
+    suspend fun deleteFreeSpeakingChat(topicId: Int, isUser: Boolean): OkResponse?
+    suspend fun freeSpeakingHint(request: FreeSpeakingHintRequest, z: Boolean): StringResponse?
+    suspend fun freeSpeakingTranslate(request: FreeSpeakingTranslateRequest): StringResponse?
+    suspend fun getChatDetails(i: Int, str: String): ChatDetails?
+    suspend fun getFreeSpeakingChatDetails(topicId: Int, isUser: Boolean): FreeSpeakingChatDetails?
+    suspend fun saveChatPhraseProgress(params: RegularChatProgressRequestParams): ChatPhraseProgressResponse?
+    suspend fun saveFreeSpeakingProgress(params: FreeSpeakingChatProgressRequestParams): FreeSpeakingProgressResponse?
 }

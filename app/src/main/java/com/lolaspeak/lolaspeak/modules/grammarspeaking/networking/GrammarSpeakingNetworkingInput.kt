@@ -7,14 +7,13 @@ import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarSpeakingCompareRe
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarSpeakingProgressRequest
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarSpeakingProgressResponse
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarSpeakingResponse
-import kotlin.coroutines.Continuation
 
 interface GrammarSpeakingNetworkingInput {
 
-    suspend fun deleteGrammarSpeaking(i: Int): Any
-    suspend fun getGrammarSpeaking(i: Int, i2: Int): Any
-    suspend fun getGrammarSpeaking(i: Int): Any
-    suspend fun postGrammarHistory(grammarHistoryRequest: GrammarHistoryRequest): Any
-    suspend fun postGrammarSpeakingProgress(i: Int, grammarSpeakingProgressRequest: GrammarSpeakingProgressRequest): Any
-    suspend fun putGrammarSpeakingCompare(i: Int, grammarSpeakingCompareRequest: GrammarSpeakingCompareRequest): Any
+    suspend fun deleteGrammarSpeaking(i: Int): OkResponse?
+    suspend fun getGrammarSpeaking(i: Int, i2: Int): GrammarSpeakingResponse?
+    suspend fun getGrammarSpeaking(i: Int): GrammarSpeakingResponse?
+    suspend fun postGrammarHistory(request: GrammarHistoryRequest): OkResponse?
+    suspend fun postGrammarSpeakingProgress(i: Int, request: GrammarSpeakingProgressRequest): GrammarSpeakingProgressResponse?
+    suspend fun putGrammarSpeakingCompare(i: Int, request: GrammarSpeakingCompareRequest): GrammarSpeakingCompareResponse?
 }

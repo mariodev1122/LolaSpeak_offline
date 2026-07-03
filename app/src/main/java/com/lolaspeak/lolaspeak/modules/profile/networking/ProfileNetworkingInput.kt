@@ -9,6 +9,6 @@ import kotlin.coroutines.Continuation
 interface ProfileNetworkingInput {
 
     suspend fun getAchievementsProgress(): AchievementsProgressData?
-    suspend fun getProgressData(): Any
-    suspend fun increaseActivityTime(activityTimeResponseData: ActivityTimeResponseData): Any
+    suspend fun getProgressData(): ProgressData?
+    suspend fun increaseActivityTime(activityTimeResponseData: ActivityTimeResponseData)
 }

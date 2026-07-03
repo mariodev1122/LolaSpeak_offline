@@ -8,12 +8,12 @@ class WordsRewardNetworking(
     private val apiService: NetworkApiService,
 ) : WordsRewardNetworkingInput {
 
-    override suspend fun retrieveWordsPracticeStatistics(wordsPracticeStatisticsRequest: WordsPracticeStatisticsRequest): Any {
+    override suspend fun retrieveWordsPracticeStatistics(request: WordsPracticeStatisticsRequest): WordsPracticeStatisticsResponse? {
         return (try {
-            apiService.retrieveWordsPracticeStatistics(wordsPracticeStatisticsRequest)
+            apiService.retrieveWordsPracticeStatistics(request)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
 }

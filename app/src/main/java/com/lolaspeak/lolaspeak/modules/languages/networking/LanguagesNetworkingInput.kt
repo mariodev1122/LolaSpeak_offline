@@ -9,8 +9,8 @@ import kotlin.coroutines.Continuation
 interface LanguagesNetworkingInput {
 
     suspend fun deleteSecondLanguage(): OkResponse?
-    suspend fun getSelectedLanguages(): Any
+    suspend fun getSelectedLanguages(): SelectedLanguagesResponse?
     suspend fun getSupportedLanguages(): SupportedLanguagesResponse?
-    suspend fun saveLanguage(i: Int, z: Boolean): Any
-    suspend fun saveSecondLanguage(i: Int): Any
+    suspend fun saveLanguage(i: Int, z: Boolean)
+    suspend fun saveSecondLanguage(i: Int)
 }

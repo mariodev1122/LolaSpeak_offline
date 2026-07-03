@@ -12,53 +12,45 @@ class FeedbackNetworking(
     private val apiService: NetworkApiService,
 ) : FeedbackNetworkingInput {
 
-    override suspend fun sendChatFeedback(chatFeedbackRequestData: ChatFeedbackRequestData): Any {
-        return (try {
-            apiService.sendChatFeedback(chatFeedbackRequestData)
+    override suspend fun sendChatFeedback(data: ChatFeedbackRequestData) {
+        try {
+            apiService.sendChatFeedback(data)
         } catch (e: Exception) {
-            null
-        }) as Any
+        }
     }
 
-    override suspend fun sendCourseFeedback(courseFeedbackRequestData: CourseFeedbackRequestData): Any {
-        return (try {
-            apiService.sendCourseFeedback(courseFeedbackRequestData)
+    override suspend fun sendCourseFeedback(data: CourseFeedbackRequestData) {
+        try {
+            apiService.sendCourseFeedback(data)
         } catch (e: Exception) {
-            null
-        }) as Any
+        }
     }
 
-    override suspend fun sendEmail(usersEmailRequestData: UsersEmailRequestData): Any {
-        return (try {
-            apiService.sendEmail(usersEmailRequestData)
+    override suspend fun sendEmail(data: UsersEmailRequestData) {
+        try {
+            apiService.sendEmail(data)
         } catch (e: Exception) {
-            null
-        }) as Any
+        }
     }
 
-    override suspend fun sendEpisodeFeedback(episodeFeedbackRequestData: EpisodeFeedbackRequestData): Any {
-        return (try {
-            apiService.sendEpisodeFeedback(episodeFeedbackRequestData)
+    override suspend fun sendEpisodeFeedback(data: EpisodeFeedbackRequestData) {
+        try {
+            apiService.sendEpisodeFeedback(data)
         } catch (e: Exception) {
-            null
-        }) as Any
+        }
     }
 
-    override suspend fun sendIssue(issueRequestData: IssueRequestData): Any {
-        return (try {
-            apiService.sendIssue(issueRequestData)
+    override suspend fun sendIssue(data: IssueRequestData) {
+        try {
+            apiService.sendIssue(data)
         } catch (e: Exception) {
-            null
-        }) as Any
+        }
     }
 
-    override suspend fun sendNewJourneyItemFeedback(
-        newJourneyItemFeedbackRequestData: NewJourneyItemFeedbackRequestData,
-    ): Any {
-        return (try {
-            apiService.sendNewJourneyItemFeedback(newJourneyItemFeedbackRequestData)
+    override suspend fun sendNewJourneyItemFeedback(data: NewJourneyItemFeedbackRequestData) {
+        try {
+            apiService.sendNewJourneyItemFeedback(data)
         } catch (e: Exception) {
-            null
-        }) as Any
+        }
     }
 }

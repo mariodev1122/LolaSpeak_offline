@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface ReadingChatsNetworkingInput {
 
-    suspend fun getReadingChats(): Any
+    suspend fun getReadingChats(): ReadingChatsResponse?
 }

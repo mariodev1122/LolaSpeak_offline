@@ -1,6 +1,7 @@
 package com.lolaspeak.lolaspeak.modules.practice.networking
 
 import com.lolaspeak.lolaspeak.networking.NetworkApiService
+import com.lolaspeak.lolaspeak.networking.model.practice.EpisodeData
 import com.lolaspeak.lolaspeak.networking.model.practice.EpisodeProgressRequest
 import com.lolaspeak.lolaspeak.networking.model.pronunciation.PronunciationProgressRequestData
 
@@ -8,37 +9,33 @@ class PracticeNetworking(
     private val apiService: NetworkApiService,
 ) : PracticeNetworkingInput {
 
-    override suspend fun getData(i: Int, i2: Int): Any {
+    override suspend fun getData(i: Int, i2: Int): EpisodeData? {
         return (try {
             apiService.getEpisodeFromJourney(i, i2)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun getData(i: Int): Any {
+    override suspend fun getData(i: Int): EpisodeData? {
         return (try {
             apiService.getEpisode(i)
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun pushPhraseProgress(pronunciationProgressRequestData: PronunciationProgressRequestData): Any {
-        return (try {
-            apiService.savePhraseProgress(pronunciationProgressRequestData)
-            Unit
+    override suspend fun pushPhraseProgress(request: PronunciationProgressRequestData) {
+        try {
+            apiService.savePhraseProgress(request)
         } catch (e: Exception) {
-            Unit
-        }) as Any
+        }
     }
 
-    override suspend fun saveEpisodesProgress(episodeProgressRequest: EpisodeProgressRequest): Any {
-        return (try {
-            apiService.saveEpisodesProgress(episodeProgressRequest)
-            Unit
+    override suspend fun saveEpisodesProgress(request: EpisodeProgressRequest) {
+        try {
+            apiService.saveEpisodesProgress(request)
         } catch (e: Exception) {
-            Unit
-        }) as Any
+        }
     }
 }

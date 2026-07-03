@@ -6,6 +6,6 @@ import kotlin.coroutines.Continuation
 
 interface FamilyPlanListNetworkingInput {
 
-    suspend fun deleteFamilyPlanAccount(i: Int): Any
-    suspend fun getFamilyplanData(): Any
+    suspend fun deleteFamilyPlanAccount(i: Int): OkResponse?
+    suspend fun getFamilyplanData(): FamilyPlanDataResponse?
 }

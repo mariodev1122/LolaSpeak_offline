@@ -7,8 +7,8 @@ import kotlin.coroutines.Continuation
 
 interface PronunciationNetworkingInput {
 
-    suspend fun getAiPronunciationList(i: Int): Any
-    suspend fun getPhrasesByEpisode(i: Int): Any
-    suspend fun getPhrasesByPack(i: Int): Any
+    suspend fun getAiPronunciationList(i: Int): PronunciationPhrasesData?
+    suspend fun getPhrasesByEpisode(i: Int): PronunciationPhrasesData?
+    suspend fun getPhrasesByPack(i: Int): PronunciationPhrasesData?
     suspend fun savePhraseProgress(pronunciationProgressRequestData: PronunciationProgressRequestData): Any
 }

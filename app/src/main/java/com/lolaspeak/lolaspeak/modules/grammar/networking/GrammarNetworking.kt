@@ -7,12 +7,12 @@ class GrammarNetworking(
     private val apiService: NetworkApiService,
 ) : GrammarNetworkingInput {
 
-    override suspend fun getGrammarProgram(): Any {
+    override suspend fun getGrammarProgram(): GrammarProgramResponse? {
         return (try {
             apiService.getGrammarProgram()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
 }

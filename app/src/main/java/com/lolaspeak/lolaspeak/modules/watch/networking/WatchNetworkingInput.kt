@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface WatchNetworkingInput {
 
-    suspend fun getWatchPacks(): Any
+    suspend fun getWatchPacks(): WatchPacksData?
 }

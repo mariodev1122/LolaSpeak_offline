@@ -9,13 +9,13 @@ import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardUsernameR
 
 interface LeaderboardNetworkingInput {
 
-    suspend fun checkLeaderboardResult(): Any
-    suspend fun generateLeaderboardAvatar(): Any
-    suspend fun generateLeaderboardUsername(): Any
-    suspend fun getLeaderboard(): Any
+    suspend fun checkLeaderboardResult(): LeaderboardResultResponse?
+    suspend fun generateLeaderboardAvatar(): LeaderboardAvatarResponse?
+    suspend fun generateLeaderboardUsername(): LeaderboardUsernameResponse?
+    suspend fun getLeaderboard(): LeaderboardResponse?
     suspend fun getLeaderboardMyXp(): LeaderboardMyXpResponse?
-    suspend fun notifyLeaderboardResultSeen(): Any
-    suspend fun saveLeaderboardAvatar(str: String): Any
-    suspend fun saveLeaderboardUsername(str: String): Any
-    suspend fun startLeaderboardCompetition(): Any
+    suspend fun notifyLeaderboardResultSeen(): OkResponse?
+    suspend fun saveLeaderboardAvatar(str: String): OkResponse?
+    suspend fun saveLeaderboardUsername(str: String): OkResponse?
+    suspend fun startLeaderboardCompetition(): OkResponse?
 }

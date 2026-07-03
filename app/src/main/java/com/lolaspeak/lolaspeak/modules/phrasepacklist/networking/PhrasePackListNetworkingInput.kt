@@ -5,5 +5,5 @@ import kotlin.coroutines.Continuation
 
 interface PhrasePackListNetworkingInput {
 
-    suspend fun getPhrasePacks(): Any
+    suspend fun getPhrasePacks(): PhrasePacksResponse?
 }
