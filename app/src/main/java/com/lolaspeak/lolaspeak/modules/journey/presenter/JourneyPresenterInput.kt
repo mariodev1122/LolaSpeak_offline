@@ -33,7 +33,7 @@ interface JourneyPresenterInput {
     )
     fun presentEpisodeTips(episodeId: Int, unitId: Int?)
     fun presentFeedbackModal(dialogKind: FeedbackDialogKind, episodeId: Int, courseId: Int)
-    fun presentFiveStarRateModal(journeyItemTypeSettingsMode: JourneyItemTypeSettingsMode, journeyItemType: JourneyItemType)
+    fun presentFiveStarRateModal(journeyItemTypeSettingsMode: JourneyItemTypeSettingsMode, journeyItemType: JourneyItemType?)
     fun presentFutureJourneyContentHint()
     fun presentGiftPurchaseScreen()
     fun presentHeader(isNewFlow: Boolean)

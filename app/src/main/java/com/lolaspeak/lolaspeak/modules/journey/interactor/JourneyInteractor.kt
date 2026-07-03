@@ -1,5 +1,6 @@
 package com.lolaspeak.lolaspeak.modules.journey.interactor
 
+import com.lolaspeak.lolaspeak.BuildConfig
 import com.lolaspeak.lolaspeak.components.FiveStarRateModal
 import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementItem
 import com.lolaspeak.lolaspeak.modules.feedback.model.FeedbackDialogKind
@@ -8,6 +9,7 @@ import com.lolaspeak.lolaspeak.modules.journey.model.JourneyFlowData
 import com.lolaspeak.lolaspeak.modules.journey.model.JourneyFlowType
 import com.lolaspeak.lolaspeak.modules.journey.model.JourneyItem
 import com.lolaspeak.lolaspeak.modules.journey.model.JourneyItemState
+import com.lolaspeak.lolaspeak.modules.journey.model.JourneyItemTrailType
 import com.lolaspeak.lolaspeak.modules.journey.model.JourneyItemType
 import com.lolaspeak.lolaspeak.modules.journey.model.JourneyNextSectionItem
 import com.lolaspeak.lolaspeak.modules.journey.model.NewJourneyItemFeedback
@@ -26,12 +28,12 @@ import com.lolaspeak.lolaspeak.networking.model.feedbacks.JourneyItemFeedbackReq
 import com.lolaspeak.lolaspeak.networking.model.feedbacks.NewJourneyItemFeedbackRequestData
 import com.lolaspeak.lolaspeak.networking.model.journey.JourneyResponse
 import com.lolaspeak.lolaspeak.networking.model.journey.JourneySection
-import com.lolaspeak.lolaspeak.networking.model.journey.JourneyUnit
 import com.lolaspeak.lolaspeak.networking.model.journey.JourneyUnitItem
 import com.lolaspeak.lolaspeak.networking.model.journey.JourneyUpdates
 import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
-import com.lolaspeak.lolaspeak.networking.model.journey_v4.JourneyNextSection
+import com.lolaspeak.lolaspeak.networking.model.journey_v4.JourneyItemTypeData
 import com.lolaspeak.lolaspeak.networking.model.journey_v4.JourneyResponseV4
+import com.lolaspeak.lolaspeak.networking.model.progress.CourseCompletedInfo
 import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardMyXpResponse
 import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResultData as NetworkLeaderboardResultData
 import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResultResponse
@@ -98,11 +100,8 @@ class JourneyInteractor(
     private var journeyItemTypeSettingsMode: FiveStarRateModal.JourneyItemTypeSettingsMode =
         FiveStarRateModal.JourneyItemTypeSettingsMode.HIDDEN
 
-    private var isFirstJourneyLoad: Boolean = true
-
     override fun onViewCreated() {
         presenter.notifyFirstLoadStarted()
-        isFirstJourneyLoad = true
     }
 
     override fun onPause() {
@@ -113,7 +112,7 @@ class JourneyInteractor(
         isJourneyScreenVisible = true
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val leaderboardMyXp = leaderboardNetworking.getLeaderboardMyXp()
+            val leaderboardMyXp = leaderboardNetworking.getLeaderboardMyXp() as? LeaderboardMyXpResponse
             if (leaderboardMyXp != null) {
                 val previousXp = leaderboardMyXpService.myXpData?.userXp
                 val currentXp = leaderboardMyXp.data?.userXp
@@ -128,11 +127,63 @@ class JourneyInteractor(
                 }
                 leaderboardMyXpService.myXpData = leaderboardMyXp.data
             }
-            withContext(Dispatchers.Main) {
-                presenter.presentHeader(journeyFlowData?.currentFlow == JourneyFlowType.V3)
+            launch(Dispatchers.IO) {
+                onResumeContinuation(leaderboardMyXp)
             }
-            updateAllJourneyItems(isFirstLoad = isFirstJourneyLoad)
         }
+    }
+
+    private suspend fun onResumeContinuation(leaderboardMyXp: LeaderboardMyXpResponse?) {
+        if (journeyFlowData == null) {
+            journeyFlowData = journeyNetworking.getJourneyFlowVersion() as? JourneyFlowData
+        }
+        withContext(Dispatchers.Main) {
+            presenter.presentHeader(journeyFlowData?.currentFlow == JourneyFlowType.V3)
+        }
+        if (journeyItems.isEmpty()) {
+            updateAllJourneyItems(isFirstLoad = true)
+        } else if (journeyFlowData?.currentFlow == JourneyFlowType.V3) {
+            val prevHighlightedIndex = highlightedIndex
+            val prevUnitNumber = highlightedItem?.unitNumber ?: 0
+            val prevSectionNumber = highlightedItem?.sectionNumber ?: 0
+            val prevSectionName = currentSectionName
+            val prevSectionImage = currentSectionImage
+            val prevSectionLessons = currentSectionLessons
+
+            updateAllJourneyItems(isFirstLoad = false)
+
+            val newUnitNumber = highlightedItem?.unitNumber ?: 0
+            val newSectionNumber = highlightedItem?.sectionNumber ?: 0
+
+            if (returningFromPractice && newUnitNumber != prevUnitNumber && prevUnitNumber != 0) {
+                val showSectionCompleted = newSectionNumber != prevSectionNumber && prevSectionNumber != 0
+                showUnitCompletedCongratulation(
+                    prevUnitNumber,
+                    showSectionCompleted,
+                    prevSectionNumber,
+                    prevSectionName,
+                    prevSectionImage,
+                    prevSectionLessons,
+                )
+            }
+
+            if (returningFromPractice && prevHighlightedIndex != highlightedIndex) {
+                val prevItem = journeyItems.getOrNull(prevHighlightedIndex - 1)
+                if (leaderboardMyXp != null && !leaderboardMyXp.assigned && prevItem != null &&
+                    prevItem.unitNumber == 1 &&
+                    (prevItem.type == JourneyItemType.UNIT || prevItem.type == JourneyItemType.UNIT_NEW)
+                ) {
+                    requestCompetitionStart(LeaderboardSource.JOURNEY_ITEM_2)
+                } else {
+                    checkNewJourneyFeedbackNeeded()
+                }
+            } else {
+                checkLockedItem()
+            }
+        } else {
+            checkCurrentItem()
+        }
+        returningFromPractice = false
     }
 
     override fun selectedEnglishLevelChanged() {
@@ -168,69 +219,125 @@ class JourneyInteractor(
             item.unitId,
             item.type.name,
             item.state.name,
-        ) as? JourneyUpdates ?: return@coroutineScope
-        if (!updates.modified) return@coroutineScope
+        ) as? JourneyUpdates
+
+        if (updates == null || !updates.modified) {
+            withContext(Dispatchers.Main) {
+                presenter.presentCurrentPosition()
+            }
+            requestJourneyFlowNotification()
+            updateStatusButtonsOldFlow()
+            checkLockedItem()
+            return@coroutineScope
+        }
+
+        if (updates.current == "CURRENT") {
+            updateAllJourneyItems(isFirstLoad = false)
+            return@coroutineScope
+        }
+
         launch {
             internalAnalytics.eventJourneysItemFinished(item.type.name)
         }
+
+        item.state = JourneyItemState.COMPLETED
+        lastOpenedJourneyItem = highlightedItem
+
+        val tempJourneyItems = journeyItems.map { it.copy() }.toMutableList()
+
+        tempJourneyItems.getOrNull(highlightedIndex - 1)?.trailType = JourneyItemTrailType.STRAIGHT
+
+        highlightedIndex++
+        var nextItem = tempJourneyItems.getOrNull(highlightedIndex)
+
+        if (nextItem != null &&
+            (nextItem.type == JourneyItemType.UNIT || nextItem.type == JourneyItemType.UNIT_NEW)
+        ) {
+            nextItem.state = JourneyItemState.COMPLETED
+            tempJourneyItems.getOrNull(highlightedIndex - 1)?.trailType = JourneyItemTrailType.STRAIGHT
+            highlightedIndex++
+            nextItem = tempJourneyItems.getOrNull(highlightedIndex)
+        }
+
+        nextItem?.state = JourneyItemState.parse(updates.next ?: "")
+        highlightedItem = nextItem
+
+        tempJourneyItems.getOrNull(highlightedIndex)?.trailType = JourneyItemTrailType.TO_LEFT
+        tempJourneyItems.getOrNull(highlightedIndex - 1)?.trailType = JourneyItemTrailType.TO_RIGHT
+        tempJourneyItems.lastOrNull()?.trailType = JourneyItemTrailType.NONE
+
+        journeyItems = tempJourneyItems
+
         withContext(Dispatchers.Main) {
             showJourneyItems()
         }
+        updateAllJourneyItems(isFirstLoad = false)
+        checkOldJourneyFeedbackNeeded()
     }
 
     private suspend fun updateAllJourneyItems(isFirstLoad: Boolean) {
-        if (journeyFlowData == null) {
-            journeyFlowData = journeyNetworking.getJourneyFlowVersion() as? JourneyFlowData
-        }
         val newJourney = journeyFlowData?.currentFlow == JourneyFlowType.V3
-        val journeyData = if (newJourney) {
-            val response = if (selectedSectionId != -1) {
-                journeyNetworking.getJourneysNewFlow(selectedSectionId) as? JourneyResponseV4
-            } else {
-                journeyNetworking.getJourneysNewFlow() as? JourneyResponseV4
-            } ?: run {
-                finishJourneyLoad(isFirstLoad)
-                return
+        val journeyData = when {
+            newJourney -> {
+                val response = if (selectedSectionId != -1 && selectedSectionId != inProgressSectionId) {
+                    journeyNetworking.getJourneysNewFlow(selectedSectionId) as? JourneyResponseV4
+                } else {
+                    val defaultResponse = journeyNetworking.getJourneysNewFlow() as? JourneyResponseV4
+                    if (defaultResponse != null) {
+                        val currentSectionId = defaultResponse.journeySections.currentSection.id
+                        inProgressSectionId = currentSectionId
+                        selectedSectionId = currentSectionId
+                    }
+                    defaultResponse
+                }
+                response?.let { JourneyData(it) }
             }
-            currentSectionName = response.journeySections.currentSection.name
-            currentSectionImage = response.journeySections.currentSection.image.orEmpty()
-            currentSectionLessons = response.journeySections.currentSection.units
-                .flatMap { it.items }
-                .size
-            nextSectionItem = response.journeySections.nextSection.toPresentationItem()
-            journeyItemTypeSettingsMode = if (response.journeySections.itemTypesDisablingAllowed) {
-                FiveStarRateModal.JourneyItemTypeSettingsMode.SETTINGS_BUTTON_ONLY
-            } else {
-                FiveStarRateModal.JourneyItemTypeSettingsMode.HIDDEN
+            else -> {
+                val response = journeyNetworking.getJourneysOldFlow() as? JourneyResponse
+                response?.let { JourneyData(it) }
             }
-            JourneyData(response)
-        } else {
-            val response = journeyNetworking.getJourneysOldFlow() as? JourneyResponse ?: run {
-                finishJourneyLoad(isFirstLoad)
-                return
-            }
-            updateStatusButtonsOldFlow(response)
-            JourneyData(response)
         }
-        val tempJourneyItems = buildJourneyItems(journeyData.journeySections, newJourney)
+
+        journeyNetworking.startStreakChallenge()
+
+        if (journeyData == null) {
+            finishJourneyLoad(isFirstLoad)
+            return
+        }
+
+        currentSectionName = journeyData.currentSectionName
+        currentSectionImage = journeyData.currentSectionImage
+        currentSectionLessons = journeyData.currentSectionLessons
+        journeyItemTypeSettingsMode = when {
+            !newJourney -> FiveStarRateModal.JourneyItemTypeSettingsMode.HIDDEN
+            journeyData.itemTypesDisablingAllowed ->
+                FiveStarRateModal.JourneyItemTypeSettingsMode.FULL_EXTENDED_UI
+            else -> FiveStarRateModal.JourneyItemTypeSettingsMode.SETTINGS_BUTTON_ONLY
+        }
+
+        val tempJourneyItems = buildJourneyItemsFromData(journeyData, newJourney)
+        applyJourneyItemPostProcessing(tempJourneyItems, journeyData)
         journeyItems = tempJourneyItems
-        highlightedIndex = tempJourneyItems.indexOfFirst {
-            it.state == JourneyItemState.CURRENT || it.state == JourneyItemState.LOCKED
-        }
-        highlightedItem = tempJourneyItems.getOrNull(highlightedIndex)
-        val imagesToCache = tempJourneyItems
-            .filter { it.largePreviewImage.isNotEmpty() }
-            .map { it.largePreviewImage }
-            .distinct()
-        withContext(Dispatchers.Main) {
-            presenter.preloadPreviewImages(imagesToCache)
-        }
+
         val allItemsCompleted = getAllItemsCompleted(tempJourneyItems)
-        trackJourneyTabOpenedEvent(newJourney, allItemsCompleted)
-        if (returningFromPractice) {
-            returningFromPractice = false
-            if (newJourney) checkNewJourneyFeedbackNeeded() else checkOldJourneyFeedbackNeeded()
+        nextSectionItem = journeyData.nextSection?.let { nextSection ->
+            JourneyNextSectionItem(nextSection, allItemsCompleted, showViewAllButton = true)
         }
+
+        val imagesToCache = journeyItems.asSequence()
+            .drop(highlightedIndex)
+            .take(3)
+            .filter { it.largePreviewImage.isNotEmpty() }
+            .take(2)
+            .map { it.largePreviewImage }
+            .toList()
+        presenter.preloadPreviewImages(imagesToCache)
+
+        if (journeyData.congratulationNeeded) {
+            shownJourneyNotifications.clear()
+        }
+        trackJourneyTabOpenedEvent(newJourney, allItemsCompleted)
+
         withContext(Dispatchers.Main) {
             if (journeyData.congratulationNeeded) {
                 showUnitCompletedCongratulation(
@@ -250,9 +357,6 @@ class JourneyInteractor(
             presenter.presentLoaderState(false)
         }
         finishJourneyLoad(isFirstLoad)
-        isFirstJourneyLoad = false
-        checkLockedItem()
-        checkCurrentItem()
     }
 
     private suspend fun finishJourneyLoad(isFirstLoad: Boolean) {
@@ -265,102 +369,132 @@ class JourneyInteractor(
         }
     }
 
-    private suspend fun updateStatusButtonsOldFlow(response: JourneyResponse) {
+    private suspend fun updateStatusButtonsOldFlow() {
+        val response = journeyNetworking.getJourneysOldFlow() as? JourneyResponse ?: return
         withContext(Dispatchers.Main) {
             presenter.presentStreakButton(response.streaksCount, response.streakActivated)
         }
     }
 
-    private fun buildJourneyItems(sections: List<JourneySection>, newJourney: Boolean): List<JourneyItem> {
+    private fun buildJourneyItemsFromData(journeyData: JourneyData, newJourney: Boolean): MutableList<JourneyItem> {
         val items = mutableListOf<JourneyItem>()
-        var unitNumber = 0
-        for (section in sections) {
-            for (unit in section.units) {
-                unitNumber++
-                items.add(createUnitItem(section, unit, unitNumber, newJourney))
+        journeyData.journeySections.forEachIndexed { sectionIndex, section ->
+            val sectionNumber = if (newJourney) section.position else sectionIndex + 1
+            section.units.forEachIndexed { unitIndex, unit ->
+                val unitNumber = unitIndex + 1
+                val firstItemState = unit.items.firstOrNull()?.state
+                    ?.let { JourneyItemState.parse(it) }
+                    ?: JourneyItemState.UNDEFINED
+                items.add(
+                    JourneyItem(
+                        courseId = 0,
+                        coverImage = "",
+                        coverVideo = "",
+                        englishLevel = "",
+                        id = 0,
+                        improveEpisodesPronunciation = false,
+                        isGuidedSpeaking = false,
+                        isLoscarMode = false,
+                        itemId = 0,
+                        largePreviewImage = "",
+                        largePreviewVideo = "",
+                        sectionName = section.name,
+                        sectionNumber = sectionNumber,
+                        type = if (newJourney) JourneyItemType.UNIT_NEW else JourneyItemType.UNIT,
+                        unitId = 0,
+                        unitName = unit.name,
+                        unitNumber = unitNumber,
+                        useReadAndSpeakMode = false,
+                        state = firstItemState,
+                        showChangeFilter = unit.items.isEmpty(),
+                    ),
+                )
                 for (unitItem in unit.items) {
-                    items.add(unitItem.toJourneyItem(section, unit, unitNumber, newJourney))
+                    items.add(
+                        unitItem.toJourneyItem(
+                            section = section,
+                            sectionNumber = sectionNumber,
+                            unitNumber = unitNumber,
+                            unitId = unit.id,
+                            unitName = unit.name,
+                            newJourney = newJourney,
+                        ),
+                    )
                 }
             }
         }
         return items
     }
 
-    private fun createUnitItem(
-        section: JourneySection,
-        unit: JourneyUnit,
-        unitNumber: Int,
-        newJourney: Boolean,
-    ): JourneyItem {
-        val unitState = when {
-            unit.completed -> JourneyItemState.COMPLETED
-            unit.items.any { JourneyItemState.parse(it.state) == JourneyItemState.CURRENT } ->
-                JourneyItemState.CURRENT
-            unit.items.any { JourneyItemState.parse(it.state) == JourneyItemState.LOCKED } ->
-                JourneyItemState.LOCKED
-            else -> JourneyItemState.FUTURE
+    private fun applyJourneyItemPostProcessing(
+        items: MutableList<JourneyItem>,
+        journeyData: JourneyData,
+    ) {
+        highlightedIndex = 0
+        highlightedItem = null
+        items.forEachIndexed { index, item ->
+            item.position = index
+            if (item.state == JourneyItemState.CURRENT || item.state == JourneyItemState.LOCKED) {
+                highlightedIndex = index
+                highlightedItem = item
+            }
         }
-        return JourneyItem(
-            courseId = Integer.valueOf(0),
-            coverImage = "",
-            coverVideo = "",
-            englishLevel = "",
-            id = unit.id,
-            improveEpisodesPronunciation = false,
-            isGuidedSpeaking = false,
-            isLoscarMode = false,
-            itemId = unit.id,
-            largePreviewImage = "",
-            largePreviewVideo = "",
-            sectionName = section.name,
-            sectionNumber = section.position,
-            type = if (newJourney) JourneyItemType.UNIT_NEW else JourneyItemType.UNIT,
-            unitId = unit.id,
-            unitName = unit.name,
-            unitNumber = unitNumber,
-            useReadAndSpeakMode = false,
-            state = unitState,
-        )
+
+        items.filter { it.type == JourneyItemType.UNIT_NEW && it.state == JourneyItemState.UNDEFINED }
+            .forEach { unitItem ->
+                val nextDefinedState = items.drop(unitItem.position + 1)
+                    .firstOrNull { it.state != JourneyItemState.UNDEFINED }
+                    ?.state
+                unitItem.state = nextDefinedState ?: JourneyItemState.FUTURE
+            }
+
+        items.lastOrNull { it.type == JourneyItemType.UNIT_NEW }?.showChangeFilter = false
+
+        items.getOrNull(highlightedIndex)?.trailType = JourneyItemTrailType.TO_LEFT
+        items.getOrNull(highlightedIndex - 1)?.trailType = JourneyItemTrailType.TO_RIGHT
+
+        val lastItem = items.lastOrNull()
+        if (lastItem != null && journeyData.nextSection != null) {
+            lastItem.trailType = if (highlightedIndex == items.lastIndex) {
+                JourneyItemTrailType.TO_LEFT
+            } else {
+                JourneyItemTrailType.TO_RIGHT
+            }
+        } else if (lastItem != null) {
+            lastItem.trailType = JourneyItemTrailType.NONE
+        }
     }
 
     private fun JourneyUnitItem.toJourneyItem(
         section: JourneySection,
-        unit: JourneyUnit,
+        sectionNumber: Int,
         unitNumber: Int,
+        unitId: Int,
+        unitName: String,
         newJourney: Boolean,
-    ): JourneyItem = JourneyItem(
-        courseId = courseId.toInt(),
-        coverImage = coverImage,
-        coverVideo = coverVideo,
-        englishLevel = englishLevel,
-        id = id,
-        improveEpisodesPronunciation = improveEpisodesPronunciation,
-        isGuidedSpeaking = isGuidedSpeaking,
-        isLoscarMode = isLoscarMode,
-        itemId = itemId,
-        largePreviewImage = largePreviewImage,
-        largePreviewVideo = largePreviewVideo,
-        sectionName = section.name,
-        sectionNumber = section.position,
-        type = JourneyItemType.parseFromJourney(type, isGuidedSpeaking, newJourney),
-        unitId = unit.id,
-        unitName = unit.name,
-        unitNumber = unitNumber,
-        useReadAndSpeakMode = useReadAndSpeakMode,
-        state = JourneyItemState.parse(state),
-        started = started,
-    )
-
-    private fun JourneyNextSection.toPresentationItem(): JourneyNextSectionItem {
-        return JourneyNextSectionItem(
-            available = true,
-            description = description,
+    ): JourneyItem {
+        val guidedSpeaking = isGuidedSpeaking
+        return JourneyItem(
+            courseId = courseId,
+            coverImage = coverImage.orEmpty(),
+            coverVideo = coverVideo.orEmpty(),
+            englishLevel = englishLevel ?: ChatDifficulty.BEGINNER.toString(),
             id = id,
-            image = image,
-            name = name,
-            position = position,
-            showViewAllButton = true,
-            totalLessons = numberOfItems,
+            improveEpisodesPronunciation = improveEpisodesPronunciation,
+            isGuidedSpeaking = guidedSpeaking,
+            isLoscarMode = isLoscarMode,
+            itemId = itemId,
+            largePreviewImage = largePreviewImage.orEmpty(),
+            largePreviewVideo = largePreviewVideo.orEmpty(),
+            sectionName = section.name,
+            sectionNumber = sectionNumber,
+            type = JourneyItemType.parseFromJourney(type, guidedSpeaking, newJourney),
+            unitId = unitId,
+            unitName = unitName,
+            unitNumber = unitNumber,
+            useReadAndSpeakMode = useReadAndSpeakMode,
+            state = JourneyItemState.parse(state),
+            started = started == true,
         )
     }
 
@@ -381,7 +515,7 @@ class JourneyInteractor(
             val sectionType = if (allItemsCompleted) JourneySectionType.OLD else JourneySectionType.CURRENT
             mixpanelAnalytics.JOURNEY_TAB_OPENED(sectionType)
         } else {
-            mixpanelAnalytics.JOURNEY_TAB_OPENED(JourneySectionType.OLD)
+            mixpanelAnalytics.JOURNEY_TAB_OPENED(null)
         }
     }
 
@@ -448,7 +582,7 @@ class JourneyInteractor(
                 presenter.presentFeedbackModal(
                     FeedbackDialogKind.FEEDBACK_EPISODE,
                     nextItem?.id ?: 0,
-                    nextItem?.courseId?.toInt() ?: 0,
+                    nextItem?.courseId ?: 0,
                 )
                 return
             }
@@ -458,8 +592,18 @@ class JourneyInteractor(
         if (lastEpisodeId != null && lastCourseId != null) {
             if (!localStorage.getCourseUserFeedbackShown(user.id, lastCourseId.toString())) {
                 launch(Dispatchers.IO) {
-                    val completed = journeyNetworking.checkCourseIsCompleted(lastCourseId!!)
-                    if (completed != null) {
+                    val courseCompleted = journeyNetworking.checkCourseIsCompleted(lastCourseId!!)
+                        as? CourseCompletedInfo
+                    if (courseCompleted?.coursePassed == true) {
+                        localStorage.setCourseUserFeedbackShown(user.id, lastCourseId.toString(), true)
+                        withContext(Dispatchers.Main) {
+                            presenter.presentFeedbackModal(
+                                FeedbackDialogKind.FEEDBACK_COURSE,
+                                lastEpisodeId!!,
+                                lastCourseId!!,
+                            )
+                        }
+                    } else {
                         withContext(Dispatchers.Main) {
                             showFiveStarRateFeedback()
                         }
@@ -467,41 +611,73 @@ class JourneyInteractor(
                 }
                 return
             }
+            showFiveStarRateFeedback()
+            return
         }
         showFiveStarRateFeedback()
     }
 
     override fun sendFiveStarRateResult(result: Int, requestJourneySettings: Boolean, requestToDisableItemType: Boolean) {
-        val lastItem = lastOpenedJourneyItem ?: run {
-            trackPracticeRateEvent(result)
-            return
-        }
-        val flow = journeyFlowData?.currentFlow
-        when {
-            flow != JourneyFlowType.V3 -> {
-                launch(Dispatchers.IO) {
-                    journeyNetworking.startStreakChallenge()
-                }
-            }
-            result > 3 || requestJourneySettings -> {
-                launch(Dispatchers.IO) {
-                    journeyNetworking.startStreakChallenge()
-                }
-                if (requestJourneySettings) requestJourneySettingsActivity()
-            }
-            else -> {
-                presenter.presentNewJourneyItemTextFeedback(
-                    NewJourneyItemFeedback(
-                        currentGlobalPosition = -1,
-                        episodeTips = lastItem.type == JourneyItemType.TIPS,
-                        itemId = lastItem.itemId,
-                        rate = result,
-                        unitId = lastItem.unitId,
-                    ),
-                )
-                if (requestToDisableItemType) {
+        if (lastOpenedJourneyItem != null) {
+            val lastItem = lastOpenedJourneyItem!!
+            val flow = journeyFlowData?.currentFlow
+            when {
+                flow != JourneyFlowType.V3 -> {
                     launch(Dispatchers.IO) {
-                        journeyNetworking.startStreakChallenge()
+                        journeyNetworking.sendJourneyItemFeedback(
+                            JourneyItemFeedbackRequestData(
+                                appName = "Lola Speak",
+                                appVersion = BuildConfig.VERSION_NAME,
+                                platform = "ANDROID",
+                                rate = result,
+                                type = lastItem.type.analyticsValue,
+                                unitId = lastItem.unitId,
+                            ),
+                        )
+                    }
+                }
+                result > 3 || requestJourneySettings -> {
+                    launch(Dispatchers.IO) {
+                        journeyNetworking.sendNewJourneyItemFeedback(
+                            NewJourneyItemFeedbackRequestData(
+                                unit = lastItem.unitId,
+                                item = lastItem.itemId,
+                                text = null,
+                                rate = result,
+                                currentGlobalPosition = -1,
+                                episodeTips = lastItem.type == JourneyItemType.TIPS,
+                                skipped = false,
+                                appVersion = BuildConfig.VERSION_NAME,
+                                appName = "Lola Speak",
+                            ),
+                        )
+                    }
+                    if (requestJourneySettings) requestJourneySettingsActivity()
+                }
+                else -> {
+                    presenter.presentNewJourneyItemTextFeedback(
+                        NewJourneyItemFeedback(
+                            unitId = lastItem.unitId,
+                            itemId = lastItem.itemId,
+                            rate = result,
+                            currentGlobalPosition = -1,
+                            episodeTips = lastItem.type == JourneyItemType.TIPS,
+                        ),
+                    )
+                    if (requestToDisableItemType) {
+                        launch(Dispatchers.IO) {
+                            journeyNetworking.saveJourneyItemType(
+                                JourneyItemTypeData(
+                                    itemType = lastItem.type.settingsValue,
+                                    disabled = true,
+                                ),
+                            )
+                            updateAllJourneyItems(isFirstLoad = false)
+                        }
+                        launch(Dispatchers.IO) {
+                            mixpanelAnalytics.JOURNEY_SETTINGS_DISABLED_KIND(lastItem.type.settingsValue)
+                            internalAnalyticsV2.journeySettingsDisabledKind(lastItem.type.settingsValue)
+                        }
                     }
                 }
             }
@@ -510,9 +686,22 @@ class JourneyInteractor(
     }
 
     override fun sendFiveStarRateSkip() {
-        if (lastOpenedJourneyItem != null && journeyFlowData?.currentFlow == JourneyFlowType.V3) {
+        val lastItem = lastOpenedJourneyItem
+        if (lastItem != null && journeyFlowData?.currentFlow == JourneyFlowType.V3) {
             launch(Dispatchers.IO) {
-                journeyNetworking.startStreakChallenge()
+                journeyNetworking.sendNewJourneyItemFeedback(
+                    NewJourneyItemFeedbackRequestData(
+                        unit = lastItem.unitId,
+                        item = lastItem.itemId,
+                        text = null,
+                        rate = null,
+                        currentGlobalPosition = -1,
+                        episodeTips = lastItem.type == JourneyItemType.TIPS,
+                        skipped = true,
+                        appVersion = BuildConfig.VERSION_NAME,
+                        appName = "Lola Speak",
+                    ),
+                )
             }
         }
         trackPracticeRateEvent(null)
@@ -585,10 +774,9 @@ class JourneyInteractor(
     override fun requestGiftPurchaseScreen() = presenter.presentGiftPurchaseScreen()
 
     override fun showFiveStarRateFeedback() {
-        val itemType = lastOpenedJourneyItem?.type ?: return
         presenter.presentFiveStarRateModal(
             journeyItemTypeSettingsMode,
-            itemType,
+            lastOpenedJourneyItem?.type,
         )
     }
 
@@ -699,7 +887,7 @@ class JourneyInteractor(
 
     private fun openEpisode(journeyItem: JourneyItem) {
         lastEpisodeId = journeyItem.id
-        lastCourseId = journeyItem.courseId?.toInt()
+        lastCourseId = journeyItem.courseId
         lastOpenedJourneyItem = journeyItem
         val unitId = if (journeyFlowData?.currentFlow == JourneyFlowType.V3) null else journeyItem.unitId
         presenter.presentEpisode(

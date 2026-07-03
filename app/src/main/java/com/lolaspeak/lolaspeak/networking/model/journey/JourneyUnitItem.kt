@@ -10,7 +10,7 @@ data class JourneyUnitItem(
     @SerializedName("cover_video")
     val coverVideo: String,
     @SerializedName("english_level")
-    val englishLevel: String,
+    val englishLevel: String?,
     val id: Int,
     @SerializedName("improve_episodes_pronunciation")
     val improveEpisodesPronunciation: Boolean,
@@ -24,7 +24,7 @@ data class JourneyUnitItem(
     val largePreviewImage: String,
     @SerializedName("large_preview_video")
     val largePreviewVideo: String,
-    val started: Boolean,
+    val started: Boolean?,
     val state: String,
     val type: String,
     @SerializedName("use_read_and_speak_mode")

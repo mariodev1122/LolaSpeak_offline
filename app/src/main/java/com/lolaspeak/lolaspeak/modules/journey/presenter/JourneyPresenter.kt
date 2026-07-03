@@ -140,7 +140,7 @@ class JourneyPresenter(
 
     override fun presentFiveStarRateModal(
         journeyItemTypeSettingsMode: FiveStarRateModal.JourneyItemTypeSettingsMode,
-        journeyItemType: JourneyItemType,
+        journeyItemType: JourneyItemType?,
     ) {
         fragment.get()?.displayFiveStarRateModal(journeyItemTypeSettingsMode, journeyItemType)
     }

@@ -421,7 +421,7 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
         }
     }
 
-    override fun JOURNEY_TAB_OPENED(section: JourneySectionType) {
+    override fun JOURNEY_TAB_OPENED(section: JourneySectionType?) {
         try {
             val props = JSONObject()
             props.put("section", section)

@@ -105,7 +105,7 @@ interface MixpanelAnalyticsInput {
     fun JOURNEY_SETTINGS_EXTENDED_FEEDBACK_MODAL(kind: String): Unit
     fun JOURNEY_SETTINGS_OPEN_FULL_SCREEN(source: Source): Unit
     fun JOURNEY_SETTINGS_SAVE_DISABLED_KINDS(kinds: List<String>): Unit
-    fun JOURNEY_TAB_OPENED(section: JourneySectionType): Unit
+    fun JOURNEY_TAB_OPENED(section: JourneySectionType?): Unit
     fun JOURNEY_UNIT_COMPLETED(): Unit
     fun JOURNEY_VIEW_SECTION_LIST(): Unit
     fun LEADERBOARD_FINISHED_WEEK_CLOSE(): Unit

@@ -150,7 +150,7 @@ class JourneyRouter(
 
     override fun openFiveStarRateModal(
         journeyItemTypeSettingsMode: JourneyItemTypeSettingsMode,
-        journeyItemType: JourneyItemType,
+        journeyItemType: JourneyItemType?,
     ) {
         fragment.get()?.let { journeyFragment ->
             FiveStarRateModal.newInstance(

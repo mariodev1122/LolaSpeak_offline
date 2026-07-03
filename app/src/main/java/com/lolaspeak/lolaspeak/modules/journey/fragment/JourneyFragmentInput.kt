@@ -29,7 +29,7 @@ interface JourneyFragmentInput {
     )
     fun displayEpisodeTips(episodeId: Int, unitId: Int?)
     fun displayFeedbackModal(dialogKind: FeedbackDialogKind, episodeId: Int, courseId: Int)
-    fun displayFiveStarRateModal(journeyItemTypeSettingsMode: JourneyItemTypeSettingsMode, journeyItemType: JourneyItemType)
+    fun displayFiveStarRateModal(journeyItemTypeSettingsMode: JourneyItemTypeSettingsMode, journeyItemType: JourneyItemType?)
     fun displayFutureJourneyContentHint()
     fun displayGiftPurchaseScreen()
     fun displayHeader(isNewFlow: Boolean)

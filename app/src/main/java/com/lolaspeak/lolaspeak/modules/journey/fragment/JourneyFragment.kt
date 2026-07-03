@@ -531,7 +531,7 @@ class JourneyFragment : Fragment(), JourneyFragmentInput, BadgesAwareComponent {
 
     override fun displayFiveStarRateModal(
         journeyItemTypeSettingsMode: JourneyItemTypeSettingsMode,
-        journeyItemType: JourneyItemType,
+        journeyItemType: JourneyItemType?,
     ) {
         if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
             router.openFiveStarRateModal(journeyItemTypeSettingsMode, journeyItemType)
