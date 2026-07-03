@@ -1,8 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.custompractice.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
-import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
-
 data class AiContentDisplayData(
     val completed: Int,
     val image: String,

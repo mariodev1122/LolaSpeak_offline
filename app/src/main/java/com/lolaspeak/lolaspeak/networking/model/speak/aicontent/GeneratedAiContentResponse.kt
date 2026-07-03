@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.networking.model.speak.aicontent
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.annotations.SerializedName
 

@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.networking.model.gift
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 
 data class GiftPromo(
     val description: String,

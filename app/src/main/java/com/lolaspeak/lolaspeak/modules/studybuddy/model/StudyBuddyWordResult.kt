@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.studybuddy.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 
 data class StudyBuddyWordResult(
     val answerId: Int,

@@ -1,8 +1,6 @@
 package com.lolaspeak.lolaspeak.networking.model.chatpractice
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.google.gson.annotations.SerializedName
-import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
 
 data class FreeSpeakingChatDetails(
     @SerializedName("chat_id")

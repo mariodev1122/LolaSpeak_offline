@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.networking.model.episodeinfo
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.google.gson.annotations.SerializedName
 import com.lolaspeak.lolaspeak.networking.model.practice.SegmentData
 

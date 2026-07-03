@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.networking.model.achievements
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.google.gson.annotations.SerializedName
 
 data class AchievementsProgressDataItem(

@@ -79,9 +79,9 @@ class JourneyNetworking(
         }) as Any
     }
 
-    override suspend fun saveJourneyWordsState(i: Int, journeyWordsProgressRequest: JourneyWordsProgressRequest): Any {
+    override suspend fun saveJourneyWordsState(i: Int, request: JourneyWordsProgressRequest): Any {
         return (try {
-            apiService.saveJourneyWordsState(i, journeyWordsProgressRequest)
+            apiService.saveJourneyWordsState(i, request)
         } catch (e: Exception) {
             null
         }) as Any

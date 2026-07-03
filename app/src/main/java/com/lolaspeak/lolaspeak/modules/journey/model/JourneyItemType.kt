@@ -4,7 +4,6 @@ import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.lolaspeak.lolaspeak.R
-import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
 
 enum class JourneyItemType(
     @DrawableRes val icon32Res: Int,
@@ -27,8 +26,8 @@ enum class JourneyItemType(
 
     val analyticsValue: String
         get() = when (this) {
-            WORDS -> JourneyWordsProgressRequest.TYPE_WORDS
-            WORDS_IN_PROGRESS -> JourneyWordsProgressRequest.TYPE_WORDS_IN_PROGRESS
+            WORDS -> "WORDS"
+            WORDS_IN_PROGRESS -> "WORDS_IN_PROGRESS"
             EPISODES -> "EPISODE"
             TIPS -> "TIP"
             PHRASES -> "PHRASE"
@@ -41,7 +40,7 @@ enum class JourneyItemType(
 
     val settingsValue: String
         get() = when (this) {
-            WORDS, WORDS_IN_PROGRESS -> JourneyWordsProgressRequest.TYPE_WORDS
+            WORDS, WORDS_IN_PROGRESS -> "WORDS"
             EPISODES -> "EPISODE"
             TIPS -> "TIP"
             PHRASES -> "PHRASE_PACK"
@@ -61,6 +60,7 @@ enum class JourneyItemType(
         private const val JOURNEY_ITEM_TYPE_WATCH_VIDEO = "WATCH_VIDEO"
         private const val JOURNEY_ITEM_TYPE_CHATS = "CHATS"
         private const val JOURNEY_ITEM_TYPE_FREE_SPEAKING = "FREE_SPEAKING"
+        
         private const val SETTINGS_ITEM_TYPE_WORDS = "WORDS"
         private const val SETTINGS_ITEM_TYPE_EPISODES = "EPISODE"
         private const val SETTINGS_ITEM_TYPE_TIPS = "TIP"
@@ -72,11 +72,11 @@ enum class JourneyItemType(
 
         fun parseFromJourney(itemType: String, isGuidedSpeaking: Boolean, newJourney: Boolean): JourneyItemType =
             when (itemType) {
-                JourneyWordsProgressRequest.TYPE_WORDS_IN_PROGRESS -> WORDS_IN_PROGRESS
-                "WATCH_VIDEO" -> WATCH_VIDEO
+                JOURNEY_ITEM_TYPE_WORDS_IN_PROGRESS -> WORDS_IN_PROGRESS
+                JOURNEY_ITEM_TYPE_WATCH_VIDEO -> WATCH_VIDEO
                 JOURNEY_ITEM_TYPE_TIPS -> TIPS
                 JOURNEY_ITEM_TYPE_CHATS -> if (isGuidedSpeaking) GUIDED_SPEAKING else CHATS
-                JourneyWordsProgressRequest.TYPE_WORDS -> WORDS
+                JOURNEY_ITEM_TYPE_WORDS -> WORDS
                 JOURNEY_ITEM_TYPE_PHRASES -> PHRASES
                 JOURNEY_ITEM_TYPE_EPISODES -> EPISODES
                 "FREE_SPEAKING" -> FREE_SPEAKING
@@ -90,7 +90,7 @@ enum class JourneyItemType(
             "TIP" -> TIPS
             "CHAT" -> CHATS
             SETTINGS_ITEM_TYPE_GUIDED_SPEAKING -> GUIDED_SPEAKING
-            JourneyWordsProgressRequest.TYPE_WORDS -> WORDS
+            "WORDS" -> WORDS
             "FREE_SPEAKING" -> FREE_SPEAKING
             else -> null
         }

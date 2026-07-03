@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.wordsreward.presenter
 
-import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
 import com.lolaspeak.lolaspeak.networking.model.words.packs.WordsProgressPackItem
 
 interface WordsRewardPresenterInput {

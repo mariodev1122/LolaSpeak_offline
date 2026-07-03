@@ -16,7 +16,6 @@ import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.StudyBuddyTaskK
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.TrainingSetting
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.WidgetAppOpenedSource
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.WordsCollectionsSourceKind
-import io.sentry.protocol.SentryStackFrame
 import org.json.JSONObject
 
 interface MixpanelAnalyticsInput {

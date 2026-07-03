@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.services.pronunciation.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.lolaspeak.lolaspeak.networking.model.practice.WordIndex
 
 data class ProcessedPronunciationResult(

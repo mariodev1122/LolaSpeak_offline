@@ -1,8 +1,6 @@
 package com.lolaspeak.lolaspeak.networking.model.firstlaunch
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.google.gson.annotations.SerializedName
-import io.sentry.protocol.DebugMeta
 
 data class LexicalTestItem(
     val id: Int,

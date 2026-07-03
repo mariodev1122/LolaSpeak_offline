@@ -1,7 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.chatpractice.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
-import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
 
 data class FreeSpeakingChatStartData(
     val chatId: Int,

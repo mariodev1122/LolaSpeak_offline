@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.wordspractice.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 
 data class PuzzleSourceWordItem(
     val id: Int,

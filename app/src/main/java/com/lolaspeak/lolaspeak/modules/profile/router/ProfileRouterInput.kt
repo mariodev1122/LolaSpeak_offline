@@ -2,7 +2,6 @@ package com.lolaspeak.lolaspeak.modules.profile.router
 
 import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementItem
 import com.lolaspeak.lolaspeak.networking.model.streak.StreakProgress
-import io.sentry.protocol.User
 
 interface ProfileRouterInput {
 

@@ -5,9 +5,6 @@ import com.lolaspeak.lolaspeak.networking.model.studybuddy.StudyBuddyWord
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.model.NewOldTestVariant
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.model.PracticeRateSource
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.model.WordsStartSource
-import io.sentry.protocol.Device
-import kotlin.Unit
-import kotlin.coroutines.Continuation
 
 interface InternalAnalyticsV2Input {
 

@@ -1,9 +1,7 @@
 package com.lolaspeak.lolaspeak.networking.model.streak
 
 import android.os.Parcelable
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.google.gson.annotations.SerializedName
-import com.mixpanel.android.util.MPConstants
 import kotlinx.parcelize.Parcelize
 
 @Parcelize

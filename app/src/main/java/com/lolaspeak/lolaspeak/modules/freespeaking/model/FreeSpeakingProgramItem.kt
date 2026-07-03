@@ -1,7 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.freespeaking.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
-import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
 
 data class FreeSpeakingProgramItem(
     val completed: Boolean,

@@ -1,7 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.leaderboarduser.presenter
 
-import io.sentry.protocol.User
-
 interface LeaderboardUserPresenterInput {
 
     fun close(): Unit

@@ -9,7 +9,6 @@ import com.lolaspeak.lolaspeak.modules.speak.model.SpeakListItem
 import com.lolaspeak.lolaspeak.modules.speak.model.SpeakPracticeType
 import com.lolaspeak.lolaspeak.networking.model.streak.StreakProgress
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
-import io.sentry.SentryReplayEvent
 
 interface SpeakPresenterInput {
 

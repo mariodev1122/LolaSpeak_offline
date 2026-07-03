@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.networking.model.practice
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.google.gson.annotations.SerializedName
 
 data class EpisodeData(

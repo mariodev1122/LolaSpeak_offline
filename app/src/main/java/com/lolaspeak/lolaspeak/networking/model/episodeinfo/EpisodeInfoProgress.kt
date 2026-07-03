@@ -1,10 +1,8 @@
 package com.lolaspeak.lolaspeak.networking.model.episodeinfo
 
 import android.os.Parcelable
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.google.gson.annotations.SerializedName
 import com.lolaspeak.lolaspeak.networking.model.practice.SegmentProgress
-import com.mixpanel.android.util.MPConstants
 import kotlinx.parcelize.Parcelize
 
 @Parcelize

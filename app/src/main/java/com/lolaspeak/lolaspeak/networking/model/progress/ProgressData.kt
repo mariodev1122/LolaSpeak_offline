@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.networking.model.progress
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.google.gson.annotations.SerializedName
 import com.lolaspeak.lolaspeak.networking.model.streak.StreakData
 

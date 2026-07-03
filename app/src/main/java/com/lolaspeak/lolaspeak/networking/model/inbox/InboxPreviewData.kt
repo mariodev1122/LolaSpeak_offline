@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.networking.model.inbox
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 
 data class InboxPreviewData(
     val cover: String,

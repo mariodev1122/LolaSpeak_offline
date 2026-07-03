@@ -1,10 +1,7 @@
 package com.lolaspeak.lolaspeak.modules.leaderboardresult.model
 
 import android.os.Parcelable
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.lolaspeak.lolaspeak.modules.leaderboard.model.LeaderboardZone
-import com.mixpanel.android.util.MPConstants
-import io.sentry.SentryBaseEvent
 import kotlinx.parcelize.Parcelize
 
 @Parcelize

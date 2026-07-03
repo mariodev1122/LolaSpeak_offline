@@ -1,8 +1,6 @@
 package com.lolaspeak.lolaspeak.networking.model.watchpacks
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.google.gson.annotations.SerializedName
-import io.sentry.protocol.Mechanism
 
 data class WatchPackData(
     @SerializedName("completed_count")

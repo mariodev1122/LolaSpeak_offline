@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.chatpractice.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 
 data class ChatProgressResponse(
     val chatQuality: Float,

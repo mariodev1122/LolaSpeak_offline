@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.networking.model.journey
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 
 data class JourneySection(
     val id: Int,

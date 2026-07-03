@@ -4,7 +4,6 @@ import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementItem
 import com.lolaspeak.lolaspeak.modules.profile.model.LeaderboardButtonsData
 import com.lolaspeak.lolaspeak.networking.model.streak.StreakData
 import com.lolaspeak.lolaspeak.networking.model.streak.StreakProgress
-import io.sentry.protocol.User
 
 interface ProfileActivityInput {
 

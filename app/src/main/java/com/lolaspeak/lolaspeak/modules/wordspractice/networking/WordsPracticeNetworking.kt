@@ -1,12 +1,9 @@
 package com.lolaspeak.lolaspeak.modules.wordspractice.networking
 
 import com.lolaspeak.lolaspeak.networking.NetworkApiService
-import com.lolaspeak.lolaspeak.networking.model.common.OkResponse
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarHistoryRequest
 import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
-import com.lolaspeak.lolaspeak.networking.model.speak.aicontent.AiGenerateGrammarSpeakingResponse
 import com.lolaspeak.lolaspeak.networking.model.words.practice.GrammarTopicResultRequest
-import com.lolaspeak.lolaspeak.networking.model.words.practice.WordsPracticeDataResponse
 import com.lolaspeak.lolaspeak.networking.model.words.practice.WordsPracticeRequest
 import com.lolaspeak.lolaspeak.networking.model.words.practice.WordsPracticeResultRequest
 
@@ -70,9 +67,9 @@ class WordsPracticeNetworking(
         }) as Any
     }
 
-    override suspend fun saveJourneyWordsState(i: Int, journeyWordsProgressRequest: JourneyWordsProgressRequest): Any {
+    override suspend fun saveJourneyWordsState(i: Int, request: JourneyWordsProgressRequest): Any {
         return (try {
-            apiService.saveJourneyWordsState(i, journeyWordsProgressRequest)
+            apiService.saveJourneyWordsState(i, request)
         } catch (e: Exception) {
             null
         }) as Any

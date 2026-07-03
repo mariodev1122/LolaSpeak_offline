@@ -1,7 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.languagetest.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
-
 data class LanguageTestOption(
     val correctPosition: Integer,
     val id: String,

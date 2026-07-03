@@ -2,7 +2,6 @@ package com.lolaspeak.lolaspeak.modules.leaderboard.presenter
 
 import com.lolaspeak.lolaspeak.modules.leaderboard.model.LeaderboardLeagueItem
 import com.lolaspeak.lolaspeak.modules.leaderboard.model.LeaderboardUserItem
-import io.sentry.rrweb.RRWebSpanEvent
 
 interface LeaderboardPresenterInput {
 

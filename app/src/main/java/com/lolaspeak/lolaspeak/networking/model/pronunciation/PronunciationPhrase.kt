@@ -1,7 +1,6 @@
 package com.lolaspeak.lolaspeak.networking.model.pronunciation
 
 import androidx.media3.common.MimeTypes
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.google.gson.annotations.SerializedName
 
 data class PronunciationPhrase(

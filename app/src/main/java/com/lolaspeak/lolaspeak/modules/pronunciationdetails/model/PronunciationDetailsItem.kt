@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.pronunciationdetails.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 
 data class PronunciationDetailsItem(
     val word: String,

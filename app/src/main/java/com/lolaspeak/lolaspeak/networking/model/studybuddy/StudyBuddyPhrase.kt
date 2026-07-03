@@ -1,7 +1,6 @@
 package com.lolaspeak.lolaspeak.networking.model.studybuddy
 
 import androidx.media3.common.MimeTypes
-import com.facebook.appevents.iap.InAppPurchaseConstants
 
 data class StudyBuddyPhrase(
     val audio: String,

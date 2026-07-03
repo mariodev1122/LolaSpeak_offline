@@ -691,7 +691,7 @@ interface NetworkApiService {
     @POST("/api/v3/journeys/words/{item_id}")
     suspend fun saveJourneyWordsState(
         @Path("item_id") i: Int,
-        @Body journeyWordsProgressRequest: JourneyWordsProgressRequest?): OkResponse
+        @Body request: JourneyWordsProgressRequest?): OkResponse
 
     @POST("/api/v1/users_preferences/languages")
     suspend fun saveLanguage(

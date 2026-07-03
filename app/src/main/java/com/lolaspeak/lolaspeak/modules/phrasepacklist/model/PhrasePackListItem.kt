@@ -1,7 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.phrasepacklist.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
-import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
 
 data class PhrasePackListItem(
     val available: Boolean,

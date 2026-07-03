@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.estimatedresults.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 
 data class EstimatedResultItem(
     val coverImage: Int,

@@ -1,7 +1,6 @@
 package com.lolaspeak.lolaspeak.networking.model.gift
 
 import androidx.core.app.NotificationCompat
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.google.gson.annotations.SerializedName
 
 data class GiftPromoListResponse(

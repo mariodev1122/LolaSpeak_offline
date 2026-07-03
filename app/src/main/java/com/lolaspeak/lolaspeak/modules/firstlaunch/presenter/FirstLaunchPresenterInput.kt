@@ -6,7 +6,6 @@ import com.lolaspeak.lolaspeak.modules.firstlaunch.model.FirstLaunchSummaryListI
 import com.lolaspeak.lolaspeak.modules.firstlaunch.model.PracticeGoal
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.Topic
 import com.lolaspeak.lolaspeak.networking.model.tips.TipData
-import io.sentry.protocol.User
 
 interface FirstLaunchPresenterInput {
 

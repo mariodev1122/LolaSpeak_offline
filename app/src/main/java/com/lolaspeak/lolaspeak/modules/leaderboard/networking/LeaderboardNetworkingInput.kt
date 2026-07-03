@@ -6,8 +6,6 @@ import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardMyXpRespo
 import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResponse
 import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResultResponse
 import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardUsernameResponse
-import io.sentry.protocol.User
-import kotlin.coroutines.Continuation
 
 interface LeaderboardNetworkingInput {
 

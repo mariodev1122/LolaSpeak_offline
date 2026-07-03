@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.grammarspeaking.model
 
-import com.facebook.appevents.iap.InAppPurchaseConstants
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarSpeakingPhrase
 
 data class GrammarSpeakingTaskItem(
