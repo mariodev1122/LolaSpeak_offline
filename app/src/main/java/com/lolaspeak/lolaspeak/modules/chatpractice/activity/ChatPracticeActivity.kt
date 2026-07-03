@@ -6,31 +6,23 @@ import android.animation.AnimatorListenerAdapter
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
-import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
-import android.speech.tts.Voice
 import android.text.SpannableString
 import android.text.style.ForegroundColorSpan
 import android.text.style.StyleSpan
 import android.transition.ChangeBounds
 import android.transition.TransitionManager
-import android.util.Property
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
-import android.view.ViewParent
 import android.view.WindowManager
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.LinearInterpolator
-import android.widget.FrameLayout
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.Space
 import android.widget.TextView
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -49,33 +41,22 @@ import androidx.recyclerview.widget.RecyclerView
 import com.airbnb.lottie.LottieAnimationView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.gif.GifDrawable
-import com.google.android.material.imageview.ShapeableImageView
 import com.lolaspeak.lolaspeak.R
 import com.lolaspeak.lolaspeak.components.InnerNotificationBanner
 import com.lolaspeak.lolaspeak.components.LocalizedActivity
 import com.lolaspeak.lolaspeak.components.ModalTextTooltip
-import com.lolaspeak.lolaspeak.components.PronunciationTranscriptionView
-import com.lolaspeak.lolaspeak.components.ScalingAmplitudeCirclesView
-import com.lolaspeak.lolaspeak.components.SegmentedProgressBar
-import com.lolaspeak.lolaspeak.components.ShimmerLayout
 import com.lolaspeak.lolaspeak.databinding.ActivityChatPracticeBinding
-import com.lolaspeak.lolaspeak.databinding.ChatUserInputControlsViewBinding
 import com.lolaspeak.lolaspeak.databinding.ChatUserInputHintBinding
 import com.lolaspeak.lolaspeak.extensions.getFullScreenSize
-import com.lolaspeak.lolaspeak.extensions.isMediaVolumeMuted
 import com.lolaspeak.lolaspeak.extensions.layoutDirectionSign
 import com.lolaspeak.lolaspeak.extensions.performHapticFeedback
 import com.lolaspeak.lolaspeak.extensions.setLinkingResult
 import com.lolaspeak.lolaspeak.extensions.setText
-import com.lolaspeak.lolaspeak.extensions.wordsCount
 import com.lolaspeak.lolaspeak.helpers.BackgroundFactory
 import com.lolaspeak.lolaspeak.helpers.UIHelper
 import com.lolaspeak.lolaspeak.modules.chatpractice.ChatPracticeConfigurator
 import com.lolaspeak.lolaspeak.modules.chatpractice.adapters.ChatMessageAdapter
-import com.lolaspeak.lolaspeak.modules.chatpractice.components.ChatAnswerComponent
-import com.lolaspeak.lolaspeak.modules.chatpractice.components.IntonationPlayer
 import com.lolaspeak.lolaspeak.modules.chatpractice.components.ResultHintBalloon
-import com.lolaspeak.lolaspeak.modules.chatpractice.components.TaskCompletedNotificationView
 import com.lolaspeak.lolaspeak.modules.chatpractice.interactor.ChatPracticeInteractorInput
 import com.lolaspeak.lolaspeak.modules.chatpractice.model.ChatMessageItem
 import com.lolaspeak.lolaspeak.modules.chatpractice.model.ChatMessagePlaybackSpeed
@@ -96,8 +77,8 @@ import com.permissionx.guolindev.callback.ExplainReasonCallback
 import com.permissionx.guolindev.callback.ForwardToSettingsCallback
 import com.permissionx.guolindev.callback.RequestCallback
 import com.skydoves.balloon.Balloon
-import com.skydoves.balloon.showAlignTop
 import android.util.TypedValue
+import com.airbnb.lottie.LottieDrawable
 import com.skydoves.balloon.BalloonAlign
 import java.io.File
 import java.util.Locale
@@ -317,7 +298,7 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
 
         binding.partnerIsMessagingView.setBackground(BackgroundFactory.chatInfoItem(this))
         binding.partnerIsMessagingAnimation.setAnimation("Messaging.json")
-        binding.partnerIsMessagingAnimation.repeatMode = 1
+        binding.partnerIsMessagingAnimation.repeatMode = LottieDrawable.RESTART
         binding.partnerIsMessagingAnimation.repeatCount = -1
         binding.partnerIsMessagingAnimation.playAnimation()
 
@@ -532,40 +513,96 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
 
     private fun showUserInputHint(nextPhrase: NextPhraseItem, currentTask: FreeSpeakingTask?) {
         val hint = binding.userInputControlsView.userInputHint
-        hint.userInputHintButton.visibility = View.VISIBLE
-        hint.userInputExtraHintTextView.visibility = View.GONE
-        hint.userInputHintExpandedBackground.visibility = View.GONE
-        hint.userInputHintButtonChevron.rotation = 0f
-        when {
-            nextPhrase.isFreeSpeaking() -> {
-                hint.userInputHintTextView.text = getString(R.string.screen_chat_user_input_hint_free_speaking)
-                hint.userInputExtraHintTextView.text = currentTask?.let {
-                    getString(R.string.chats_conversation_hint_free_speaking_task, it.text.wordsCount, it.translation)
-                } ?: ""
+        val hintText: String
+        val rootVisibility: Int
+        if (nextPhrase.isGuidedSpeaking()) {
+            hintText = if (nextPhrase.translationsEnabled) {
+                getString(R.string.chats_conversation_guided_speaking_hint)
+            } else {
+                getString(R.string.chats_conversation_hint_guided_speaking_remember)
             }
-            nextPhrase.isGuidedSpeaking() -> {
-                hint.userInputHintTextView.text = if (nextPhrase.translationsEnabled) {
-                    getString(R.string.chats_conversation_guided_speaking_hint)
-                } else {
-                    getString(R.string.chats_conversation_hint_guided_speaking_say)
+            rootVisibility = View.VISIBLE
+        } else {
+            when (nextPhrase.contentType) {
+                ChatPhraseContentType.SPEECH_RECOGNITION -> {
+                    hintText = getString(R.string.chats_conversation_hint_read_and_speak)
+                    rootVisibility = View.VISIBLE
                 }
-            }
-            else -> {
-                val hintRes = when (nextPhrase.contentType) {
-                    ChatPhraseContentType.SPEECH_RECOGNITION -> R.string.chats_conversation_hint_read_and_speak
-                    ChatPhraseContentType.PRONUNCIATION -> R.string.chats_conversation_hint_pronunciation
-                    ChatPhraseContentType.LINKING -> R.string.chats_conversation_hint_linking
-                    ChatPhraseContentType.INTONATION -> R.string.chats_conversation_hint_intonation
-                    else -> R.string.chats_conversation_hint_read_and_speak
-                }
-                hint.userInputHintTextView.text = getString(hintRes)
-                if (nextPhrase.targetSymbols.isNotEmpty()) {
-                    val symbols = nextPhrase.targetSymbols.joinToString(", ") { "\"$it\"" }
-                    hint.userInputExtraHintTextView.text =
+                ChatPhraseContentType.PRONUNCIATION -> {
+                    hintText = if (nextPhrase.targetSymbols.isEmpty()) {
+                        getString(R.string.chats_conversation_hint_pronunciation)
+                    } else {
+                        val symbols = nextPhrase.targetSymbols.joinToString(", ") { "\"$it\"" }
                         getString(R.string.chats_conversation_hint_pronunciation_with_sounds, symbols)
+                    }
+                    rootVisibility = View.VISIBLE
+                }
+                ChatPhraseContentType.LINKING -> {
+                    hintText = getString(R.string.chats_conversation_hint_linking)
+                    rootVisibility = View.VISIBLE
+                }
+                ChatPhraseContentType.INTONATION -> {
+                    hintText = getString(R.string.chats_conversation_hint_intonation)
+                    rootVisibility = View.VISIBLE
+                }
+                ChatPhraseContentType.FREE_SPEAKING -> {
+                    hintText = currentTask?.translation
+                        ?: getString(R.string.screen_chat_user_input_hint_free_speaking)
+                    rootVisibility = View.VISIBLE
+                }
+                else -> {
+                    hintText = ""
+                    rootVisibility = View.GONE
                 }
             }
         }
+
+        val hintTextView = hint.userInputHintTextView
+        if (nextPhrase.contentType == ChatPhraseContentType.FREE_SPEAKING) {
+            hint.userInputHintButton.visibility = View.VISIBLE
+            hintTextView.layoutParams = hintTextView.layoutParams.apply {
+                width = ViewGroup.LayoutParams.MATCH_PARENT
+            }
+            val topPadding = UIHelper.dip2px(this, 24f)
+            val bottomPadding = UIHelper.dip2px(this, 36f)
+            hintTextView.setPadding(
+                hintTextView.paddingLeft,
+                topPadding,
+                hintTextView.paddingRight,
+                bottomPadding,
+            )
+        } else {
+            hint.userInputHintButton.visibility = View.GONE
+            hintTextView.layoutParams = hintTextView.layoutParams.apply {
+                width = ViewGroup.LayoutParams.WRAP_CONTENT
+            }
+            val verticalPadding = UIHelper.dip2px(this, 16f)
+            hintTextView.setPadding(
+                hintTextView.paddingLeft,
+                verticalPadding,
+                hintTextView.paddingRight,
+                verticalPadding,
+            )
+        }
+
+        hintExpandAnimator?.cancel()
+        hintExpandAnimator = null
+
+        hint.root.visibility = rootVisibility
+        hint.userInputHintExpandedBackground.visibility = View.GONE
+        hint.userInputHintExpandedBackground.alpha = 0f
+        hint.userInputExtraHintTextView.visibility = View.GONE
+        hint.userInputExtraHintTextView.alpha = 1f
+        hint.userInputExtraHintTextView.layoutParams =
+            hint.userInputExtraHintTextView.layoutParams.apply {
+                height = ViewGroup.LayoutParams.WRAP_CONTENT
+            }
+        hint.userInputHintSkeleton.visibility = View.GONE
+        hint.userInputHintButtonChevron.animate().cancel()
+        hint.userInputHintButtonChevron.rotation = 0f
+
+        hintTextView.text = hintText
+        hint.userInputExtraHintTextView.text = ""
     }
 
     private fun bindUserInputTextView(textView: TextView, text: String) {
@@ -579,15 +616,15 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
     }
 
     private fun bindUserPronunciationView(text: String, targetSymbols: List<String>) {
-        val transcriptionView = binding.userInputControlsView.transcriptionView
-        transcriptionView.text = ""
-        transcriptionView.setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_NONE)
-        transcriptionView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIHelper.dip2px(this, 24f).toFloat())
-        transcriptionView.setAutoSizeTextTypeUniformWithConfiguration(8, 24, 1, TypedValue.COMPLEX_UNIT_SP)
-        transcriptionView.text = text
-        transcriptionView.visibility = View.VISIBLE
-        transcriptionView.post {
-            transcriptionView.addOnLayoutChangeListener(object : View.OnLayoutChangeListener {
+        val scriptView = binding.userInputControlsView.transcriptionView
+        scriptView.text = ""
+        (scriptView as TextView).setAutoSizeTextTypeWithDefaults(TextView.AUTO_SIZE_TEXT_TYPE_NONE)
+        scriptView.setTextSize(TypedValue.COMPLEX_UNIT_PX, UIHelper.dip2px(this, 24f).toFloat())
+        (scriptView as TextView).setAutoSizeTextTypeUniformWithConfiguration(8, 24, 1, TypedValue.COMPLEX_UNIT_SP)
+        scriptView.text = text
+        scriptView.visibility = View.VISIBLE
+        scriptView.post {
+            scriptView.addOnLayoutChangeListener(object : View.OnLayoutChangeListener {
                 override fun onLayoutChange(
                     view: View,
                     left: Int,
@@ -600,10 +637,10 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
                     oldBottom: Int,
                 ) {
                     view.removeOnLayoutChangeListener(this)
-                    transcriptionView.setTargetSymbols(targetSymbols)
+                    scriptView.setTargetSymbols(targetSymbols)
                 }
             })
-            transcriptionView.requestLayout()
+            scriptView.requestLayout()
         }
     }
 
@@ -1136,7 +1173,7 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
         playButton.cancelAnimation()
         if (playButtonVisible) {
             playButton.setAnimation("playback_static.json")
-            playButton.repeatMode = 1
+            playButton.repeatMode = LottieDrawable.RESTART
             playButton.repeatCount = -1
             playButton.visibility = View.VISIBLE
             val margin = UIHelper.dip2px(this, 40f)

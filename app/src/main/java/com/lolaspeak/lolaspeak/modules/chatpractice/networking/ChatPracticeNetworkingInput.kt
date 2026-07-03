@@ -20,6 +20,6 @@ interface ChatPracticeNetworkingInput {
     suspend fun freeSpeakingTranslate(freeSpeakingTranslateRequest: FreeSpeakingTranslateRequest): Any
     suspend fun getChatDetails(i: Int, str: String): Any
     suspend fun getFreeSpeakingChatDetails(i: Int, z: Boolean): Any
-    suspend fun saveChatPhraseProgress(regularChatProgressRequestParams: RegularChatProgressRequestParams): Any
+    suspend fun saveChatPhraseProgress(regularChatProgressRequestParams: RegularChatProgressRequestParams): ChatPhraseProgressResponse?
     suspend fun saveFreeSpeakingProgress(freeSpeakingChatProgressRequestParams: FreeSpeakingChatProgressRequestParams): Any
 }

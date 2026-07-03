@@ -7,6 +7,7 @@ import com.lolaspeak.lolaspeak.networking.model.firstlaunch.HowDidYouFindRequest
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.HowsRequest
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.NotificationRequest
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.PracticeGoalRequest
+import com.lolaspeak.lolaspeak.networking.model.firstlaunch.StruggleResponse
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.StrugglesRequest
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.TopicsRequest
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.UsernameRequest
@@ -49,60 +50,60 @@ class FirstLaunchNetworking(
         }) as Any
     }
 
-    override suspend fun getStruggles(): Any {
+    override suspend fun getStruggles(): StruggleResponse? {
         return (try {
             apiService.getStruggles()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
-    override suspend fun saveAge(i: Int): Any {
+    override suspend fun saveAge(i: Int) {
         try {
             apiService.saveAge(AgeRequest(i))
         } catch (_: Exception) {
         }
-        return Unit as Any
+        return
     }
 
-    override suspend fun saveFavoriteTopics(list: List<Integer>): Any {
+    override suspend fun saveFavoriteTopics(list: List<Int>) {
         try {
             apiService.saveFavoriteTopics(TopicsRequest(list))
         } catch (_: Exception) {
         }
-        return Unit as Any
+        return
     }
 
-    override suspend fun saveFirstLaunchHows(list: List<Integer>): Any {
+    override suspend fun saveFirstLaunchHows(list: List<Int>) {
         try {
-            apiService.saveFirstLaunchHows(HowsRequest(list.map { it.toInt() }))
+            apiService.saveFirstLaunchHows(HowsRequest(list))
         } catch (_: Exception) {
         }
-        return Unit as Any
+        return
     }
 
-    override suspend fun saveFirstLaunchWhys(list: List<Integer>): Any {
+    override suspend fun saveFirstLaunchWhys(list: List<Int>) {
         try {
-            apiService.saveFirstLaunchWhys(WhysRequest(list.map { it.toInt() }))
+            apiService.saveFirstLaunchWhys(WhysRequest(list))
         } catch (_: Exception) {
         }
-        return Unit as Any
+        return
     }
 
-    override suspend fun saveHowYouFind(i: Int): Any {
+    override suspend fun saveHowYouFind(i: Int) {
         try {
             apiService.saveHowDidYouFind(HowDidYouFindRequest(i))
         } catch (_: Exception) {
         }
-        return Unit as Any
+        return
     }
 
-    override suspend fun saveNotifications(z: Boolean, str: String): Any {
+    override suspend fun saveNotifications(z: Boolean, str: String) {
         try {
             apiService.saveNotifications(NotificationRequest(z, str))
         } catch (_: Exception) {
         }
-        return Unit as Any
+        return
     }
 
     override suspend fun saveOnboardingFinished(str: String): Any {
@@ -116,28 +117,28 @@ class FirstLaunchNetworking(
         } as Any
     }
 
-    override suspend fun savePracticeGoal(str: String): Any {
+    override suspend fun savePracticeGoal(str: String) {
         try {
             apiService.savePracticeGoal(PracticeGoalRequest(str))
         } catch (_: Exception) {
         }
-        return Unit as Any
+        return
     }
 
-    override suspend fun saveUserStruggles(list: List<Integer>): Any {
+    override suspend fun saveUserStruggles(list: List<Int>) {
         try {
-            apiService.saveUserStruggles(StrugglesRequest(list.map { it.toInt() }))
+            apiService.saveUserStruggles(StrugglesRequest(list))
         } catch (_: Exception) {
         }
-        return Unit as Any
+        return
     }
 
-    override suspend fun saveUsername(str: String): Any {
+    override suspend fun saveUsername(str: String) {
         try {
             apiService.saveUsername(UsernameRequest(str))
         } catch (_: Exception) {
         }
-        return Unit as Any
+        return
     }
 
     override suspend fun saveUsersLevel(str: String): Any {

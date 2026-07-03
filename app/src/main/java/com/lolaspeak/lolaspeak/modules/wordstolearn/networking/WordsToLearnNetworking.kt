@@ -2,6 +2,7 @@ package com.lolaspeak.lolaspeak.modules.wordstolearn.networking
 
 import com.lolaspeak.lolaspeak.networking.NetworkApiService
 import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
+import com.lolaspeak.lolaspeak.networking.model.words.wordstolearn.DailyWordsWidgetDataResponse
 import com.lolaspeak.lolaspeak.networking.model.words.wordstolearn.SelectWordsRequest
 import com.lolaspeak.lolaspeak.networking.model.words.wordstolearn.WordSelectionAnswer
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.model.NewOldTestVariant
@@ -18,12 +19,12 @@ class WordsToLearnNetworking(
         }) as Any
     }
 
-    override suspend fun getDailyWordsWidgetData(): Any {
+    override suspend fun getDailyWordsWidgetData(): DailyWordsWidgetDataResponse? {
         return (try {
             apiService.getDailyWordsWidgetData()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
     override suspend fun getJourneyWordsToLearn(i: Int): Any {

@@ -3,6 +3,7 @@ package com.lolaspeak.lolaspeak.modules.languages.networking
 import com.lolaspeak.lolaspeak.networking.NetworkApiService
 import com.lolaspeak.lolaspeak.networking.model.languages.LanguageRequest
 import com.lolaspeak.lolaspeak.networking.model.languages.SecondLanguageRequest
+import com.lolaspeak.lolaspeak.networking.model.languages.SupportedLanguagesResponse
 
 class LanguagesNetworking(
     private val apiService: NetworkApiService,
@@ -23,12 +24,12 @@ class LanguagesNetworking(
         }) as Any
     }
 
-    override suspend fun getSupportedLanguages(): Any {
+    override suspend fun getSupportedLanguages(): SupportedLanguagesResponse? {
         return (try {
             apiService.getSupportedLanguages()
         } catch (e: Exception) {
             null
-        }) as Any
+        })
     }
 
     override suspend fun saveLanguage(currentLanguageId: Int, isFirstStart: Boolean): Any {

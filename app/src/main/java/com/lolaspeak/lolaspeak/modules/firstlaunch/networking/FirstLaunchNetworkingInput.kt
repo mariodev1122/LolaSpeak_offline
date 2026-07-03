@@ -15,16 +15,16 @@ interface FirstLaunchNetworkingInput {
     suspend fun getFirstLaunchHows(): Any
     suspend fun getFirstLaunchWhys(): Any
     suspend fun getHowDidYouFindAndAge(): Any
-    suspend fun getStruggles(): Any
+    suspend fun getStruggles(): StruggleResponse?
     suspend fun saveAge(i: Int): Any
-    suspend fun saveFavoriteTopics(list: List<Integer>): Any
-    suspend fun saveFirstLaunchHows(list: List<Integer>): Any
-    suspend fun saveFirstLaunchWhys(list: List<Integer>): Any
+    suspend fun saveFavoriteTopics(list: List<Int>): Any
+    suspend fun saveFirstLaunchHows(list: List<Int>): Any
+    suspend fun saveFirstLaunchWhys(list: List<Int>): Any
     suspend fun saveHowYouFind(i: Int): Any
     suspend fun saveNotifications(z: Boolean, str: String): Any
     suspend fun saveOnboardingFinished(str: String): Any
     suspend fun savePracticeGoal(str: String): Any
-    suspend fun saveUserStruggles(list: List<Integer>): Any
+    suspend fun saveUserStruggles(list: List<Int>): Any
     suspend fun saveUsername(str: String): Any
     suspend fun saveUsersLevel(str: String): Any
 }

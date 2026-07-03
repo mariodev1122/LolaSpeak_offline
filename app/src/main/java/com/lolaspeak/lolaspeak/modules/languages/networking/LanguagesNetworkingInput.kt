@@ -10,7 +10,7 @@ interface LanguagesNetworkingInput {
 
     suspend fun deleteSecondLanguage(): OkResponse?
     suspend fun getSelectedLanguages(): Any
-    suspend fun getSupportedLanguages(): Any
+    suspend fun getSupportedLanguages(): SupportedLanguagesResponse?
     suspend fun saveLanguage(i: Int, z: Boolean): Any
     suspend fun saveSecondLanguage(i: Int): Any
 }

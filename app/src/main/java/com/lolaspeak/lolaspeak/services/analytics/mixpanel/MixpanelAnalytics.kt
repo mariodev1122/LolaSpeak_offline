@@ -262,7 +262,7 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
         }
     }
 
-    override fun FIRST_LAUNCH_SOURCE_OPTIONS_SELECTED(ids: List<Integer>) {
+    override fun FIRST_LAUNCH_SOURCE_OPTIONS_SELECTED(ids: List<Int>) {
         
         try {
             val props = JSONObject()
@@ -272,7 +272,7 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
         }
     }
 
-    override fun FIRST_LAUNCH_REASON_OPTIONS_SELECTED(ids: List<Integer>) {
+    override fun FIRST_LAUNCH_REASON_OPTIONS_SELECTED(ids: List<Int>) {
         
         try {
             val props = JSONObject()
@@ -304,7 +304,7 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
         }
     }
 
-    override fun FIRST_LAUNCH_TOPICS_SELECTED(topics: List<Integer>) {
+    override fun FIRST_LAUNCH_TOPICS_SELECTED(topics: List<Int>) {
         
         try {
             val props = JSONObject()
@@ -334,7 +334,7 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
         }
     }
 
-    override fun FIRST_LAUNCH_STRUGGLE_OPTIONS_SELECTED(chosenOptions: List<Integer>) {
+    override fun FIRST_LAUNCH_STRUGGLE_OPTIONS_SELECTED(chosenOptions: List<Int>) {
         
         try {
             val props = JSONObject()
@@ -454,7 +454,7 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
         }
     }
 
-    override fun PRONUNCIATION_CLOSED(qualities: Map<String, Integer>, source: Source) {
+    override fun PRONUNCIATION_CLOSED(qualities: Map<String, Int>, source: Source) {
         
         
         try {

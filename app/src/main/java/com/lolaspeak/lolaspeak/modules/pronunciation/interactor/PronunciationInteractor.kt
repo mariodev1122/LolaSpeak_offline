@@ -346,9 +346,9 @@ class PronunciationInteractor(
             presenter.close()
         }
         if (analyticsResults.isNotEmpty()) {
-            val qualities = HashMap<String, java.lang.Integer>(analyticsResults.size)
+            val qualities = HashMap<String, Int>(analyticsResults.size)
             analyticsResults.forEach { (phrase, quality) ->
-                qualities[phrase] = java.lang.Integer(quality)
+                qualities[phrase] = quality
             }
             mixpanelAnalytics.PRONUNCIATION_CLOSED(qualities, source)
         }

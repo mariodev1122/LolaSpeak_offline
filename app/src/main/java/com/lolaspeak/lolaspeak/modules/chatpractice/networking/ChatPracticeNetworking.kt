@@ -6,6 +6,7 @@ import com.lolaspeak.lolaspeak.networking.NetworkApiService
 import com.lolaspeak.lolaspeak.modules.chatpractice.model.FreeSpeakingChatProgressRequestParams
 import com.lolaspeak.lolaspeak.modules.chatpractice.model.RegularChatProgressRequestParams
 import com.lolaspeak.lolaspeak.networking.model.chatpractice.ChatPhraseProgress
+import com.lolaspeak.lolaspeak.networking.model.chatpractice.ChatPhraseProgressResponse
 import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingHintRequest
 import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingTranslateRequest
 import okhttp3.MediaType.Companion.toMediaType
@@ -69,7 +70,7 @@ class ChatPracticeNetworking(
         } as Any
     }
 
-    override suspend fun saveChatPhraseProgress(regularChatProgressRequestParams: RegularChatProgressRequestParams): Any {
+    override suspend fun saveChatPhraseProgress(regularChatProgressRequestParams: RegularChatProgressRequestParams): ChatPhraseProgressResponse? {
         return try {
             val gson = Gson()
             val mediaTypeTextPlain = "text/plain".toMediaType()
@@ -93,7 +94,7 @@ class ChatPracticeNetworking(
             )
         } catch (e: Exception) {
             null
-        } as Any
+        }
     }
 
     override suspend fun saveFreeSpeakingProgress(freeSpeakingChatProgressRequestParams: FreeSpeakingChatProgressRequestParams): Any {

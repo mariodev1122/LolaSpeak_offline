@@ -44,9 +44,6 @@ class FirstLaunchInteractor(
     private val firstLaunchHelper: FirstLaunchHelper,
 ) : FirstLaunchInteractorInput, CoroutineScope by MainScope() {
 
-    private fun List<Int>.toJavaIntegers(): List<java.lang.Integer> =
-        map { v -> java.lang.Integer(v) }
-
     private val user: UserInput = User()
     private var currentScreenIndex: Int = 0
     private var howDidYouFindId: Int = -1
@@ -241,8 +238,8 @@ class FirstLaunchInteractor(
                 if (selectedHows.isNotEmpty()) {
                     skippableStepsAnswered.add(currentScreen)
                 }
-                launch(Dispatchers.IO) { networking.saveFirstLaunchHows(selectedHows.toJavaIntegers()) }
-                mixpanelAnalytics.FIRST_LAUNCH_SOURCE_OPTIONS_SELECTED(selectedHows.toJavaIntegers())
+                launch(Dispatchers.IO) { networking.saveFirstLaunchHows(selectedHows) }
+                mixpanelAnalytics.FIRST_LAUNCH_SOURCE_OPTIONS_SELECTED(selectedHows)
             }
             FirstLaunchPageType.WHYS -> {
                 skippableSteps.add(currentScreen)
@@ -250,12 +247,12 @@ class FirstLaunchInteractor(
                 if (selectedWhys.isNotEmpty()) {
                     skippableStepsAnswered.add(currentScreen)
                 }
-                launch(Dispatchers.IO) { networking.saveFirstLaunchWhys(selectedWhys.toJavaIntegers()) }
-                mixpanelAnalytics.FIRST_LAUNCH_REASON_OPTIONS_SELECTED(selectedWhys.toJavaIntegers())
+                launch(Dispatchers.IO) { networking.saveFirstLaunchWhys(selectedWhys) }
+                mixpanelAnalytics.FIRST_LAUNCH_REASON_OPTIONS_SELECTED(selectedWhys)
             }
             FirstLaunchPageType.STRUGGLES -> {
-                launch(Dispatchers.IO) { networking.saveUserStruggles(selectedStruggles.toJavaIntegers()) }
-                mixpanelAnalytics.FIRST_LAUNCH_STRUGGLE_OPTIONS_SELECTED(selectedStruggles.toJavaIntegers())
+                launch(Dispatchers.IO) { networking.saveUserStruggles(selectedStruggles) }
+                mixpanelAnalytics.FIRST_LAUNCH_STRUGGLE_OPTIONS_SELECTED(selectedStruggles)
                 val tips = struggles.filter { selectedStruggles.contains(it.id) }.map { it.watchVideo }
                 presenter.presentTips(tips)
                 return
@@ -272,8 +269,8 @@ class FirstLaunchInteractor(
                 if (selectedTopics.isNotEmpty()) {
                     skippableStepsAnswered.add(currentScreen)
                 }
-                launch(Dispatchers.IO) { networking.saveFavoriteTopics(selectedTopics.toJavaIntegers()) }
-                mixpanelAnalytics.FIRST_LAUNCH_TOPICS_SELECTED(selectedTopics.toJavaIntegers())
+                launch(Dispatchers.IO) { networking.saveFavoriteTopics(selectedTopics) }
+                mixpanelAnalytics.FIRST_LAUNCH_TOPICS_SELECTED(selectedTopics)
             }
             FirstLaunchPageType.PRACTICE_GOAL -> {
                 launch(Dispatchers.IO) { networking.savePracticeGoal(practiceGoal.toString()) }

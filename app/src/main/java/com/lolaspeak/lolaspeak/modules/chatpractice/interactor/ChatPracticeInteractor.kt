@@ -936,9 +936,9 @@ class ChatPracticeInteractor(
         } else {
             val params = RegularChatProgressRequestParams(
                 audioPath = uploadedAudioPath,
-                challengeId = java.lang.Integer(this.challengeId ?: 0),
+                challengeId = this.challengeId,
                 chatDifficulty = chatDifficulty,
-                grammarResult = currentGrammarResult ?: return,
+                grammarResult = currentGrammarResult,
                 intonationImagePath = currentIntonationResult,
                 phonemesProbabilities = currentPhonemesProbabilities.orEmpty(),
                 phraseId = nextPhrase.phraseId,

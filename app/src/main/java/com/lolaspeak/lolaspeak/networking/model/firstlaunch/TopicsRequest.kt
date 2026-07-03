@@ -4,5 +4,5 @@ import com.google.gson.annotations.SerializedName
 
 data class TopicsRequest(
     @SerializedName("favorite_topics")
-    val favoriteTopics: List<Integer>
+    val favoriteTopics: List<Int>
 )

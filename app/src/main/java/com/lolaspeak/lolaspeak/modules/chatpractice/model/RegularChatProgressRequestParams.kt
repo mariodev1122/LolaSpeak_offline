@@ -5,14 +5,14 @@ import com.lolaspeak.lolaspeak.services.grammar.model.GrammarResult
 
 data class RegularChatProgressRequestParams(
     val audioPath: String,
-    val challengeId: Integer,
+    val challengeId: Int?,
     val chatDifficulty: String,
-    val grammarResult: GrammarResult,
+    val grammarResult: GrammarResult?,
     val intonationImagePath: String,
-    val phonemesProbabilities: List<Float>,
+    val phonemesProbabilities: List<Float>?,
     val phraseId: Int,
     val previewPath: String,
-    val pronunciationResult: List<PronunciationResult>,
+    val pronunciationResult: List<PronunciationResult>?,
     val quality: Float,
     val recognizedString: String,
     val videoPath: String
