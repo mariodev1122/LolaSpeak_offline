@@ -578,7 +578,7 @@ interface NetworkApiService {
 
     @GET("/api/v1/health_check")
     suspend fun healthCheck(
-        @Query("secs_from_gmt") i: Int): HealthCheckResponse
+        @Query("secs_from_gmt") i: Int): HealthCheckResponse?
 
     @POST("/api/v1/activity_time")
     suspend fun increaseActivityTime(

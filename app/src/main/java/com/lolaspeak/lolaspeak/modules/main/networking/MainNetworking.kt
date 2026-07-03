@@ -17,8 +17,7 @@ class MainNetworking(
 
     override suspend fun healthCheck(): Any {
         return (try {
-            val secsFromGmt = ZonedDateTime.now().offset.totalSeconds
-            apiService.healthCheck(secsFromGmt)
+            apiService.healthCheck(ZonedDateTime.now().offset.totalSeconds)
         } catch (e: Exception) {
             null
         }) as Any
