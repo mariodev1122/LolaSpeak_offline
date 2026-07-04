@@ -97,13 +97,10 @@ class FreeSpeakingInteractor(
         val allCategoryItems = buildList {
             if (showMyTopics) {
                 add(
-                    FreeSpeakingCategoryItem(
+                    FreeSpeakingCategoryItem.createMyTopicsItem().copy(
                         id = MY_TOPICS_CATEGORY_ID,
-                        name = "",
-                        image = "",
                         completedTopics = myTopicsResponse?.data?.count { it.progress.completed } ?: 0,
                         totalTopics = myTopicsResponse?.data?.size ?: 0,
-                        isMyTopicsItem = true,
                     ),
                 )
             }

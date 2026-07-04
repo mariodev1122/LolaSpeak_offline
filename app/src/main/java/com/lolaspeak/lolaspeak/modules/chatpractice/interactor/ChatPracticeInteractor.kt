@@ -153,7 +153,7 @@ class ChatPracticeInteractor(
             pronunciationSettings,
             freeSpeakingConfig,
             isLolaSpeakApp,
-            runCatching { ChatDifficulty.valueOf(chatDifficulty) }.getOrDefault(ChatDifficulty.BEGINNER),
+            ChatDifficulty.parse(chatDifficulty),
             isFreeSpeaking,
             isUserGenerated,
             chatId,
@@ -224,7 +224,10 @@ class ChatPracticeInteractor(
         launch(Dispatchers.IO) {
             val localTTSVoiceType = ChatVoiceType.parse(localStorage.getFreeSpeakingVoiceName(chatId))
             val fromJourney = source == Source.JOURNEY
-            englishLevelNetworking.getUsersLevel()
+            englishLevelNetworking.getUsersLevel()?.level?.let { level ->
+                chatDifficulty = level
+                chatDataService.setChatDifficulty(ChatDifficulty.parse(chatDifficulty))
+            }
             if (isFreeSpeaking) {
                 val startData = chatDataService.getFreeSpeakingChatStartData() as? FreeSpeakingChatStartData
                 if (startData == null) {

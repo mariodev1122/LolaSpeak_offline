@@ -7,6 +7,7 @@ import com.lolaspeak.lolaspeak.extensions.dayBefore
 import com.lolaspeak.lolaspeak.extensions.startOfDay
 import com.lolaspeak.lolaspeak.extensions.toShortDateString
 import com.lolaspeak.lolaspeak.helpers.StringRandomizer
+import com.lolaspeak.lolaspeak.modules.profile.model.UserStreakState
 import com.lolaspeak.lolaspeak.networking.NetworkApi
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorage
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
@@ -54,8 +55,16 @@ object ScheduledNotificationContentHelper {
         } ?: return null
 
         val today = Date().toShortDateString()
+        val yesterday = Date().dayBefore.toShortDateString()
         val todayStreak = notificationInfo.streaks.find { it.date == today } ?: return null
-        if (todayStreak.isFreeze || todayStreak.state == "ACTIVE") return null
+        val yesterdayStreak = notificationInfo.streaks.find { it.date == yesterday } ?: return null
+
+        if (UserStreakState.parse(todayStreak.state) != UserStreakState.FUTURE) return null
+        if (UserStreakState.parse(yesterdayStreak.state) != UserStreakState.ACTIVE &&
+            !yesterdayStreak.isFreeze
+        ) {
+            return null
+        }
 
         val title = StringRandomizer.getRandom(
             localizedContext.resources.getStringArray(R.array.notifications_lose_streak_title),

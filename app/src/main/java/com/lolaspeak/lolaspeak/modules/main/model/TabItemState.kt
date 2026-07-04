@@ -5,5 +5,16 @@ enum class TabItemState {
     SPEAK,
     WORDS,
     GRAMMAR,
-    WATCH
+    WATCH;
+
+    companion object {
+        fun getByPosition(position: Int): TabItemState = when (position) {
+            0 -> JOURNEY
+            1 -> SPEAK
+            2 -> WORDS
+            3 -> GRAMMAR
+            4 -> WATCH
+            else -> JOURNEY
+        }
+    }
 }

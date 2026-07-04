@@ -119,10 +119,10 @@ class MainActivity : LocalizedActivity(), MainActivityInput {
         }
 
         binding.bottomNavigation.setOnTabSelectedListener { position, _ ->
-            interactor.requestNavigationState(TabItemState.entries[position])
+            interactor.requestNavigationState(TabItemState.getByPosition(position))
         }
         binding.bottomNavigation.setOnSelectedTabClickListener { position, _ ->
-            interactor.requestNavigationState(TabItemState.entries[position])
+            interactor.requestNavigationState(TabItemState.getByPosition(position))
         }
 
         val filter = IntentFilter(StreakAwardActivity.STREAK_AWARD_CONTINUE_ACTION)

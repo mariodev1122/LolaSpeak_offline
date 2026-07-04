@@ -238,7 +238,7 @@ class UsersStreakComponent @JvmOverloads constructor(
                 binding.dayIcon.setImageResource(
                     when {
                         item.isFreeze -> R.drawable.users_streak_day_freeze_bg
-                        else -> when (parseStreakState(item.state)) {
+                        else -> when (UserStreakState.parse(item.state)) {
                             UserStreakState.ACTIVE -> R.drawable.users_streak_day_active_bg
                             UserStreakState.MISSED -> R.drawable.users_streak_day_missed_bg
                             UserStreakState.FUTURE -> R.drawable.users_streak_day_future_bg
@@ -261,13 +261,6 @@ class UsersStreakComponent @JvmOverloads constructor(
                 )
             }
 
-            private fun parseStreakState(value: String): UserStreakState {
-                return when (value) {
-                    "ACTIVE" -> UserStreakState.ACTIVE
-                    "MISSED" -> UserStreakState.MISSED
-                    else -> UserStreakState.FUTURE
-                }
-            }
         }
 
         private class ActivityDaysDiffCallback : DiffUtil.ItemCallback<StreakData>() {

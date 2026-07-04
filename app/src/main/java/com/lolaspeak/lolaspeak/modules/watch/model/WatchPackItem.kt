@@ -17,29 +17,38 @@ data class WatchPackItem(
 ) {
     constructor(data: WatchPackData) : this(
         completedCount = data.completedCount,
-        coverShape = parseCoverShape(data.coverShape),
+        coverShape = parseItemCoverShape(data.coverShape),
         id = data.id,
         isWholeCollection = data.isWholeCollection,
         name = data.title,
         totalCount = data.totalCount,
         type = parseItemType(data.meta),
-        videos = data.items.map { preview -> preview.toWatchPackItemVideo(data.id, parseCoverShape(data.coverShape), parseItemType(data.meta)) },
+        videos = data.items.map { preview ->
+            preview.toWatchPackItemVideo(
+                data.id,
+                parseItemCoverShape(data.coverShape),
+                parseItemType(data.meta),
+            )
+        },
         youtubeVideo = YoutubeVideo("", 0, ""),
     )
 
     companion object {
-        private fun parseCoverShape(value: String): WatchPackItemCoverShape =
-            if (value.equals("square", ignoreCase = true)) {
-                WatchPackItemCoverShape.SQUARE
-            } else {
-                WatchPackItemCoverShape.ROUND
-            }
+        private const val ITEM_TYPE_GIFTS = "gifts"
+        private const val ITEM_COVER_SHAPE_SQUARED = "square"
 
-        private fun parseItemType(meta: String): WatchPackItemType =
-            if (meta.equals("gifts", ignoreCase = true)) {
+        fun parseItemType(itemType: String): WatchPackItemType =
+            if (itemType.equals(ITEM_TYPE_GIFTS, ignoreCase = true)) {
                 WatchPackItemType.GIFTS
             } else {
                 WatchPackItemType.NORMAL
+            }
+
+        fun parseItemCoverShape(itemCoverShape: String): WatchPackItemCoverShape =
+            if (itemCoverShape.equals(ITEM_COVER_SHAPE_SQUARED, ignoreCase = true)) {
+                WatchPackItemCoverShape.SQUARE
+            } else {
+                WatchPackItemCoverShape.ROUND
             }
 
         private fun WatchVideoPreview.toWatchPackItemVideo(
