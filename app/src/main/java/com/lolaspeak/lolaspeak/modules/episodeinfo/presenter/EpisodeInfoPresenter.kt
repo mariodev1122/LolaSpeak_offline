@@ -14,102 +14,93 @@ class EpisodeInfoPresenter(
 ) : EpisodeInfoPresenterInput {
 
     override fun presentButtons(episode: EpisodeInfoData) {
+        val items = mutableListOf<EpisodeInfoItem>()
         val progress = episode.progress
-        val trainingQuality = progress.trainingQuality ?: 0f
-        val pronunciationQuality = progress.pronunciationQuality ?: 0f
-        val oscarQuality = progress.oscarQuality ?: 0f
-        val tipsPassed = progress.tipsPassed?.toInt() ?: 0
+        val trainingQuality = progress?.trainingQuality
         val tipsCount = episode.tipsCount
-
-        val trainingStarted = trainingQuality > 0f
-        val trainingCompleted = trainingQuality >= 80f
-        val pronunciationStarted = pronunciationQuality > 0f
-        val pronunciationCompleted = pronunciationQuality >= 70f
-        val tipsCompleted = tipsCount == 0 || tipsPassed >= tipsCount
-        val oscarStarted = oscarQuality > 0f
-        val oscarCompleted = oscarQuality >= 80f
-        val showRecording = !progress.segmentsProgress.isNullOrEmpty()
-
-        fun percent(quality: Float): Int? = quality.takeIf { it > 0f }?.toInt()
+        val tipsPassed = progress?.tipsPassed?.toInt() ?: 0
+        val oscarQuality = progress?.oscarQuality?.toFloat() ?: -1f
 
         val trainingState = when {
-            trainingCompleted -> EpisodeInfoItem.ButtonState.COMPLETED
-            trainingStarted -> EpisodeInfoItem.ButtonState.ENABLED
-            else -> EpisodeInfoItem.ButtonState.ACTIVE
+            trainingQuality == null || trainingQuality == 0f -> EpisodeInfoItem.ButtonState.ACTIVE
+            else -> EpisodeInfoItem.ButtonState.COMPLETED
         }
-        val pronunciationState = when {
-            !trainingStarted -> EpisodeInfoItem.ButtonState.DISABLED
-            pronunciationCompleted -> EpisodeInfoItem.ButtonState.COMPLETED
-            pronunciationStarted -> EpisodeInfoItem.ButtonState.ENABLED
-            trainingCompleted -> EpisodeInfoItem.ButtonState.ACTIVE
-            else -> EpisodeInfoItem.ButtonState.DISABLED
-        }
-        val tipsState = when {
-            !trainingStarted -> EpisodeInfoItem.ButtonState.DISABLED
-            tipsCompleted -> EpisodeInfoItem.ButtonState.COMPLETED
-            tipsCount > 0 && tipsPassed > 0 -> EpisodeInfoItem.ButtonState.ENABLED
-            trainingCompleted && (tipsCount == 0 || tipsPassed == 0) -> EpisodeInfoItem.ButtonState.ACTIVE
-            else -> EpisodeInfoItem.ButtonState.DISABLED
-        }
-        val actionState = when {
-            !trainingStarted || (tipsCount > 0 && !tipsCompleted) -> EpisodeInfoItem.ButtonState.DISABLED
-            oscarCompleted -> EpisodeInfoItem.ButtonState.COMPLETED
-            oscarStarted -> EpisodeInfoItem.ButtonState.ENABLED
-            tipsCompleted || tipsCount == 0 -> EpisodeInfoItem.ButtonState.ACTIVE
-            else -> EpisodeInfoItem.ButtonState.DISABLED
-        }
-
-        val items = mutableListOf(
+        items.add(
             EpisodeInfoItem(
                 type = EpisodeInfoItem.ButtonType.TRAINING,
                 state = trainingState,
-                percent = percent(trainingQuality),
-            ),
-            EpisodeInfoItem(
-                type = EpisodeInfoItem.ButtonType.PRONUNCIATION,
-                state = pronunciationState,
-                percent = percent(pronunciationQuality),
-            ),
-            EpisodeInfoItem(
-                type = EpisodeInfoItem.ButtonType.TIPS,
-                state = tipsState,
-                tipsCount = tipsCount.takeIf { it > 0 },
-                tipsWithProgress = tipsPassed.takeIf { tipsCount > 0 },
-            ),
-            EpisodeInfoItem(
-                type = EpisodeInfoItem.ButtonType.ACTION,
-                state = actionState,
-                percent = percent(oscarQuality),
+                percent = trainingQuality?.toInt(),
             ),
         )
 
-        if (showRecording) {
+        val pronunciationState = when {
+            trainingQuality == null || trainingQuality == 0f -> EpisodeInfoItem.ButtonState.DISABLED
+            trainingQuality > 0f -> EpisodeInfoItem.ButtonState.COMPLETED
+            else -> EpisodeInfoItem.ButtonState.ENABLED
+        }
+        val pronunciationItem = EpisodeInfoItem(
+            type = EpisodeInfoItem.ButtonType.PRONUNCIATION,
+            state = pronunciationState,
+            percent = progress?.pronunciationQuality?.let { kotlin.math.round(it).toInt() },
+        )
+        items.add(pronunciationItem)
+
+        if (tipsCount > 0) {
+            val tipsState = when {
+                trainingQuality == null || trainingQuality == 0f -> EpisodeInfoItem.ButtonState.DISABLED
+                tipsPassed >= tipsCount -> EpisodeInfoItem.ButtonState.COMPLETED
+                else -> EpisodeInfoItem.ButtonState.ACTIVE
+            }
             items.add(
                 EpisodeInfoItem(
-                    type = EpisodeInfoItem.ButtonType.RECORDING,
-                    state = if (trainingStarted) {
-                        EpisodeInfoItem.ButtonState.ENABLED
-                    } else {
-                        EpisodeInfoItem.ButtonState.DISABLED
-                    },
+                    type = EpisodeInfoItem.ButtonType.TIPS,
+                    state = tipsState,
+                    tipsCount = tipsCount,
+                    tipsWithProgress = tipsPassed,
                 ),
             )
         }
 
-        val activeIndex = items.indexOfFirst {
-            it.state == EpisodeInfoItem.ButtonState.ACTIVE
-        }
-        if (activeIndex >= 0) {
-            items.forEachIndexed { index, item ->
-                if (index < activeIndex && item.state == EpisodeInfoItem.ButtonState.ENABLED) {
-                    item.state = EpisodeInfoItem.ButtonState.COMPLETED
+        val actionState = when {
+            oscarQuality > 0f -> {
+                if (pronunciationItem.state == EpisodeInfoItem.ButtonState.ENABLED) {
+                    pronunciationItem.state = EpisodeInfoItem.ButtonState.ACTIVE
+                }
+                EpisodeInfoItem.ButtonState.COMPLETED
+            }
+            tipsPassed <= 0 -> {
+                if (tipsCount == 0 && (trainingQuality ?: 0f) > 0f) {
+                    EpisodeInfoItem.ButtonState.ACTIVE
+                } else {
+                    EpisodeInfoItem.ButtonState.DISABLED
                 }
             }
+            else -> EpisodeInfoItem.ButtonState.ACTIVE
+        }
+        items.add(
+            EpisodeInfoItem(
+                type = EpisodeInfoItem.ButtonType.ACTION,
+                state = actionState,
+                percent = progress?.oscarQuality?.toInt(),
+            ),
+        )
+
+        if (!progress?.segmentsProgress.isNullOrEmpty()) {
+            items.add(
+                EpisodeInfoItem(
+                    type = EpisodeInfoItem.ButtonType.RECORDING,
+                    state = EpisodeInfoItem.ButtonState.ENABLED,
+                ),
+            )
         }
 
         items.forEachIndexed { index, item ->
-            item.prevItemState = items.getOrNull(index - 1)?.state
-            item.nextItemState = items.getOrNull(index + 1)?.state
+            if (index > 0) {
+                item.prevItemState = items[index - 1].state
+            }
+            if (index < items.size - 1) {
+                item.nextItemState = items[index + 1].state
+            }
         }
 
         activity.get()?.displayButtons(episode.name, items)
