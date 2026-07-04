@@ -33,9 +33,6 @@ class WatchListInteractor(
     private fun initialize() {
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            withContext(Dispatchers.Main) {
-                presenter.presentLoaderState(true)
-            }
             val watchPackData = watchListNetworking.getWatchPack(watchPackId) as? WatchPackData
             if (watchPackData == null) {
                 withContext(Dispatchers.Main) {

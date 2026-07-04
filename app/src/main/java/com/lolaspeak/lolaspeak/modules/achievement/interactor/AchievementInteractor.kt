@@ -18,8 +18,10 @@ class AchievementInteractor(
         presenter.presentTitle(isNewAchievement)
         if (item.kind == AchievementKind.LOSCAR_AWARDS) {
             presenter.presentLogo(R.drawable.loscar_gold)
+            presenter.presentCourseLogo(item.image)
             presenter.presentResult(R.string.screen_episodes_modal_episode_oscar_progress_description_completed)
         } else {
+            presenter.presentLogo(item.bigImage)
             presenter.presentKind(item.kind)
             presenter.presentLevel(item.level)
             presenter.presentResult(item.kind, item.totalAmount)
@@ -28,6 +30,7 @@ class AchievementInteractor(
 
     override fun share() {
         val item = achievementItem ?: return
+        presenter.shareAchievement(item.shareImage)
         if (item.kind == AchievementKind.LOSCAR_AWARDS) {
             mixpanelAnalytics.ACHIEVEMENTS_SHARE_LOSCAR(item.courseId.toString())
         } else {

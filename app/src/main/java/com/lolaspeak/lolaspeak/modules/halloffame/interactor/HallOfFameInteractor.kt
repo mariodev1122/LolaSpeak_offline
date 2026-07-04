@@ -75,11 +75,14 @@ class HallOfFameInteractor(
     private fun getAchievementItems(kind: AchievementKind, achievements: List<Achievement>): List<AchievementItem> {
         return achievements.mapIndexed { index, achievement ->
             AchievementItem(
-                courseId = 0,
                 kind = kind,
-                level = index + 1,
                 state = AchievementState.parse(achievement.state),
+                image = achievement.image.orEmpty(),
+                bigImage = achievement.bigImage.orEmpty(),
+                shareImage = achievement.shareImage.orEmpty(),
+                currentAmount = achievement.amount,
                 totalAmount = achievement.totalAmount,
+                level = index + 1,
             )
         }
     }
@@ -89,15 +92,11 @@ class HallOfFameInteractor(
     private fun getLoscarAwardsItems(loscarAwardItems: List<LoscarAwardItem>): List<AchievementItem> {
         return loscarAwardItems.map { loscarAwardItem ->
             AchievementItem(
-                courseId = loscarAwardItem.courseId,
                 kind = AchievementKind.LOSCAR_AWARDS,
-                level = 0,
-                state = if (loscarAwardItem.completedEpisodesCount >= loscarAwardItem.episodesCount) {
-                    AchievementState.COMPLETED
-                } else {
-                    AchievementState.STARTED
-                },
+                image = loscarAwardItem.titleImage.orEmpty(),
+                currentAmount = loscarAwardItem.completedEpisodesCount,
                 totalAmount = loscarAwardItem.episodesCount,
+                courseId = loscarAwardItem.courseId,
             )
         }
     }

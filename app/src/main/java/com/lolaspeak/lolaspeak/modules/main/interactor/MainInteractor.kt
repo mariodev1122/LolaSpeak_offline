@@ -140,34 +140,28 @@ class MainInteractor(
     }
 
     private suspend fun checkOnboardingFlow(onboardingStartScreen: OnboardingStartScreen) {
-        if (healthCheckResponse?.onboardingFinished != true) {
-            withContext(Dispatchers.Main) {
-                stopLoaderAnimation()
-                when (onboardingStartScreen) {
-                    OnboardingStartScreen.GET_STARTED -> presenter.presentGetStartedActivity()
-                    OnboardingStartScreen.LANGUAGES -> presenter.presentLanguageActivity()
-                }
-            }
-            return
-        }
-        val subscriptionData = paywallService.getSubscriptionData() as? SubscriptionData
-            ?: SubscriptionData(false, SubscriptionSource.UNDEFINED)
-        val isSubscribed = subscriptionData.isSubscribed
-        val isFamilyMember = subscriptionData.subscriptionSource == SubscriptionSource.FAMILY_ATTACHMENT
-        if (!isSubscribed) {
+        if (openedFromOnboardingLanguages) {
+            openedFromOnboardingLanguages = false
             coroutineScope {
                 async { networking.prepareUnspeakable() }
                 async { paywallService.fetchCurrentPaywallInfo() }
             }
+            paywallService.getCurrentPaywallInfo()?.paywallType?.let { lastShownPaywall.add(it) }
+            val paywallInfo = paywallService.getCurrentPaywallInfo()
+            val isSubscribed = paywallInfo?.isSubscribed == true
+            val isFamilyMember = isSubscribed &&
+                paywallInfo?.subscriptionSource == SubscriptionSource.FAMILY_ATTACHMENT
             withContext(Dispatchers.Main) {
                 initializeTabsUI()
-//                if (isFamilyMember) {
+                if (isFamilyMember) {
                     presenter.presentOnboardingActivity()
-//                } else {
-//                    presenter.presentFirstLaunchActivity()
-//                }
+                } else {
+                    presenter.presentFirstLaunchActivity()
+                }
             }
-        } else {
+            return
+        }
+        if (healthCheckResponse?.onboardingFinished == true) {
             coroutineScope {
                 async { networking.prepareUnspeakable() }
                 async { paywallService.fetchCurrentPaywallInfo() }
@@ -175,6 +169,14 @@ class MainInteractor(
             }
             withContext(Dispatchers.Main) {
                 initializeTabsUI()
+            }
+            return
+        }
+        withContext(Dispatchers.Main) {
+            stopLoaderAnimation()
+            when (onboardingStartScreen) {
+                OnboardingStartScreen.GET_STARTED -> presenter.presentGetStartedActivity()
+                OnboardingStartScreen.LANGUAGES -> presenter.presentLanguageActivity()
             }
         }
     }

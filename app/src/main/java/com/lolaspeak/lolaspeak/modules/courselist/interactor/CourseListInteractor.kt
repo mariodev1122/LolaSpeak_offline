@@ -1,13 +1,10 @@
 package com.lolaspeak.lolaspeak.modules.courselist.interactor
 
 import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementItem
-import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementKind
-import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementState
 import com.lolaspeak.lolaspeak.modules.courselist.networking.CourseListNetworkingInput
 import com.lolaspeak.lolaspeak.modules.courselist.presenter.CourseListPresenterInput
 import com.lolaspeak.lolaspeak.modules.profile.networking.ProfileNetworkingInput
 import com.lolaspeak.lolaspeak.networking.model.achievements.AchievementsProgressData
-import com.lolaspeak.lolaspeak.networking.model.achievements.AchievementsProgressDataItem
 import com.lolaspeak.lolaspeak.networking.model.speak.Course
 import com.lolaspeak.lolaspeak.networking.model.speak.CoursesResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
@@ -52,7 +49,7 @@ class CourseListInteractor(
         launch(Dispatchers.IO) {
             val achievementsProgressData =
                 profileNetworking.getAchievementsProgress() as? AchievementsProgressData ?: return@launch
-            val earnedAwards = achievementsProgressData.completed.map { it.toAchievementItem() }
+            val earnedAwards = achievementsProgressData.completed.map { AchievementItem(it) }
             withContext(Dispatchers.Main) {
                 achievementsProgressData.currentStreak?.let { presenter.presentStreakDayCompleted(it) }
                 for (achievementItem in earnedAwards) {
@@ -75,13 +72,4 @@ class CourseListInteractor(
         presenter.close()
     }
 
-    private fun AchievementsProgressDataItem.toAchievementItem(): AchievementItem {
-        return AchievementItem(
-            courseId = 0,
-            kind = AchievementKind.fromDbName(type),
-            level = level,
-            state = AchievementState.COMPLETED,
-            totalAmount = amount,
-        )
-    }
 }

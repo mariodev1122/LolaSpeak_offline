@@ -114,17 +114,30 @@ class PracticeInteractor(
         videoPracticeWizardSpeedSettings =
             (remoteConfigService as RemoteConfigService).getVideoPracticeWizardSpeedSettings()
         launch(Dispatchers.IO) {
-            val episodeData = if (unitId != null) {
+            val episodeData = if (activitySource == Source.JOURNEY && unitId != null) {
                 networking.getData(episodeId, unitId) as? EpisodeData
             } else {
                 networking.getData(episodeId) as? EpisodeData
-            } ?: run {
-                withContext(Dispatchers.Main) { requestLeavingEpisode() }
+            }
+            if (episodeData == null) {
+                withContext(Dispatchers.Main) { presenter.leaveEpisode() }
                 return@launch
             }
-            val proxiedVideo = proxy.getProxyUrl(episodeData.video)
+            episode = episodeData
+            val video = episodeData.video
+            if (video == null) {
+                withContext(Dispatchers.Main) { presenter.leaveEpisode() }
+                return@launch
+            }
+            val proxiedVideo = proxy.getProxyUrl(video)
             val loadedEpisode = episodeData.copy(originalSoundTrack = proxiedVideo)
             episode = loadedEpisode
+            internalAnalyticsV2.episodeStart(
+                episodeId,
+                nonePauseMode,
+                practiceSessionId,
+                activitySource == Source.JOURNEY,
+            )
             withContext(Dispatchers.Main) {
                 presentEpisodeLoaded(loadedEpisode)
             }

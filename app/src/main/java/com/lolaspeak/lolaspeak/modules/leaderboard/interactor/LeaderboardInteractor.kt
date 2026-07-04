@@ -25,23 +25,20 @@ class LeaderboardInteractor(
 
     override fun initialize() {
         initializationJob?.cancel()
-        launch(Dispatchers.Main) {
-            presenter.presentLoaderState(true)
-        }
         initializationJob = launch(Dispatchers.IO) {
-            val response = networking.getLeaderboard() as? LeaderboardResponse ?: return@launch
-            val endTimestamp = response.endTimestamp
-            val leagues = response.data.leagues.map { league ->
-                LeaderboardLeagueItem(
-                    current = league.current,
-                    image = league.image.orEmpty(),
-                    name = league.name.orEmpty(),
-                )
-            }
-            val users = response.data.users.map { user -> LeaderboardUserItem(user) }
-            withContext(Dispatchers.Main) {
-                presenter.presentLeaderboard(endTimestamp, leagues, users)
-                presenter.presentLoaderState(false)
+            val response = networking.getLeaderboard() as? LeaderboardResponse
+            if (response?.assigned == true) {
+                val endTimestamp = response.endTimestamp * 1000
+                val leagues = response.data.leagues.map { LeaderboardLeagueItem(it) }
+                val users = response.data.users.map { LeaderboardUserItem(it) }
+                withContext(Dispatchers.Main) {
+                    presenter.presentLeaderboard(endTimestamp, leagues, users)
+                    presenter.presentLoaderState(false)
+                }
+            } else {
+                withContext(Dispatchers.Main) {
+                    presenter.close()
+                }
             }
         }
     }

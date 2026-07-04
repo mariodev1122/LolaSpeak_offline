@@ -282,25 +282,32 @@ class ChatPracticeInteractor(
     }
 
     private fun presentChatStarted(messages: List<ChatMessageItem>, isNewChat: Boolean) {
-        presenter.presentLoaderState(false)
-        presenter.presentMessages(chatMessages)
-        presenter.presentCurrentPlaybackSpeed(localStorage.chatMessagePlaybackSpeed)
+        presenter.presentRecognitionModel(false, if (isNewRecognition) "New" else "Old")
         if (isFreeSpeaking) {
             presenter.presentFreeSpeakingHeader(freeSpeakingTotalTasks, freeSpeakingCompletedTasks)
-            presenter.presentFreeSpeakingVoice(freeSpeakingPartnerVoice)
-            checkFreeSpeakingTooltips()
-        } else if (!isNewChat) {
-            presenter.presentProgressUpdate(chatMessages.size)
+            presenter.presentFreeSpeakingVoice(localStorage.getFreeSpeakingVoiceName(freeSpeakingChatId))
+        } else {
+            presenter.presentNormalHeader(partnerName, chatTitle, totalPhrasesCount)
+            presenter.presentProgressUpdate(messages.size)
         }
-        val partnerMessages = messages.filter { !it.isUserPhrase }
-        if (partnerMessages.isNotEmpty() && !isNewChat) {
-            createPartnerMessageQueue(partnerMessages)
+        if (isNewChat) {
+            createPartnerMessageQueue(messages)
             processPartnerMessageQueue()
         } else {
-            presenter.bindUserInputControlsView(nextPhrase, currentFreeSpeakingTask)
-            presenter.presentUserInputControlsView()
+            chatMessages = messages.asReversed().toMutableList()
+            presenter.presentMessages(chatMessages)
         }
-        checkAutoplayItem()
+        presenter.presentShowAudioOnlyButton(localStorage.getChatsShowAudioOnly(user.id))
+        presenter.presentCurrentPlaybackSpeed(localStorage.chatMessagePlaybackSpeed)
+        presenter.bindUserInputControlsView(nextPhrase, currentFreeSpeakingTask)
+        presenter.presentLoaderState(false)
+        if (!isNewChat) {
+            if (isChatCompleted()) {
+                presenter.presentTryAgainView()
+            } else {
+                presenter.presentStartOverView()
+            }
+        }
     }
 
     private fun createPartnerMessageQueue(messages: List<ChatMessageItem>) {

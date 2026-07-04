@@ -9,6 +9,7 @@ import com.lolaspeak.lolaspeak.modules.languages.helpers.UserLanguageHelper
 import com.lolaspeak.lolaspeak.modules.words.model.WordsCollectionKind
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarExerciseType
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarHistoryRequest
+import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarSpeakingCompareRequest
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarNextPractice
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarSpeakingPhrase
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarSpeakingPhraseContentKind
@@ -118,14 +119,13 @@ class GrammarSpeakingInteractor(
         if (task.contentType != GrammarSpeakingPhraseContentKind.TEXT) return
         launch(Dispatchers.IO) {
             try {
-                val grammarResult = grammarService.recognizeGrammar(
-                    recognizedText = "",
-                    target = task.content.englishSentence,
-                    withNativeness = false,
-                    goalText = null,
+                val text = grammarService.recognizeText(recordedAudioPath, false)
+                recognizedText = text
+                val compareResult = networking.putGrammarSpeakingCompare(
+                    task.id,
+                    GrammarSpeakingCompareRequest(text),
                 )
-                recognizedText = grammarResult.recognizedSentenceList.firstOrNull().orEmpty()
-                currentQualityFromService = (grammarResult.similarity * 100).roundToInt()
+                currentQualityFromService = if (compareResult?.grammar == true && compareResult.meaning) 100 else 0
                 withContext(Dispatchers.Main) {
                     val isCorrect = currentQualityFromService == 100
                     if (isCorrect) presenter.presentCongratulation()
