@@ -4,7 +4,7 @@ import com.google.gson.annotations.SerializedName
 
 data class WordsProgressPackItem(
     val completed: Boolean,
-    val description: List<String>,
+    val description: List<String>?,
     val id: Int,
     @SerializedName("mistake_total")
     val mistakeTotal: Int,
@@ -13,6 +13,6 @@ data class WordsProgressPackItem(
     val transcription: String,
     val translation: String,
     @SerializedName("voice_over")
-    val voiceOver: String,
+    val voiceOver: String?,
     val word: String
 )

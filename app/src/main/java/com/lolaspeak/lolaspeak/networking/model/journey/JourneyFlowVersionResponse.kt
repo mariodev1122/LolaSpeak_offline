@@ -4,7 +4,7 @@ import com.google.gson.annotations.SerializedName
 
 data class JourneyFlowVersionResponse(
     @SerializedName("current_flow")
-    val currentFlow: String,
+    val currentFlow: String?,
     @SerializedName("use_both_flow")
     val useBothFlows: Boolean
 )

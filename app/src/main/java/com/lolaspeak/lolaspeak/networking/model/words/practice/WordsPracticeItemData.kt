@@ -4,12 +4,12 @@ import androidx.media3.common.MimeTypes
 import com.google.gson.annotations.SerializedName
 
 data class WordsPracticeItemData(
-    val audio: String,
+    val audio: String?,
     @SerializedName("correct_id")
     val correctId: Int,
     val options: List<WordsPracticeItemOption>,
-    val sentence: String,
-    val task: String,
-    val translation: String,
-    val word: String
+    val sentence: String?,
+    val task: String?,
+    val translation: String?,
+    val word: String?
 )

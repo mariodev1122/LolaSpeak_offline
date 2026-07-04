@@ -12,16 +12,16 @@ data class FullEpisodeInfoData(
     val id: Int,
     val name: String,
     @SerializedName("native_video")
-    val native_video: String,
+    val native_video: String?,
     @SerializedName("original_sound_track")
-    val originalSoundTrack: String,
+    val originalSoundTrack: String?,
     @SerializedName("original_sound_track_without_native")
-    val originalSoundTrackWithoutNative: String,
+    val originalSoundTrackWithoutNative: String?,
     val progress: EpisodeInfoProgress,
     @SerializedName("read_and_speak_only")
     val readAndSpeakOnly: Boolean,
     val timeline: List<SegmentData>,
     @SerializedName("tips_count")
     val tipsCount: Int,
-    val video: String
+    val video: String?
 )

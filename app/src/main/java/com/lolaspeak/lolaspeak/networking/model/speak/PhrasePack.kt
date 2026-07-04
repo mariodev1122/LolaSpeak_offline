@@ -8,8 +8,8 @@ data class PhrasePack(
     val completed: Boolean,
     @SerializedName("completed_phrases_count")
     val completedPhrasesCount: Int,
-    val cover: String,
-    val description: String,
+    val cover: String?,
+    val description: String?,
     val id: Int,
     val level: String,
     @SerializedName("phrases_count")

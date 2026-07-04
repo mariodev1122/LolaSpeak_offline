@@ -95,7 +95,7 @@ class PhrasePackListInteractor(
                 categories = pack.categories,
                 completed = pack.completed,
                 completedPhrasesCount = pack.completedPhrasesCount,
-                cover = pack.cover,
+                cover = pack.cover.orEmpty(),
                 id = pack.id,
                 level = pack.level,
                 phrasesCount = pack.phrasesCount,
@@ -129,9 +129,9 @@ class PhrasePackListInteractor(
             ContentCategory(
                 categoryId = category.id.toString(),
                 id = category.id.toString(),
-                image = category.cover,
+                image = category.cover.orEmpty(),
                 position = 0,
-                title = category.title,
+                title = category.title.orEmpty(),
             )
         }
         presenter.presentContentFilterPicker(ContentFilterRequest(categoryItems, contentFilterKind))

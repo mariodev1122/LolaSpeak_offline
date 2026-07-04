@@ -1,5 +1,6 @@
 package com.lolaspeak.lolaspeak.modules.phrasepacklist.model
 
+import com.lolaspeak.lolaspeak.networking.model.speak.PhrasePack
 
 data class PhrasePackListItem(
     val available: Boolean,
@@ -12,4 +13,17 @@ data class PhrasePackListItem(
     val phrasesCount: Int,
     val position: Int,
     val title: String
-)
+) {
+    constructor(pack: PhrasePack, position: Int) : this(
+        id = pack.id,
+        title = pack.title,
+        cover = pack.cover.orEmpty(),
+        categories = pack.categories,
+        level = pack.level,
+        phrasesCount = pack.phrasesCount,
+        completedPhrasesCount = pack.completedPhrasesCount,
+        available = pack.available,
+        completed = pack.completed,
+        position = position,
+    )
+}

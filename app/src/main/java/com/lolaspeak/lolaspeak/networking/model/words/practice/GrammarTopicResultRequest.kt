@@ -6,7 +6,7 @@ data class GrammarTopicResultRequest(
     @SerializedName("exercise_item")
     val exerciseItem: Int,
     @SerializedName("mistake_total")
-    val mistakeTotal: Int,
+    val mistakeTotal: Int?,
     @SerializedName("train_total")
     val trainTotal: Int
 )

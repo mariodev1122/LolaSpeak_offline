@@ -1,5 +1,6 @@
 package com.lolaspeak.lolaspeak.modules.wordstolearn.model
 
+import com.lolaspeak.lolaspeak.networking.model.words.wordstolearn.WordsToLearnItem as NetworkWordsToLearnItem
 import kotlin.random.Random
 
 data class WordsToLearnItem(
@@ -17,4 +18,15 @@ data class WordsToLearnItem(
                 word = "",
             )
     }
+
+    constructor(model: NetworkWordsToLearnItem, translationsEnabled: Boolean) : this(
+        id = model.id,
+        word = model.word,
+        translation = if (translationsEnabled) {
+            model.translation
+        } else {
+            model.description?.joinToString("\n").orEmpty()
+        },
+        audio = model.voiceOver.orEmpty(),
+    )
 }

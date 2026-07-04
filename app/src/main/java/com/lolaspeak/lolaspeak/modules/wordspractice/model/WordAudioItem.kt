@@ -4,8 +4,8 @@ import androidx.media3.common.MimeTypes
 import com.lolaspeak.lolaspeak.networking.model.words.practice.WordsPracticeItemOption
 
 data class WordAudioItem(
-    val audio: String,
-    val text: String,
+    val audio: String?,
+    val text: String
 ) {
     constructor(option: WordsPracticeItemOption) : this(option.audio, option.word)
 }

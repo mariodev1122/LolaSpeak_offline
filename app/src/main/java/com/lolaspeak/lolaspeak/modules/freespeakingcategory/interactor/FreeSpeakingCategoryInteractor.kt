@@ -120,9 +120,9 @@ class FreeSpeakingCategoryInteractor(
         return FreeSpeakingCategoryTopicItem(
             available = isSubscribed || showFirst || progress.completed,
             completedTopics = progress.goalsPassed,
-            description = description,
+            description = description.orEmpty(),
             id = id,
-            image = image,
+            image = image.orEmpty(),
             totalTopics = goalsCount,
         )
     }
@@ -131,9 +131,9 @@ class FreeSpeakingCategoryInteractor(
         return FreeSpeakingCategoryTopicItem(
             available = isSubscribed || showFirst || progress.completed,
             completedTopics = progress.goalsPassed,
-            description = description,
+            description = description.orEmpty(),
             id = id,
-            image = image,
+            image = image.orEmpty(),
             totalTopics = goalsCount,
         )
     }

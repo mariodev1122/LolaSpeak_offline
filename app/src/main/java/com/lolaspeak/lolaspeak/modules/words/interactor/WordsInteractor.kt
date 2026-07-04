@@ -451,9 +451,9 @@ class WordsInteractor(
         return AchievementItem(
             kind = AchievementKind.UNSPEAKABLE,
             state = AchievementState.parse(state),
-            image = image,
-            bigImage = bigImage,
-            shareImage = shareImage,
+            image = image.orEmpty(),
+            bigImage = bigImage.orEmpty(),
+            shareImage = shareImage.orEmpty(),
             completedAmount = completedAmount,
             inProgressAmount = inProgressAmount,
             totalAmount = totalAmount,
@@ -464,19 +464,19 @@ class WordsInteractor(
     private fun NetworkWordsCategory.toWordsCategory(isSubscribed: Boolean): WordsCategory {
         return WordsCategory(
             id = id,
-            title = title,
+            title = title.orEmpty(),
             packs = packs.map { it.toWordsPack(isSubscribed || availableForFree) },
         )
     }
 
     private fun WordsBuildInPack.toWordsPack(isAvailable: Boolean): WordsPack {
         return WordsPack(
-            cover = cover,
+            cover = cover.orEmpty(),
             emoji = "",
-            englishLevel = englishLevel,
+            englishLevel = englishLevel.orEmpty(),
             id = id,
             isAvailable = isAvailable || availableForFree,
-            title = title,
+            title = title.orEmpty(),
             wordsCollectionKind = WordsCollectionKind.PACKS,
             wordsCompleted = progress.completed,
             wordsInProgress = progress.inProgress,
@@ -487,11 +487,11 @@ class WordsInteractor(
     private fun WordsUserPack.toWordsPack(): WordsPack {
         return WordsPack(
             cover = "",
-            emoji = emoji,
+            emoji = emoji.orEmpty(),
             englishLevel = "",
             id = id,
             isAvailable = true,
-            title = title,
+            title = title.orEmpty(),
             wordsCollectionKind = WordsCollectionKind.USER_PACKS,
             wordsCompleted = progress.completed,
             wordsInProgress = progress.inProgress,
@@ -502,11 +502,11 @@ class WordsInteractor(
 
 private fun NetworkLeaderboardResultData.toPresentationModel(): LeaderboardResultData {
     return LeaderboardResultData(
-        lowerLeague = LeaderboardResultLeague(lowerLeague.image, lowerLeague.name),
-        newLeague = LeaderboardResultLeague(newLeague.image, newLeague.name),
+        lowerLeague = LeaderboardResultLeague(lowerLeague.image.orEmpty(), lowerLeague.name.orEmpty()),
+        newLeague = LeaderboardResultLeague(newLeague.image.orEmpty(), newLeague.name.orEmpty()),
         position = position,
-        upperLeague = LeaderboardResultLeague(upperLeague.image, upperLeague.name),
-        user = LeaderboardResultUser(user.avatar, user.username),
+        upperLeague = LeaderboardResultLeague(upperLeague.image.orEmpty(), upperLeague.name.orEmpty()),
+        user = LeaderboardResultUser(user.avatar.orEmpty(), user.username.orEmpty()),
         zone = LeaderboardZone.parse(zone),
     )
 }

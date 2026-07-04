@@ -10,5 +10,5 @@ data class HealthCheckResponse(
     @SerializedName("onboarding_finished")
     val onboardingFinished: Boolean,
     @SerializedName("subscription_source")
-    val subscriptionSource: String
+    val subscriptionSource: String?
 )

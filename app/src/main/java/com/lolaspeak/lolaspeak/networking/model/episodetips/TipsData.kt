@@ -10,5 +10,5 @@ data class TipsData(
     val episodeName: String? = null,
     @SerializedName("next_video")
     val nextVideo: TipsNextVideo? = null,
-    val tips: List<TipData>,
+    val tips: List<TipData>
 ) : Parcelable

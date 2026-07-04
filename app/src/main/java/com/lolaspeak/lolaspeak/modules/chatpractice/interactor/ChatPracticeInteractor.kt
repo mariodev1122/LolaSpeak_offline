@@ -941,7 +941,7 @@ class ChatPracticeInteractor(
                 audioPath = uploadedAudioPath,
                 challengeId = this.challengeId,
                 chatDifficulty = chatDifficulty,
-                grammarResult = currentGrammarResult,
+                grammarResult = currentGrammarResult ?: return,
                 intonationImagePath = currentIntonationResult,
                 phonemesProbabilities = currentPhonemesProbabilities.orEmpty(),
                 phraseId = nextPhrase.phraseId,

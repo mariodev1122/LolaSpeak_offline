@@ -156,10 +156,10 @@ class FreeSpeakingInteractor(
                     (isSubscribed || !networkItem.locked)
                 val uiItem = FreeSpeakingProgramItem(
                     id = networkItem.id,
-                    description = networkItem.description,
+                    description = networkItem.description.orEmpty(),
                     goalsCount = networkItem.goalsCount,
                     goalsPassed = networkItem.progress.goalsPassed,
-                    image = networkItem.image,
+                    image = networkItem.image.orEmpty(),
                     completed = networkItem.progress.completed,
                     state = when {
                         networkItem.locked && !isSubscribed -> FreeSpeakingProgramItemState.LOCKED
@@ -177,8 +177,8 @@ class FreeSpeakingInteractor(
             }
             FreeSpeakingProgramSection(
                 id = section.id,
-                name = section.name,
-                image = section.image,
+                name = section.name.orEmpty(),
+                image = section.image.orEmpty(),
                 available = section.available,
                 completed = section.completed,
                 locked = section.locked,
@@ -215,8 +215,8 @@ class FreeSpeakingInteractor(
     private fun FreeSpeakingCategory.toCategoryItem(): FreeSpeakingCategoryItem {
         return FreeSpeakingCategoryItem(
             id = id,
-            name = name,
-            image = image,
+            name = name.orEmpty(),
+            image = image.orEmpty(),
             completedTopics = progress.completed,
             totalTopics = progress.total,
             isMyTopicsItem = false,
@@ -230,9 +230,9 @@ class FreeSpeakingInteractor(
         val available = isSubscribed || showFirst || progress.completed
         return FreeSpeakingSelectedTopicItem(
             id = id,
-            description = description,
-            image = image,
-            smallImage = smallImage,
+            description = description.orEmpty(),
+            image = image.orEmpty(),
+            smallImage = smallImage.orEmpty(),
             goalsCount = goalsCount,
             goalsPassed = progress.goalsPassed,
             completed = progress.completed,
@@ -248,9 +248,9 @@ class FreeSpeakingInteractor(
         val available = isSubscribed || showFirst || progress.completed
         return FreeSpeakingSelectedTopicItem(
             id = id,
-            description = description,
-            image = image,
-            smallImage = smallImage,
+            description = description.orEmpty(),
+            image = image.orEmpty(),
+            smallImage = smallImage.orEmpty(),
             goalsCount = goalsCount,
             goalsPassed = progress.goalsPassed,
             completed = progress.completed,

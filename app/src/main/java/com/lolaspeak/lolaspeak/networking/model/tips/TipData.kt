@@ -10,5 +10,5 @@ data class TipData(
     val id: Int,
     val name: String,
     val timeline: List<SegmentData>,
-    val video: String
+    val video: String?
 ) : Parcelable

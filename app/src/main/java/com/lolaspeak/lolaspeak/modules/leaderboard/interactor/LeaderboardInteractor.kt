@@ -34,8 +34,8 @@ class LeaderboardInteractor(
             val leagues = response.data.leagues.map { league ->
                 LeaderboardLeagueItem(
                     current = league.current,
-                    image = league.image,
-                    name = league.name,
+                    image = league.image.orEmpty(),
+                    name = league.name.orEmpty(),
                 )
             }
             val users = response.data.users.map { user -> LeaderboardUserItem(user) }

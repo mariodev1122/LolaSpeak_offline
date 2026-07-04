@@ -1,5 +1,6 @@
 package com.lolaspeak.lolaspeak.modules.freespeaking.model
 
+import com.lolaspeak.lolaspeak.networking.model.speak.FreeSpeakingCategory
 
 data class FreeSpeakingCategoryItem(
     val completedTopics: Int,
@@ -20,4 +21,13 @@ data class FreeSpeakingCategoryItem(
                 totalTopics = 0,
             )
     }
+
+    constructor(model: FreeSpeakingCategory) : this(
+        id = model.id,
+        name = model.name,
+        image = model.image.orEmpty(),
+        totalTopics = model.progress?.total ?: 0,
+        completedTopics = model.progress?.completed ?: 0,
+        isMyTopicsItem = false,
+    )
 }

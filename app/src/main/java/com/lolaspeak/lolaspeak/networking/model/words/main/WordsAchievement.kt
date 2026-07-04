@@ -4,15 +4,15 @@ import com.google.gson.annotations.SerializedName
 
 data class WordsAchievement(
     @SerializedName("big_image")
-    val bigImage: String,
+    val bigImage: String?,
     @SerializedName("completed_amount")
     val completedAmount: Int,
     val id: Int,
-    val image: String,
+    val image: String?,
     @SerializedName("in_progress_amount")
     val inProgressAmount: Int,
     @SerializedName("share_image")
-    val shareImage: String,
+    val shareImage: String?,
     val state: String,
     @SerializedName("total_amount")
     val totalAmount: Int

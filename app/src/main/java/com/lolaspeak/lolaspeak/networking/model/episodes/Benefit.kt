@@ -7,5 +7,5 @@ import kotlinx.parcelize.Parcelize
 data class Benefit(
     val description: String,
     val id: Int,
-    val image: String
+    val image: String?
 ) : Parcelable

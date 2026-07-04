@@ -6,8 +6,8 @@ data class ReadingChatPartner(
     val chats: List<ReadingChatPreview>,
     @SerializedName("completed_chats_count")
     val completedChatsCount: Int,
-    val cover: String,
-    val description: String,
+    val cover: String?,
+    val description: String?,
     val id: Int,
     val name: String,
     val started: Boolean

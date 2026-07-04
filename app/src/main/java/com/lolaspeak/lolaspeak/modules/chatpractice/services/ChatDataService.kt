@@ -90,7 +90,7 @@ class ChatDataService(
 
         return RegularChatStartData(
             chatTitle = chatDetails.title,
-            isUserPhraseMap = chatDetails.isUserPhraseMap,
+            isUserPhraseMap = chatDetails.isUserPhraseMap?.map { it ?: false } ?: emptyList(),
             messages = messages,
             nextPhrase = NextPhraseItem(
                 chatDetails.next,
@@ -111,7 +111,8 @@ class ChatDataService(
         freeSpeakingPartnerImage = chatDetails.smallestImage
             ?: chatDetails.smallImage
             ?: chatDetails.image
-        freeSpeakingPartnerVoice = chatDetails.voiceType
+            ?: ""
+        freeSpeakingPartnerVoice = chatDetails.voiceType.orEmpty()
 
         val messages = chatDetails.messages.map { freeSpeakingMessageToItem(it) }
         val urls = messages.flatMap { message ->
@@ -130,14 +131,14 @@ class ChatDataService(
             chatId = chatDetails.chatId,
             completed = chatDetails.completed,
             completedTasks = chatDetails.totalTasksCompleted,
-            description = chatDetails.description,
+            description = chatDetails.description.orEmpty(),
             isNew = chatDetails.isNew,
-            localTTSVoiceType = ChatVoiceType.parse(chatDetails.voiceType),
+            localTTSVoiceType = ChatVoiceType.parse(chatDetails.voiceType.orEmpty()),
             maxUsersPhraseCount = chatDetails.maxUsersPhraseCount?.toInt() ?: 0,
             messages = messages,
             nextPhrase = NextPhraseItem.createFreeSpeakingNextPhrase(freeSpeakingConfig.maxRecordingDurationMs),
             partnerName = FREE_SPEAKING_PARTNER_NAME,
-            task = FreeSpeakingTask(chatDetails.task, chatDetails.taskTranslation),
+            task = createFreeSpeakingTask(chatDetails.task, chatDetails.taskTranslation),
             totalTasks = chatDetails.totalTasks,
         )
     }
@@ -195,14 +196,14 @@ class ChatDataService(
         val response = chatPracticeNetworking.saveChatPhraseProgress(progressParams)
             as? ChatPhraseProgressResponse ?: return null
 
-        val messages = response.nextPhrases.map(::createPartnerMessageFromPhrase)
+        val messages = response.nextPhrases?.map(::createPartnerMessageFromPhrase).orEmpty()
         val urls = messages.flatMap { message ->
             listOfNotNull(message.audioSource, message.videoSource).filter { it.isNotBlank() }
         }
         precacheUsersMediaData(urls)
 
         return ChatProgressResponse(
-            chatQuality = response.chatQuality,
+            chatQuality = response.chatQuality ?: 0f,
             currentFreeSpeakingTaskCompleted = false,
             freeSpeakingAvailable = false,
             freeSpeakingCompleted = false,
@@ -234,16 +235,16 @@ class ChatDataService(
         }
 
         return ChatProgressResponse(
-            chatQuality = response.quality,
+            chatQuality = response.quality ?: 0f,
             currentFreeSpeakingTaskCompleted = response.aiTaskCompleted,
-            freeSpeakingAvailable = response.available,
+            freeSpeakingAvailable = response.available ?: true,
             freeSpeakingCompleted = response.completed,
             freeSpeakingCompletedTasks = response.totalTasksCompleted,
-            freeSpeakingLevel = response.averageLevel,
-            freeSpeakingNativeness = response.nativeness,
-            freeSpeakingTask = FreeSpeakingTask(response.task, response.taskTranslation),
+            freeSpeakingLevel = response.averageLevel ?: "A1",
+            freeSpeakingNativeness = response.nativeness ?: 0f,
+            freeSpeakingTask = createFreeSpeakingTask(response.task, response.taskTranslation),
             freeSpeakingTotalTasks = response.totalTasks,
-            freeSpeakingWordsSpoken = response.wordsSpoken?.toInt() ?: 0,
+            freeSpeakingWordsSpoken = response.wordsSpoken ?: 0,
             messages = listOf(partnerMessage),
             nextPhrase = NextPhraseItem.createFreeSpeakingNextPhrase(freeSpeakingConfig.maxRecordingDurationMs),
         )
@@ -407,6 +408,13 @@ class ChatDataService(
     private fun proxyUrlOrEmpty(source: String?): String {
         if (source.isNullOrBlank()) return ""
         return proxy.getProxyUrl(source)
+    }
+
+    private fun createFreeSpeakingTask(task: String?, taskTranslation: String?): FreeSpeakingTask {
+        val taskValue = task ?: ""
+        val translationValue = taskTranslation ?: ""
+        val translationParam = if (translationsEnabled) translationValue else taskValue
+        return FreeSpeakingTask(taskValue, translationParam)
     }
 
     private fun grammarFromProgress(progress: ChatPhraseProgress): GrammarResult {

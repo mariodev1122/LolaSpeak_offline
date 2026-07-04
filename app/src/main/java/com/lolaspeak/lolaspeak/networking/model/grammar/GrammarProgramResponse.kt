@@ -5,5 +5,5 @@ import com.google.gson.annotations.SerializedName
 data class GrammarProgramResponse(
     val data: List<GrammarLevel>,
     @SerializedName("last_level")
-    val lastLevel: Integer
+    val lastLevel: Int?
 )

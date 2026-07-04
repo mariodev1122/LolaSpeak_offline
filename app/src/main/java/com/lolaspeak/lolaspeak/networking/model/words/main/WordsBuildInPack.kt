@@ -5,9 +5,9 @@ import com.google.gson.annotations.SerializedName
 data class WordsBuildInPack(
     @SerializedName("available_for_free")
     val availableForFree: Boolean,
-    val cover: String,
+    val cover: String?,
     @SerializedName("english_level")
-    val englishLevel: String,
+    val englishLevel: String?,
     val id: Int,
     val position: Int,
     val progress: WordsPackProgress,

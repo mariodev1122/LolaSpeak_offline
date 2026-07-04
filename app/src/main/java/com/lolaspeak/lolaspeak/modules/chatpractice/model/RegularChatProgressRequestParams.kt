@@ -7,7 +7,7 @@ data class RegularChatProgressRequestParams(
     val audioPath: String,
     val challengeId: Int?,
     val chatDifficulty: String,
-    val grammarResult: GrammarResult?,
+    val grammarResult: GrammarResult,
     val intonationImagePath: String,
     val phonemesProbabilities: List<Float>?,
     val phraseId: Int,

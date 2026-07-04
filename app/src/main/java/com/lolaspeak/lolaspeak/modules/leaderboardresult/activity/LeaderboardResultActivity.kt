@@ -80,12 +80,8 @@ class LeaderboardResultActivity : LocalizedActivity(), LeaderboardResultActivity
             }
             else -> Unit
         }
-        data.lowerLeague?.let { league ->
-            DownloadImageTask(contentBinding.lowerLeagueImage).execute(league.image) { }
-        }
-        data.upperLeague?.let { league ->
-            DownloadImageTask(contentBinding.upperLeagueImage).execute(league.image) { }
-        }
+        DownloadImageTask(contentBinding.lowerLeagueImage).execute(data.lowerLeague.image) { }
+        DownloadImageTask(contentBinding.upperLeagueImage).execute(data.upperLeague.image) { }
         DownloadImageTask(contentBinding.newLeagueImage).execute(data.newLeague.image) { }
         contentBinding.leagueNameTextView.text = data.newLeague.name
     }

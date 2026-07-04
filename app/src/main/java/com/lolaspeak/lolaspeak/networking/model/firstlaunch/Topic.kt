@@ -4,8 +4,8 @@ import com.google.gson.annotations.SerializedName
 
 data class Topic(
     @SerializedName("cover_image")
-    val coverImage: String,
-    val icon: String,
+    val coverImage: String?,
+    val icon: String?,
     val id: Int,
     val title: String
 )

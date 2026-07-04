@@ -37,7 +37,7 @@ class StudyBuddyNetworking(
             apiService.saveStudyBuddyPhraseStatistics(
                 StudyBuddyPhraseStatisticsRequest(
                     action = if (skipped) "skip" else "practice",
-                    attempts = java.lang.Integer(attempts ?: 0),
+                    attempts = attempts ?: 0,
                     correct = if (correct) 1 else 0,
                     phraseId = phraseId,
                 ),

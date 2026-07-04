@@ -7,24 +7,23 @@ data class IssueRequestData(
     val appName: String,
     @SerializedName("app_version")
     val appVersion: String,
-    @SerializedName("content_id")
-    val contentId: Int,
+    val contentId: Int?,
     @SerializedName("device_model")
     val deviceModel: String,
     @SerializedName("english_level")
-    val englishLevel: String,
+    val englishLevel: String?,
     @SerializedName("extended_content")
-    val extendedContent: String,
+    val extendedContent: String?,
     @SerializedName("extended_type")
-    val extendedType: String,
+    val extendedType: String?,
     @SerializedName("kind_of_issue")
     val kindOfIssue: String,
     val message: String,
     @SerializedName("os_version")
     val osVersion: String,
     @SerializedName("phrase_id")
-    val phraseId: Int,
+    val phraseId: Int?,
     val platform: String,
     @SerializedName("word_id")
-    val wordId: Int
+    val wordId: Int?
 )

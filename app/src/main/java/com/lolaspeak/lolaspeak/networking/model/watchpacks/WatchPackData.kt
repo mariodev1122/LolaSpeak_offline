@@ -11,7 +11,7 @@ data class WatchPackData(
     @SerializedName("is_whole_collection")
     val isWholeCollection: Boolean,
     val items: List<WatchVideoPreview>,
-    val meta: String,
+    val meta: String?,
     val title: String,
     @SerializedName("total_count")
     val totalCount: Int

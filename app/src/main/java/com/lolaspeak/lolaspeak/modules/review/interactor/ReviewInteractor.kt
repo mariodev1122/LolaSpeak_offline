@@ -86,7 +86,7 @@ class ReviewInteractor(
 
         if (progressFiltered.isEmpty()) {
             withContext(Dispatchers.Main) {
-                presenter.presentVideo(episodeData.video, isNative)
+                presenter.presentVideo(episodeData.video.orEmpty(), isNative)
             }
             return
         }

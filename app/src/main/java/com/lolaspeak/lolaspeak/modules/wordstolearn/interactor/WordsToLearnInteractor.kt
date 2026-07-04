@@ -254,7 +254,7 @@ class WordsToLearnInteractor(
 
     private fun NetworkWordsToLearnItem.toPresentationModel(): WordsToLearnItem {
         return WordsToLearnItem(
-            audio = voiceOver,
+            audio = voiceOver.orEmpty(),
             id = id,
             translation = translation,
             word = word,

@@ -6,7 +6,7 @@ data class UniversalFeedbackRequestData(
     @SerializedName("app_version")
     val appVersion: String,
     @SerializedName("container_id")
-    val containerId: Int,
+    val containerId: Int?,
     @SerializedName("device_model")
     val deviceModel: String,
     @SerializedName("item_id")

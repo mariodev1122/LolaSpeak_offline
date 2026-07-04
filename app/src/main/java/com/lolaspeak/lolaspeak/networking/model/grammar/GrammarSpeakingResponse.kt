@@ -14,7 +14,7 @@ data class GrammarSpeakingResponse(
     val phrases: List<GrammarSpeakingPhrase>,
     val started: Boolean,
     @SerializedName("theory_id")
-    val theoryId: Integer,
+    val theoryId: Int?,
     val title: String,
     val topic: String,
     @SerializedName("total_phrases")

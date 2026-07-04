@@ -15,9 +15,9 @@ class EpisodeInfoPresenter(
 
     override fun presentButtons(episode: EpisodeInfoData) {
         val progress = episode.progress
-        val trainingQuality = progress.trainingQuality
-        val pronunciationQuality = progress.pronunciationQuality
-        val oscarQuality = progress.oscarQuality
+        val trainingQuality = progress.trainingQuality ?: 0f
+        val pronunciationQuality = progress.pronunciationQuality ?: 0f
+        val oscarQuality = progress.oscarQuality ?: 0f
         val tipsPassed = progress.tipsPassed?.toInt() ?: 0
         val tipsCount = episode.tipsCount
 
@@ -28,7 +28,7 @@ class EpisodeInfoPresenter(
         val tipsCompleted = tipsCount == 0 || tipsPassed >= tipsCount
         val oscarStarted = oscarQuality > 0f
         val oscarCompleted = oscarQuality >= 80f
-        val showRecording = progress.segmentsProgress.isNotEmpty()
+        val showRecording = !progress.segmentsProgress.isNullOrEmpty()
 
         fun percent(quality: Float): Int? = quality.takeIf { it > 0f }?.toInt()
 

@@ -2,11 +2,11 @@ package com.lolaspeak.lolaspeak.modules.feedback.model
 
 data class FeedbackModel(
     val courseEmoji: String,
-    val courseId: Integer,
+    val courseId: Int?,
     val courseText: String,
     val date: Long,
     val emoji: String,
-    val episodeId: Integer,
+    val episodeId: Int?,
     val text: String,
     val type: String,
     val uuid: String

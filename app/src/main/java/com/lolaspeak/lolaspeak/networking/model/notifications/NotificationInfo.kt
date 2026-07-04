@@ -9,7 +9,7 @@ data class NotificationInfo(
     @SerializedName("notification_enabled")
     val notificationEnabled: Boolean,
     @SerializedName("notification_time")
-    val notificationTime: String,
+    val notificationTime: String?,
     @SerializedName("number_of_freezes")
     val numberOfFreezes: Int,
     val streaks: List<StreakData>,

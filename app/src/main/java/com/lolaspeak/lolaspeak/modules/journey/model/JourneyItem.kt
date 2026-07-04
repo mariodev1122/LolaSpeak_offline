@@ -2,7 +2,7 @@ package com.lolaspeak.lolaspeak.modules.journey.model
 
 
 data class JourneyItem(
-    val courseId: Int,
+    val courseId: Int?,
     val coverImage: String,
     val coverVideo: String,
     val englishLevel: String,
@@ -24,5 +24,5 @@ data class JourneyItem(
     var started: Boolean = false,
     var position: Int = 0,
     var trailType: JourneyItemTrailType = JourneyItemTrailType.NONE,
-    var showChangeFilter: Boolean = false,
+    var showChangeFilter: Boolean = false
 )

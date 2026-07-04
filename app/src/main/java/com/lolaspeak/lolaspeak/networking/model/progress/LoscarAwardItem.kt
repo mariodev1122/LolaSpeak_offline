@@ -10,5 +10,5 @@ data class LoscarAwardItem(
     @SerializedName("episodes_count")
     val episodesCount: Int,
     @SerializedName("title_image")
-    val titleImage: String
+    val titleImage: String?
 )

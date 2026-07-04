@@ -7,7 +7,7 @@ import kotlin.math.min
 
 @Parcelize
 data class AchievementItem(
-    val kind: AchievementKind = AchievementKind.LORD_OF_TIME,
+    val kind: AchievementKind = AchievementKind.LOSCAR_AWARDS,
     val state: AchievementState = AchievementState.LOCKED,
     var image: String = "",
     var bigImage: String = "",
@@ -32,16 +32,11 @@ data class AchievementItem(
 
     constructor(model: AchievementsProgressDataItem) : this(
         kind = AchievementKind.fromDbName(model.type),
-        state = AchievementState.COMPLETED,
-        image = model.image,
-        bigImage = model.image,
-        shareImage = model.shareImage,
+        image = model.image.orEmpty(),
+        bigImage = model.image.orEmpty(),
+        shareImage = model.shareImage.orEmpty(),
         currentAmount = model.progress,
-        completedAmount = model.progress,
-        inProgressAmount = 0,
         totalAmount = model.amount,
         level = model.level,
-        courseId = 0,
-        isSeeMoreItem = false,
     )
 }

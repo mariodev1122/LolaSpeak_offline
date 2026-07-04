@@ -4,9 +4,9 @@ import com.google.gson.annotations.SerializedName
 import com.lolaspeak.lolaspeak.modules.words.model.WordsCollectionKind
 
 data class WordsPracticeRequest(
-    @SerializedName("pack_id")
-    val packId: Integer,
-    val words: List<Integer>,
     @SerializedName("words_type")
-    val wordsType: WordsCollectionKind
+    val wordsType: WordsCollectionKind? = null,
+    @SerializedName("pack_id")
+    val packId: Int? = null,
+    val words: List<Integer>? = null,
 )

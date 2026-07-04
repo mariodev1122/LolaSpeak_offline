@@ -129,7 +129,7 @@ class WatchPackHeaderAdapter(
         val video = recommendedVideosAdapter?.getVideos()?.getOrNull(pager.currentItem - 1)
             ?: return
         val coverVideo = video.coverVideo
-        if (coverVideo.isEmpty()) return
+        if (coverVideo.isNullOrEmpty()) return
 
         player?.setVideoTextureView(RecommendedWatchVideoItemBinding.bind(view).videoTexture)
         player?.setMediaItem(MediaItem.fromUri(Uri.parse(coverVideo)))

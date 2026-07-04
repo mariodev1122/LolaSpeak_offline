@@ -6,5 +6,5 @@ data class SubscriptionInfoData(
     @SerializedName("is_subscribed")
     val isSubscribed: Boolean,
     @SerializedName("subscription_source")
-    val subscriptionSource: String
+    val subscriptionSource: String?
 )

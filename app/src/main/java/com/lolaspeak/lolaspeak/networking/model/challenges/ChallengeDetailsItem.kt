@@ -5,9 +5,9 @@ import com.google.gson.annotations.SerializedName
 data class ChallengeDetailsItem(
     val available: Boolean,
     @SerializedName("available_at")
-    val availableAt: Long,
-    val cover: String,
-    val description: String,
+    val availableAt: Long?,
+    val cover: String?,
+    val description: String?,
     val id: Int,
     val position: Int,
     val progress: Float,

@@ -1,6 +1,9 @@
 package com.lolaspeak.lolaspeak.modules.wordslist.model
 
 import com.lolaspeak.lolaspeak.modules.words.model.WordsCollectionKind
+import com.lolaspeak.lolaspeak.networking.model.words.packs.WordsBuiltInPackItem
+import com.lolaspeak.lolaspeak.networking.model.words.packs.WordsProgressPackItem
+import com.lolaspeak.lolaspeak.networking.model.words.packs.WordsUserPackItem
 
 data class WordListItem(
     val id: Int,
@@ -16,4 +19,58 @@ data class WordListItem(
     val wordsCollectionKind: WordsCollectionKind,
     var isPlaying: Boolean = false,
     var showTopLine: Boolean = false,
-)
+) {
+    constructor(
+        model: WordsProgressPackItem,
+        translationsEnabled: Boolean,
+        wordsCollectionKind: WordsCollectionKind,
+    ) : this(
+        id = model.id,
+        text = model.word,
+        trainTotal = model.trainTotal,
+        mistakeTotal = model.mistakeTotal,
+        completed = model.completed,
+        translation = model.translation,
+        description = model.description?.joinToString("\n").orEmpty(),
+        voiceOver = model.voiceOver.orEmpty(),
+        isAvailableForPractice = true,
+        translationsEnabled = translationsEnabled,
+        wordsCollectionKind = wordsCollectionKind,
+    )
+
+    constructor(
+        model: WordsBuiltInPackItem,
+        translationsEnabled: Boolean,
+        wordsCollectionKind: WordsCollectionKind,
+    ) : this(
+        id = model.word.id,
+        text = model.word.text,
+        trainTotal = model.trainTotal,
+        mistakeTotal = model.mistakeTotal,
+        completed = model.completed,
+        translation = model.word.translation,
+        description = model.word.description?.joinToString("\n").orEmpty(),
+        voiceOver = model.word.voiceOver.orEmpty(),
+        isAvailableForPractice = true,
+        translationsEnabled = translationsEnabled,
+        wordsCollectionKind = wordsCollectionKind,
+    )
+
+    constructor(
+        model: WordsUserPackItem,
+        translationsEnabled: Boolean,
+        wordsCollectionKind: WordsCollectionKind,
+    ) : this(
+        id = model.word.id,
+        text = model.word.text,
+        trainTotal = model.trainTotal,
+        mistakeTotal = model.mistakeTotal,
+        completed = model.completed,
+        translation = model.word.translation,
+        description = model.word.description?.joinToString("\n").orEmpty(),
+        voiceOver = model.word.voiceOver.orEmpty(),
+        isAvailableForPractice = model.isAvailableForPractice,
+        translationsEnabled = translationsEnabled,
+        wordsCollectionKind = wordsCollectionKind,
+    )
+}

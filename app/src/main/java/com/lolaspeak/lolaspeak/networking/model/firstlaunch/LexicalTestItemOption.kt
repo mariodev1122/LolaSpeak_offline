@@ -4,10 +4,10 @@ import com.google.gson.annotations.SerializedName
 
 data class LexicalTestItemOption(
     @SerializedName("correct_position")
-    val correctPosition: Integer,
+    val correctPosition: Int?,
     val id: Int,
-    val image: String,
+    val image: String?,
     @SerializedName("is_correct")
-    val isCorrect: Boolean,
-    val word: String
+    val isCorrect: Boolean?,
+    val word: String?
 )

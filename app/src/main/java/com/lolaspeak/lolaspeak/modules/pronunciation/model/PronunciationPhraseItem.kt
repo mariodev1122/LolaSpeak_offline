@@ -5,5 +5,5 @@ import com.lolaspeak.lolaspeak.services.pronunciation.model.ProcessedPronunciati
 
 data class PronunciationPhraseItem(
     val model: PronunciationPhrase,
-    var processedResult: ProcessedPronunciationResult? = null,
+    var processedResult: ProcessedPronunciationResult? = null
 )

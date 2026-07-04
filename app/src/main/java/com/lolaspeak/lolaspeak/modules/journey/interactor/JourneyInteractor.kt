@@ -398,11 +398,11 @@ class JourneyInteractor(
                         itemId = 0,
                         largePreviewImage = "",
                         largePreviewVideo = "",
-                        sectionName = section.name,
+                        sectionName = section.name.orEmpty(),
                         sectionNumber = sectionNumber,
                         type = if (newJourney) JourneyItemType.UNIT_NEW else JourneyItemType.UNIT,
                         unitId = 0,
-                        unitName = unit.name,
+                        unitName = unit.name.orEmpty(),
                         unitNumber = unitNumber,
                         useReadAndSpeakMode = false,
                         state = firstItemState,
@@ -416,7 +416,7 @@ class JourneyInteractor(
                             sectionNumber = sectionNumber,
                             unitNumber = unitNumber,
                             unitId = unit.id,
-                            unitName = unit.name,
+                            unitName = unit.name.orEmpty(),
                             newJourney = newJourney,
                         ),
                     )
@@ -473,26 +473,26 @@ class JourneyInteractor(
         unitName: String,
         newJourney: Boolean,
     ): JourneyItem {
-        val guidedSpeaking = isGuidedSpeaking
+        val guidedSpeaking = isGuidedSpeaking ?: false
         return JourneyItem(
             courseId = courseId,
             coverImage = coverImage.orEmpty(),
             coverVideo = coverVideo.orEmpty(),
             englishLevel = englishLevel ?: ChatDifficulty.BEGINNER.toString(),
             id = id,
-            improveEpisodesPronunciation = improveEpisodesPronunciation,
+            improveEpisodesPronunciation = improveEpisodesPronunciation ?: false,
             isGuidedSpeaking = guidedSpeaking,
-            isLoscarMode = isLoscarMode,
+            isLoscarMode = isLoscarMode ?: false,
             itemId = itemId,
             largePreviewImage = largePreviewImage.orEmpty(),
             largePreviewVideo = largePreviewVideo.orEmpty(),
-            sectionName = section.name,
+            sectionName = section.name.orEmpty(),
             sectionNumber = sectionNumber,
             type = JourneyItemType.parseFromJourney(type, guidedSpeaking, newJourney),
             unitId = unitId,
             unitName = unitName,
             unitNumber = unitNumber,
-            useReadAndSpeakMode = useReadAndSpeakMode,
+            useReadAndSpeakMode = useReadAndSpeakMode ?: false,
             state = JourneyItemState.parse(state),
             started = started == true,
         )
@@ -948,11 +948,11 @@ class JourneyInteractor(
 
 private fun NetworkLeaderboardResultData.toPresentationModel(): LeaderboardResultData {
     return LeaderboardResultData(
-        lowerLeague = LeaderboardResultLeague(lowerLeague.image, lowerLeague.name),
-        newLeague = LeaderboardResultLeague(newLeague.image, newLeague.name),
+        lowerLeague = LeaderboardResultLeague(lowerLeague.image.orEmpty(), lowerLeague.name.orEmpty()),
+        newLeague = LeaderboardResultLeague(newLeague.image.orEmpty(), newLeague.name.orEmpty()),
         position = position,
-        upperLeague = LeaderboardResultLeague(upperLeague.image, upperLeague.name),
-        user = LeaderboardResultUser(user.avatar, user.username),
+        upperLeague = LeaderboardResultLeague(upperLeague.image.orEmpty(), upperLeague.name.orEmpty()),
+        user = LeaderboardResultUser(user.avatar.orEmpty(), user.username.orEmpty()),
         zone = LeaderboardZone.parse(zone),
     )
 }

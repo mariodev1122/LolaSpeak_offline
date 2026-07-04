@@ -6,8 +6,8 @@ import com.lolaspeak.lolaspeak.networking.model.pronunciation.TranscriptionEleme
 data class ChallengeDetailsResponse(
     @SerializedName("challenge_chat_ordering")
     val chats: List<ChallengeDetailsItem>,
-    val cover: String,
-    val description: String,
+    val cover: String?,
+    val description: String?,
     val id: Int,
     val name: String,
     val started: Boolean,

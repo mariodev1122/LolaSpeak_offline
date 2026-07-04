@@ -173,11 +173,11 @@ class WatchInteractor(
 
 private fun NetworkLeaderboardResultData.toPresentationModel(): LeaderboardResultData {
     return LeaderboardResultData(
-        lowerLeague = LeaderboardResultLeague(lowerLeague.image, lowerLeague.name),
-        newLeague = LeaderboardResultLeague(newLeague.image, newLeague.name),
+        lowerLeague = LeaderboardResultLeague(lowerLeague.image.orEmpty(), lowerLeague.name.orEmpty()),
+        newLeague = LeaderboardResultLeague(newLeague.image.orEmpty(), newLeague.name.orEmpty()),
         position = position,
-        upperLeague = LeaderboardResultLeague(upperLeague.image, upperLeague.name),
-        user = LeaderboardResultUser(user.avatar, user.username),
+        upperLeague = LeaderboardResultLeague(upperLeague.image.orEmpty(), upperLeague.name.orEmpty()),
+        user = LeaderboardResultUser(user.avatar.orEmpty(), user.username.orEmpty()),
         zone = LeaderboardZone.parse(zone),
     )
 }

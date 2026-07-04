@@ -14,7 +14,7 @@ data class ProgressData(
     @SerializedName("current_streaks_count")
     val currentStreaksCount: Int,
     @SerializedName("last_available_icon_number")
-    val lastAvailableIconNumber: Integer,
+    val lastAvailableIconNumber: Int?,
     @SerializedName("max_streaks_count")
     val maxStreaksCount: Int,
     @SerializedName("number_of_freezes")

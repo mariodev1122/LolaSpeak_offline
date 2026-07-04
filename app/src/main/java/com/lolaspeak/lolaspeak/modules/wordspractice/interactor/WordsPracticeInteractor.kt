@@ -138,7 +138,7 @@ class WordsPracticeInteractor(
                 else ->
                     wordsPracticeNetworking.getWordsPracticeData(
                         WordsPracticeRequest(
-                            packId = Integer(if (packId != 0) packId else 0),
+                            packId = if (packId != 0) packId else 0,
                             words = words,
                             wordsType = wordsCollectionKind,
                         ),
@@ -159,8 +159,8 @@ class WordsPracticeInteractor(
             wordsLearnedBeforePractice = wordsPracticeData.wordsLearnedTotal
             wordsInProgressBeforePractice = wordsPracticeData.wordsInProgressTotal
 
-            val mainItems = wordsPracticeData.data.mapNotNull { it.toModel(translationsEnabled) }
-            val repeatItems = wordsPracticeData.repeatData.mapNotNull { it.toModel(translationsEnabled) }
+            val mainItems = wordsPracticeData.data?.mapNotNull { it.toModel(translationsEnabled) }.orEmpty()
+            val repeatItems = wordsPracticeData.repeatData?.mapNotNull { it.toModel(translationsEnabled) }.orEmpty()
             repetitionStartIndex = if (repeatItems.isNotEmpty()) mainItems.size else -1
             practiceItems = mainItems + repeatItems
 

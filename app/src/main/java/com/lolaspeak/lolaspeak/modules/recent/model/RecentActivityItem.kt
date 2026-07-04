@@ -2,13 +2,13 @@ package com.lolaspeak.lolaspeak.modules.recent.model
 
 data class RecentActivityItem(
     var id: Int = 0,
-    var name: String? = null,
+    var name: String = "",
     var nameResId: Int = 0,
-    var kind: RecentActivityKind? = null,
-    var header: String? = null,
+    val kind: RecentActivityKind? = null,
+    var header: String = "",
     var headerResId: Int = 0,
     var imageUrl: String? = null,
     var isDateItem: Boolean = false,
-    var dateGroup: RecentPeriodKind? = null,
-    var available: Boolean = false,
+    val dateGroup: RecentPeriodKind? = null,
+    var available: Boolean = false
 )

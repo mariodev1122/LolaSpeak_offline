@@ -63,10 +63,10 @@ class JourneySectionsListInteractor(
             }
             JourneySectionsListItem(
                 completedLessons = item.progress.completed,
-                description = item.description,
+                description = item.description.orEmpty(),
                 id = item.id,
-                image = item.image,
-                name = item.name,
+                image = item.image.orEmpty(),
+                name = item.name.orEmpty(),
                 position = item.position,
                 state = state,
                 totalLessons = item.progress.total,

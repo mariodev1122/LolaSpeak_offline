@@ -39,10 +39,10 @@ sealed class SettingsItem {
     }
 
     data class Version(
-        val versionCode: Int,
-        val versionName: String,
-        val userID: String,
-    ) : SettingsItem() {
+    val versionCode: Int,
+    val versionName: String,
+    val userID: String
+) : SettingsItem() {
         override val type: ItemType = ItemType.VERSION
     }
 

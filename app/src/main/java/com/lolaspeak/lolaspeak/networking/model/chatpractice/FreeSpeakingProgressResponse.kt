@@ -5,22 +5,22 @@ import com.google.gson.annotations.SerializedName
 data class FreeSpeakingProgressResponse(
     @SerializedName("ai_task_completed")
     val aiTaskCompleted: Boolean,
-    val available: Boolean,
+    val available: Boolean?,
     @SerializedName("avg_cefr")
-    val averageLevel: String,
+    val averageLevel: String?,
     val completed: Boolean,
     val message: FreeSpeakingChatMessage,
     @SerializedName("nativeness_percent")
-    val nativeness: Float,
+    val nativeness: Float?,
     @SerializedName("quality_avg")
-    val quality: Float,
-    val task: String,
+    val quality: Float?,
+    val task: String?,
     @SerializedName("task_translate")
-    val taskTranslation: String,
+    val taskTranslation: String?,
     @SerializedName("total_tasks")
     val totalTasks: Int,
     @SerializedName("total_tasks_completed")
     val totalTasksCompleted: Int,
     @SerializedName("words_spoken")
-    val wordsSpoken: Integer
+    val wordsSpoken: Int?
 )

@@ -112,7 +112,7 @@ class LexicalTestPageAdapter(
             if (isAnswered) return
             isAnswered = true
             optionAdapter?.submitList(getOptions(item, option))
-            onResultReceived(item.id, option.isCorrect)
+            onResultReceived(item.id, option.isCorrect ?: false)
         }
 
         private fun getOptions(
@@ -272,9 +272,9 @@ private fun LexicalTestItemOption.toLanguageTestOption(
 ): LanguageTestOption = LanguageTestOption(
     correctPosition = correctPosition,
     id = id.toString(),
-    image = image,
+    image = image.orEmpty(),
     isCorrect = isCorrect,
     selected = selected,
-    text = word,
+    text = word.orEmpty(),
     type = type,
 )

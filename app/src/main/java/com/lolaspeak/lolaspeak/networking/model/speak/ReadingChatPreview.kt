@@ -4,11 +4,11 @@ import com.google.gson.annotations.SerializedName
 
 data class ReadingChatPreview(
     val available: Boolean,
-    val cover: String,
+    val cover: String?,
     val id: Int,
-    val preview: String,
+    val preview: String?,
     @SerializedName("preview_first_frame")
-    val previewFirstFrame: String,
+    val previewFirstFrame: String?,
     val progress: List<ReadingChatPreviewProgress>,
     val title: String
 )

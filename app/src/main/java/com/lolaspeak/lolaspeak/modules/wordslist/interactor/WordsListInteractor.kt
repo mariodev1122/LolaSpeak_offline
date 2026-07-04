@@ -182,35 +182,45 @@ class WordsListInteractor(
                         ?: return@launch
                     practiceAvailable = response.practiceAvailable
                     secondsNextPractice = response.secondsNextPractice
-                    response.completed.map { it.toWordListItem(isAvailableForPractice = true) }
+                    response.completed.map {
+                        WordListItem(it, translationsEnabled, wordsCollectionKind)
+                    }
                 }
                 WordsCollectionKind.IN_PROGRESS -> {
                     val response = networking.getInProgressWords(sortKind) as? WordsInProgressPackResponse
                         ?: return@launch
                     practiceAvailable = response.practiceAvailable
                     secondsNextPractice = response.secondsNextPractice
-                    response.inProgress.map { it.toWordListItem(isAvailableForPractice = true) }
+                    response.inProgress.map {
+                        WordListItem(it, translationsEnabled, wordsCollectionKind)
+                    }
                 }
                 WordsCollectionKind.PACKS -> {
                     val response = networking.getBuiltInWordsPack(packId, sortKind) as? WordsBuiltInPackResponse
                         ?: return@launch
                     practiceAvailable = response.practiceAvailable
                     secondsNextPractice = response.secondsNextPractice
-                    response.data.map { it.toWordListItem() }
+                    response.data.map {
+                        WordListItem(it, translationsEnabled, wordsCollectionKind)
+                    }
                 }
                 WordsCollectionKind.FAVORITES -> {
                     val response = networking.getFavoriteWordsPack(sortKind) as? WordsUserPackResponse
                         ?: return@launch
                     practiceAvailable = response.practiceAvailable
                     secondsNextPractice = response.secondsNextPractice
-                    response.data.map { it.toWordListItem() }
+                    response.data.map {
+                        WordListItem(it, translationsEnabled, wordsCollectionKind)
+                    }
                 }
                 WordsCollectionKind.USER_PACKS -> {
                     val response = networking.getUserWordsPack(packId, sortKind) as? WordsUserPackResponse
                         ?: return@launch
                     practiceAvailable = response.practiceAvailable
                     secondsNextPractice = response.secondsNextPractice
-                    response.data.map { it.toWordListItem() }
+                    response.data.map {
+                        WordListItem(it, translationsEnabled, wordsCollectionKind)
+                    }
                 }
                 else -> return@launch
             }
@@ -348,54 +358,6 @@ class WordsListInteractor(
             practiceAvailableOverride ?: practiceAvailable,
             secondsOverride ?: secondsNextPractice,
             hasWordsAvailableForPractice,
-        )
-    }
-
-    private fun WordsProgressPackItem.toWordListItem(isAvailableForPractice: Boolean = true): WordListItem {
-        return WordListItem(
-            id = id,
-            text = word,
-            trainTotal = trainTotal,
-            mistakeTotal = mistakeTotal,
-            completed = completed,
-            translation = translation,
-            description = description.joinToString("\n"),
-            voiceOver = voiceOver,
-            isAvailableForPractice = isAvailableForPractice,
-            translationsEnabled = translationsEnabled,
-            wordsCollectionKind = wordsCollectionKind,
-        )
-    }
-
-    private fun WordsBuiltInPackItem.toWordListItem(): WordListItem {
-        return WordListItem(
-            id = word.id,
-            text = word.text,
-            trainTotal = trainTotal,
-            mistakeTotal = mistakeTotal,
-            completed = completed,
-            translation = word.translation,
-            description = word.description.joinToString("\n"),
-            voiceOver = word.voiceOver,
-            isAvailableForPractice = true,
-            translationsEnabled = translationsEnabled,
-            wordsCollectionKind = wordsCollectionKind,
-        )
-    }
-
-    private fun WordsUserPackItem.toWordListItem(): WordListItem {
-        return WordListItem(
-            id = word.id,
-            text = word.text,
-            trainTotal = trainTotal,
-            mistakeTotal = mistakeTotal,
-            completed = completed,
-            translation = word.translation,
-            description = word.description.joinToString("\n"),
-            voiceOver = word.voiceOver,
-            isAvailableForPractice = isAvailableForPractice,
-            translationsEnabled = translationsEnabled,
-            wordsCollectionKind = wordsCollectionKind,
         )
     }
 }

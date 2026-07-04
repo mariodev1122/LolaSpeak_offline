@@ -3,11 +3,11 @@ package com.lolaspeak.lolaspeak.networking.model.words.wordstolearn
 import com.google.gson.annotations.SerializedName
 
 data class WordsToLearnItem(
-    val description: List<String>,
+    val description: List<String>?,
     val id: Int,
     val transcription: String,
     val translation: String,
     @SerializedName("voice_over")
-    val voiceOver: String,
+    val voiceOver: String?,
     val word: String
 )

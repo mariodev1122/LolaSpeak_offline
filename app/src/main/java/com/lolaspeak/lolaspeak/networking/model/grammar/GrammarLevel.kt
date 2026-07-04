@@ -7,7 +7,7 @@ data class GrammarLevel(
     val data: List<GrammarTopic>,
     val id: Int,
     @SerializedName("last_program")
-    val lastProgram: Integer,
+    val lastProgram: Int?,
     val name: String,
     val total: Int
 )

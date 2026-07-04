@@ -123,9 +123,9 @@ class GrammarTestPageAdapter(
         type: LanguageTestOptionType,
         selected: Boolean,
     ): LanguageTestOption = LanguageTestOption(
-        correctPosition = java.lang.Integer(0),
+        correctPosition = 0,
         id = id,
-        image = emoji,
+        image = emoji.orEmpty(),
         isCorrect = id == item.correctAnswer,
         selected = selected,
         text = text,

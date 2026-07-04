@@ -138,7 +138,7 @@ class PracticeInteractor(
         if (episodeData.name == FIRST_EPISODE_NAME) {
             presenter.presentFirstEpisodeLocalVideo()
         } else {
-            presenter.presentVideo(episodeData.video)
+            presenter.presentVideo(episodeData.video.orEmpty())
         }
         presenter.presentFavoritesButton(episodeData.name != FIRST_EPISODE_NAME)
         subtitlesService.setTranslationSubtitlesEnabledSetting(localStorage.translationsEnabled())
@@ -146,7 +146,7 @@ class PracticeInteractor(
         val episodeMode = if (nonePauseMode) EpisodeMode.ACTION else EpisodeMode.PRACTICE
         mixpanelAnalytics.EPISODE_START(
             episodeData.name,
-            episodeData.courseTitle,
+            episodeData.courseTitle.orEmpty(),
             episodeMode,
             activitySource,
         )
@@ -623,7 +623,7 @@ class PracticeInteractor(
             improveEpisodesPronunciation,
             episodeData.courseEpisodesCount,
             finishedOscarCount,
-            episodeData.courseTitle,
+            episodeData.courseTitle.orEmpty(),
             if (pronunciationQuality.isNaN()) 0 else pronunciationQuality.roundToInt(),
             if (fluencyQuality.isNaN()) 0 else fluencyQuality.roundToInt(),
             if (intonationQuality.isNaN()) 0 else intonationQuality.roundToInt(),
@@ -815,7 +815,7 @@ class PracticeInteractor(
             return
         }
         val startTimeSeconds = (milliseconds - segmentData.startTime) / 1000.0f
-        val alignedText = segmentData.alignedText
+        val alignedText = segmentData.alignedText.orEmpty()
         if (alignedText.isNotEmpty()) {
             val alignedItem = alignedText.firstOrNull { item ->
                 item.start <= startTimeSeconds && item.end >= startTimeSeconds

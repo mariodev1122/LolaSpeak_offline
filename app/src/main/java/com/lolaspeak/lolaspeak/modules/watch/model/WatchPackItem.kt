@@ -22,12 +22,12 @@ data class WatchPackItem(
         isWholeCollection = data.isWholeCollection,
         name = data.title,
         totalCount = data.totalCount,
-        type = parseItemType(data.meta),
+        type = parseItemType(data.meta.orEmpty()),
         videos = data.items.map { preview ->
             preview.toWatchPackItemVideo(
                 data.id,
-                parseItemCoverShape(data.coverShape),
-                parseItemType(data.meta),
+                parseItemCoverShape(data.coverShape.orEmpty()),
+                parseItemType(data.meta.orEmpty()),
             )
         },
         youtubeVideo = YoutubeVideo("", 0, ""),
@@ -58,8 +58,8 @@ data class WatchPackItem(
         ): WatchPackItemVideo = WatchPackItemVideo(
             tipId = id,
             packId = packId,
-            name = name,
-            coverImage = coverImage,
+            name = name.orEmpty(),
+            coverImage = coverImage.orEmpty(),
             coverShape = coverShape,
             duration = duration.toString(),
             isViewed = status.equals("viewed", ignoreCase = true) ||

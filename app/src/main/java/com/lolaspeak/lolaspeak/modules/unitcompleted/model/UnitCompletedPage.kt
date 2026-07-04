@@ -8,5 +8,5 @@ data class UnitCompletedPage(
     val sectionData: SectionData? = null,
     val earnedAward: AchievementItem? = null,
     val awardsInProgress: List<AchievementItem> = emptyList(),
-    val leaderboardData: LeaderboardData? = null,
+    val leaderboardData: LeaderboardData? = null
 )

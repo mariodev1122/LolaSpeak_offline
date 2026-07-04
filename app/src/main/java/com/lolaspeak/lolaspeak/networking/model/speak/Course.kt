@@ -10,12 +10,12 @@ data class Course(
     @SerializedName("completed_episodes_count")
     val completedEpisodesCount: Int,
     @SerializedName("cover_image")
-    val coverImage: String,
+    val coverImage: String?,
     @SerializedName("episodes_count")
     val episodesCount: Int,
     @SerializedName("has_loscar")
     val hasLoscar: Boolean,
     val id: Int,
     @SerializedName("title_image")
-    val titleImage: String
+    val titleImage: String?
 )

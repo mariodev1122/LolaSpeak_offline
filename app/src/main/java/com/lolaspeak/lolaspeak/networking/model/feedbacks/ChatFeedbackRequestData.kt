@@ -10,8 +10,8 @@ data class ChatFeedbackRequestData(
     @SerializedName("chat")
     val chatId: Int,
     @SerializedName("english_level")
-    val englishLevel: String,
+    val englishLevel: String?,
     val platform: String,
-    val rate: Int,
-    val text: String
+    val rate: Int?,
+    val text: String?
 )

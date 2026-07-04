@@ -8,23 +8,23 @@ data class EpisodeData(
     @SerializedName("course_episodes_oscar_finished_count")
     val courseEpisodesOscarFinishedCount: Int,
     @SerializedName("course_title")
-    val courseTitle: String,
+    val courseTitle: String?,
     val duration: Float,
     val id: Int,
     @SerializedName("last_oscar_quality")
-    val lastOscarQuality: Float,
+    val lastOscarQuality: Float?,
     val name: String,
     @SerializedName("original_sound_track")
-    val originalSoundTrack: String,
+    val originalSoundTrack: String?,
     @SerializedName("original_sound_track_without_native")
-    val originalSoundTrackWithoutNative: String,
+    val originalSoundTrackWithoutNative: String?,
     @SerializedName("read_and_speak_only")
     val readAndSpeakOnly: Boolean,
-    val timeline: List<SegmentData>,
+    val timeline: List<SegmentData>
 ) {
-    val video: String
+    val video: String?
         get() = originalSoundTrack
 
-    val nativeVideo: String
+    val nativeVideo: String?
         get() = originalSoundTrackWithoutNative
 }

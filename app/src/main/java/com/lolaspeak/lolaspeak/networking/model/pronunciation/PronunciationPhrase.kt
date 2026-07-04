@@ -4,11 +4,11 @@ import androidx.media3.common.MimeTypes
 import com.google.gson.annotations.SerializedName
 
 data class PronunciationPhrase(
-    val audio: String,
+    val audio: String?,
     @SerializedName("cover_image")
-    val coverImage: String,
+    val coverImage: String?,
     @SerializedName("cover_video")
-    val coverVideo: String,
+    val coverVideo: String?,
     val id: Int,
     val progress: PronunciationProgress,
     val text: String,

@@ -7,6 +7,6 @@ import kotlinx.parcelize.Parcelize
 data class StreaksReachedGoal(
     val count: Int,
     val goal: Int,
-    val id: Integer,
+    val id: Int?,
     val type: String
 ) : Parcelable

@@ -7,4 +7,13 @@ data class AiContentDisplayData(
     val title: String,
     val total: Int,
     val type: AiContentType
-)
+) {
+    constructor(image: String, title: String, type: AiContentType) : this(
+        image = image,
+        title = title,
+        type = type,
+        started = false,
+        completed = 0,
+        total = 0,
+    )
+}
