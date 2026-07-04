@@ -62,14 +62,14 @@ class LolaSpeakApplication : Application() {
         localStorage.lastLaunchTimeMillis = System.currentTimeMillis()
         registerActivityLifecycleCallbacks(sessionLifecycleCallbacks)
 
-        AppsFlyerLib.getInstance().init(AF_DEV_KEY, null, this)
-        AppsFlyerLib.getInstance().start(this)
-        val appsFlyerId = AppsFlyerLib.getInstance().getAppsFlyerUID(this)
-
-        Purchases.logLevel = LogLevel.ERROR
-        Purchases.configure(PurchasesConfiguration.Builder(this, REVENUE_CAT_API_KEY).build())
-        Purchases.sharedInstance.collectDeviceIdentifiers()
-        Purchases.sharedInstance.setAppsflyerID(appsFlyerId)
+//        AppsFlyerLib.getInstance().init(AF_DEV_KEY, null, this)
+//        AppsFlyerLib.getInstance().start(this)
+//        val appsFlyerId = AppsFlyerLib.getInstance().getAppsFlyerUID(this)
+//
+//        Purchases.logLevel = LogLevel.ERROR
+//        Purchases.configure(PurchasesConfiguration.Builder(this, REVENUE_CAT_API_KEY).build())
+//        Purchases.sharedInstance.collectDeviceIdentifiers()
+//        Purchases.sharedInstance.setAppsflyerID(appsFlyerId)
 
 //        Firebase.analytics.setConsent(
 //            mapOf(

@@ -22,7 +22,6 @@ import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import com.lolaspeak.lolaspeak.services.recognizer.RecognizerInput
 import com.lolaspeak.lolaspeak.services.user.User
 import com.lolaspeak.lolaspeak.services.user.UserInput
-import io.sentry.Sentry
 import kotlin.math.ceil
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -293,7 +292,7 @@ class OnboardingInteractor(
                     return i
                 }
             } catch (e: IllegalArgumentException) {
-                Sentry.captureMessage("Illegal argument on onboarding. ${e.message}")
+                //Sentry.captureMessage("Illegal argument on onboarding. ${e.message}")
                 requestClose()
             }
         }

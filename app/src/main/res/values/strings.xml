@@ -235,10 +235,9 @@ You earned a Loscar!"</string>
     <string name="grammar.kind.theory">Theory</string>
     <string name="grammar.speaking.explain">Explain</string>
     <string name="grammar.speaking.see.details">See Details</string>
-    <string name="hide_bottom_view_on_scroll_behavior">com.google.android.material.behavior.HideBottomViewOnScrollBehavior</string>
+    <!--<string name="hide_bottom_view_on_scroll_behavior">com.google.android.material.behavior.HideBottomViewOnScrollBehavior</string>-->
     <string name="icon_content_description">Dialog Icon</string>
     <string name="item_view_role_description">Tab</string>
-    <string name="jna_library_appname">JNA bindings</string>
     <string name="messenger_send_button_text">Send</string>
     <string name="module.nextepisode.button.start">Start Next Episode</string>
     <string name="notifications.lose.streak.subtitle">Complete any exercise in the next 1 hour to keep your streak!</string>

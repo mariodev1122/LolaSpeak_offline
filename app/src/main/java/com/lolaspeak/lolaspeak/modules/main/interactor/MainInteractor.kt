@@ -161,11 +161,11 @@ class MainInteractor(
             }
             withContext(Dispatchers.Main) {
                 initializeTabsUI()
-                if (isFamilyMember) {
+//                if (isFamilyMember) {
                     presenter.presentOnboardingActivity()
-                } else {
-                    presenter.presentFirstLaunchActivity()
-                }
+//                } else {
+//                    presenter.presentFirstLaunchActivity()
+//                }
             }
         } else {
             coroutineScope {
@@ -386,7 +386,7 @@ class MainInteractor(
                 withContext(Dispatchers.Main) { requestWordsToLearn() }
             }
             checkAndShowPaywall(Source.JOURNEY)
-            internalAnalyticsV2.paywallLocale(paywallService.countryCode)
+            //internalAnalyticsV2.paywallLocale(paywallService.countryCode)
             withContext(Dispatchers.Main) {
                 hideLoader()
                 initializationComplete = true

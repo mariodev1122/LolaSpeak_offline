@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.google.services)
+    //alias(libs.plugins.sentry.android)
     //alias(libs.plugins.firebase.crashlytics)
 }
 
@@ -119,7 +120,7 @@ dependencies {
     implementation libs.facebook.login
     implementation libs.facebook.share
     implementation libs.revenuecat
-    implementation libs.sentry.android
+//    implementation libs.sentry.android
     implementation libs.mixpanel
     implementation libs.appsflyer
     implementation libs.permissionx
@@ -128,6 +129,7 @@ dependencies {
     implementation libs.youtube.player
     implementation libs.looping.viewpager
     implementation libs.billing
+    //implementation libs.jna
     implementation libs.vosk
     implementation libs.flexbox
     implementation libs.play.review

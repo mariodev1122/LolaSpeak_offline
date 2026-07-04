@@ -40,6 +40,7 @@ facebook = "18.2.3"
 # From com/revenuecat/purchases/Purchases.java frameworkVersion
 revenuecat = "8.22.1"
 # From io/sentry/BuildConfig.java
+sentryPlugin = "5.8.0"
 sentry = "8.23.0"
 # From com/mixpanel/android/BuildConfig.java
 mixpanel = "8.2.4"
@@ -58,7 +59,9 @@ loopingViewPager = "1.4.1"
 swipe = "2.1.5"
 # From metadata/billing.properties and AndroidManifest meta-data
 billing = "7.1.1"
-vosk = "0.3.47"
+# For Vosk model
+jna = "5.18.1"
+vosk = "0.3.75"
 # From rm/com/audiowave/BuildConfig.java VERSION_NAME
 audiowave = "0.9.1"
 flexbox = "3.0.0"
@@ -128,6 +131,7 @@ youtube-player = { group = "com.pierfrancescosoffritti.androidyoutubeplayer", na
 looping-viewpager = { group = "com.asksira.android", name = "loopingviewpager", version.ref = "loopingViewPager" }
 swipe = { group = "com.github.aitsuki", name = "SwipeMenuRecyclerView", version.ref = "swipe" }
 billing = { group = "com.android.billingclient", name = "billing-ktx", version.ref = "billing" }
+jna = { group = "net.java.dev.jna", name = "jna", version.ref = "jna" }
 vosk = { group = "com.alphacephei", name = "vosk-android", version.ref = "vosk" }
 audiowave = { group = "com.github.alxrm", name = "audiowave-progressbar", version.ref = "audiowave" }
 flexbox = { group = "com.google.android.flexbox", name = "flexbox", version.ref = "flexbox" }
@@ -146,3 +150,4 @@ kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
 google-services = { id = "com.google.gms.google-services", version = "4.4.2" }
+sentry-android = { id = "io.sentry.android.gradle", version.ref = "sentryPlugin" }

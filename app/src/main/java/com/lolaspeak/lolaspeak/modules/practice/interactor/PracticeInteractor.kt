@@ -1,4 +1,4 @@
-package com.lolaspeak.lolaspeak.modules.practice.interactor
+﻿package com.lolaspeak.lolaspeak.modules.practice.interactor
 
 import android.util.Log
 import com.danikula.videocache.HttpProxyCacheServer
@@ -40,7 +40,6 @@ import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigService
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
 import com.lolaspeak.lolaspeak.services.user.User
 import com.lolaspeak.lolaspeak.services.user.UserInput
-import io.sentry.Sentry
 import java.util.UUID
 import kotlin.math.ceil
 import kotlin.math.roundToInt
@@ -784,9 +783,7 @@ class PracticeInteractor(
         return try {
             episodeData.timeline[currentIndex].startTime
         } catch (e: IllegalArgumentException) {
-            Sentry.captureMessage(
-                "Illegal argument on episode: ${episodeData.name}. ${e.message}",
-            )
+            //Sentry.captureMessage("Illegal argument on episode: ${episodeData.name}. ${e.message}")
             requestLeavingEpisode()
             0
         }
@@ -812,9 +809,7 @@ class PracticeInteractor(
                     (segmentData.endTime - segmentData.startTime) * 100f
                 presenter.presentSegmentProgress(percent)
             } catch (e: IllegalArgumentException) {
-                Sentry.captureMessage(
-                    "Illegal argument on episode: ${episodeData.name}. ${e.message}",
-                )
+                //Sentry.captureMessage("Illegal argument on episode: ${episodeData.name}. ${e.message}")
                 requestLeavingEpisode()
             }
             return

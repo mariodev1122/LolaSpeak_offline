@@ -10,7 +10,7 @@ import java.text.NumberFormat
 
 interface PaywallServiceInput {
 
-    val countryCode: String
+    //val countryCode: String
     fun getCurrentPaywallInfo(): PaywallInfo?
     suspend fun cancelPersonalOffer()
     suspend fun fetchCurrentPaywallInfo()
