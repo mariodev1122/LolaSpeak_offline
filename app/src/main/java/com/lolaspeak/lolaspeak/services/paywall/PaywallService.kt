@@ -29,8 +29,8 @@ class PaywallService(
     private val apiService: NetworkApiService,
 ) : PaywallServiceInput, CoroutineScope by MainScope() {
 
-//    override val countryCode: String
-//        get() = Purchases.sharedInstance.storefrontCountryCode.orEmpty()
+    override fun getCountryCode(): String =
+        Purchases.sharedInstance.storefrontCountryCode ?: ""
 
     override fun getCurrentPaywallInfo(): PaywallInfo? = storedCurrentPaywallInfo
 

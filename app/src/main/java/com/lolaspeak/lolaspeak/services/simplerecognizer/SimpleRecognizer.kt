@@ -37,7 +37,7 @@ class SimpleRecognizer(context: Context) : SimpleRecognizerType {
     }
 
     override fun setOnRecognitionHypothesisListener(listener: (String) -> Unit) {
-        onRecognitionHypothesisListener = { listener.invoke(it) }
+        onRecognitionHypothesisListener = listener
     }
 
     override fun start(targetWords: List<String>) {
