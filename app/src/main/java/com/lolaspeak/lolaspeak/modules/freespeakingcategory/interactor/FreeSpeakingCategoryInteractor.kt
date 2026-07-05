@@ -4,15 +4,12 @@ import com.lolaspeak.lolaspeak.modules.freespeakingcategory.model.FreeSpeakingCa
 import com.lolaspeak.lolaspeak.modules.freespeakingcategory.networking.FreeSpeakingCategoryNetworkingInput
 import com.lolaspeak.lolaspeak.modules.freespeakingcategory.presenter.FreeSpeakingCategoryPresenterInput
 import com.lolaspeak.lolaspeak.modules.paywall.model.PaywallType
-import com.lolaspeak.lolaspeak.networking.model.speak.FreeSpeakingCategoryTopicsResponse
-import com.lolaspeak.lolaspeak.networking.model.speak.FreeSpeakingTopicItem
-import com.lolaspeak.lolaspeak.networking.model.speak.aicontent.GeneratedAiChatItem
-import com.lolaspeak.lolaspeak.networking.model.speak.aicontent.GeneratedAiChatListResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.leaderboard.LeaderboardMyXpServiceInput
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import com.lolaspeak.lolaspeak.services.paywall.PaywallServiceInput
-import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionData
+import com.lolaspeak.lolaspeak.services.user.User
+import com.lolaspeak.lolaspeak.services.user.UserInput
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -34,6 +31,7 @@ class FreeSpeakingCategoryInteractor(
     private val isMyTopics: Boolean,
 ) : FreeSpeakingCategoryInteractorInput, CoroutineScope by MainScope() {
 
+    private val user: UserInput = User()
     private var completedTopicsCount: Int = -1
     private var selectedFreeSpeakingTopicId: Int = 0
     private var initializationJob: Job? = null
@@ -52,41 +50,54 @@ class FreeSpeakingCategoryInteractor(
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
             if (isMyTopics) {
-                val generatedDeferred = async {
-                    topicsNetworking.getGeneratedAiChatList() as? GeneratedAiChatListResponse
-                }
-                val subscriptionDeferred = async {
-                    paywallService.getSubscriptionData() as? SubscriptionData
-                }
-                val response = generatedDeferred.await()
-                if (response == null) {
-                    withContext(Dispatchers.Main) { close() }
+                val generatedAiChatListDeferred = async { topicsNetworking.getGeneratedAiChatList() }
+                val subscriptionDataDeferred = async { paywallService.getSubscriptionData() }
+                val generatedAiChatListResponse = generatedAiChatListDeferred.await()
+                val subscriptionData = subscriptionDataDeferred.await()
+                if (generatedAiChatListResponse == null) {
+                    close()
                     return@launch
                 }
-                val isSubscribed = subscriptionDeferred.await()?.isSubscribed == true
-                val items = response.data.map { it.toTopicItem(isSubscribed) }
+                val isSubscribed = subscriptionData.isSubscribed
+                val items = generatedAiChatListResponse.data.map { chat ->
+                    FreeSpeakingCategoryTopicItem(chat, isSubscribed)
+                }
                 withContext(Dispatchers.Main) {
                     presenter.presentMyTopicsList(items)
                     presenter.presentLoaderState(false)
                 }
             } else {
-                val topicsDeferred = async {
-                    topicsNetworking.getFreeSpeakingTopics(categoryId) as? FreeSpeakingCategoryTopicsResponse
-                }
-                val subscriptionDeferred = async {
-                    paywallService.getSubscriptionData() as? SubscriptionData
-                }
-                val response = topicsDeferred.await()
-                if (response == null) {
-                    withContext(Dispatchers.Main) { close() }
+                if (categoryId == 0) {
+                    close()
                     return@launch
                 }
-                val isSubscribed = subscriptionDeferred.await()?.isSubscribed == true
-                val items = response.data.map { it.toTopicItem(isSubscribed) }
+                val topicsResponseDeferred = async { topicsNetworking.getFreeSpeakingTopics(categoryId) }
+                val subscriptionDataDeferred = async { paywallService.getSubscriptionData() }
+                val topicsResponse = topicsResponseDeferred.await()
+                val subscriptionData = subscriptionDataDeferred.await()
+                if (topicsResponse == null) {
+                    close()
+                    return@launch
+                }
+                val isSubscribed = subscriptionData.isSubscribed
+                val items = topicsResponse.data.map { topic ->
+                    FreeSpeakingCategoryTopicItem(topic, isSubscribed)
+                }
                 withContext(Dispatchers.Main) {
                     presenter.presentTopicsList(categoryImage, categoryName, items)
                     presenter.presentLoaderState(false)
                 }
+                val completedCount = topicsResponse.data.count { topic ->
+                    topic.progress?.completed == true
+                }
+                if (!localStorage.getFreeSpeakingFeedbackShown(user.id) &&
+                    completedTopicsCount == 0 &&
+                    completedCount == 1
+                ) {
+                    localStorage.setFreeSpeakingFeedbackShown(user.id, true)
+                    presenter.presentFeedbackModal(selectedFreeSpeakingTopicId)
+                }
+                completedTopicsCount = completedCount
             }
         }
     }
@@ -114,27 +125,5 @@ class FreeSpeakingCategoryInteractor(
         } else {
             presenter.presentPaywall()
         }
-    }
-
-    private fun FreeSpeakingTopicItem.toTopicItem(isSubscribed: Boolean): FreeSpeakingCategoryTopicItem {
-        return FreeSpeakingCategoryTopicItem(
-            available = isSubscribed || showFirst || progress.completed,
-            completedTopics = progress.goalsPassed,
-            description = description.orEmpty(),
-            id = id,
-            image = image.orEmpty(),
-            totalTopics = goalsCount,
-        )
-    }
-
-    private fun GeneratedAiChatItem.toTopicItem(isSubscribed: Boolean): FreeSpeakingCategoryTopicItem {
-        return FreeSpeakingCategoryTopicItem(
-            available = isSubscribed || showFirst || progress.completed,
-            completedTopics = progress.goalsPassed,
-            description = description.orEmpty(),
-            id = id,
-            image = image.orEmpty(),
-            totalTopics = goalsCount,
-        )
     }
 }

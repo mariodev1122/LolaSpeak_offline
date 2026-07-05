@@ -219,7 +219,7 @@ class JourneyInteractor(
             item.unitId,
             item.type.name,
             item.state.name,
-        ) as? JourneyUpdates
+        )
 
         if (updates == null || !updates.modified) {
             withContext(Dispatchers.Main) {
@@ -236,9 +236,9 @@ class JourneyInteractor(
             return@coroutineScope
         }
 
-        launch {
-            internalAnalytics.eventJourneysItemFinished(item.type.name)
-        }
+//        launch {
+//            internalAnalytics.eventJourneysItemFinished(item.type.name)
+//        }
 
         item.state = JourneyItemState.COMPLETED
         lastOpenedJourneyItem = highlightedItem

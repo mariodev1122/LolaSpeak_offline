@@ -26,9 +26,9 @@ class JourneyNetworking(
         })
     }
 
-    override suspend fun checkJourneyUpdates(i: Int, str: String, str2: String): JourneyUpdates? {
+    override suspend fun checkJourneyUpdates(unitId: Int, type: String, state: String): JourneyUpdates? {
         return (try {
-            apiService.checkJourneyUpdates(i, str, str2)
+            apiService.checkJourneyUpdates(unitId, type, state)
         } catch (e: Exception) {
             null
         })

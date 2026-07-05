@@ -14,7 +14,7 @@ import com.lolaspeak.lolaspeak.networking.model.progress.CourseCompletedInfo
 interface JourneyNetworkingInput {
 
     suspend fun checkCourseIsCompleted(i: Int): CourseCompletedInfo?
-    suspend fun checkJourneyUpdates(i: Int, str: String, str2: String): JourneyUpdates?
+    suspend fun checkJourneyUpdates(unitId: Int, type: String, state: String): JourneyUpdates?
     suspend fun getJourneyFlowVersion(): JourneyFlowData?
     suspend fun getJourneysNewFlow(i: Int): JourneyResponseV4?
     suspend fun getJourneysNewFlow(): JourneyResponseV4?

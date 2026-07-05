@@ -1,14 +1,15 @@
 package com.lolaspeak.lolaspeak.modules.journey.adapters
 
+import android.content.Context
 import android.net.Uri
 import android.view.LayoutInflater
 import android.view.TextureView
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
-import android.widget.LinearLayout
 import androidx.cardview.widget.CardView
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.view.updateLayoutParams
 import androidx.media3.common.MediaItem
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.recyclerview.widget.DiffUtil
@@ -31,6 +32,7 @@ import com.lolaspeak.lolaspeak.modules.journey.model.JourneyItemType
 import com.lolaspeak.lolaspeak.modules.journey.model.JourneySectionResourcesHelper
 import com.lolaspeak.lolaspeak.networking.DownloadImageTask
 import java.util.Date
+import androidx.core.net.toUri
 
 class JourneyItemsAdapter(
     private val player: ExoPlayer?,
@@ -41,32 +43,52 @@ class JourneyItemsAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
         return when (viewType) {
-            TYPE_UNIT -> JourneyUnitViewHolder(JourneyUnitViewBinding.inflate(inflater, parent, false))
-            TYPE_UNIT_NEW -> JourneyNewUnitViewHolder(JourneyUnitNewViewBinding.inflate(inflater, parent, false))
-            TYPE_LARGE_ITEM -> JourneyLargeItemViewHolder(JourneyLargeItemViewBinding.inflate(inflater, parent, false))
-            else -> JourneyNormalItemViewHolder(JourneyNormalItemViewBinding.inflate(inflater, parent, false))
+            TYPE_UNIT -> {
+                val binding = JourneyUnitViewBinding.inflate(inflater, parent, false)
+                JourneyUnitViewHolder(binding)
+            }
+
+            TYPE_UNIT_NEW -> {
+                val binding = JourneyUnitNewViewBinding.inflate(inflater, parent, false)
+                JourneyNewUnitViewHolder(binding)
+            }
+
+            TYPE_LARGE_ITEM -> {
+                val binding = JourneyLargeItemViewBinding.inflate(inflater, parent, false)
+                JourneyLargeItemViewHolder(binding)
+            }
+
+            else -> {
+                val binding = JourneyNormalItemViewBinding.inflate(inflater, parent, false)
+                JourneyNormalItemViewHolder(binding)
+            }
         }
     }
 
     override fun getItemViewType(position: Int): Int {
+
         val journeyItem = currentList[position]
-        return when {
-            journeyItem.type == JourneyItemType.UNIT -> TYPE_UNIT
-            journeyItem.type == JourneyItemType.UNIT_NEW -> TYPE_UNIT_NEW
-            journeyItem.state == JourneyItemState.CURRENT || journeyItem.state == JourneyItemState.LOCKED -> {
-                if ((journeyItem.largePreviewVideo.isNotEmpty() && journeyItem.largePreviewImage.isNotEmpty()) ||
-                    journeyItem.type == JourneyItemType.PHRASES ||
-                    journeyItem.type == JourneyItemType.FREE_SPEAKING ||
-                    journeyItem.type == JourneyItemType.WORDS ||
-                    journeyItem.type == JourneyItemType.WORDS_IN_PROGRESS
-                ) {
-                    TYPE_LARGE_ITEM
-                } else {
-                    TYPE_NORMAL_ITEM
-                }
-            }
-            else -> TYPE_NORMAL_ITEM
+        if (journeyItem.type == JourneyItemType.UNIT) {
+            return TYPE_UNIT
         }
+        if (journeyItem.type == JourneyItemType.UNIT_NEW) {
+            return TYPE_UNIT_NEW
+        }
+        if (journeyItem.state == JourneyItemState.CURRENT
+            || journeyItem.state == JourneyItemState.LOCKED
+        ) {
+            if ((journeyItem.largePreviewVideo.isNotEmpty()
+                        && journeyItem.largePreviewImage.isNotEmpty())
+                || journeyItem.type == JourneyItemType.PHRASES
+                || journeyItem.type == JourneyItemType.FREE_SPEAKING
+                || journeyItem.type == JourneyItemType.WORDS
+                || journeyItem.type == JourneyItemType.WORDS_IN_PROGRESS
+            ) {
+                return TYPE_LARGE_ITEM
+            }
+            return TYPE_NORMAL_ITEM
+        }
+        return TYPE_NORMAL_ITEM
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
@@ -110,12 +132,14 @@ class JourneyItemsAdapter(
                 binding.trailImageView.visibility = View.GONE
             } else {
                 binding.lineView.visibility = View.VISIBLE
-                binding.lineView.layoutParams = binding.lineView.layoutParams.apply {
-                    height = UIHelper.dip2px(
-                        context,
-                        if (item.trailType == JourneyItemTrailType.TO_RIGHT) 65f else 88f,
-                    )
-                }
+                val lineView = binding.lineView
+                val layoutParams = lineView.layoutParams
+                    ?: throw NullPointerException("null cannot be cast to non-null type android.view.ViewGroup.LayoutParams")
+                layoutParams.height = UIHelper.dip2px(
+                    context,
+                    if (item.trailType == JourneyItemTrailType.TO_RIGHT) 65f else 88f,
+                )
+                lineView.layoutParams = layoutParams
                 binding.trailImageView.visibility =
                     if (item.trailType == JourneyItemTrailType.TO_RIGHT) View.VISIBLE else View.GONE
             }
@@ -211,32 +235,28 @@ class JourneyItemsAdapter(
                         },
                     )
                 }
+
                 JourneyItemTrailType.TO_LEFT -> {
                     binding.trailImageView.setImageResource(R.drawable.journey_item_curve_left)
                 }
+
                 JourneyItemTrailType.TO_RIGHT -> {
                     binding.trailImageView.setImageResource(
                         if (item.state == JourneyItemState.FUTURE) {
                             R.drawable.journey_item_curve_right_locked
                         } else {
                             R.drawable.journey_item_curve_right_available
-                        },
+                        }
                     )
                 }
+
                 JourneyItemTrailType.NONE -> Unit
             }
             binding.typeTextView.setText(item.type.titleTextRes)
             if (item.state == JourneyItemState.CURRENT || item.state == JourneyItemState.LOCKED) {
                 binding.itemBorder.visibility = View.VISIBLE
-                (binding.typeContainer.layoutParams as ConstraintLayout.LayoutParams).apply {
-                    marginStart = UIHelper.dip2px(context, 16f)
-                }
-                (binding.itemImageContainer.layoutParams as ConstraintLayout.LayoutParams).apply {
-                    width = UIHelper.dip2px(context, 100f)
-                    height = UIHelper.dip2px(context, 100f)
-                    marginStart = UIHelper.dip2px(context, 48f)
-                }
-                binding.itemImageContainer.radius = UIHelper.dip2px(context, 50f).toFloat()
+                setConstraintMarginStart(binding.typeContainer, context, 16f)
+                setItemImageContainerSize(binding.itemImageContainer, context, 100f, 100f, 48f, 50f)
                 if (item.state == JourneyItemState.LOCKED) {
                     binding.startButtonLockIcon.visibility = View.VISIBLE
                     binding.startButtonText.setText(R.string.screen_journey_unlock)
@@ -248,15 +268,8 @@ class JourneyItemsAdapter(
                 binding.startButton.visibility = View.VISIBLE
             } else {
                 binding.itemBorder.visibility = View.GONE
-                (binding.typeContainer.layoutParams as ConstraintLayout.LayoutParams).apply {
-                    marginStart = UIHelper.dip2px(context, 26f)
-                }
-                (binding.itemImageContainer.layoutParams as ConstraintLayout.LayoutParams).apply {
-                    width = UIHelper.dip2px(context, 64f)
-                    height = UIHelper.dip2px(context, 64f)
-                    marginStart = UIHelper.dip2px(context, 40f)
-                }
-                binding.itemImageContainer.radius = UIHelper.dip2px(context, 32f).toFloat()
+                setConstraintMarginStart(binding.typeContainer, context, 26f)
+                setItemImageContainerSize(binding.itemImageContainer, context, 64f, 64f, 40f, 32f)
                 binding.startButton.visibility = View.GONE
             }
             if (item.state == JourneyItemState.COMPLETED || item.state == JourneyItemState.COMPLETED_LOCKED) {
@@ -277,6 +290,30 @@ class JourneyItemsAdapter(
                 binding.itemImageView.alpha = 1f
                 binding.typeTextView.setTextColor(context.getColor(R.color.text_label01))
             }
+        }
+
+        private fun setConstraintMarginStart(view: View, context: Context, marginDp: Float) {
+            (view.layoutParams as? ConstraintLayout.LayoutParams)?.apply {
+                marginStart = UIHelper.dip2px(context, marginDp)
+                view.layoutParams = this
+            }
+        }
+
+        private fun setItemImageContainerSize(
+            cardView: CardView,
+            context: Context,
+            widthDp: Float,
+            heightDp: Float,
+            marginStartDp: Float,
+            radiusDp: Float,
+        ) {
+            val layoutParams = cardView.layoutParams as? ConstraintLayout.LayoutParams
+                ?: throw NullPointerException("null cannot be cast to non-null type androidx.constraintlayout.widget.ConstraintLayout.LayoutParams")
+            layoutParams.width = UIHelper.dip2px(context, widthDp)
+            layoutParams.height = UIHelper.dip2px(context, heightDp)
+            layoutParams.marginStart = UIHelper.dip2px(context, marginStartDp)
+            cardView.layoutParams = layoutParams
+            cardView.radius = UIHelper.dip2px(context, radiusDp).toFloat()
         }
     }
 
@@ -311,6 +348,7 @@ class JourneyItemsAdapter(
                         .build()
                     playCoverVideo(binding.videoTexture, uri)
                 }
+
                 JourneyItemType.WORDS, JourneyItemType.WORDS_IN_PROGRESS -> {
                     applyVideoTextureMargins(binding.videoTexture, margin)
                     binding.itemImageView.setImageResource(R.color.transparent)
@@ -320,6 +358,7 @@ class JourneyItemsAdapter(
                         .build()
                     playCoverVideo(binding.videoTexture, uri)
                 }
+
                 JourneyItemType.FREE_SPEAKING -> {
                     binding.itemImageView.scaleType = ImageView.ScaleType.FIT_CENTER
                     (binding.itemImageView.layoutParams as ViewGroup.MarginLayoutParams).topMargin = topMargin
@@ -327,10 +366,11 @@ class JourneyItemsAdapter(
                     stopCoverVideo()
                     DownloadImageTask(binding.itemImageView).execute(item.largePreviewImage, null)
                 }
+
                 else -> {
                     clearVideoTextureMargins(binding.videoTexture)
                     DownloadImageTask(binding.itemImageView).execute(item.largePreviewImage, false, null)
-                    playCoverVideo(binding.videoTexture, Uri.parse(item.largePreviewVideo))
+                    playCoverVideo(binding.videoTexture, item.largePreviewVideo.toUri())
                 }
             }
             binding.typeTextView.setText(item.type.titleTextRes)

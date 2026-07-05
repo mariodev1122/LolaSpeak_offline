@@ -161,75 +161,19 @@ class SpeakInteractor(
     }
 
     private suspend fun updateSpeakData() {
-        val speakData = speakNetworking.getSpeakData() as? SpeakResponse ?: return
+        val speakData = speakNetworking.getSpeakData() ?: return
         val freeSpeakingAvailable = speakData.freeSpeaking.available
         val freeSpeakingItems = speakData.freeSpeaking.data.mapIndexed { index, item ->
-            SpeakListItem(
-                available = freeSpeakingAvailable,
-                completed = item.progress.completed,
-                completedCount = item.progress.goalsPassed,
-                coverImage = item.image.orEmpty(),
-                hasLoscar = false,
-                id = item.id,
-                level = "",
-                position = index,
-                subtitle = "",
-                title = item.description.orEmpty(),
-                titleImage = "",
-                totalCount = item.goalsCount,
-                type = SpeakPracticeType.FREE_SPEAKING,
-            )
+            SpeakListItem(item, freeSpeakingAvailable, index)
         }
         val readingChatItems = speakData.chats.mapIndexed { index, chat ->
-            SpeakListItem(
-                available = chat.available,
-                completed = chat.completed,
-                completedCount = 0,
-                coverImage = chat.cover.orEmpty(),
-                hasLoscar = false,
-                id = chat.id,
-                level = chat.level.orEmpty(),
-                position = index,
-                subtitle = chat.title.orEmpty(),
-                title = chat.partner.name.orEmpty(),
-                titleImage = "",
-                totalCount = 0,
-                type = SpeakPracticeType.READING_CHATS,
-            )
+            SpeakListItem(chat)
         }
         val courseItems = speakData.courses.mapIndexed { index, course ->
-            SpeakListItem(
-                available = course.available,
-                completed = course.completed,
-                completedCount = course.completedEpisodesCount,
-                coverImage = course.coverImage.orEmpty(),
-                hasLoscar = course.hasLoscar,
-                id = course.id,
-                level = "",
-                position = index,
-                subtitle = "",
-                title = "",
-                titleImage = course.titleImage.orEmpty(),
-                totalCount = course.episodesCount,
-                type = SpeakPracticeType.EXPERIENCES,
-            )
+            SpeakListItem(course)
         }
         val pronunciationItems = speakData.pronunciation.mapIndexed { index, pack ->
-            SpeakListItem(
-                available = pack.available,
-                completed = pack.completed,
-                completedCount = pack.completedPhrasesCount,
-                coverImage = pack.cover.orEmpty(),
-                hasLoscar = false,
-                id = pack.id,
-                level = pack.level.orEmpty(),
-                position = index,
-                subtitle = pack.description.orEmpty(),
-                title = pack.title.orEmpty(),
-                titleImage = "",
-                totalCount = pack.phrasesCount,
-                type = SpeakPracticeType.PRONUNCIATION,
-            )
+            SpeakListItem(pack)
         }
         withContext(Dispatchers.Main) {
             if (!isInitialized) {

@@ -11,12 +11,9 @@ import com.lolaspeak.lolaspeak.modules.freespeaking.networking.FreeSpeakingNetwo
 import com.lolaspeak.lolaspeak.modules.freespeaking.presenter.FreeSpeakingPresenterInput
 import com.lolaspeak.lolaspeak.modules.freespeakingcategory.networking.FreeSpeakingCategoryNetworkingInput
 import com.lolaspeak.lolaspeak.modules.paywall.model.PaywallType
-import com.lolaspeak.lolaspeak.networking.model.speak.FreeSpeakingByTopicsResponse
 import com.lolaspeak.lolaspeak.networking.model.speak.FreeSpeakingCategory
 import com.lolaspeak.lolaspeak.networking.model.speak.FreeSpeakingProgramResponse
 import com.lolaspeak.lolaspeak.networking.model.speak.FreeSpeakingTopicItem
-import com.lolaspeak.lolaspeak.networking.model.speak.aicontent.GeneratedAiChatItem
-import com.lolaspeak.lolaspeak.networking.model.speak.aicontent.GeneratedAiChatListResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.leaderboard.LeaderboardMyXpServiceInput
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
@@ -77,61 +74,55 @@ class FreeSpeakingInteractor(
     }
 
     private suspend fun updateTopics() {
-        val topicsResponseDeferred = async {
-            freeSpeakingNetworking.getFreeSpeakingByTopics() as? FreeSpeakingByTopicsResponse
-        }
-        val myTopicsResponseDeferred = async {
-            freeSpeakingCategoryNetworking.getGeneratedAiChatList() as? GeneratedAiChatListResponse
-        }
+        val topicsResponseDeferred = async { freeSpeakingNetworking.getFreeSpeakingByTopics() }
+        val myTopicsResponseDeferred = async { freeSpeakingCategoryNetworking.getGeneratedAiChatList() }
         val topicsResponse = topicsResponseDeferred.await() ?: return
         val myTopicsResponse = myTopicsResponseDeferred.await()
-        val subscriptionData = paywallService.getSubscriptionData() as? SubscriptionData
-        val isSubscribed = subscriptionData?.isSubscribed == true
-        freeSpeakingByTopicAvailable = topicsResponse.freeSpeaking.available && isSubscribed
 
-        val normalCategories = topicsResponse.categories
-            .sortedBy { it.position }
-            .map { it.toCategoryItem() }
+        val showMyTopics = (myTopicsResponse?.data?.size ?: 0) > 0
 
-        val showMyTopics = myTopicsResponse?.data?.isNotEmpty() == true
-        val allCategoryItems = buildList {
-            if (showMyTopics) {
-                add(
-                    FreeSpeakingCategoryItem.createMyTopicsItem().copy(
-                        id = MY_TOPICS_CATEGORY_ID,
-                        completedTopics = myTopicsResponse?.data?.count { it.progress.completed } ?: 0,
-                        totalTopics = myTopicsResponse?.data?.size ?: 0,
-                    ),
-                )
-            }
-            addAll(normalCategories)
+        val normalCategories = topicsResponse.categories.map { category ->
+            FreeSpeakingCategoryItem(category)
         }
 
-        val topicIdToCategory = topicsResponse.categories.flatMap { category ->
-            category.topics.map { topic -> topic.id to category }
-        }.toMap()
-
-        val selectedFromTopics = topicsResponse.freeSpeaking.data.map { topic ->
-            topic.toSelectedTopicItem(
-                category = topicIdToCategory[topic.id],
-                isSubscribed = isSubscribed,
-            )
+        val allCategoryItems = if (showMyTopics) {
+            listOf(FreeSpeakingCategoryItem.createMyTopicsItem()) + normalCategories
+        } else {
+            normalCategories
         }
-        val selectedFromAi = myTopicsResponse?.data?.map { aiChat ->
-            aiChat.toSelectedTopicItem(isSubscribed = isSubscribed)
-        }.orEmpty()
 
-        freeSpeakingSelectedTopicItems = selectedFromTopics + selectedFromAi
-        if (currentSelectedTopicItemId == 0 && freeSpeakingSelectedTopicItems.isNotEmpty()) {
-            currentSelectedTopicItemId = freeSpeakingSelectedTopicItems.first().id
+        freeSpeakingByTopicAvailable = topicsResponse.freeSpeaking.available
+
+        val newSelectedTopics = topicsResponse.freeSpeaking.data.map { topic ->
+            val category = findCategoryForTopic(topic, topicsResponse.categories)
+            FreeSpeakingSelectedTopicItem(topic, category, freeSpeakingByTopicAvailable)
+        }
+
+        if (newSelectedTopics != freeSpeakingSelectedTopicItems) {
+            freeSpeakingSelectedTopicItems = newSelectedTopics
+            currentSelectedTopicItemId = freeSpeakingSelectedTopicItems.firstOrNull()?.id ?: 0
         }
 
         withContext(Dispatchers.Main) {
             updateStartTopicItemButton()
-            val currentPosition = freeSpeakingSelectedTopicItems.indexOfFirst { it.id == currentSelectedTopicItemId }
+            val currentPosition = freeSpeakingSelectedTopicItems.indexOfFirst { topic ->
+                topic.id == currentSelectedTopicItemId
+            }
             presenter.presentSelectedTopicItems(freeSpeakingSelectedTopicItems, currentPosition)
             presenter.presentCategoryItems(allCategoryItems)
         }
+    }
+
+    private fun findCategoryForTopic(
+        topic: FreeSpeakingTopicItem,
+        categories: List<FreeSpeakingCategory>,
+    ): FreeSpeakingCategory? {
+        for (category in categories) {
+            if (category.topics.any { it.id == topic.id }) {
+                return category
+            }
+        }
+        return null
     }
 
     private suspend fun updateProgram() {
@@ -210,56 +201,6 @@ class FreeSpeakingInteractor(
         withContext(Dispatchers.Main) {
             presenter.presentProgramSections(speakingProgramSections, scrollingParams)
         }
-    }
-
-    private fun FreeSpeakingCategory.toCategoryItem(): FreeSpeakingCategoryItem {
-        return FreeSpeakingCategoryItem(
-            id = id,
-            name = name.orEmpty(),
-            image = image.orEmpty(),
-            completedTopics = progress.completed,
-            totalTopics = progress.total,
-            isMyTopicsItem = false,
-        )
-    }
-
-    private fun FreeSpeakingTopicItem.toSelectedTopicItem(
-        category: FreeSpeakingCategory?,
-        isSubscribed: Boolean,
-    ): FreeSpeakingSelectedTopicItem {
-        val available = isSubscribed || showFirst || progress.completed
-        return FreeSpeakingSelectedTopicItem(
-            id = id,
-            description = description.orEmpty(),
-            image = image.orEmpty(),
-            smallImage = smallImage.orEmpty(),
-            goalsCount = goalsCount,
-            goalsPassed = progress.goalsPassed,
-            completed = progress.completed,
-            available = available,
-            started = progress.goalsPassed > 0,
-            categoryName = category?.name.orEmpty(),
-            categoryImage = category?.image.orEmpty(),
-            categorySmallImage = category?.smallImage.orEmpty(),
-        )
-    }
-
-    private fun GeneratedAiChatItem.toSelectedTopicItem(isSubscribed: Boolean): FreeSpeakingSelectedTopicItem {
-        val available = isSubscribed || showFirst || progress.completed
-        return FreeSpeakingSelectedTopicItem(
-            id = id,
-            description = description.orEmpty(),
-            image = image.orEmpty(),
-            smallImage = smallImage.orEmpty(),
-            goalsCount = goalsCount,
-            goalsPassed = progress.goalsPassed,
-            completed = progress.completed,
-            available = available,
-            started = progress.goalsPassed > 0,
-            categoryName = "",
-            categoryImage = "",
-            categorySmallImage = "",
-        )
     }
 
     private fun getCurrentItemIndexInExpandedSection(): Int {
@@ -366,9 +307,5 @@ class FreeSpeakingInteractor(
             PaywallType.NONE, null -> Unit
             else -> presenter.presentPaywall()
         }
-    }
-
-    private companion object {
-        const val MY_TOPICS_CATEGORY_ID = -1
     }
 }
