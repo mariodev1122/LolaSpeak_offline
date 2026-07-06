@@ -194,10 +194,10 @@ class WordsFragment : Fragment(), WordsFragmentInput, BadgesAwareComponent {
                 it.performHapticFeedback()
                 interactor.requestWordsCountModal()
             }
-            practiceUi.startButton.background = BackgroundFactory.primaryButton(context, 0f, 0f)
-            practiceUi.wordsCountButton.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
-            practiceUi.learnedButton.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
-            practiceUi.inProgressButton.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
+            practiceUi.startButton.background = BackgroundFactory.primaryButton(context)
+            practiceUi.wordsCountButton.background = BackgroundFactory.secondaryButton(context)
+            practiceUi.learnedButton.background = BackgroundFactory.secondaryButton(context)
+            practiceUi.inProgressButton.background = BackgroundFactory.secondaryButton(context)
             practiceUi.startButton.setOnClickListener {
                 it.performHapticFeedback()
                 interactor.requestWordsToLearn()
@@ -255,7 +255,7 @@ class WordsFragment : Fragment(), WordsFragmentInput, BadgesAwareComponent {
             wordsCategoryAdapter,
         )
         fragmentBinding.startVocabularyTestButton.background =
-            BackgroundFactory.primaryButton(context, 0f, 0f)
+            BackgroundFactory.primaryButton(context)
         fragmentBinding.startVocabularyTestButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestVocabularyTest(false)

@@ -95,7 +95,7 @@ class FirstLaunchActivity : LocalizedActivity(), FirstLaunchActivityInput {
                 }
             },
         )
-        binding.continueButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this)
         binding.continueButton.setOnClickListener {
             binding.continueButton.hideKeyboard()
             binding.continueButton.performHapticFeedback()
@@ -110,9 +110,9 @@ class FirstLaunchActivity : LocalizedActivity(), FirstLaunchActivityInput {
             binding.prevButton.performHapticFeedback()
             interactor.prevStep()
         }
-        binding.progressBar.setNormalBackground(BackgroundFactory.segmentedProgressNormal(this, 0f, 0f))
-        binding.progressBar.setCurrentBackground(BackgroundFactory.segmentedProgressCurrent(this, 0f, 0f))
-        binding.progressBar.setPassedBackground(BackgroundFactory.segmentedProgressCurrent(this, 0f, 0f))
+        binding.progressBar.setNormalBackground(BackgroundFactory.segmentedProgressNormal(this))
+        binding.progressBar.setCurrentBackground(BackgroundFactory.segmentedProgressCurrent(this))
+        binding.progressBar.setPassedBackground(BackgroundFactory.segmentedProgressCurrent(this))
         ViewCompat.setOnApplyWindowInsetsListener(window.decorView) { _, insets ->
             val imeVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
             val imeBottom = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom

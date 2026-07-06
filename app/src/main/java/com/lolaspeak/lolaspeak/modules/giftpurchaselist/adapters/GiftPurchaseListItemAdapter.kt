@@ -35,7 +35,7 @@ class GiftPurchaseListItemAdapter(
 
         init {
             itemView.context?.let { context ->
-                binding.shareButton.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
+                binding.shareButton.background = BackgroundFactory.secondaryButton(context)
                 binding.shareText.background = BackgroundFactory.normalTextInput(context, 12f, 1f)
             }
         }

@@ -21,7 +21,7 @@ class PaywallBadge @JvmOverloads constructor(
         PaywallBadgeBinding.inflate(LayoutInflater.from(context), this, true)
 
     init {
-        binding.root.background = BackgroundFactory.paywallBadge(context, 0f, 0f)
+        binding.root.background = BackgroundFactory.paywallBadge(context)
     }
 
     @JvmOverloads

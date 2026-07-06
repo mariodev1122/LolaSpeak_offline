@@ -165,7 +165,7 @@ class CustomPracticeActivity : LocalizedActivity(), CustomPracticeActivityInput 
             interactor.onHistoryButtonClicked()
         }
         binding.startGeneratedAiContentButton.background =
-            BackgroundFactory.primaryButton(this, 0f, 0f)
+            BackgroundFactory.primaryButton(this)
         binding.generatedAiContentClickableArea.setOnClickListener { interactor.requestLastGeneratedAiContent() }
         binding.startGeneratedAiContentButton.setOnClickListener { interactor.requestLastGeneratedAiContent() }
 

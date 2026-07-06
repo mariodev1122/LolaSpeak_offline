@@ -35,7 +35,7 @@ class EstimatedResultItemAdapter :
         private var animationPlayed = false
 
         init {
-            binding.root.background = BackgroundFactory.cardViewNormal(itemView.context, 0f, 0f)
+            binding.root.background = BackgroundFactory.cardViewNormal(itemView.context)
         }
 
         fun bind(item: EstimatedResultItem) {

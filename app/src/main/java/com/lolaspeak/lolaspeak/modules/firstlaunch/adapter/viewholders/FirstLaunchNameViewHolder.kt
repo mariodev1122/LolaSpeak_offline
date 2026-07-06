@@ -29,7 +29,7 @@ class FirstLaunchNameViewHolder(
 
     init {
         itemView.context?.let { context ->
-            binding.nameInput.background = BackgroundFactory.textInput(context, 0f, 0f)
+            binding.nameInput.background = BackgroundFactory.textInput(context)
         }
         binding.nameInput.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {

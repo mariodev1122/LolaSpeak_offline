@@ -121,7 +121,7 @@ class WordsListActivity : LocalizedActivity(), WordsListActivityInput {
             )
             insets
         }
-        binding.startButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
+        binding.startButton.background = BackgroundFactory.primaryButton(this)
         binding.startButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestWordsPractice()

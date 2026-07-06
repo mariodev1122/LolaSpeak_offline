@@ -135,7 +135,7 @@ class LanguageTestActivity : LocalizedActivity(), LanguageTestActivityInput {
         }
 
         binding.closeButton.setOnClickListener { interactor.requestToClose() }
-        binding.nextButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
+        binding.nextButton.background = BackgroundFactory.primaryButton(this)
         binding.nextButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.requestNextPage()

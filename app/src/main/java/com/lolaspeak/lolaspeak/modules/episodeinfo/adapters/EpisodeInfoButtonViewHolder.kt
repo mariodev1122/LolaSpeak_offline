@@ -23,8 +23,8 @@ class EpisodeInfoButtonViewHolder(
 
     init {
         val context = itemView.context
-        normalBackground = BackgroundFactory.secondaryButton(context, 0f, 0f)
-        activeBackground = BackgroundFactory.highlightedButton(context, 0f, 0f)
+        normalBackground = BackgroundFactory.secondaryButton(context)
+        activeBackground = BackgroundFactory.highlightedButton(context)
     }
 
     fun configure(item: EpisodeInfoItem) {

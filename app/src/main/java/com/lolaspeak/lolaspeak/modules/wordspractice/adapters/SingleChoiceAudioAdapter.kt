@@ -8,6 +8,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.airbnb.lottie.LottieDrawable
 import com.lolaspeak.lolaspeak.R
 import com.lolaspeak.lolaspeak.databinding.WordsPairsAudioOptionBinding
 import com.lolaspeak.lolaspeak.extensions.performHapticFeedback
@@ -51,12 +52,12 @@ class SingleChoiceAudioAdapter(
 
         init {
             val context = itemView.context
-            normalBackground = BackgroundFactory.listItemNormal(context, 0f, 0f)
-            selectedBackground = BackgroundFactory.listItemSelected(context, 0f, 0f)
-            correctBackground = BackgroundFactory.listItemCorrect(context, 0f, 0f)
-            incorrectBackground = BackgroundFactory.listItemIncorrect(context, 0f, 0f)
+            normalBackground = BackgroundFactory.listItemNormal(context)
+            selectedBackground = BackgroundFactory.listItemSelected(context)
+            correctBackground = BackgroundFactory.listItemCorrect(context)
+            incorrectBackground = BackgroundFactory.listItemIncorrect(context)
             binding.waveAnimation.setAnimation("audio_wave_medium.json")
-            binding.waveAnimation.repeatMode = 1
+            binding.waveAnimation.repeatMode = LottieDrawable.RESTART
             binding.waveAnimation.repeatCount = -1
         }
 

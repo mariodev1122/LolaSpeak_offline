@@ -51,8 +51,8 @@ class LeaderboardUserActivity : LocalizedActivity(), LeaderboardUserActivityInpu
             it.performHapticFeedback()
             interactor.requestGenerateUsername()
         }
-        binding.invitationNextButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
-        binding.editContinueButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
+        binding.invitationNextButton.background = BackgroundFactory.primaryButton(this)
+        binding.editContinueButton.background = BackgroundFactory.primaryButton(this)
         binding.usernameUpdateButton.background = BackgroundFactory.cardViewNormal(this, 24f, 1f)
         binding.generateUsernameText.background = BackgroundFactory.listItemNormal(this, 24f, 1f)
         binding.avatarUpdateButton.background = BackgroundFactory.cardViewNormal(this, 24f, 1f)

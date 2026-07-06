@@ -239,7 +239,7 @@ class GrammarFragment : Fragment(), GrammarFragmentInput, BadgesAwareComponent {
                 }
             }
         })
-        b.currentTopicBanner.root.background = BackgroundFactory.cardViewGreen(context, 0f, 0f)
+        b.currentTopicBanner.root.background = BackgroundFactory.cardViewGreen(context)
         b.topicsRecyclerView.layoutManager = object : LinearLayoutManager(context) {
             override fun onScrollStateChanged(state: Int) {
                 super.onScrollStateChanged(state)

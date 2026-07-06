@@ -47,7 +47,7 @@ class StudyBuddyResultGroupAdapter(
 
         init {
             itemView.context?.let { context ->
-                itemView.background = BackgroundFactory.cardViewNormal(context, 0f, 0f)
+                itemView.background = BackgroundFactory.cardViewNormal(context)
             }
             binding.recyclerView.adapter = itemsAdapter
             binding.recyclerView.layoutManager = LinearLayoutManager(itemView.context)

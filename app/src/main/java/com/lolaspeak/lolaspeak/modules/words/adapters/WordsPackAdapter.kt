@@ -40,7 +40,7 @@ class WordsPackAdapter(
 
         init {
             itemView.context?.let { context ->
-                itemView.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
+                itemView.background = BackgroundFactory.secondaryButton(context)
                 binding.progressBackgroundView.background =
                     BackgroundFactory.normalTextInput(context, 6f, 1f)
             }

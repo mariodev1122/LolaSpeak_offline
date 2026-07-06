@@ -29,7 +29,7 @@ class VideoLoopViewHolder(
     init {
         itemView.context?.let { context ->
             binding.continueButton.background =
-                BackgroundFactory.primaryButton(context, 0f, 0f)
+                BackgroundFactory.primaryButton(context)
         }
     }
 

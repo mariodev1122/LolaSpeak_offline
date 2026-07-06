@@ -24,7 +24,7 @@ class FirstLaunchNotificationTimeViewHolder(
     private var lastHour = 19
 
     init {
-        timePickerContainer.background = BackgroundFactory.focusedTextInput(itemView.context, 0f, 0f)
+        timePickerContainer.background = BackgroundFactory.focusedTextInput(itemView.context)
         timePicker.setIs24HourView(true)
         timePicker.hour = lastHour
         timePicker.minute = 0

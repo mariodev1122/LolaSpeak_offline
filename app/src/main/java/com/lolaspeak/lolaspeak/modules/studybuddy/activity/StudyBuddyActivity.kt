@@ -214,9 +214,9 @@ class StudyBuddyActivity : LocalizedActivity(), StudyBuddyActivityInput {
 
     private fun configureView() {
 
-        val normalBg = BackgroundFactory.segmentedProgressNormal(this, 0f, 0f)
+        val normalBg = BackgroundFactory.segmentedProgressNormal(this)
 
-        val currentBg = BackgroundFactory.segmentedProgressCurrent(this, 0f, 0f)
+        val currentBg = BackgroundFactory.segmentedProgressCurrent(this)
 
         binding.segmentedProgressBar.setNormalBackground(normalBg)
 
@@ -276,7 +276,7 @@ class StudyBuddyActivity : LocalizedActivity(), StudyBuddyActivityInput {
 
         }
 
-        binding.favoritesButton.background = BackgroundFactory.secondaryButton(this, 0f, 0f)
+        binding.favoritesButton.background = BackgroundFactory.secondaryButton(this)
 
         binding.favoritesButton.setOnClickListener {
 
@@ -286,7 +286,7 @@ class StudyBuddyActivity : LocalizedActivity(), StudyBuddyActivityInput {
 
         }
 
-        binding.mistakeButton.background = BackgroundFactory.secondaryButton(this, 0f, 0f)
+        binding.mistakeButton.background = BackgroundFactory.secondaryButton(this)
 
         binding.mistakeButton.setOnClickListener {
 

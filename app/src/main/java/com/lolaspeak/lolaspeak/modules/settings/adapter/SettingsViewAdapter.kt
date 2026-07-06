@@ -186,8 +186,8 @@ class SettingsViewAdapter(
 
         init {
             itemView.context?.let { context ->
-                binding.continueButton.background = BackgroundFactory.primaryButton(context, 0f, 0f)
-                binding.textEdit.background = BackgroundFactory.textInput(context, 0f, 0f)
+                binding.continueButton.background = BackgroundFactory.primaryButton(context)
+                binding.textEdit.background = BackgroundFactory.textInput(context)
             }
         }
 
@@ -248,14 +248,14 @@ class SettingsViewAdapter(
             if (isLoading) {
                 itemView.context?.let { context ->
                     binding.continueButton.background =
-                        BackgroundFactory.primaryButtonLoading(context, 0f, 0f)
+                        BackgroundFactory.primaryButtonLoading(context)
                 }
                 binding.progressButton.visibility = View.VISIBLE
                 binding.continueButton.isEnabled = false
                 binding.continueButton.text = ""
             } else {
                 itemView.context?.let { context ->
-                    binding.continueButton.background = BackgroundFactory.primaryButton(context, 0f, 0f)
+                    binding.continueButton.background = BackgroundFactory.primaryButton(context)
                 }
                 binding.progressButton.visibility = View.GONE
                 binding.continueButton.isEnabled = true

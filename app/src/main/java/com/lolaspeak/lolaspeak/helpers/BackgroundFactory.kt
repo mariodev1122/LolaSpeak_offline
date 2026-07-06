@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.StateListDrawable
 import androidx.appcompat.content.res.AppCompatResources
+import com.lolaspeak.lolaspeak.R
 import com.lolaspeak.lolaspeak.components.RoundedCompositeDrawable
 
 object BackgroundFactory {
@@ -83,22 +84,22 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.primary_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.primary_button_fill,
+            R.drawable.primary_button_border,
+            R.drawable.primary_button_fill,
         )
         val pressed = createRoundedCompositeDrawable(
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.primary_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.primary_button_fill,
+            R.drawable.primary_button_border,
+            R.drawable.primary_button_fill,
         ).apply { alpha = 204 }
         val disabled = createRoundedCompositeDrawable(
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.primary_button_disabled_border,
-            com.lolaspeak.lolaspeak.R.drawable.primary_button_disabled_fill,
+            R.drawable.primary_button_disabled_border,
+            R.drawable.primary_button_disabled_fill,
         )
         return buildStateListDrawable(normal, pressed, null, null, disabled)
     }
@@ -113,8 +114,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.primary_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.primary_button_fill,
+            R.drawable.primary_button_border,
+            R.drawable.primary_button_fill,
         ).apply { alpha = 204 }
 
     @JvmOverloads
@@ -127,22 +128,22 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.secondary_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.secondary_button_fill,
+            R.drawable.secondary_button_border,
+            R.drawable.secondary_button_fill,
         )
         val pressed = createRoundedCompositeDrawable(
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.secondary_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.secondary_button_fill,
+            R.drawable.secondary_button_border,
+            R.drawable.secondary_button_fill,
         ).apply { alpha = 0xC0 }
         val disabled = createRoundedCompositeDrawable(
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.primary_button_disabled_border,
-            com.lolaspeak.lolaspeak.R.drawable.primary_button_disabled_fill,
+            R.drawable.primary_button_disabled_border,
+            R.drawable.primary_button_disabled_fill,
         )
         return buildStateListDrawable(normal, pressed, null, null, disabled)
     }
@@ -157,15 +158,15 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.highlighted_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.highlighted_button_fill,
+            R.drawable.highlighted_button_border,
+            R.drawable.highlighted_button_fill,
         )
         val pressed = createRoundedCompositeDrawable(
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.highlighted_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.highlighted_button_fill,
+            R.drawable.highlighted_button_border,
+            R.drawable.highlighted_button_fill,
         ).apply { alpha = 0xC0 }
         return buildStateListDrawable(normal, pressed, null, null, null)
     }
@@ -180,15 +181,15 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.gradient_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.gradient_button_fill,
+            R.drawable.gradient_button_border,
+            R.drawable.gradient_button_fill,
         )
         val pressed = createRoundedCompositeDrawable(
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.gradient_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.gradient_button_fill,
+            R.drawable.gradient_button_border,
+            R.drawable.gradient_button_fill,
         ).apply { alpha = 0xC0 }
         return buildStateListDrawable(normal, pressed, null, null, null)
     }
@@ -203,15 +204,15 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.green_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.green_button_fill,
+            R.drawable.green_button_border,
+            R.drawable.green_button_fill,
         )
         val pressed = createRoundedCompositeDrawable(
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.green_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.green_button_fill,
+            R.drawable.green_button_border,
+            R.drawable.green_button_fill,
         ).apply { alpha = 0xC0 }
         return buildStateListDrawable(normal, pressed, null, null, null)
     }
@@ -227,23 +228,23 @@ object BackgroundFactory {
                 context,
                 radiusDp,
                 strokeWidthDp,
-                com.lolaspeak.lolaspeak.R.drawable.text_input_border_normal,
-                com.lolaspeak.lolaspeak.R.drawable.text_input_fill,
+                R.drawable.text_input_border_normal,
+                R.drawable.text_input_fill,
             ),
             null,
             createRoundedCompositeDrawable(
                 context,
                 radiusDp,
                 strokeWidthDp,
-                com.lolaspeak.lolaspeak.R.drawable.text_input_border_focused,
-                com.lolaspeak.lolaspeak.R.drawable.text_input_fill,
+                R.drawable.text_input_border_focused,
+                R.drawable.text_input_fill,
             ),
             createRoundedCompositeDrawable(
                 context,
                 radiusDp,
                 strokeWidthDp,
-                com.lolaspeak.lolaspeak.R.drawable.text_input_border_error,
-                com.lolaspeak.lolaspeak.R.drawable.text_input_fill,
+                R.drawable.text_input_border_error,
+                R.drawable.text_input_fill,
             ),
             null,
         )
@@ -258,8 +259,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.segmented_progress_bar_border_normal,
-            com.lolaspeak.lolaspeak.R.drawable.segmented_progress_bar_fill_normal,
+            R.drawable.segmented_progress_bar_border_normal,
+            R.drawable.segmented_progress_bar_fill_normal,
         )
 
     @JvmOverloads
@@ -272,8 +273,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.segmented_progress_bar_border_current,
-            com.lolaspeak.lolaspeak.R.drawable.segmented_progress_bar_fill_current,
+            R.drawable.segmented_progress_bar_border_current,
+            R.drawable.segmented_progress_bar_fill_current,
         )
 
     @JvmOverloads
@@ -286,8 +287,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.list_item_normal_border,
-            com.lolaspeak.lolaspeak.R.drawable.list_item_normal_fill,
+            R.drawable.list_item_normal_border,
+            R.drawable.list_item_normal_fill,
         )
 
     @JvmOverloads
@@ -300,8 +301,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.gradient_border_yellow_blue_pink,
-            com.lolaspeak.lolaspeak.R.drawable.list_item_normal_fill,
+            R.drawable.gradient_border_yellow_blue_pink,
+            R.drawable.list_item_normal_fill,
         )
 
     @JvmOverloads
@@ -314,8 +315,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.text_input_border_normal,
-            com.lolaspeak.lolaspeak.R.drawable.text_input_fill,
+            R.drawable.text_input_border_normal,
+            R.drawable.text_input_fill,
         )
 
     @JvmOverloads
@@ -328,8 +329,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.list_item_correct_border,
-            com.lolaspeak.lolaspeak.R.drawable.list_item_correct_fill,
+            R.drawable.list_item_correct_border,
+            R.drawable.list_item_correct_fill,
         )
 
     @JvmOverloads
@@ -342,8 +343,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.list_item_incorrect_border,
-            com.lolaspeak.lolaspeak.R.drawable.list_item_incorrect_fill,
+            R.drawable.list_item_incorrect_border,
+            R.drawable.list_item_incorrect_fill,
         )
 
     @JvmOverloads
@@ -356,8 +357,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.text_input_border_normal,
-            com.lolaspeak.lolaspeak.R.drawable.text_input_fill,
+            R.drawable.text_input_border_normal,
+            R.drawable.text_input_fill,
         )
 
     @JvmOverloads
@@ -370,8 +371,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.text_input_border_focused,
-            com.lolaspeak.lolaspeak.R.drawable.text_input_fill,
+            R.drawable.text_input_border_focused,
+            R.drawable.text_input_fill,
         )
 
     @JvmOverloads
@@ -384,8 +385,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.secondary_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.estimated_result_item_bg,
+            R.drawable.secondary_button_border,
+            R.drawable.estimated_result_item_bg,
         )
 
     @JvmOverloads
@@ -398,8 +399,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.secondary_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.list_item_green_fill,
+            R.drawable.secondary_button_border,
+            R.drawable.list_item_green_fill,
         )
 
     @JvmOverloads
@@ -412,8 +413,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.paywall_badge_border,
-            com.lolaspeak.lolaspeak.R.drawable.paywall_badge_fill,
+            R.drawable.paywall_badge_border,
+            R.drawable.paywall_badge_fill,
         )
 
     @JvmOverloads
@@ -426,7 +427,7 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.grammar_speaking_correct_border,
+            R.drawable.grammar_speaking_correct_border,
             null,
         )
 
@@ -440,7 +441,7 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.grammar_speaking_incorrect_border,
+            R.drawable.grammar_speaking_incorrect_border,
             null,
         )
 
@@ -454,8 +455,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.grammar_speaking_chat_border,
-            com.lolaspeak.lolaspeak.R.drawable.grammar_speaking_chat_task_fill,
+            R.drawable.grammar_speaking_chat_border,
+            R.drawable.grammar_speaking_chat_task_fill,
         )
 
     @JvmOverloads
@@ -468,8 +469,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.grammar_speaking_chat_border,
-            com.lolaspeak.lolaspeak.R.drawable.grammar_speaking_chat_correct_fill,
+            R.drawable.grammar_speaking_chat_border,
+            R.drawable.grammar_speaking_chat_correct_fill,
         )
 
     @JvmOverloads
@@ -482,8 +483,8 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.grammar_speaking_chat_border,
-            com.lolaspeak.lolaspeak.R.drawable.grammar_speaking_chat_incorrect_fill,
+            R.drawable.grammar_speaking_chat_border,
+            R.drawable.grammar_speaking_chat_incorrect_fill,
         )
 
     fun chatBottomPanel(context: Context): Drawable =
@@ -494,8 +495,8 @@ object BackgroundFactory {
             0f,
             0f,
             1f,
-            com.lolaspeak.lolaspeak.R.drawable.chats_bottom_panel_border,
-            com.lolaspeak.lolaspeak.R.drawable.chats_bottom_panel_fill,
+            R.drawable.chats_bottom_panel_border,
+            R.drawable.chats_bottom_panel_fill,
         )
 
     fun chatPartnerMessage(context: Context): Drawable =
@@ -506,8 +507,8 @@ object BackgroundFactory {
             16f,
             0f,
             1f,
-            com.lolaspeak.lolaspeak.R.drawable.chat_partner_message_border,
-            com.lolaspeak.lolaspeak.R.drawable.chat_partner_message_fill,
+            R.drawable.chat_partner_message_border,
+            R.drawable.chat_partner_message_fill,
         )
 
     fun chatUserMessage(context: Context): Drawable =
@@ -518,8 +519,8 @@ object BackgroundFactory {
             0f,
             16f,
             1f,
-            com.lolaspeak.lolaspeak.R.drawable.chat_user_message_border,
-            com.lolaspeak.lolaspeak.R.drawable.chat_user_message_fill,
+            R.drawable.chat_user_message_border,
+            R.drawable.chat_user_message_fill,
         )
 
     fun chatInfoItem(context: Context): Drawable =
@@ -527,8 +528,8 @@ object BackgroundFactory {
             context,
             16f,
             1f,
-            com.lolaspeak.lolaspeak.R.drawable.bg_white,
-            com.lolaspeak.lolaspeak.R.drawable.chats_info_item_background,
+            R.drawable.bg_white,
+            R.drawable.chats_info_item_background,
         )
 
     @JvmOverloads
@@ -541,15 +542,15 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.green_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.chat_hint_button_fill,
+            R.drawable.green_button_border,
+            R.drawable.chat_hint_button_fill,
         )
         val pressed = createRoundedCompositeDrawable(
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.green_button_border,
-            com.lolaspeak.lolaspeak.R.drawable.chat_hint_button_fill,
+            R.drawable.green_button_border,
+            R.drawable.chat_hint_button_fill,
         ).apply { alpha = 242 }
         return buildStateListDrawable(normal, pressed, null, null, null)
     }
@@ -564,7 +565,7 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.free_speaking_error_answer_border,
+            R.drawable.free_speaking_error_answer_border,
             null,
         )
 
@@ -578,7 +579,7 @@ object BackgroundFactory {
             context,
             radiusDp,
             strokeWidthDp,
-            com.lolaspeak.lolaspeak.R.drawable.chats_task_container_normal_border,
+            R.drawable.chats_task_container_normal_border,
             null,
         )
 }

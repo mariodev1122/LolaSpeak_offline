@@ -17,9 +17,9 @@ class EpisodeProgressIconsView @JvmOverloads constructor(
 
     private val binding = EpisodeProgressIconsViewBinding.inflate(LayoutInflater.from(context), this, true)
     private val indicatorActive: Drawable =
-        BackgroundFactory.segmentedProgressCurrent(context, 0f, 0f)
+        BackgroundFactory.segmentedProgressCurrent(context)
     private val indicatorDisabled: Drawable =
-        BackgroundFactory.segmentedProgressNormal(context, 0f, 0f)
+        BackgroundFactory.segmentedProgressNormal(context)
 
     fun clean() {
         binding.training.setImageResource(R.drawable.ic_training_disabled)

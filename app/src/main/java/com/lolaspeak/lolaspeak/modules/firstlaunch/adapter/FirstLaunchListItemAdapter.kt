@@ -54,8 +54,8 @@ class FirstLaunchListItemAdapter(
         protected val itemLabel: TextView,
     ) : ViewHolder(itemView) {
 
-        private val normalBackground = BackgroundFactory.listItemNormal(itemView.context, 0f, 0f)
-        private val selectedBackground = BackgroundFactory.listItemSelected(itemView.context, 0f, 0f)
+        private val normalBackground = BackgroundFactory.listItemNormal(itemView.context)
+        private val selectedBackground = BackgroundFactory.listItemSelected(itemView.context)
 
         constructor(binding: FirstLaunchListItemMatchParentBinding) : this(
             binding.root,

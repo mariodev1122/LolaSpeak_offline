@@ -36,7 +36,7 @@ class FreeSpeakingSelectedTopicItemAdapter(
         init {
             itemView.context?.let { context ->
                 itemView.background =
-                    BackgroundFactory.secondaryButton(context, 0f, 0f)
+                    BackgroundFactory.secondaryButton(context)
             }
         }
 

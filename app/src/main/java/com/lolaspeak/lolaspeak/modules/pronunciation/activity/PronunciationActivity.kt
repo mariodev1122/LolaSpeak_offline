@@ -130,8 +130,8 @@ class PronunciationActivity : LocalizedActivity(), PronunciationActivityInput {
 
         scale = AnimationUtils.loadAnimation(this, R.anim.pulse_animation)
 
-        val segmentedProgressNormal = BackgroundFactory.segmentedProgressNormal(this, 0f, 0f)
-        val segmentedProgressCurrent = BackgroundFactory.segmentedProgressCurrent(this, 0f, 0f)
+        val segmentedProgressNormal = BackgroundFactory.segmentedProgressNormal(this)
+        val segmentedProgressCurrent = BackgroundFactory.segmentedProgressCurrent(this)
         binding.segmentedProgressBar.setNormalBackground(segmentedProgressNormal)
         binding.segmentedProgressBar.setCurrentBackground(segmentedProgressCurrent)
         binding.segmentedProgressBar.setPassedBackground(segmentedProgressCurrent)
@@ -152,10 +152,10 @@ class PronunciationActivity : LocalizedActivity(), PronunciationActivityInput {
 
         binding.bottomButtonsContainer.layoutTransition.enableTransitionType(LayoutTransition.CHANGING)
 
-        binding.nextButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
+        binding.nextButton.background = BackgroundFactory.primaryButton(this)
         binding.nextButton.setOnClickListener { interactor.requestNextPhrase() }
 
-        binding.prevButton.background = BackgroundFactory.secondaryButton(this, 0f, 0f)
+        binding.prevButton.background = BackgroundFactory.secondaryButton(this)
         binding.prevButton.setOnClickListener { interactor.requestPrevPhrase() }
 
         binding.recordButton.background = yellowButtonBackground

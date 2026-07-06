@@ -36,7 +36,7 @@ class SearchHistoryItemAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         init {
-            itemView.background = BackgroundFactory.secondaryButton(itemView.context, 0f, 0f)
+            itemView.background = BackgroundFactory.secondaryButton(itemView.context)
         }
 
         fun bind(item: SearchHistoryItem) {

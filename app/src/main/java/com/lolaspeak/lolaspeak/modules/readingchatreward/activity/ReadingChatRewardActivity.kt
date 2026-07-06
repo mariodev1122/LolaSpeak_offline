@@ -71,10 +71,10 @@ class ReadingChatRewardActivity : LocalizedActivity(), ReadingChatRewardActivity
     private fun configureView() {
         binding.closeButton.setOnClickListener { interactor.requestToCloseActivity() }
         binding.tryAgain.setOnClickListener { interactor.requestToRepeat() }
-        binding.continueButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this)
         binding.continueButton.setOnClickListener { interactor.requestToCloseActivity() }
         binding.skipTextView.setOnClickListener { interactor.requestToCloseActivity() }
-        binding.guidedChatButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
+        binding.guidedChatButton.background = BackgroundFactory.primaryButton(this)
         binding.guidedChatButton.setOnClickListener { interactor.requestToRepeatWithGuidedSpeaking() }
         fillingProgressAudioPlayer = MediaPlayer.create(this, R.raw.filling_progress)
         fillingProgressCompletedAudioPlayer = MediaPlayer.create(this, R.raw.success)

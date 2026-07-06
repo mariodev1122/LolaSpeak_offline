@@ -140,7 +140,7 @@ class SettingsActivity : LocalizedActivity(), SettingsActivityInput, SettingsVie
             dialogBinding.root.paddingRight,
             getSystemInsets().bottom,
         )
-        dialogBinding.openEmail.background = BackgroundFactory.primaryButton(this, 0f, 0f)
+        dialogBinding.openEmail.background = BackgroundFactory.primaryButton(this)
         dialogBinding.openEmail.setOnClickListener {
             try {
                 startActivity(

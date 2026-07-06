@@ -80,12 +80,12 @@ class FeedbackFragment : KeyboardAwareBottomSheetDialogFragment(), FeedbackFragm
 
     private fun configureView() {
         val context = context ?: return
-        reactionNormalBackground = BackgroundFactory.secondaryButton(context, 0f, 0f)
-        reactionSelectedBackground = BackgroundFactory.highlightedButton(context, 0f, 0f)
+        reactionNormalBackground = BackgroundFactory.secondaryButton(context)
+        reactionSelectedBackground = BackgroundFactory.highlightedButton(context)
         binding.apply {
-            reactionMehBackground.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
-            reactionOkayBackground.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
-            reactionSuperBackground.background = BackgroundFactory.secondaryButton(context, 0f, 0f)
+            reactionMehBackground.background = BackgroundFactory.secondaryButton(context)
+            reactionOkayBackground.background = BackgroundFactory.secondaryButton(context)
+            reactionSuperBackground.background = BackgroundFactory.secondaryButton(context)
             reactionMeh.setOnClickListener { selectReaction(FeedbackEmoji.MEH) }
             reactionOkay.setOnClickListener { selectReaction(FeedbackEmoji.OKAY) }
             reactionSuper.setOnClickListener { selectReaction(FeedbackEmoji.SUPER) }
@@ -155,9 +155,9 @@ class FeedbackFragment : KeyboardAwareBottomSheetDialogFragment(), FeedbackFragm
             binding.reactionSuperBackground,
         ).forEach { frame ->
             frame.background = if (frame == selectedBackground) {
-                BackgroundFactory.highlightedButton(context, 0f, 0f)
+                BackgroundFactory.highlightedButton(context)
             } else {
-                BackgroundFactory.secondaryButton(context, 0f, 0f)
+                BackgroundFactory.secondaryButton(context)
             }
         }
         val selectedText = binding.run {

@@ -20,7 +20,7 @@ class FirstLaunchReviewsAdapter(
             false,
         )
         binding.root.background =
-            BackgroundFactory.cardViewNormal(container.context, 0f, 0f)
+            BackgroundFactory.cardViewNormal(container.context)
         return binding.root
     }
 

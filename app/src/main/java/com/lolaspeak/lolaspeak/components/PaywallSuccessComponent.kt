@@ -33,7 +33,7 @@ class PaywallSuccessComponent @JvmOverloads constructor(
     }
 
     private fun setupListeners() {
-        binding.startButton.background = BackgroundFactory.primaryButton(context, 0f, 0f)
+        binding.startButton.background = BackgroundFactory.primaryButton(context)
         binding.startButton.setOnClickListener { view ->
             view.performHapticFeedback()
             releasePlayer()

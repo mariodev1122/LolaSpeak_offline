@@ -131,8 +131,8 @@ class WordsPracticeActivity : LocalizedActivity(), WordsPracticeActivityInput {
             })
         }
 
-        val segmentedProgressNormal = BackgroundFactory.segmentedProgressNormal(this, 0f, 0f)
-        val segmentedProgressCurrent = BackgroundFactory.segmentedProgressCurrent(this, 0f, 0f)
+        val segmentedProgressNormal = BackgroundFactory.segmentedProgressNormal(this)
+        val segmentedProgressCurrent = BackgroundFactory.segmentedProgressCurrent(this)
         binding.segmentedProgressBar.setNormalBackground(segmentedProgressNormal)
         binding.segmentedProgressBar.setCurrentBackground(segmentedProgressCurrent)
         binding.segmentedProgressBar.setPassedBackground(segmentedProgressCurrent)
@@ -160,7 +160,7 @@ class WordsPracticeActivity : LocalizedActivity(), WordsPracticeActivityInput {
             MarginPageTransformer((24 * resources.displayMetrics.density).roundToInt()),
         )
 
-        binding.nextButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
+        binding.nextButton.background = BackgroundFactory.primaryButton(this)
         binding.nextButton.setOnClickListener {
             it.performHapticFeedback()
             interactor.requestNextItem()
@@ -175,7 +175,7 @@ class WordsPracticeActivity : LocalizedActivity(), WordsPracticeActivityInput {
             interactor.doNotShowSpeakItems()
         }
 
-        binding.spacedRepetitionModal.startButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
+        binding.spacedRepetitionModal.startButton.background = BackgroundFactory.primaryButton(this)
         setupBackPressedHandler()
     }
 

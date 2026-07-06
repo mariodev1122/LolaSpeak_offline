@@ -19,7 +19,7 @@ class GiftBadge @JvmOverloads constructor(
         GiftBadgeBinding.inflate(LayoutInflater.from(context), this, true)
 
     init {
-        binding.root.background = BackgroundFactory.paywallBadge(context, 0f, 0f)
+        binding.root.background = BackgroundFactory.paywallBadge(context)
     }
 
     fun setData(image: String, text: String) {

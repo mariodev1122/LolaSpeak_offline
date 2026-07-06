@@ -138,7 +138,7 @@ class FreeSpeakingActivity : LocalizedActivity(), FreeSpeakingActivityInput {
             }
         }
         binding.freeSpeakingSelectedTopicItemPager.adapter = freeSpeakingSelectedTopicItemAdapter
-        binding.startTopicItemButton.background = BackgroundFactory.primaryButton(this, 0f, 0f)
+        binding.startTopicItemButton.background = BackgroundFactory.primaryButton(this)
         binding.startTopicItemButton.setOnClickListener {
             binding.startTopicItemButton.performHapticFeedback()
             interactor.startSelectedTopicItem()

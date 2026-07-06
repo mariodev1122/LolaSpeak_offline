@@ -56,14 +56,14 @@ class EpisodesViewAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         private val normalBackground: Drawable =
-            BackgroundFactory.listItemNormal(itemView.context, 0f, 0f)
+            BackgroundFactory.listItemNormal(itemView.context)
         private val disabledBackground: Drawable =
-            BackgroundFactory.secondaryButton(itemView.context, 0f, 0f)
+            BackgroundFactory.secondaryButton(itemView.context)
 
         init {
             itemView.context?.let { context ->
                 binding.nextButton.background =
-                    BackgroundFactory.primaryButton(context, 0f, 0f)
+                    BackgroundFactory.primaryButton(context)
             }
         }
 

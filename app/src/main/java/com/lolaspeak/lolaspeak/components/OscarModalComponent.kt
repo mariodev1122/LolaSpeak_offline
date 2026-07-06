@@ -26,9 +26,9 @@ class OscarModalComponent @JvmOverloads constructor(
         binding.closeOscarContainerProgressView.setOnClickListener { showProgressView(isWidget = true) }
         binding.closeOscarContainerView.setOnClickListener { showUnlockedView(isWidget = true) }
         binding.oscarContainerProgressWidgetContainer.foreground =
-            BackgroundFactory.listItemNormal(context, 0f, 0f)
+            BackgroundFactory.listItemNormal(context)
         binding.oscarContainerWidgetContainer.foreground =
-            BackgroundFactory.listItemNormal(context, 0f, 0f)
+            BackgroundFactory.listItemNormal(context)
     }
 
     fun updateBottomPadding(bottomPadding: Int) {
