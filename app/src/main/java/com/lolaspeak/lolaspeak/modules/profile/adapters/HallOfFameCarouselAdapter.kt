@@ -20,7 +20,10 @@ class HallOfFameCarouselAdapter :
 
     fun getCenterPosition(): Int {
         if (items.isEmpty()) return 0
-        return Int.MAX_VALUE - (Int.MAX_VALUE % items.size)
+
+        // The center position of infinite list.
+        //return (Int.MAX_VALUE / 2) - ((Int.MAX_VALUE / 2) % items.size)
+        return 0x3FFFFFFF - (0x3FFFFFFF % items.size)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CarouselViewHolder {
@@ -37,6 +40,7 @@ class HallOfFameCarouselAdapter :
         holder.bind(items[position % items.size])
     }
 
+    // This creates the illusion that the list is infinite.
     override fun getItemCount(): Int = if (items.isEmpty()) 0 else Int.MAX_VALUE
 
     inner class CarouselViewHolder(

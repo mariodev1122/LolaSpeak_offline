@@ -11,9 +11,7 @@ import com.lolaspeak.lolaspeak.modules.profile.model.LeaderboardButtonsData
 import com.lolaspeak.lolaspeak.modules.profile.networking.ProfileNetworkingInput
 import com.lolaspeak.lolaspeak.modules.profile.presenter.ProfilePresenterInput
 import com.lolaspeak.lolaspeak.networking.model.activitytime.ActivityTimeResponseData
-import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardMyXpResponse
 import com.lolaspeak.lolaspeak.networking.model.progress.Achievement
-import com.lolaspeak.lolaspeak.networking.model.progress.AchievementsData
 import com.lolaspeak.lolaspeak.networking.model.progress.ProgressData
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.InternalAnalyticsV2Input
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
@@ -21,19 +19,14 @@ import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.LeaderboardSour
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import com.lolaspeak.lolaspeak.services.paywall.PaywallServiceInput
-import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionData
-import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigService
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
-import com.lolaspeak.lolaspeak.services.remoteconfig.model.ReviewAccount
 import com.lolaspeak.lolaspeak.services.user.User
 import com.lolaspeak.lolaspeak.services.user.UserInput
-import java.util.Locale
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -79,32 +72,21 @@ class ProfileInteractor(
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
             trackCurrentActivityTime()
-            coroutineScope {
-                val subscriptionDeferred = async {
-                    paywallService.getSubscriptionData() as? SubscriptionData
+            val subscriptionDeferred = async { paywallService.getSubscriptionData() }
+            val progressDeferred = async { profileNetworking.getProgressData() }
+            val leaderboardDeferred = async { leaderboardNetworking.getLeaderboardMyXp() }
+            val isSubscribed = subscriptionDeferred.await().isSubscribed
+            val progressData = progressDeferred.await()
+            val leaderboardMyXp = leaderboardDeferred.await()
+            if (progressData != null && leaderboardMyXp != null) {
+                currentStreakCount = progressData.currentStreaksCount
+                lastAvailableIconNumber = progressData.lastAvailableIconNumber?.toInt() ?: -1
+                leaderboardButtonsData = LeaderboardButtonsData(leaderboardMyXp)
+                withContext(Dispatchers.Main) {
+                    updateProfileUI(progressData, isSubscribed)
+                    presenter.presentLoaderState(false)
                 }
-                val progressDeferred = async {
-                    profileNetworking.getProgressData() as? ProgressData
-                }
-                val leaderboardDeferred = async {
-                    leaderboardNetworking.getLeaderboardMyXp() as? LeaderboardMyXpResponse
-                }
-                val isSubscribed = subscriptionDeferred.await()?.isSubscribed == true
-                val progressData = progressDeferred.await()
-                val leaderboardMyXp = leaderboardDeferred.await()
-                if (progressData != null) {
-                    val showHallOfFameCarousel = !isInitialized
-                    isInitialized = true
-                    currentStreakCount = progressData.currentStreaksCount
-                    lastAvailableIconNumber = progressData.lastAvailableIconNumber?.toInt() ?: -1
-                    if (leaderboardMyXp != null) {
-                        leaderboardButtonsData = LeaderboardButtonsData(leaderboardMyXp)
-                    }
-                    withContext(Dispatchers.Main) {
-                        updateProfileUI(progressData, isSubscribed, showHallOfFameCarousel)
-                        presenter.presentLoaderState(false)
-                    }
-                }
+                isInitialized = true
             }
         }
     }
@@ -123,9 +105,7 @@ class ProfileInteractor(
 
     private fun checkNewAchievements() {
         launch(Dispatchers.IO) {
-            val achievementsProgressData =
-                profileNetworking.getAchievementsProgress() as? com.lolaspeak.lolaspeak.networking.model.achievements.AchievementsProgressData
-                    ?: return@launch
+            val achievementsProgressData = profileNetworking.getAchievementsProgress() ?: return@launch
             val earnedAwards = achievementsProgressData.completed.map { AchievementItem(it) }
             withContext(Dispatchers.Main) {
                 achievementsProgressData.currentStreak?.let { streak ->
@@ -146,7 +126,6 @@ class ProfileInteractor(
     private fun updateProfileUI(
         progressData: ProgressData,
         isSubscribed: Boolean,
-        showHallOfFameCarousel: Boolean,
     ) {
         presenter.presentLeaderboardButtons(leaderboardButtonsData)
         presenter.presentLoginButtons(isAnonymousUser)
@@ -164,21 +143,21 @@ class ProfileInteractor(
         } else {
             requestCurrentIconUpdate()
         }
-        if (showHallOfFameCarousel) {
+        if (!isInitialized) {
             val achievements = progressData.achievements
-            val carouselItems = buildList {
-                addAll(getAchievementItems(AchievementKind.LORD_OF_TIME, achievements.lordOfTime))
-                addAll(getAchievementItems(AchievementKind.PRONUNCIATION_GURU, achievements.pronunciationGuru))
-                addAll(getAchievementItems(AchievementKind.SPEAKING_MASTER, achievements.speakingMaster))
-                addAll(getAchievementItems(AchievementKind.STREAKS_POWER, achievements.streakPower))
-            }.sortedBy { item ->
-                when (item.state) {
-                    AchievementState.COMPLETED -> 0
-                    AchievementState.STARTED -> 1
-                    AchievementState.LOCKED -> 2
-                }
-            }
-            presenter.presentHallOfFameCarousel(carouselItems)
+            val carouselItems = getAchievementItems(AchievementKind.LORD_OF_TIME, achievements.lordOfTime) +
+                getAchievementItems(AchievementKind.PRONUNCIATION_GURU, achievements.pronunciationGuru) +
+                getAchievementItems(AchievementKind.SPEAKING_MASTER, achievements.speakingMaster) +
+                getAchievementItems(AchievementKind.STREAKS_POWER, achievements.streakPower)
+            presenter.presentHallOfFameCarousel(
+                carouselItems.sortedBy { item ->
+                    when (item.state) {
+                        AchievementState.COMPLETED -> 0
+                        AchievementState.STARTED -> 1
+                        AchievementState.LOCKED -> 2
+                    }
+                },
+            )
         }
         presenter.presentYourSubscription(isSubscribed)
     }
@@ -244,12 +223,9 @@ class ProfileInteractor(
     override fun requestAuthorization(email: String, packageName: String) {
         if (!ValidationHelper.isValidEmail(email)) return
         presenter.presentLoginButtonEnabled(false)
-        val trimmedEmail = email.trim().lowercase(Locale.ROOT)
-        val reviewAccount = (remoteConfigService as RemoteConfigService)
-            .getReviewAccounts()
-            .firstOrNull { account ->
-                account.email.lowercase(Locale.ROOT) == trimmedEmail
-            }
+        val reviewAccount = remoteConfigService.getReviewAccounts().firstOrNull { account ->
+            account.email.equals(email.trim(), ignoreCase = true)
+        }
         if (reviewAccount != null) {
             localStorage.reviewAccountEmail = reviewAccount.email
             presenter.presentMainActivity(false)

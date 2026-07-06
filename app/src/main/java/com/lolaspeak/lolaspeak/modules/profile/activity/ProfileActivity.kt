@@ -246,13 +246,13 @@ class ProfileActivity : LocalizedActivity(), ProfileActivityInput {
             binding.leaderboardUserDataContainer.root.visibility = View.VISIBLE
             binding.leaderboardUserDataContainer.usernameView.text = leaderboardButtonsData.username
             DownloadImageTask(binding.leaderboardUserDataContainer.userAvatarView)
-                .execute(leaderboardButtonsData.avatar) { }
+                .execute(leaderboardButtonsData.avatar)
             val container = binding.leaderboardButtonContainer
             container.root.setOnClickListener {
                 it.performHapticFeedback()
                 interactor.requestLeaderboard()
             }
-            DownloadImageTask(container.leagueIcon).execute(leaderboardButtonsData.leagueImage) { }
+            DownloadImageTask(container.leagueIcon).execute(leaderboardButtonsData.leagueImage)
             container.leagueTitle.text = leaderboardButtonsData.leagueName
             container.startText.visibility = View.GONE
             container.leaguePlace.visibility = View.VISIBLE
@@ -356,7 +356,7 @@ class ProfileActivity : LocalizedActivity(), ProfileActivityInput {
     }
 
     override fun displayYourSubscription(subscribed: Boolean) {
-        binding.subscriptionContainer.visibility = if (subscribed) View.VISIBLE else View.GONE
+        binding.subscriptionContainer.visibility = if (subscribed) View.GONE else View.VISIBLE
     }
 
     override fun displayPaywall() {

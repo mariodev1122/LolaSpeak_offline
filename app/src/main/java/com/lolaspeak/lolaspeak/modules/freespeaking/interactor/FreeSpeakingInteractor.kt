@@ -79,36 +79,50 @@ class FreeSpeakingInteractor(
         val topicsResponse = topicsResponseDeferred.await() ?: return
         val myTopicsResponse = myTopicsResponseDeferred.await()
 
-        val showMyTopics = (myTopicsResponse?.data?.size ?: 0) > 0
+        val hasMyTopics = !myTopicsResponse?.data.isNullOrEmpty()
 
-        val normalCategories = topicsResponse.categories.map { category ->
-            FreeSpeakingCategoryItem(category)
-        }
+        val normalCategories = topicsResponse.categories.map { FreeSpeakingCategoryItem(it) }
 
-        val allCategoryItems = if (showMyTopics) {
-            listOf(FreeSpeakingCategoryItem.createMyTopicsItem()) + normalCategories
-        } else {
-            normalCategories
-        }
+        val allCategoryItems =
+            if (hasMyTopics) {
+                listOf(FreeSpeakingCategoryItem.createMyTopicsItem()) + normalCategories
+            } else {
+                normalCategories
+            }
 
         freeSpeakingByTopicAvailable = topicsResponse.freeSpeaking.available
 
         val newSelectedTopics = topicsResponse.freeSpeaking.data.map { topic ->
-            val category = findCategoryForTopic(topic, topicsResponse.categories)
-            FreeSpeakingSelectedTopicItem(topic, category, freeSpeakingByTopicAvailable)
-        }
+
+                val category = topicsResponse.categories.firstOrNull { category ->
+                    category.topics.any { it.id == topic.id }
+                }
+
+                FreeSpeakingSelectedTopicItem(
+                    topic,
+                    category,
+                    freeSpeakingByTopicAvailable
+                )
+            }
 
         if (newSelectedTopics != freeSpeakingSelectedTopicItems) {
             freeSpeakingSelectedTopicItems = newSelectedTopics
-            currentSelectedTopicItemId = freeSpeakingSelectedTopicItems.firstOrNull()?.id ?: 0
+            currentSelectedTopicItemId = newSelectedTopics.firstOrNull()?.id ?: 0
         }
 
         withContext(Dispatchers.Main) {
             updateStartTopicItemButton()
-            val currentPosition = freeSpeakingSelectedTopicItems.indexOfFirst { topic ->
-                topic.id == currentSelectedTopicItemId
-            }
-            presenter.presentSelectedTopicItems(freeSpeakingSelectedTopicItems, currentPosition)
+
+            val selectedIndex =
+                freeSpeakingSelectedTopicItems.indexOfFirst {
+                    it.id == currentSelectedTopicItemId
+                }
+
+            presenter.presentSelectedTopicItems(
+                freeSpeakingSelectedTopicItems,
+                selectedIndex
+            )
+
             presenter.presentCategoryItems(allCategoryItems)
         }
     }
