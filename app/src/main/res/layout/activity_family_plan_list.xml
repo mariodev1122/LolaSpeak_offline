@@ -1,15 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/words_background" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" app:insetsMode="top|bottom">
-        <ImageButton android:id="@id/backButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_arrow_back_glassy" android:scaleType="centerInside" android:scaleX="@integer/layout.direction.sign" android:layout_marginStart="16.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <TextView android:textColor="@color/interface_int03" android:gravity="center" android:id="@id/titleLabel" android:layout_width="0.0dp" android:layout_height="wrap_content" android:minHeight="48.0dp" android:text="@string/settings.family.members.main.header" android:textAlignment="gravity" android:layout_marginHorizontal="64.0dp" app:layout_constraintBottom_toBottomOf="@id/backButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/backButton" style="@style/heading02" />
-        <androidx.recyclerview.widget.RecyclerView android:id="@id/accountsIconRecyclerView" android:layout_width="wrap_content" android:layout_height="24.0dp" android:layout_marginTop="24.0dp" android:overScrollMode="never" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/titleLabel" />
-        <TextView android:textColor="@color/text_label01" android:id="@id/accountsUsageText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:text="@string/settings.family.members.main.description" android:layout_marginHorizontal="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/accountsIconRecyclerView" style="@style/body01" />
-        <com.aitsuki.swipe.SwipeMenuRecyclerView android:id="@id/accountsDataRecyclerView" android:paddingBottom="24.0dp" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginTop="40.0dp" android:layout_marginBottom="16.0dp" android:overScrollMode="never" app:layout_constraintBottom_toTopOf="@id/addButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/accountsUsageText" />
-        <Button android:id="@id/addButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="20.0dp" android:text="@string/settings.family.members.main.action.button" android:layout_marginHorizontal="24.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/PrimaryButtonStyle" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/words_background">
+
+    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:insetsMode="top|bottom">
+
+        <ImageButton
+            android:id="@id/backButton"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:layout_marginStart="16.0dp"
+            android:layout_marginTop="24.0dp"
+            android:background="@null"
+            android:scaleType="centerInside"
+            android:scaleX="@integer/layout.direction.sign"
+            android:src="@drawable/ic_arrow_back_glassy"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@id/titleLabel"
+            style="@style/heading02"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="64.0dp"
+            android:gravity="center"
+            android:minHeight="48.0dp"
+            android:text="@string/settings.family.members.main.header"
+            android:textAlignment="gravity"
+            android:textColor="@color/interface_int03"
+            app:layout_constraintBottom_toBottomOf="@id/backButton"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/backButton" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@id/accountsIconRecyclerView"
+            android:layout_width="wrap_content"
+            android:layout_height="24.0dp"
+            android:layout_marginTop="24.0dp"
+            android:overScrollMode="never"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/titleLabel" />
+
+        <TextView
+            android:id="@id/accountsUsageText"
+            style="@style/body01"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16.0dp"
+            android:layout_marginTop="32.0dp"
+            android:text="@string/settings.family.members.main.description"
+            android:textColor="@color/text_label01"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/accountsIconRecyclerView" />
+
+        <com.aitsuki.swipe.SwipeMenuRecyclerView
+            android:id="@id/accountsDataRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="0.0dp"
+            android:layout_marginTop="40.0dp"
+            android:layout_marginBottom="16.0dp"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingBottom="24.0dp"
+            app:layout_constraintBottom_toTopOf="@id/addButton"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/accountsUsageText" />
+
+        <Button
+            android:id="@id/addButton"
+            style="@style/PrimaryButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="56.0dp"
+            android:layout_marginHorizontal="24.0dp"
+            android:layout_marginBottom="20.0dp"
+            android:text="@string/settings.family.members.main.action.button"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
     </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
-    <FrameLayout android:id="@id/loader" android:background="@color/bg_ui04" android:layout_width="match_parent" android:layout_height="match_parent">
-        <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_gravity="center" android:layout_width="40.0dp" android:layout_height="40.0dp" android:indeterminate="true" android:minWidth="40.0dp" android:minHeight="40.0dp" android:progressTint="@color/text_label01" app:indicatorColor="#074572" app:trackCornerRadius="2.0dp" />
+
+    <FrameLayout
+        android:id="@id/loader"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_ui04">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:layout_width="40.0dp"
+            android:layout_height="40.0dp"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:minWidth="40.0dp"
+            android:minHeight="40.0dp"
+            android:progressTint="@color/text_label01"
+            app:indicatorColor="#074572"
+            app:trackCornerRadius="2.0dp" />
     </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

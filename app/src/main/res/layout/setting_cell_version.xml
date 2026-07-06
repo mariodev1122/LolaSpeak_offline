@@ -1,7 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16.0dp" android:layout_marginVertical="44.0dp"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:textColor="@color/text_label03" android:id="@id/versionCodeLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/body02" />
-    <TextView android:textColor="@color/text_label03" android:id="@id/userIDLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" style="@style/body02" />
-    <TextView android:textColor="@color/text_label03" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="@string/common.copy" style="@style/body02" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16.0dp"
+    android:layout_marginVertical="44.0dp"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@id/versionCodeLabel"
+        style="@style/body02"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_label03" />
+
+    <TextView
+        android:id="@id/userIDLabel"
+        style="@style/body02"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_label03" />
+
+    <TextView
+        style="@style/body02"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8.0dp"
+        android:text="@string/common.copy"
+        android:textColor="@color/text_label03" />
 </LinearLayout>

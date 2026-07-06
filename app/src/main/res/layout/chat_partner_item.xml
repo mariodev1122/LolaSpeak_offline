@@ -1,12 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="104.0dp" android:layout_height="160.0dp"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:id="@id/partnerLogoGradient" android:layout_width="104.0dp" android:layout_height="104.0dp" android:src="@drawable/chat_partner_round_gradient" android:scaleType="fitXY" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <View android:id="@id/bottomLine" android:layout_width="80.0dp" android:layout_height="6.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
-    <com.lolaspeak.lolaspeak.components.DashedCircularProgressView android:id="@id/progressView" android:layout_width="80.0dp" android:layout_height="80.0dp" app:bgDashWidth="2.0dp" app:gapLength="4.0dp" app:layout_constraintBottom_toBottomOf="@id/partnerLogoGradient" app:layout_constraintEnd_toEndOf="@id/partnerLogoGradient" app:layout_constraintStart_toStartOf="@id/partnerLogoGradient" app:layout_constraintTop_toTopOf="@id/partnerLogoGradient" app:progressDashWidth="2.0dp" app:topElement="dash" />
-    <androidx.cardview.widget.CardView android:layout_width="64.0dp" android:layout_height="64.0dp" app:cardBackgroundColor="@color/transparent" app:cardCornerRadius="32.0dp" app:cardElevation="0.0dp" app:layout_constraintBottom_toBottomOf="@id/partnerLogoGradient" app:layout_constraintEnd_toEndOf="@id/partnerLogoGradient" app:layout_constraintStart_toStartOf="@id/partnerLogoGradient" app:layout_constraintTop_toTopOf="@id/partnerLogoGradient">
-        <ImageView android:id="@id/logoView" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="104.0dp"
+    android:layout_height="160.0dp">
+
+    <ImageView
+        android:id="@id/partnerLogoGradient"
+        android:layout_width="104.0dp"
+        android:layout_height="104.0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/chat_partner_round_gradient"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@id/bottomLine"
+        android:layout_width="80.0dp"
+        android:layout_height="6.0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <com.lolaspeak.lolaspeak.components.DashedCircularProgressView
+        android:id="@id/progressView"
+        android:layout_width="80.0dp"
+        android:layout_height="80.0dp"
+        app:bgDashWidth="2.0dp"
+        app:gapLength="4.0dp"
+        app:layout_constraintBottom_toBottomOf="@id/partnerLogoGradient"
+        app:layout_constraintEnd_toEndOf="@id/partnerLogoGradient"
+        app:layout_constraintStart_toStartOf="@id/partnerLogoGradient"
+        app:layout_constraintTop_toTopOf="@id/partnerLogoGradient"
+        app:progressDashWidth="2.0dp"
+        app:topElement="dash" />
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="64.0dp"
+        android:layout_height="64.0dp"
+        app:cardBackgroundColor="@color/transparent"
+        app:cardCornerRadius="32.0dp"
+        app:cardElevation="0.0dp"
+        app:layout_constraintBottom_toBottomOf="@id/partnerLogoGradient"
+        app:layout_constraintEnd_toEndOf="@id/partnerLogoGradient"
+        app:layout_constraintStart_toStartOf="@id/partnerLogoGradient"
+        app:layout_constraintTop_toTopOf="@id/partnerLogoGradient">
+
+        <ImageView
+            android:id="@id/logoView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop" />
     </androidx.cardview.widget.CardView>
-    <TextView android:textColor="@color/bg_ui01" android:gravity="center" android:id="@id/partnerNameView" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ethan" android:maxLines="1" android:textAlignment="gravity" android:paddingHorizontal="8.0dp" app:autoSizeMaxTextSize="14.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/partnerLogoGradient" style="@style/body02" />
-    <TextView android:textColor="@color/text_label04" android:gravity="center" android:id="@id/partnerDescriptionView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dp" android:text="Tiktoker" android:maxLines="1" android:textAlignment="gravity" android:paddingHorizontal="8.0dp" app:autoSizeMaxTextSize="14.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/partnerNameView" style="@style/body02" />
+
+    <TextView
+        android:id="@id/partnerNameView"
+        style="@style/body02"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingHorizontal="8.0dp"
+        android:text="Ethan"
+        android:textAlignment="gravity"
+        android:textColor="@color/bg_ui01"
+        app:autoSizeMaxTextSize="14.0dp"
+        app:autoSizeMinTextSize="8.0dp"
+        app:autoSizeTextType="uniform"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/partnerLogoGradient" />
+
+    <TextView
+        android:id="@id/partnerDescriptionView"
+        style="@style/body02"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2.0dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingHorizontal="8.0dp"
+        android:text="Tiktoker"
+        android:textAlignment="gravity"
+        android:textColor="@color/text_label04"
+        app:autoSizeMaxTextSize="14.0dp"
+        app:autoSizeMinTextSize="8.0dp"
+        app:autoSizeTextType="uniform"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/partnerNameView" />
 </androidx.constraintlayout.widget.ConstraintLayout>

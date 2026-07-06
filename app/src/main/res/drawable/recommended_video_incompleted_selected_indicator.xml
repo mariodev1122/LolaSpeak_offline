@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
-        <shape android:shape="ring" android:useLevel="false" android:innerRadius="0.0dp" android:thickness="4.0dp">
+        <shape
+            android:innerRadius="0.0dp"
+            android:shape="ring"
+            android:thickness="4.0dp"
+            android:useLevel="false">
             <solid android:color="@color/interface_int01" />
         </shape>
     </item>

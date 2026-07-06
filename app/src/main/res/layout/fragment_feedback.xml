@@ -1,38 +1,267 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.google.android.material.imageview.ShapeableImageView android:layout_width="match_parent" android:layout_height="0.0dp" android:src="@drawable/bottom_sheet_dialog_background" android:scaleType="fitXY" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toTopOf="parent" app:shapeAppearanceOverlay="@style/BottomSheetDialogRoundedShape" />
-    <com.google.android.material.bottomsheet.BottomSheetDragHandleView android:id="@id/dragHandle" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent" />
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/uiContainer" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent">
-        <ImageView android:id="@id/faceIcon" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="32.0dp" android:src="@drawable/ic_face_feedback" android:layout_marginStart="32.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <TextView android:textColor="@color/text_label01" android:id="@id/titleTextView" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/screen.episodes.modal.episode.feedback.title" android:textAlignment="textStart" android:layout_marginStart="12.0dp" android:layout_marginEnd="32.0dp" app:layout_constraintBottom_toBottomOf="@id/faceIcon" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/faceIcon" app:layout_constraintTop_toTopOf="@id/faceIcon" style="@style/body01" />
-        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/reactionContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:layout_marginHorizontal="32.0dp" app:layout_constraintTop_toBottomOf="@id/faceIcon">
-            <androidx.constraintlayout.widget.ConstraintLayout android:orientation="vertical" android:id="@id/reactionMeh" android:layout_width="80.0dp" android:layout_height="wrap_content" app:layout_constraintEnd_toStartOf="@id/reactionOkay" app:layout_constraintHorizontal_chainStyle="spread_inside" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-                <FrameLayout android:id="@id/reactionMehBackground" android:layout_width="80.0dp" android:layout_height="80.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-                    <ImageView android:layout_gravity="center" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_face_meh" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/bottom_sheet_dialog_background"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/BottomSheetDialogRoundedShape" />
+
+    <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+        android:id="@id/dragHandle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/uiContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@id/faceIcon"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:layout_marginStart="32.0dp"
+            android:layout_marginTop="32.0dp"
+            android:src="@drawable/ic_face_feedback"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@id/titleTextView"
+            style="@style/body01"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12.0dp"
+            android:layout_marginEnd="32.0dp"
+            android:text="@string/screen.episodes.modal.episode.feedback.title"
+            android:textAlignment="textStart"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toBottomOf="@id/faceIcon"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/faceIcon"
+            app:layout_constraintTop_toTopOf="@id/faceIcon" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@id/reactionContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="32.0dp"
+            android:layout_marginTop="32.0dp"
+            app:layout_constraintTop_toBottomOf="@id/faceIcon">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@id/reactionMeh"
+                android:layout_width="80.0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toStartOf="@id/reactionOkay"
+                app:layout_constraintHorizontal_chainStyle="spread_inside"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <FrameLayout
+                    android:id="@id/reactionMehBackground"
+                    android:layout_width="80.0dp"
+                    android:layout_height="80.0dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:layout_width="32.0dp"
+                        android:layout_height="32.0dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_face_meh" />
                 </FrameLayout>
-                <TextView android:textColor="@color/text_label01" android:id="@id/reactionMehText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:text="@string/screen.episodes.modal.feedback.option.meh" android:alpha="0.4" android:textAlignment="center" app:layout_constraintTop_toBottomOf="@id/reactionMehBackground" style="@style/body02" />
+
+                <TextView
+                    android:id="@id/reactionMehText"
+                    style="@style/body02"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4.0dp"
+                    android:alpha="0.4"
+                    android:text="@string/screen.episodes.modal.feedback.option.meh"
+                    android:textAlignment="center"
+                    android:textColor="@color/text_label01"
+                    app:layout_constraintTop_toBottomOf="@id/reactionMehBackground" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-            <androidx.constraintlayout.widget.ConstraintLayout android:orientation="vertical" android:id="@id/reactionOkay" android:layout_width="80.0dp" android:layout_height="wrap_content" app:layout_constraintEnd_toStartOf="@id/reactionSuper" app:layout_constraintStart_toEndOf="@id/reactionMeh" app:layout_constraintTop_toTopOf="parent">
-                <FrameLayout android:id="@id/reactionOkayBackground" android:layout_width="80.0dp" android:layout_height="80.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-                    <ImageView android:layout_gravity="center" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_face_okay" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@id/reactionOkay"
+                android:layout_width="80.0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toStartOf="@id/reactionSuper"
+                app:layout_constraintStart_toEndOf="@id/reactionMeh"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <FrameLayout
+                    android:id="@id/reactionOkayBackground"
+                    android:layout_width="80.0dp"
+                    android:layout_height="80.0dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:layout_width="32.0dp"
+                        android:layout_height="32.0dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_face_okay" />
                 </FrameLayout>
-                <TextView android:textColor="@color/text_label01" android:id="@id/reactionOkayText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:text="@string/screen.episodes.modal.feedback.option.okay" android:alpha="0.4" android:textAlignment="center" app:layout_constraintTop_toBottomOf="@id/reactionOkayBackground" style="@style/body02" />
+
+                <TextView
+                    android:id="@id/reactionOkayText"
+                    style="@style/body02"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4.0dp"
+                    android:alpha="0.4"
+                    android:text="@string/screen.episodes.modal.feedback.option.okay"
+                    android:textAlignment="center"
+                    android:textColor="@color/text_label01"
+                    app:layout_constraintTop_toBottomOf="@id/reactionOkayBackground" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-            <androidx.constraintlayout.widget.ConstraintLayout android:orientation="vertical" android:id="@id/reactionSuper" android:layout_width="80.0dp" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/reactionOkay" app:layout_constraintTop_toTopOf="parent">
-                <FrameLayout android:id="@id/reactionSuperBackground" android:layout_width="80.0dp" android:layout_height="80.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-                    <ImageView android:layout_gravity="center" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_face_super" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@id/reactionSuper"
+                android:layout_width="80.0dp"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/reactionOkay"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <FrameLayout
+                    android:id="@id/reactionSuperBackground"
+                    android:layout_width="80.0dp"
+                    android:layout_height="80.0dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:layout_width="32.0dp"
+                        android:layout_height="32.0dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_face_super" />
                 </FrameLayout>
-                <TextView android:textColor="@color/text_label01" android:id="@id/reactionSuperText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:text="@string/screen.episodes.modal.feedback.option.super" android:alpha="0.4" android:textAlignment="center" app:layout_constraintTop_toBottomOf="@id/reactionSuperBackground" style="@style/body02" />
+
+                <TextView
+                    android:id="@id/reactionSuperText"
+                    style="@style/body02"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4.0dp"
+                    android:alpha="0.4"
+                    android:text="@string/screen.episodes.modal.feedback.option.super"
+                    android:textAlignment="center"
+                    android:textColor="@color/text_label01"
+                    app:layout_constraintTop_toBottomOf="@id/reactionSuperBackground" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
-        <EditText android:textColor="@color/text_label01" android:textColorHighlight="#ccffffff" android:textColorHint="#ccffffff" android:gravity="start|top" android:id="@id/messageInput" android:padding="24.0dp" android:layout_width="match_parent" android:layout_height="176.0dp" android:layout_marginTop="42.0dp" android:hint="@string/screen.episodes.modal.episode.feedback.placeholder" android:inputType="textMultiLine" android:textCursorDrawable="@drawable/feedback_textarea_cursor" android:textAlignment="viewStart" android:layout_marginHorizontal="32.0dp" app:layout_constraintTop_toBottomOf="@id/reactionContainer" style="@style/body01" />
-        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/emailUIContainer" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent">
-            <ImageView android:id="@id/warningIcon" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="32.0dp" android:src="@drawable/ic_feedback_warning" android:layout_marginStart="20.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-            <TextView android:textColor="@color/text_label01" android:id="@id/emailTextView" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/bottom.modal.leave.email.label" android:textAlignment="textStart" android:layout_marginEnd="32.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/warningIcon" app:layout_constraintTop_toTopOf="@id/warningIcon" style="@style/body01" />
-            <EditText android:textColor="@color/text_label01" android:textColorHighlight="#ccffffff" android:textColorHint="#ccffffff" android:id="@id/emailInput" android:layout_width="match_parent" android:layout_height="72.0dp" android:layout_marginTop="32.0dp" android:hint="@string/screen.setting.auth.error.empty.email" android:drawablePadding="12.0dp" android:inputType="textEmailAddress" android:textCursorDrawable="@drawable/feedback_textarea_cursor" android:textAlignment="viewStart" android:layout_marginHorizontal="32.0dp" android:paddingHorizontal="24.0dp" app:drawableStartCompat="@drawable/ic_mail_glassy" app:layout_constraintTop_toBottomOf="@id/warningIcon" style="@style/body01" />
+
+        <EditText
+            android:id="@id/messageInput"
+            style="@style/body01"
+            android:layout_width="match_parent"
+            android:layout_height="176.0dp"
+            android:layout_marginHorizontal="32.0dp"
+            android:layout_marginTop="42.0dp"
+            android:gravity="start|top"
+            android:hint="@string/screen.episodes.modal.episode.feedback.placeholder"
+            android:inputType="textMultiLine"
+            android:padding="24.0dp"
+            android:textAlignment="viewStart"
+            android:textColor="@color/text_label01"
+            android:textColorHighlight="#ccffffff"
+            android:textColorHint="#ccffffff"
+            android:textCursorDrawable="@drawable/feedback_textarea_cursor"
+            app:layout_constraintTop_toBottomOf="@id/reactionContainer" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@id/emailUIContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@id/warningIcon"
+                android:layout_width="48.0dp"
+                android:layout_height="48.0dp"
+                android:layout_marginStart="20.0dp"
+                android:layout_marginTop="32.0dp"
+                android:src="@drawable/ic_feedback_warning"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@id/emailTextView"
+                style="@style/body01"
+                android:layout_width="0.0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="32.0dp"
+                android:text="@string/bottom.modal.leave.email.label"
+                android:textAlignment="textStart"
+                android:textColor="@color/text_label01"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/warningIcon"
+                app:layout_constraintTop_toTopOf="@id/warningIcon" />
+
+            <EditText
+                android:id="@id/emailInput"
+                style="@style/body01"
+                android:layout_width="match_parent"
+                android:layout_height="72.0dp"
+                android:layout_marginHorizontal="32.0dp"
+                android:layout_marginTop="32.0dp"
+                android:drawablePadding="12.0dp"
+                android:hint="@string/screen.setting.auth.error.empty.email"
+                android:inputType="textEmailAddress"
+                android:paddingHorizontal="24.0dp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text_label01"
+                android:textColorHighlight="#ccffffff"
+                android:textColorHint="#ccffffff"
+                android:textCursorDrawable="@drawable/feedback_textarea_cursor"
+                app:drawableStartCompat="@drawable/ic_mail_glassy"
+                app:layout_constraintTop_toBottomOf="@id/warningIcon" />
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <Button android:id="@id/sendButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginTop="32.0dp" android:text="@string/common.send" android:layout_marginHorizontal="32.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/uiContainer" style="@style/PrimaryButtonStyle" />
-    <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/skipTextView" android:layout_width="match_parent" android:layout_height="48.0dp" android:layout_marginTop="20.0dp" android:layout_marginBottom="10.0dp" android:text="@string/common.skip" android:layout_marginHorizontal="32.0dp" android:paddingHorizontal="20.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/sendButton" style="@style/button01" />
+
+    <Button
+        android:id="@id/sendButton"
+        style="@style/PrimaryButtonStyle"
+        android:layout_width="match_parent"
+        android:layout_height="56.0dp"
+        android:layout_marginHorizontal="32.0dp"
+        android:layout_marginTop="32.0dp"
+        android:text="@string/common.send"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/uiContainer" />
+
+    <TextView
+        android:id="@id/skipTextView"
+        style="@style/button01"
+        android:layout_width="match_parent"
+        android:layout_height="48.0dp"
+        android:layout_marginHorizontal="32.0dp"
+        android:layout_marginTop="20.0dp"
+        android:layout_marginBottom="10.0dp"
+        android:gravity="center"
+        android:paddingHorizontal="20.0dp"
+        android:text="@string/common.skip"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/sendButton" />
 </androidx.constraintlayout.widget.ConstraintLayout>

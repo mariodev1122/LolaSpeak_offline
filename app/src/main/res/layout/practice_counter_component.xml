@@ -1,11 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:background="@color/bg_ui04" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <VideoView android:id="@id/counterVideoView" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" app:insetsMode="top|bottom">
-        <ImageButton android:id="@id/counterCloseButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_close" android:layout_marginEnd="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <TextView android:textColor="@color/text_label01" android:id="@id/counterTitle" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:textAlignment="center" android:layout_marginHorizontal="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/counterCloseButton" style="@style/heading01" />
-        <TextView android:textColor="@color/text_label01" android:id="@id/counterSubtitle" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="72.0dp" android:textAlignment="center" android:layout_marginHorizontal="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/counterTitle" style="@style/heading03" />
-        <TextView android:textColor="@color/text_label01" android:id="@id/counterSkipButton" android:padding="16.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="32.0dp" android:text="@string/common.skip" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/button01" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_ui04"
+    android:clickable="true">
+
+    <VideoView
+        android:id="@id/counterVideoView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:insetsMode="top|bottom">
+
+        <ImageButton
+            android:id="@id/counterCloseButton"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:layout_marginTop="24.0dp"
+            android:layout_marginEnd="16.0dp"
+            android:background="@null"
+            android:src="@drawable/ic_close"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@id/counterTitle"
+            style="@style/heading01"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24.0dp"
+            android:layout_marginTop="8.0dp"
+            android:textAlignment="center"
+            android:textColor="@color/text_label01"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/counterCloseButton" />
+
+        <TextView
+            android:id="@id/counterSubtitle"
+            style="@style/heading03"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24.0dp"
+            android:layout_marginTop="72.0dp"
+            android:textAlignment="center"
+            android:textColor="@color/text_label01"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/counterTitle" />
+
+        <TextView
+            android:id="@id/counterSkipButton"
+            style="@style/button01"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="32.0dp"
+            android:padding="16.0dp"
+            android:text="@string/common.skip"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
     </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

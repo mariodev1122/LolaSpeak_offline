@@ -1,49 +1,414 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/words_background" android:layout_width="match_parent" android:layout_height="match_parent" app:insetsMode="top|bottom"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageButton android:id="@id/backButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_arrow_back_glassy" android:scaleType="centerInside" android:scaleX="@integer/layout.direction.sign" android:layout_marginStart="16.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <ImageButton android:id="@id/closeButton" android:background="@null" android:visibility="gone" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_close_glassy" android:scaleType="centerInside" android:layout_marginEnd="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <TextView android:textColor="@color/interface_int03" android:gravity="center" android:id="@id/titleLabel" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:minHeight="48.0dp" android:text="@string/screen.settings.cancel.subscription" android:textAlignment="gravity" android:layout_marginHorizontal="64.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading03" />
-    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout android:layout_width="match_parent" android:layout_height="0.0dp" app:bottomGradientSize="32.0dp" app:layout_constraintBottom_toTopOf="@id/continueButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/titleLabel" app:topGradientSize="24.0dp">
-        <androidx.core.widget.NestedScrollView android:id="@id/reasonsContainer" android:layout_width="match_parent" android:layout_height="match_parent">
-            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:layout_marginBottom="32.0dp">
-                <TextView android:textColor="@color/interface_int03" android:gravity="center" android:id="@id/subTitleLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48.0dp" android:text="@string/screen.settings.cancel.subscription.collection.title" android:textAlignment="gravity" android:layout_marginHorizontal="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading02" />
-                <androidx.recyclerview.widget.RecyclerView android:id="@id/reasonsRecyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:overScrollMode="never" />
-                <TextView android:textColor="@color/text_label01" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/screen.settings.cancel.subscription.collection.textarea.hint" android:textAlignment="textStart" android:layout_marginHorizontal="16.0dp" style="@style/body01" />
-                <EditText android:textColor="@color/text_label01" android:textColorHighlight="@color/text_label03" android:textColorHint="@color/text_label03" android:gravity="start|top" android:id="@id/reasonTextInput" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="140.0dp" android:layout_marginTop="16.0dp" android:hint="@string/screen.settings.cancel.subscription.collection.textarea.placeholder" android:lineSpacingExtra="4.0dp" android:inputType="textMultiLine" android:textCursorDrawable="@drawable/feedback_textarea_cursor" android:textAlignment="viewStart" android:layout_marginHorizontal="16.0dp" style="@style/body01" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/words_background"
+    app:insetsMode="top|bottom">
+
+    <ImageButton
+        android:id="@id/backButton"
+        android:layout_width="48.0dp"
+        android:layout_height="48.0dp"
+        android:layout_marginStart="16.0dp"
+        android:layout_marginTop="24.0dp"
+        android:background="@null"
+        android:scaleType="centerInside"
+        android:scaleX="@integer/layout.direction.sign"
+        android:src="@drawable/ic_arrow_back_glassy"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@id/closeButton"
+        android:layout_width="48.0dp"
+        android:layout_height="48.0dp"
+        android:layout_marginTop="24.0dp"
+        android:layout_marginEnd="16.0dp"
+        android:background="@null"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_close_glassy"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/titleLabel"
+        style="@style/heading03"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="64.0dp"
+        android:layout_marginTop="24.0dp"
+        android:gravity="center"
+        android:minHeight="48.0dp"
+        android:text="@string/screen.settings.cancel.subscription"
+        android:textAlignment="gravity"
+        android:textColor="@color/interface_int03"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        app:bottomGradientSize="32.0dp"
+        app:layout_constraintBottom_toTopOf="@id/continueButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titleLabel"
+        app:topGradientSize="24.0dp">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@id/reasonsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24.0dp"
+                android:layout_marginBottom="32.0dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@id/subTitleLabel"
+                    style="@style/heading02"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16.0dp"
+                    android:gravity="center"
+                    android:minHeight="48.0dp"
+                    android:text="@string/screen.settings.cancel.subscription.collection.title"
+                    android:textAlignment="gravity"
+                    android:textColor="@color/interface_int03"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@id/reasonsRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32.0dp"
+                    android:overScrollMode="never" />
+
+                <TextView
+                    style="@style/body01"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16.0dp"
+                    android:layout_marginTop="24.0dp"
+                    android:text="@string/screen.settings.cancel.subscription.collection.textarea.hint"
+                    android:textAlignment="textStart"
+                    android:textColor="@color/text_label01" />
+
+                <EditText
+                    android:id="@id/reasonTextInput"
+                    style="@style/body01"
+                    android:layout_width="match_parent"
+                    android:layout_height="140.0dp"
+                    android:layout_marginHorizontal="16.0dp"
+                    android:layout_marginTop="16.0dp"
+                    android:gravity="start|top"
+                    android:hint="@string/screen.settings.cancel.subscription.collection.textarea.placeholder"
+                    android:inputType="textMultiLine"
+                    android:lineSpacingExtra="4.0dp"
+                    android:padding="16.0dp"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/text_label01"
+                    android:textColorHighlight="@color/text_label03"
+                    android:textColorHint="@color/text_label03"
+                    android:textCursorDrawable="@drawable/feedback_textarea_cursor" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout>
-    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/storeInstructionsContainer" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="24.0dp" app:layout_constraintBottom_toTopOf="@id/continueButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/titleLabel" app:layout_constraintVertical_bias="0.33">
-        <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
-            <TextView android:textColor="@color/text_label01" android:gravity="center" android:background="@drawable/ic_episode_unlocked" android:layout_width="32.0dp" android:layout_height="32.0dp" android:text="1" android:textAlignment="gravity" style="@style/body01" />
-            <View android:background="@drawable/ic_border_gradient" android:layout_width="1.0dp" android:layout_height="32.0dp" android:scaleY="-1.0" />
-            <TextView android:textColor="@color/text_label01" android:gravity="center" android:background="@drawable/ic_episode_unlocked" android:layout_width="32.0dp" android:layout_height="32.0dp" android:text="2" android:textAlignment="gravity" style="@style/body01" />
-            <View android:background="@drawable/ic_border_gradient" android:layout_width="1.0dp" android:layout_height="32.0dp" android:scaleY="-1.0" />
-            <TextView android:textColor="@color/text_label01" android:gravity="center" android:background="@drawable/ic_episode_unlocked" android:layout_width="32.0dp" android:layout_height="32.0dp" android:text="3" android:textAlignment="gravity" style="@style/body01" />
-            <View android:background="@drawable/ic_border_gradient" android:layout_width="1.0dp" android:layout_height="32.0dp" android:scaleY="-1.0" />
-            <TextView android:textColor="@color/text_label01" android:gravity="center" android:background="@drawable/ic_episode_unlocked" android:layout_width="32.0dp" android:layout_height="32.0dp" android:text="4" android:textAlignment="gravity" style="@style/body01" />
-            <View android:background="@drawable/ic_border_gradient" android:layout_width="1.0dp" android:layout_height="32.0dp" android:scaleY="-1.0" />
-            <TextView android:textColor="@color/text_label01" android:gravity="center" android:background="@drawable/ic_episode_unlocked" android:layout_width="32.0dp" android:layout_height="32.0dp" android:text="5" android:textAlignment="gravity" style="@style/body01" />
+
+    <LinearLayout
+        android:id="@id/storeInstructionsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24.0dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/continueButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titleLabel"
+        app:layout_constraintVertical_bias="0.33">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/body01"
+                android:layout_width="32.0dp"
+                android:layout_height="32.0dp"
+                android:background="@drawable/ic_episode_unlocked"
+                android:gravity="center"
+                android:text="1"
+                android:textAlignment="gravity"
+                android:textColor="@color/text_label01" />
+
+            <View
+                android:layout_width="1.0dp"
+                android:layout_height="32.0dp"
+                android:background="@drawable/ic_border_gradient"
+                android:scaleY="-1.0" />
+
+            <TextView
+                style="@style/body01"
+                android:layout_width="32.0dp"
+                android:layout_height="32.0dp"
+                android:background="@drawable/ic_episode_unlocked"
+                android:gravity="center"
+                android:text="2"
+                android:textAlignment="gravity"
+                android:textColor="@color/text_label01" />
+
+            <View
+                android:layout_width="1.0dp"
+                android:layout_height="32.0dp"
+                android:background="@drawable/ic_border_gradient"
+                android:scaleY="-1.0" />
+
+            <TextView
+                style="@style/body01"
+                android:layout_width="32.0dp"
+                android:layout_height="32.0dp"
+                android:background="@drawable/ic_episode_unlocked"
+                android:gravity="center"
+                android:text="3"
+                android:textAlignment="gravity"
+                android:textColor="@color/text_label01" />
+
+            <View
+                android:layout_width="1.0dp"
+                android:layout_height="32.0dp"
+                android:background="@drawable/ic_border_gradient"
+                android:scaleY="-1.0" />
+
+            <TextView
+                style="@style/body01"
+                android:layout_width="32.0dp"
+                android:layout_height="32.0dp"
+                android:background="@drawable/ic_episode_unlocked"
+                android:gravity="center"
+                android:text="4"
+                android:textAlignment="gravity"
+                android:textColor="@color/text_label01" />
+
+            <View
+                android:layout_width="1.0dp"
+                android:layout_height="32.0dp"
+                android:background="@drawable/ic_border_gradient"
+                android:scaleY="-1.0" />
+
+            <TextView
+                style="@style/body01"
+                android:layout_width="32.0dp"
+                android:layout_height="32.0dp"
+                android:background="@drawable/ic_episode_unlocked"
+                android:gravity="center"
+                android:text="5"
+                android:textAlignment="gravity"
+                android:textColor="@color/text_label01" />
         </LinearLayout>
-        <androidx.legacy.widget.Space android:layout_width="32.0dp" android:layout_height="0.0dp" />
-        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
-            <TextView android:textColor="@color/text_label01" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="64.0dp" android:text="@string/screen.settings.cancel.subscription.guide.option_1" android:textAlignment="gravity" style="@style/body01" />
-            <TextView android:textColor="@color/text_label01" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="64.0dp" android:text="@string/screen.settings.cancel.subscription.guide.option_2" android:textAlignment="gravity" style="@style/body01" />
-            <TextView android:textColor="@color/text_label01" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="64.0dp" android:text="@string/screen.settings.cancel.subscription.guide.option_3" android:textAlignment="gravity" style="@style/body01" />
-            <TextView android:textColor="@color/text_label01" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="64.0dp" android:text="@string/screen.settings.cancel.subscription.guide.option_4" android:textAlignment="gravity" style="@style/body01" />
-            <TextView android:textColor="@color/text_label01" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="64.0dp" android:text="@string/screen.settings.cancel.subscription.guide.option_5" android:textAlignment="gravity" style="@style/body01" />
+
+        <androidx.legacy.widget.Space
+            android:layout_width="32.0dp"
+            android:layout_height="0.0dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/body01"
+                android:layout_width="match_parent"
+                android:layout_height="64.0dp"
+                android:gravity="center_vertical"
+                android:text="@string/screen.settings.cancel.subscription.guide.option_1"
+                android:textAlignment="gravity"
+                android:textColor="@color/text_label01" />
+
+            <TextView
+                style="@style/body01"
+                android:layout_width="match_parent"
+                android:layout_height="64.0dp"
+                android:gravity="center_vertical"
+                android:text="@string/screen.settings.cancel.subscription.guide.option_2"
+                android:textAlignment="gravity"
+                android:textColor="@color/text_label01" />
+
+            <TextView
+                style="@style/body01"
+                android:layout_width="match_parent"
+                android:layout_height="64.0dp"
+                android:gravity="center_vertical"
+                android:text="@string/screen.settings.cancel.subscription.guide.option_3"
+                android:textAlignment="gravity"
+                android:textColor="@color/text_label01" />
+
+            <TextView
+                style="@style/body01"
+                android:layout_width="match_parent"
+                android:layout_height="64.0dp"
+                android:gravity="center_vertical"
+                android:text="@string/screen.settings.cancel.subscription.guide.option_4"
+                android:textAlignment="gravity"
+                android:textColor="@color/text_label01" />
+
+            <TextView
+                style="@style/body01"
+                android:layout_width="match_parent"
+                android:layout_height="64.0dp"
+                android:gravity="center_vertical"
+                android:text="@string/screen.settings.cancel.subscription.guide.option_5"
+                android:textAlignment="gravity"
+                android:textColor="@color/text_label01" />
         </LinearLayout>
     </LinearLayout>
-    <androidx.constraintlayout.widget.ConstraintLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/webInstructionsContainer" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="24.0dp" app:layout_constraintBottom_toTopOf="@id/continueButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/titleLabel" app:layout_constraintVertical_bias="0.33">
-        <TextView android:textColor="@color/text_label01" android:gravity="center_vertical" android:id="@id/webSubscriptionGuideOptionText1" android:layout_width="0.0dp" android:layout_height="wrap_content" android:minHeight="64.0dp" android:text="@string/screen.settings.cancel.web.subscription.guide.option_1" android:textAlignment="gravity" android:layout_marginStart="64.0dp" app:layout_constraintBottom_toTopOf="@id/webSubscriptionGuideOptionText2" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/body01" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center_vertical" android:id="@id/webSubscriptionGuideOptionText2" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64.0dp" android:text="@string/screen.settings.cancel.web.subscription.guide.option_2" android:textAlignment="gravity" android:layout_marginStart="64.0dp" app:layout_constraintBottom_toTopOf="@id/webSubscriptionGuideOptionText3" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/webSubscriptionGuideOptionText1" style="@style/body01" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center_vertical" android:id="@id/webSubscriptionGuideOptionText3" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="64.0dp" android:text="@string/screen.settings.cancel.web.subscription.guide.option_3" android:textAlignment="gravity" android:layout_marginStart="64.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/webSubscriptionGuideOptionText2" style="@style/body01" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/webSubscriptionGuideOptionNumber1" android:background="@drawable/ic_episode_unlocked" android:layout_width="32.0dp" android:layout_height="32.0dp" android:text="1" android:textAlignment="gravity" app:layout_constraintBottom_toBottomOf="@id/webSubscriptionGuideOptionText1" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/webSubscriptionGuideOptionText1" style="@style/body01" />
-        <View android:background="@drawable/ic_border_gradient" android:layout_width="1.0dp" android:layout_height="0.0dp" android:scaleY="-1.0" app:layout_constraintBottom_toTopOf="@id/webSubscriptionGuideOptionNumber2" app:layout_constraintEnd_toEndOf="@id/webSubscriptionGuideOptionNumber1" app:layout_constraintStart_toStartOf="@id/webSubscriptionGuideOptionNumber1" app:layout_constraintTop_toBottomOf="@id/webSubscriptionGuideOptionNumber1" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/webSubscriptionGuideOptionNumber2" android:background="@drawable/ic_episode_unlocked" android:layout_width="32.0dp" android:layout_height="32.0dp" android:text="2" android:textAlignment="gravity" app:layout_constraintBottom_toBottomOf="@id/webSubscriptionGuideOptionText2" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/webSubscriptionGuideOptionText2" style="@style/body01" />
-        <View android:background="@drawable/ic_border_gradient" android:layout_width="1.0dp" android:layout_height="0.0dp" android:scaleY="-1.0" app:layout_constraintBottom_toTopOf="@id/webSubscriptionGuideOptionNumber3" app:layout_constraintEnd_toEndOf="@id/webSubscriptionGuideOptionNumber2" app:layout_constraintStart_toStartOf="@id/webSubscriptionGuideOptionNumber2" app:layout_constraintTop_toBottomOf="@id/webSubscriptionGuideOptionNumber2" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/webSubscriptionGuideOptionNumber3" android:background="@drawable/ic_episode_unlocked" android:layout_width="32.0dp" android:layout_height="32.0dp" android:text="3" android:textAlignment="gravity" app:layout_constraintBottom_toBottomOf="@id/webSubscriptionGuideOptionText3" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/webSubscriptionGuideOptionText3" style="@style/body01" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/webInstructionsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24.0dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/continueButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titleLabel"
+        app:layout_constraintVertical_bias="0.33">
+
+        <TextView
+            android:id="@id/webSubscriptionGuideOptionText1"
+            style="@style/body01"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="64.0dp"
+            android:gravity="center_vertical"
+            android:minHeight="64.0dp"
+            android:text="@string/screen.settings.cancel.web.subscription.guide.option_1"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toTopOf="@id/webSubscriptionGuideOptionText2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@id/webSubscriptionGuideOptionText2"
+            style="@style/body01"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="64.0dp"
+            android:gravity="center_vertical"
+            android:minHeight="64.0dp"
+            android:text="@string/screen.settings.cancel.web.subscription.guide.option_2"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toTopOf="@id/webSubscriptionGuideOptionText3"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/webSubscriptionGuideOptionText1" />
+
+        <TextView
+            android:id="@id/webSubscriptionGuideOptionText3"
+            style="@style/body01"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="64.0dp"
+            android:gravity="center_vertical"
+            android:minHeight="64.0dp"
+            android:text="@string/screen.settings.cancel.web.subscription.guide.option_3"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/webSubscriptionGuideOptionText2" />
+
+        <TextView
+            android:id="@id/webSubscriptionGuideOptionNumber1"
+            style="@style/body01"
+            android:layout_width="32.0dp"
+            android:layout_height="32.0dp"
+            android:background="@drawable/ic_episode_unlocked"
+            android:gravity="center"
+            android:text="1"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toBottomOf="@id/webSubscriptionGuideOptionText1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/webSubscriptionGuideOptionText1" />
+
+        <View
+            android:layout_width="1.0dp"
+            android:layout_height="0.0dp"
+            android:background="@drawable/ic_border_gradient"
+            android:scaleY="-1.0"
+            app:layout_constraintBottom_toTopOf="@id/webSubscriptionGuideOptionNumber2"
+            app:layout_constraintEnd_toEndOf="@id/webSubscriptionGuideOptionNumber1"
+            app:layout_constraintStart_toStartOf="@id/webSubscriptionGuideOptionNumber1"
+            app:layout_constraintTop_toBottomOf="@id/webSubscriptionGuideOptionNumber1" />
+
+        <TextView
+            android:id="@id/webSubscriptionGuideOptionNumber2"
+            style="@style/body01"
+            android:layout_width="32.0dp"
+            android:layout_height="32.0dp"
+            android:background="@drawable/ic_episode_unlocked"
+            android:gravity="center"
+            android:text="2"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toBottomOf="@id/webSubscriptionGuideOptionText2"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/webSubscriptionGuideOptionText2" />
+
+        <View
+            android:layout_width="1.0dp"
+            android:layout_height="0.0dp"
+            android:background="@drawable/ic_border_gradient"
+            android:scaleY="-1.0"
+            app:layout_constraintBottom_toTopOf="@id/webSubscriptionGuideOptionNumber3"
+            app:layout_constraintEnd_toEndOf="@id/webSubscriptionGuideOptionNumber2"
+            app:layout_constraintStart_toStartOf="@id/webSubscriptionGuideOptionNumber2"
+            app:layout_constraintTop_toBottomOf="@id/webSubscriptionGuideOptionNumber2" />
+
+        <TextView
+            android:id="@id/webSubscriptionGuideOptionNumber3"
+            style="@style/body01"
+            android:layout_width="32.0dp"
+            android:layout_height="32.0dp"
+            android:background="@drawable/ic_episode_unlocked"
+            android:gravity="center"
+            android:text="3"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toBottomOf="@id/webSubscriptionGuideOptionText3"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/webSubscriptionGuideOptionText3" />
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <Button android:enabled="false" android:id="@id/continueButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="20.0dp" android:text="@string/common.continue" android:layout_marginHorizontal="16.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/PrimaryButtonStyle" />
+
+    <Button
+        android:id="@id/continueButton"
+        style="@style/PrimaryButtonStyle"
+        android:layout_width="match_parent"
+        android:layout_height="56.0dp"
+        android:layout_marginHorizontal="16.0dp"
+        android:layout_marginBottom="20.0dp"
+        android:enabled="false"
+        android:text="@string/common.continue"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,10 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:id="@id/iconImage" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_cup_glassy" android:scaleType="centerInside" android:layout_marginStart="20.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <TextView android:textColor="@color/interface_int03" android:id="@id/titleLabel" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/screen.profile.progress.hall.of.fame.title" android:textAlignment="viewStart" android:layout_marginHorizontal="16.0dp" app:layout_constraintBottom_toBottomOf="@id/allButton" app:layout_constraintEnd_toStartOf="@id/allButton" app:layout_constraintStart_toEndOf="@id/iconImage" app:layout_constraintTop_toTopOf="@id/allButton" style="@style/heading02" />
-    <TextView android:textColor="@color/interface_int03" android:gravity="center" android:id="@id/allButton" android:layout_width="wrap_content" android:layout_height="40.0dp" android:layout_marginTop="16.0dp" android:text="@string/common.all" android:drawablePadding="8.0dp" android:paddingStart="12.0dp" android:paddingEnd="8.0dp" android:layout_marginEnd="16.0dp" app:drawableEndCompat="@drawable/ic_arrow_forward_glassy_24" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading03" />
-    <androidx.recyclerview.widget.RecyclerView android:orientation="horizontal" android:id="@id/itemsRecyclerView" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:layout_marginBottom="16.0dp" android:overScrollMode="never" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/allButton" />
-    <ImageView android:id="@id/buttonPrev" android:layout_width="62.0dp" android:layout_height="62.0dp" android:src="@drawable/ic_chevron_right_big" android:scaleType="center" android:scaleX="-1.0" app:layout_constraintBottom_toBottomOf="@id/itemsRecyclerView" app:layout_constraintStart_toStartOf="@id/itemsRecyclerView" app:layout_constraintTop_toTopOf="@id/itemsRecyclerView" />
-    <ImageView android:id="@id/buttonNext" android:layout_width="62.0dp" android:layout_height="62.0dp" android:src="@drawable/ic_chevron_right_big" android:scaleType="center" app:layout_constraintBottom_toBottomOf="@id/itemsRecyclerView" app:layout_constraintEnd_toEndOf="@id/itemsRecyclerView" app:layout_constraintTop_toTopOf="@id/itemsRecyclerView" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <ImageView
+        android:id="@id/iconImage"
+        android:layout_width="24.0dp"
+        android:layout_height="24.0dp"
+        android:layout_marginStart="20.0dp"
+        android:layout_marginTop="24.0dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_cup_glassy"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/titleLabel"
+        style="@style/heading02"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16.0dp"
+        android:text="@string/screen.profile.progress.hall.of.fame.title"
+        android:textAlignment="viewStart"
+        android:textColor="@color/interface_int03"
+        app:layout_constraintBottom_toBottomOf="@id/allButton"
+        app:layout_constraintEnd_toStartOf="@id/allButton"
+        app:layout_constraintStart_toEndOf="@id/iconImage"
+        app:layout_constraintTop_toTopOf="@id/allButton" />
+
+    <TextView
+        android:id="@id/allButton"
+        style="@style/heading03"
+        android:layout_width="wrap_content"
+        android:layout_height="40.0dp"
+        android:layout_marginTop="16.0dp"
+        android:layout_marginEnd="16.0dp"
+        android:drawablePadding="8.0dp"
+        android:gravity="center"
+        android:paddingStart="12.0dp"
+        android:paddingEnd="8.0dp"
+        android:text="@string/common.all"
+        android:textColor="@color/interface_int03"
+        app:drawableEndCompat="@drawable/ic_arrow_forward_glassy_24"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@id/itemsRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12.0dp"
+        android:layout_marginBottom="16.0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="horizontal"
+        android:overScrollMode="never"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/allButton" />
+
+    <ImageView
+        android:id="@id/buttonPrev"
+        android:layout_width="62.0dp"
+        android:layout_height="62.0dp"
+        android:scaleType="center"
+        android:scaleX="-1.0"
+        android:src="@drawable/ic_chevron_right_big"
+        app:layout_constraintBottom_toBottomOf="@id/itemsRecyclerView"
+        app:layout_constraintStart_toStartOf="@id/itemsRecyclerView"
+        app:layout_constraintTop_toTopOf="@id/itemsRecyclerView" />
+
+    <ImageView
+        android:id="@id/buttonNext"
+        android:layout_width="62.0dp"
+        android:layout_height="62.0dp"
+        android:scaleType="center"
+        android:src="@drawable/ic_chevron_right_big"
+        app:layout_constraintBottom_toBottomOf="@id/itemsRecyclerView"
+        app:layout_constraintEnd_toEndOf="@id/itemsRecyclerView"
+        app:layout_constraintTop_toTopOf="@id/itemsRecyclerView" />
 </androidx.constraintlayout.widget.ConstraintLayout>

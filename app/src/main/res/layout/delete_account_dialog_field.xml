@@ -1,7 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:paddingTop="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="24.0dp"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <com.google.android.material.textfield.TextInputLayout android:id="@id/deleteAccountTextInputLayout" android:layout_width="match_parent" android:layout_height="wrap_content" hintEnabled="false">
-        <com.google.android.material.textfield.TextInputEditText android:textSize="16.0dp" android:textColor="@color/text_label01" android:textColorHint="#707076" android:background="@drawable/background_email_input" android:layout_width="match_parent" android:layout_height="56.0dp" android:maxLines="1" android:inputType="text" android:imeOptions="actionDone" android:fontFamily="sans-serif" android:textAlignment="viewStart" android:paddingHorizontal="16.0dp" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="24.0dp"
+    android:paddingTop="8.0dp">
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@id/deleteAccountTextInputLayout"
+        hintEnabled="false"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:layout_width="match_parent"
+            android:layout_height="56.0dp"
+            android:background="@drawable/background_email_input"
+            android:fontFamily="sans-serif"
+            android:imeOptions="actionDone"
+            android:inputType="text"
+            android:maxLines="1"
+            android:paddingHorizontal="16.0dp"
+            android:textAlignment="viewStart"
+            android:textColor="@color/text_label01"
+            android:textColorHint="#707076"
+            android:textSize="16.0dp" />
     </com.google.android.material.textfield.TextInputLayout>
 </LinearLayout>

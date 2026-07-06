@@ -1,32 +1,185 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:background="@drawable/words_background" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" app:bottomGradientSize="system_inset">
-        <androidx.core.widget.NestedScrollView android:id="@id/contentScrollView" android:layout_width="match_parent" android:layout_height="match_parent">
-            <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:insetsMode="top|bottom">
-                <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/headerContainer" android:paddingTop="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16.0dp" app:layout_constraintTop_toTopOf="parent">
-                    <ImageButton android:id="@id/closeButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_close_glassy" android:scaleType="centerInside" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                    <ImageButton android:id="@id/settingsButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_settings_glassy" android:scaleType="centerInside" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                    <TextView android:textColor="@color/text_label01" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/screen.profile.header" app:layout_constraintBottom_toBottomOf="@id/settingsButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/settingsButton" style="@style/heading01" />
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/words_background">
+
+    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:bottomGradientSize="system_inset">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@id/contentScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:insetsMode="top|bottom">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@id/headerContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="16.0dp"
+                    android:paddingTop="24.0dp"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageButton
+                        android:id="@id/closeButton"
+                        android:layout_width="48.0dp"
+                        android:layout_height="48.0dp"
+                        android:background="@null"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_close_glassy"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <ImageButton
+                        android:id="@id/settingsButton"
+                        android:layout_width="48.0dp"
+                        android:layout_height="48.0dp"
+                        android:background="@null"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_settings_glassy"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        style="@style/heading01"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/screen.profile.header"
+                        android:textColor="@color/text_label01"
+                        app:layout_constraintBottom_toBottomOf="@id/settingsButton"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/settingsButton" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
-                <LinearLayout android:orientation="vertical" android:paddingTop="12.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16.0dp" app:layout_constraintTop_toBottomOf="@id/headerContainer">
-                    <include android:id="@id/leaderboardUserDataContainer" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginVertical="12.0dp" layout="@layout/profile_leaderboard_user_data_container" />
-                    <include android:id="@id/loginButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="12.0dp" layout="@layout/profile_login_button" />
-                    <include android:id="@id/leaderboardButtonContainer" android:layout_width="match_parent" android:layout_height="72.0dp" android:layout_marginVertical="12.0dp" layout="@layout/profile_leaderboard_button_container" />
-                    <com.lolaspeak.lolaspeak.components.UsersStreakComponent android:id="@id/usersStreak" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="12.0dp" app:displayMode="profile" />
-                    <com.lolaspeak.lolaspeak.modules.profile.components.ProfilePalmComponent android:id="@id/wordsSpoken" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="16.0dp" app:description="@string/screen.profile.progress.words.spoken" />
-                    <include android:id="@id/hallOfFameContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="16.0dp" layout="@layout/profile_hall_of_fame_container" />
-                    <com.lolaspeak.lolaspeak.modules.profile.components.ProfilePalmComponent android:id="@id/activityTime" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="16.0dp" app:description="@string/screen.profile.progress.minutes.in.app" />
-                    <include android:id="@id/socialContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:layout_marginBottom="24.0dp" layout="@layout/profile_social_container" />
-                    <LinearLayout android:orientation="vertical" android:id="@id/subscriptionContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="24.0dp">
-                        <TextView android:textColor="@color/interface_int03" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:layout_marginBottom="22.0dp" android:text="@string/screen.profile.subscription.header" android:layout_marginHorizontal="20.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading02" />
-                        <Button android:id="@id/subscriptionButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="20.0dp" android:text="@string/screen.profile.subscription.button" android:layout_marginHorizontal="20.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/PrimaryButtonStyle" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16.0dp"
+                    android:paddingTop="12.0dp"
+                    app:layout_constraintTop_toBottomOf="@id/headerContainer">
+
+                    <include
+                        android:id="@id/leaderboardUserDataContainer"
+                        layout="@layout/profile_leaderboard_user_data_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="56.0dp"
+                        android:layout_marginVertical="12.0dp" />
+
+                    <include
+                        android:id="@id/loginButton"
+                        layout="@layout/profile_login_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="12.0dp" />
+
+                    <include
+                        android:id="@id/leaderboardButtonContainer"
+                        layout="@layout/profile_leaderboard_button_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="72.0dp"
+                        android:layout_marginVertical="12.0dp" />
+
+                    <com.lolaspeak.lolaspeak.components.UsersStreakComponent
+                        android:id="@id/usersStreak"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="12.0dp"
+                        app:displayMode="profile" />
+
+                    <com.lolaspeak.lolaspeak.modules.profile.components.ProfilePalmComponent
+                        android:id="@id/wordsSpoken"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="16.0dp"
+                        app:description="@string/screen.profile.progress.words.spoken" />
+
+                    <include
+                        android:id="@id/hallOfFameContainer"
+                        layout="@layout/profile_hall_of_fame_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="16.0dp" />
+
+                    <com.lolaspeak.lolaspeak.modules.profile.components.ProfilePalmComponent
+                        android:id="@id/activityTime"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="16.0dp"
+                        app:description="@string/screen.profile.progress.minutes.in.app" />
+
+                    <include
+                        android:id="@id/socialContainer"
+                        layout="@layout/profile_social_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16.0dp"
+                        android:layout_marginBottom="24.0dp" />
+
+                    <LinearLayout
+                        android:id="@id/subscriptionContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="24.0dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/heading02"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginHorizontal="20.0dp"
+                            android:layout_marginTop="24.0dp"
+                            android:layout_marginBottom="22.0dp"
+                            android:text="@string/screen.profile.subscription.header"
+                            android:textColor="@color/interface_int03"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <Button
+                            android:id="@id/subscriptionButton"
+                            style="@style/PrimaryButtonStyle"
+                            android:layout_width="match_parent"
+                            android:layout_height="56.0dp"
+                            android:layout_marginHorizontal="20.0dp"
+                            android:layout_marginBottom="20.0dp"
+                            android:text="@string/screen.profile.subscription.button"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent" />
                     </LinearLayout>
                 </LinearLayout>
             </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
         </androidx.core.widget.NestedScrollView>
     </com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout>
-    <FrameLayout android:gravity="center" android:id="@id/loader" android:background="@color/bg_ui04" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
-        <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_gravity="center" android:id="@id/loaderProgress" android:layout_width="40.0dp" android:layout_height="40.0dp" android:indeterminate="true" android:minWidth="40.0dp" android:minHeight="40.0dp" android:progressTint="@color/text_label01" app:indicatorColor="#074572" app:trackCornerRadius="2.0dp" />
+
+    <FrameLayout
+        android:id="@id/loader"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_ui04"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@id/loaderProgress"
+            android:layout_width="40.0dp"
+            android:layout_height="40.0dp"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:minWidth="40.0dp"
+            android:minHeight="40.0dp"
+            android:progressTint="@color/text_label01"
+            app:indicatorColor="#074572"
+            app:trackCornerRadius="2.0dp" />
     </FrameLayout>
 </FrameLayout>

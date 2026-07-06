@@ -1,19 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.aitsuki.swipe.SwipeLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:autoClose="true" app:designer="@string/classic_designer" app:preview="none"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:layout_gravity="end" android:id="@id/buttonDelete" android:background="@color/warnings_red" android:layout_width="74.0dp" android:layout_height="match_parent" android:src="@drawable/ic_delete_white_24" android:scaleType="center" />
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/itemContainer" android:layout_width="match_parent" android:layout_height="wrap_content">
-        <ImageView android:id="@id/topLineView" android:layout_width="match_parent" android:layout_height="1.0dp" android:src="@drawable/words_category_top_line" android:scaleType="fitXY" app:layout_constraintTop_toTopOf="parent" />
-        <ImageView android:id="@id/bottomLineView" android:layout_width="match_parent" android:layout_height="1.0dp" android:src="@drawable/words_category_top_line" android:scaleType="fitXY" app:layout_constraintBottom_toBottomOf="parent" />
-        <androidx.constraintlayout.widget.ConstraintLayout android:paddingBottom="12.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:minHeight="72.0dp" android:paddingStart="8.0dp" android:paddingEnd="12.0dp" app:layout_constraintBottom_toTopOf="@id/bottomLineView" app:layout_constraintEnd_toStartOf="@id/progressIcon" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/topLineView">
-            <FrameLayout android:id="@id/buttonsContainer" android:layout_width="48.0dp" android:layout_height="48.0dp" app:layout_constraintBottom_toBottomOf="@id/textView" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/textView">
-                <ImageButton android:id="@id/buttonPlay" android:background="@color/transparent" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_sound_glassy" android:scaleType="centerInside" />
-                <ImageButton android:id="@id/buttonStop" android:background="@color/transparent" android:visibility="gone" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_stop_glassy" android:scaleType="centerInside" />
+<com.aitsuki.swipe.SwipeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:autoClose="true"
+    app:designer="@string/classic_designer"
+    app:preview="none">
+
+    <ImageView
+        android:id="@id/buttonDelete"
+        android:layout_width="74.0dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:background="@color/warnings_red"
+        android:scaleType="center"
+        android:src="@drawable/ic_delete_white_24" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/itemContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@id/topLineView"
+            android:layout_width="match_parent"
+            android:layout_height="1.0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/words_category_top_line"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@id/bottomLineView"
+            android:layout_width="match_parent"
+            android:layout_height="1.0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/words_category_top_line"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:minHeight="72.0dp"
+            android:paddingStart="8.0dp"
+            android:paddingEnd="12.0dp"
+            android:paddingBottom="12.0dp"
+            app:layout_constraintBottom_toTopOf="@id/bottomLineView"
+            app:layout_constraintEnd_toStartOf="@id/progressIcon"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/topLineView">
+
+            <FrameLayout
+                android:id="@id/buttonsContainer"
+                android:layout_width="48.0dp"
+                android:layout_height="48.0dp"
+                app:layout_constraintBottom_toBottomOf="@id/textView"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/textView">
+
+                <ImageButton
+                    android:id="@id/buttonPlay"
+                    android:layout_width="48.0dp"
+                    android:layout_height="48.0dp"
+                    android:background="@color/transparent"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_sound_glassy" />
+
+                <ImageButton
+                    android:id="@id/buttonStop"
+                    android:layout_width="48.0dp"
+                    android:layout_height="48.0dp"
+                    android:background="@color/transparent"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_stop_glassy"
+                    android:visibility="gone" />
             </FrameLayout>
-            <TextView android:textColor="@color/text_label01" android:id="@id/textView" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:textAlignment="viewStart" app:layout_constraintBottom_toTopOf="@id/translationView" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/buttonsContainer" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_chainStyle="packed" style="@style/heading02" />
-            <TextView android:textColor="@color/text_label04" android:ellipsize="end" android:id="@id/translationView" android:paddingTop="3.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="3" android:textAlignment="viewStart" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="@id/textView" app:layout_constraintStart_toStartOf="@id/textView" app:layout_constraintTop_toBottomOf="@id/textView" style="@style/body02" />
+
+            <TextView
+                android:id="@id/textView"
+                style="@style/heading02"
+                android:layout_width="0.0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12.0dp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text_label01"
+                app:layout_constraintBottom_toTopOf="@id/translationView"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/buttonsContainer"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed" />
+
+            <TextView
+                android:id="@id/translationView"
+                style="@style/body02"
+                android:layout_width="0.0dp"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="3"
+                android:paddingTop="3.0dp"
+                android:textAlignment="viewStart"
+                android:textColor="@color/text_label04"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="@id/textView"
+                app:layout_constraintStart_toStartOf="@id/textView"
+                app:layout_constraintTop_toBottomOf="@id/textView" />
         </androidx.constraintlayout.widget.ConstraintLayout>
-        <ImageView android:id="@id/progressIcon" android:layout_width="32.0dp" android:layout_height="32.0dp" android:scaleType="centerInside" android:layout_marginEnd="24.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <ImageView android:id="@id/newIcon" android:visibility="gone" android:layout_width="72.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_new_gradient" android:scaleType="centerInside" android:layout_marginEnd="4.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@id/progressIcon"
+            android:layout_width="32.0dp"
+            android:layout_height="32.0dp"
+            android:layout_marginEnd="24.0dp"
+            android:scaleType="centerInside"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@id/newIcon"
+            android:layout_width="72.0dp"
+            android:layout_height="48.0dp"
+            android:layout_marginEnd="4.0dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_new_gradient"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.aitsuki.swipe.SwipeLayout>

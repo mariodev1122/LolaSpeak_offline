@@ -1,16 +1,120 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.google.android.material.imageview.ShapeableImageView android:layout_width="0.0dp" android:layout_height="0.0dp" android:src="@drawable/chat_balloon_background" android:scaleType="fitXY" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:shapeAppearanceOverlay="@style/ImageRoundedCorners16" />
-    <FrameLayout android:id="@id/hintTitleContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="40.0dp" app:layout_constraintBottom_toBottomOf="@id/playButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/playButton">
-        <com.lolaspeak.lolaspeak.components.BitmapShaderTextView android:layout_gravity="center" android:id="@id/hintTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chats.conversation.guided.speaking.hint" app:bitmapShaderDrawable="@drawable/gradient_blue_purple" style="@style/button01" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:layout_width="0.0dp"
+        android:layout_height="0.0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/chat_balloon_background"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/ImageRoundedCorners16" />
+
+    <FrameLayout
+        android:id="@id/hintTitleContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="40.0dp"
+        app:layout_constraintBottom_toBottomOf="@id/playButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/playButton">
+
+        <com.lolaspeak.lolaspeak.components.BitmapShaderTextView
+            android:id="@id/hintTitle"
+            style="@style/button01"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/chats.conversation.guided.speaking.hint"
+            app:bitmapShaderDrawable="@drawable/gradient_blue_purple" />
     </FrameLayout>
-    <com.airbnb.lottie.LottieAnimationView android:id="@id/playButton" android:visibility="invisible" android:layout_width="32.0dp" android:layout_height="32.0dp" android:layout_marginTop="16.0dp" android:layout_marginStart="16.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <ImageButton android:id="@id/closeButton" android:background="@null" android:layout_width="32.0dp" android:layout_height="32.0dp" android:layout_marginTop="16.0dp" android:src="@drawable/ic_close_balloon" android:layout_marginEnd="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <TextView android:textColor="@color/bg_ui04" android:id="@id/hintText" android:paddingBottom="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:layout_marginBottom="16.0dp" android:text="@string/chats.conversation.guided.speaking.hint" app:layout_constraintBottom_toTopOf="@id/grammarButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/hintTitleContainer" style="@style/heading02" />
-    <androidx.constraintlayout.widget.ConstraintLayout android:gravity="center" android:id="@id/grammarButton" android:visibility="gone" android:layout_width="match_parent" android:layout_height="48.0dp" android:layout_marginBottom="16.0dp" android:foreground="@drawable/ripple_effect_8" android:layout_marginHorizontal="16.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/hintText">
-        <com.lolaspeak.lolaspeak.components.GradientBorderView android:layout_width="match_parent" android:layout_height="match_parent" app:cornerRadius="8.0dp" app:gradientBitmap="@drawable/gradient_border_blue_purple" app:strokeWidth="1.0dp" />
-        <ImageView android:id="@id/grammarButtonIcon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_glasses_gradient_20" android:layout_marginEnd="4.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/grammarButtonText" app:layout_constraintHorizontal_chainStyle="packed" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <com.lolaspeak.lolaspeak.components.BitmapShaderTextView android:id="@id/grammarButtonText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chats.conversation.free.speaking.details" android:layout_marginStart="8.0dp" app:bitmapShaderDrawable="@drawable/gradient_blue_purple" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/grammarButtonIcon" app:layout_constraintTop_toTopOf="parent" style="@style/body01" />
+
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@id/playButton"
+        android:layout_width="32.0dp"
+        android:layout_height="32.0dp"
+        android:layout_marginStart="16.0dp"
+        android:layout_marginTop="16.0dp"
+        android:visibility="invisible"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@id/closeButton"
+        android:layout_width="32.0dp"
+        android:layout_height="32.0dp"
+        android:layout_marginTop="16.0dp"
+        android:layout_marginEnd="16.0dp"
+        android:background="@null"
+        android:src="@drawable/ic_close_balloon"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/hintText"
+        style="@style/heading02"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16.0dp"
+        android:layout_marginBottom="16.0dp"
+        android:paddingBottom="8.0dp"
+        android:text="@string/chats.conversation.guided.speaking.hint"
+        android:textColor="@color/bg_ui04"
+        app:layout_constraintBottom_toTopOf="@id/grammarButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/hintTitleContainer" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/grammarButton"
+        android:layout_width="match_parent"
+        android:layout_height="48.0dp"
+        android:layout_marginHorizontal="16.0dp"
+        android:layout_marginBottom="16.0dp"
+        android:foreground="@drawable/ripple_effect_8"
+        android:gravity="center"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/hintText">
+
+        <com.lolaspeak.lolaspeak.components.GradientBorderView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cornerRadius="8.0dp"
+            app:gradientBitmap="@drawable/gradient_border_blue_purple"
+            app:strokeWidth="1.0dp" />
+
+        <ImageView
+            android:id="@id/grammarButtonIcon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4.0dp"
+            android:src="@drawable/ic_glasses_gradient_20"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/grammarButtonText"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.lolaspeak.lolaspeak.components.BitmapShaderTextView
+            android:id="@id/grammarButtonText"
+            style="@style/body01"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8.0dp"
+            android:text="@string/chats.conversation.free.speaking.details"
+            app:bitmapShaderDrawable="@drawable/gradient_blue_purple"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/grammarButtonIcon"
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

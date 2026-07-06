@@ -1,18 +1,111 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/words_background" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout android:layout_width="match_parent" android:layout_height="0.0dp" app:bottomGradientSize="32.0dp" app:layout_constraintBottom_toTopOf="@id/continueButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-        <androidx.core.widget.NestedScrollView android:id="@id/reasonsContainer" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent">
-            <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="32.0dp">
-                <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-                    <ImageButton android:id="@id/backButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_arrow_back_glassy" android:scaleType="centerInside" android:scaleX="@integer/layout.direction.sign" android:layout_marginStart="16.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                    <TextView android:textColor="@color/interface_int03" android:gravity="center" android:layout_width="0.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:text="@string/screen.feedback.with.options.title" android:textAlignment="gravity" android:layout_marginHorizontal="64.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading02" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/words_background">
+
+    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        app:bottomGradientSize="32.0dp"
+        app:layout_constraintBottom_toTopOf="@id/continueButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@id/reasonsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="32.0dp"
+                android:orientation="vertical">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageButton
+                        android:id="@id/backButton"
+                        android:layout_width="48.0dp"
+                        android:layout_height="48.0dp"
+                        android:layout_marginStart="16.0dp"
+                        android:layout_marginTop="24.0dp"
+                        android:background="@null"
+                        android:scaleType="centerInside"
+                        android:scaleX="@integer/layout.direction.sign"
+                        android:src="@drawable/ic_arrow_back_glassy"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        style="@style/heading02"
+                        android:layout_width="0.0dp"
+                        android:layout_height="48.0dp"
+                        android:layout_marginHorizontal="64.0dp"
+                        android:layout_marginTop="24.0dp"
+                        android:gravity="center"
+                        android:text="@string/screen.feedback.with.options.title"
+                        android:textAlignment="gravity"
+                        android:textColor="@color/interface_int03"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
-                <androidx.recyclerview.widget.RecyclerView android:id="@id/reasonsRecyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:overScrollMode="never" />
-                <TextView android:textColor="@color/text_label01" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:text="@string/screen.feedback.with.options.textarea.hint" android:textAlignment="textStart" android:layout_marginHorizontal="16.0dp" style="@style/body01" />
-                <EditText android:textColor="@color/text_label01" android:textColorHighlight="@color/text_label03" android:textColorHint="@color/text_label03" android:gravity="start|top" android:id="@id/reasonTextInput" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="140.0dp" android:layout_marginTop="24.0dp" android:hint="@string/screen.settings.cancel.subscription.collection.textarea.placeholder" android:lineSpacingExtra="4.0dp" android:inputType="textMultiLine" android:textCursorDrawable="@drawable/feedback_textarea_cursor" android:textAlignment="viewStart" android:layout_marginHorizontal="16.0dp" style="@style/body01" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@id/reasonsRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32.0dp"
+                    android:overScrollMode="never" />
+
+                <TextView
+                    style="@style/body01"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16.0dp"
+                    android:layout_marginTop="32.0dp"
+                    android:text="@string/screen.feedback.with.options.textarea.hint"
+                    android:textAlignment="textStart"
+                    android:textColor="@color/text_label01" />
+
+                <EditText
+                    android:id="@id/reasonTextInput"
+                    style="@style/body01"
+                    android:layout_width="match_parent"
+                    android:layout_height="140.0dp"
+                    android:layout_marginHorizontal="16.0dp"
+                    android:layout_marginTop="24.0dp"
+                    android:gravity="start|top"
+                    android:hint="@string/screen.settings.cancel.subscription.collection.textarea.placeholder"
+                    android:inputType="textMultiLine"
+                    android:lineSpacingExtra="4.0dp"
+                    android:padding="16.0dp"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/text_label01"
+                    android:textColorHighlight="@color/text_label03"
+                    android:textColorHint="@color/text_label03"
+                    android:textCursorDrawable="@drawable/feedback_textarea_cursor" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout>
-    <Button android:enabled="false" android:id="@id/continueButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="20.0dp" android:text="@string/common.continue" android:layout_marginHorizontal="16.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/PrimaryButtonStyle" />
+
+    <Button
+        android:id="@id/continueButton"
+        style="@style/PrimaryButtonStyle"
+        android:layout_width="match_parent"
+        android:layout_height="56.0dp"
+        android:layout_marginHorizontal="16.0dp"
+        android:layout_marginBottom="20.0dp"
+        android:enabled="false"
+        android:text="@string/common.continue"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

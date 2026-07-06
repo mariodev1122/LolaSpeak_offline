@@ -1,8 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:id="@id/gradientProgressContainer" android:layout_width="match_parent" android:layout_height="4.0dp"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <androidx.cardview.widget.CardView android:id="@id/gradientProgressBackground" android:layout_width="match_parent" android:layout_height="match_parent" app:cardBackgroundColor="@color/interface_int04" app:cardCornerRadius="2.0dp" />
-    <androidx.cardview.widget.CardView android:id="@id/gradientProgressProgress" android:layout_width="0.0dp" android:layout_height="match_parent" app:cardCornerRadius="2.0dp">
-        <View android:id="@id/gradient" android:background="@drawable/background_progress_gradient" android:layout_width="match_parent" android:layout_height="match_parent" />
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@id/gradientProgressContainer"
+    android:layout_width="match_parent"
+    android:layout_height="4.0dp">
+
+    <androidx.cardview.widget.CardView
+        android:id="@id/gradientProgressBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:cardBackgroundColor="@color/interface_int04"
+        app:cardCornerRadius="2.0dp" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@id/gradientProgressProgress"
+        android:layout_width="0.0dp"
+        android:layout_height="match_parent"
+        app:cardCornerRadius="2.0dp">
+
+        <View
+            android:id="@id/gradient"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/background_progress_gradient" />
     </androidx.cardview.widget.CardView>
 </FrameLayout>

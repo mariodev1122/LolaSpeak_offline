@@ -1,8 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:padding="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="116.0dp"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <View android:id="@id/backgroundView" android:layout_width="match_parent" android:layout_height="0.0dp" android:scaleType="fitXY" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <ImageView android:id="@id/iconView" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_marginTop="20.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/emojiView" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="@id/iconView" app:layout_constraintEnd_toEndOf="@id/iconView" app:layout_constraintStart_toStartOf="@id/iconView" app:layout_constraintTop_toTopOf="@id/iconView" style="@style/heading01" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/nameView" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="60.0dp" android:layout_marginHorizontal="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/body02" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="116.0dp"
+    android:padding="8.0dp">
+
+    <View
+        android:id="@id/backgroundView"
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:scaleType="fitXY"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@id/iconView"
+        android:layout_width="24.0dp"
+        android:layout_height="24.0dp"
+        android:layout_marginTop="20.0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/emojiView"
+        style="@style/heading01"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toBottomOf="@id/iconView"
+        app:layout_constraintEnd_toEndOf="@id/iconView"
+        app:layout_constraintStart_toStartOf="@id/iconView"
+        app:layout_constraintTop_toTopOf="@id/iconView" />
+
+    <TextView
+        android:id="@id/nameView"
+        style="@style/body02"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16.0dp"
+        android:layout_marginTop="60.0dp"
+        android:textColor="@color/text_label01"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,38 +1,222 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:gravity="bottom" android:orientation="vertical" android:id="@id/switchContainer" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.google.android.material.imageview.ShapeableImageView android:layout_width="match_parent" android:layout_height="0.0dp" android:src="@drawable/bottom_sheet_dialog_background" android:scaleType="fitXY" app:layout_constraintBottom_toBottomOf="@id/switchModal" app:layout_constraintTop_toTopOf="@id/switchModal" app:shapeAppearanceOverlay="@style/BottomSheetDialogRoundedShape" />
-    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/switchModal" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent">
-        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="30.0dp" android:layout_marginTop="32.0dp" android:layout_marginHorizontal="24.0dp">
-            <ImageView android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_shuffle_dialog" />
-            <TextView android:textColor="@color/text_label01" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/screen.practice.header.mode.shuffle" android:layout_marginStart="12.0dp" style="@style/body01" />
-            <androidx.legacy.widget.Space android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
-            <androidx.appcompat.widget.SwitchCompat android:theme="@style/SwitchCompact" android:id="@id/switchShuffle" android:layout_width="50.0dp" android:layout_height="30.0dp" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@id/switchContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="bottom"
+    android:orientation="vertical">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/bottom_sheet_dialog_background"
+        app:layout_constraintBottom_toBottomOf="@id/switchModal"
+        app:layout_constraintTop_toTopOf="@id/switchModal"
+        app:shapeAppearanceOverlay="@style/BottomSheetDialogRoundedShape" />
+
+    <LinearLayout
+        android:id="@id/switchModal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="30.0dp"
+            android:layout_marginHorizontal="24.0dp"
+            android:layout_marginTop="32.0dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="24.0dp"
+                android:layout_height="24.0dp"
+                android:src="@drawable/ic_shuffle_dialog" />
+
+            <TextView
+                style="@style/body01"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12.0dp"
+                android:text="@string/screen.practice.header.mode.shuffle"
+                android:textColor="@color/text_label01" />
+
+            <androidx.legacy.widget.Space
+                android:layout_width="0.0dp"
+                android:layout_height="0.0dp"
+                android:layout_weight="1.0" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@id/switchShuffle"
+                android:layout_width="50.0dp"
+                android:layout_height="30.0dp"
+                android:theme="@style/SwitchCompact" />
         </LinearLayout>
-        <ImageView android:id="@id/bottomLineView" android:layout_width="match_parent" android:layout_height="2.0dp" android:layout_marginTop="28.0dp" android:src="@drawable/words_category_top_line" android:scaleType="fitXY" />
-        <TextView android:textColor="@color/text_label04" android:id="@id/titleLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/screen.practice.mode.selector.shuffle.title" style="@style/body02" />
-        <RadioGroup android:layout_width="match_parent" android:layout_height="wrap_content">
-            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="116.0dp" android:layout_marginTop="24.0dp" android:layout_marginBottom="10.0dp">
-                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/readContainer" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" android:layout_marginStart="16.0dp">
-                    <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
-                        <RadioButton android:enabled="true" android:gravity="center" android:id="@id/readToggle" android:layout_width="64.0dp" android:layout_height="64.0dp" android:button="@null" android:textOn="@null" android:textOff="@null" />
-                        <ImageView android:layout_gravity="center" android:id="@id/readIcon" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_read_glassy" android:scaleType="centerInside" />
+
+        <ImageView
+            android:id="@id/bottomLineView"
+            android:layout_width="match_parent"
+            android:layout_height="2.0dp"
+            android:layout_marginTop="28.0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/words_category_top_line" />
+
+        <TextView
+            android:id="@id/titleLabel"
+            style="@style/body02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24.0dp"
+            android:text="@string/screen.practice.mode.selector.shuffle.title"
+            android:textColor="@color/text_label04" />
+
+        <RadioGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="116.0dp"
+                android:layout_marginTop="24.0dp"
+                android:layout_marginBottom="10.0dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@id/readContainer"
+                    android:layout_width="0.0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="16.0dp"
+                    android:layout_weight="1.0"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton
+                            android:id="@id/readToggle"
+                            android:layout_width="64.0dp"
+                            android:layout_height="64.0dp"
+                            android:button="@null"
+                            android:enabled="true"
+                            android:gravity="center"
+                            android:textOff="@null"
+                            android:textOn="@null" />
+
+                        <ImageView
+                            android:id="@id/readIcon"
+                            android:layout_width="32.0dp"
+                            android:layout_height="32.0dp"
+                            android:layout_gravity="center"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_read_glassy" />
                     </FrameLayout>
-                    <TextView android:textColor="@color/text_label01" android:id="@id/readLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:text="@string/screen.practice.header.mode.read.and.speak" android:alpha="0.4" android:textAlignment="center" style="@style/body02" />
+
+                    <TextView
+                        android:id="@id/readLabel"
+                        style="@style/body02"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12.0dp"
+                        android:alpha="0.4"
+                        android:text="@string/screen.practice.header.mode.read.and.speak"
+                        android:textAlignment="center"
+                        android:textColor="@color/text_label01" />
                 </LinearLayout>
-                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/listenContainer" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" android:layout_marginStart="16.0dp">
-                    <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
-                        <RadioButton android:enabled="true" android:gravity="center" android:id="@id/listenToggle" android:layout_width="64.0dp" android:layout_height="64.0dp" android:button="@null" android:textOn="@null" android:textOff="@null" />
-                        <ImageView android:layout_gravity="center" android:id="@id/listenIcon" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_listen_glassy" android:scaleType="centerInside" />
+
+                <LinearLayout
+                    android:id="@id/listenContainer"
+                    android:layout_width="0.0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="16.0dp"
+                    android:layout_weight="1.0"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton
+                            android:id="@id/listenToggle"
+                            android:layout_width="64.0dp"
+                            android:layout_height="64.0dp"
+                            android:button="@null"
+                            android:enabled="true"
+                            android:gravity="center"
+                            android:textOff="@null"
+                            android:textOn="@null" />
+
+                        <ImageView
+                            android:id="@id/listenIcon"
+                            android:layout_width="32.0dp"
+                            android:layout_height="32.0dp"
+                            android:layout_gravity="center"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_listen_glassy" />
                     </FrameLayout>
-                    <TextView android:textColor="@color/text_label01" android:id="@id/listenLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:text="@string/screen.practice.header.mode.listen.and.speak" android:alpha="0.4" android:textAlignment="center" style="@style/body02" />
+
+                    <TextView
+                        android:id="@id/listenLabel"
+                        style="@style/body02"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12.0dp"
+                        android:alpha="0.4"
+                        android:text="@string/screen.practice.header.mode.listen.and.speak"
+                        android:textAlignment="center"
+                        android:textColor="@color/text_label01" />
                 </LinearLayout>
-                <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@id/rememberContainer" android:layout_width="0.0dp" android:layout_height="match_parent" android:layout_weight="1.0" android:layout_marginStart="16.0dp" android:layout_marginEnd="16.0dp">
-                    <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content">
-                        <RadioButton android:enabled="true" android:gravity="center" android:id="@id/rememberToggle" android:layout_width="64.0dp" android:layout_height="64.0dp" android:button="@null" android:textOn="@null" android:textOff="@null" />
-                        <ImageView android:layout_gravity="center" android:id="@id/rememberIcon" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_remember_glassy" android:scaleType="centerInside" />
+
+                <LinearLayout
+                    android:id="@id/rememberContainer"
+                    android:layout_width="0.0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="16.0dp"
+                    android:layout_marginEnd="16.0dp"
+                    android:layout_weight="1.0"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <FrameLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content">
+
+                        <RadioButton
+                            android:id="@id/rememberToggle"
+                            android:layout_width="64.0dp"
+                            android:layout_height="64.0dp"
+                            android:button="@null"
+                            android:enabled="true"
+                            android:gravity="center"
+                            android:textOff="@null"
+                            android:textOn="@null" />
+
+                        <ImageView
+                            android:id="@id/rememberIcon"
+                            android:layout_width="32.0dp"
+                            android:layout_height="32.0dp"
+                            android:layout_gravity="center"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/ic_remember_glassy" />
                     </FrameLayout>
-                    <TextView android:textColor="@color/text_label01" android:id="@id/rememberLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:text="@string/screen.practice.header.mode.hidden.words" android:alpha="0.4" android:textAlignment="center" style="@style/body02" />
+
+                    <TextView
+                        android:id="@id/rememberLabel"
+                        style="@style/body02"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12.0dp"
+                        android:alpha="0.4"
+                        android:text="@string/screen.practice.header.mode.hidden.words"
+                        android:textAlignment="center"
+                        android:textColor="@color/text_label01" />
                 </LinearLayout>
             </LinearLayout>
         </RadioGroup>

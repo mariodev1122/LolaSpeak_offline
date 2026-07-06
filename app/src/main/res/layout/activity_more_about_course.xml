@@ -1,22 +1,131 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:background="@drawable/words_background" android:layout_width="match_parent" android:layout_height="match_parent" app:insetsMode="bottom"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout android:layout_width="match_parent" android:layout_height="0.0dp" app:bottomGradientSize="48.0dp" app:layout_constraintBottom_toTopOf="@id/continueButton" app:layout_constraintTop_toTopOf="parent">
-        <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0.0dp" app:layout_constraintBottom_toTopOf="@id/continueButton" app:layout_constraintTop_toTopOf="parent">
-            <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:insetsMode="top">
-                <ImageButton android:id="@id/closeButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_close_glassy" android:scaleType="centerInside" android:layout_marginEnd="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                <ImageView android:id="@id/courseTitleImage" android:layout_width="190.0dp" android:layout_height="80.0dp" android:scaleType="fitCenter" android:transitionName="episode_title" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/closeButton" />
-                <TextView android:textColor="@color/text_label04" android:id="@id/courseDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:layout_marginHorizontal="24.0dp" app:layout_constraintTop_toBottomOf="@id/courseTitleImage" style="@style/body02" />
-                <TextView android:textColor="@color/text_label01" android:id="@id/benefitsLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:text="@string/screen.course.about.you.will.learn" android:fontFamily="sans-serif-medium" android:layout_marginHorizontal="24.0dp" app:layout_constraintTop_toBottomOf="@id/courseDescription" style="@style/body01" />
-                <androidx.recyclerview.widget.RecyclerView android:id="@id/benefitsRecyclerView" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:paddingHorizontal="14.0dp" app:layout_constraintTop_toBottomOf="@id/benefitsLabel" />
-                <LinearLayout android:gravity="center" android:id="@id/englishLevelContainer" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/benefitsRecyclerView">
-                    <ImageView android:id="@id/englishLevelImage" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/intermediate" />
-                    <TextView android:textColor="@android:color/white" android:id="@id/englishLevelLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8.0dp" style="@style/body02" />
+<com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/words_background"
+    app:insetsMode="bottom">
+
+    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        app:bottomGradientSize="48.0dp"
+        app:layout_constraintBottom_toTopOf="@id/continueButton"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0.0dp"
+            app:layout_constraintBottom_toTopOf="@id/continueButton"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:insetsMode="top">
+
+                <ImageButton
+                    android:id="@id/closeButton"
+                    android:layout_width="48.0dp"
+                    android:layout_height="48.0dp"
+                    android:layout_marginTop="24.0dp"
+                    android:layout_marginEnd="16.0dp"
+                    android:background="@null"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_close_glassy"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageView
+                    android:id="@id/courseTitleImage"
+                    android:layout_width="190.0dp"
+                    android:layout_height="80.0dp"
+                    android:scaleType="fitCenter"
+                    android:transitionName="episode_title"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/closeButton" />
+
+                <TextView
+                    android:id="@id/courseDescription"
+                    style="@style/body02"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="24.0dp"
+                    android:layout_marginTop="12.0dp"
+                    android:textColor="@color/text_label04"
+                    app:layout_constraintTop_toBottomOf="@id/courseTitleImage" />
+
+                <TextView
+                    android:id="@id/benefitsLabel"
+                    style="@style/body01"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="24.0dp"
+                    android:layout_marginTop="32.0dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/screen.course.about.you.will.learn"
+                    android:textColor="@color/text_label01"
+                    app:layout_constraintTop_toBottomOf="@id/courseDescription" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@id/benefitsRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24.0dp"
+                    android:clipToPadding="false"
+                    android:paddingHorizontal="14.0dp"
+                    app:layout_constraintTop_toBottomOf="@id/benefitsLabel" />
+
+                <LinearLayout
+                    android:id="@id/englishLevelContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/benefitsRecyclerView">
+
+                    <ImageView
+                        android:id="@id/englishLevelImage"
+                        android:layout_width="32.0dp"
+                        android:layout_height="32.0dp"
+                        android:src="@drawable/intermediate" />
+
+                    <TextView
+                        android:id="@id/englishLevelLabel"
+                        style="@style/body02"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8.0dp"
+                        android:textColor="@android:color/white" />
                 </LinearLayout>
-                <androidx.recyclerview.widget.RecyclerView android:id="@id/statsRecyclerView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:nestedScrollingEnabled="false" app:layout_constraintTop_toBottomOf="@id/englishLevelContainer" />
-                <androidx.legacy.widget.Space android:layout_width="match_parent" android:layout_height="48.0dp" app:layout_constraintTop_toBottomOf="@id/statsRecyclerView" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@id/statsRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12.0dp"
+                    android:nestedScrollingEnabled="false"
+                    app:layout_constraintTop_toBottomOf="@id/englishLevelContainer" />
+
+                <androidx.legacy.widget.Space
+                    android:layout_width="match_parent"
+                    android:layout_height="48.0dp"
+                    app:layout_constraintTop_toBottomOf="@id/statsRecyclerView" />
             </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
         </androidx.core.widget.NestedScrollView>
     </com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout>
-    <Button android:id="@id/continueButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:text="@string/common.continue" android:layout_marginHorizontal="32.0dp" android:layout_marginVertical="20.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/PrimaryButtonStyle" />
+
+    <Button
+        android:id="@id/continueButton"
+        style="@style/PrimaryButtonStyle"
+        android:layout_width="match_parent"
+        android:layout_height="56.0dp"
+        android:layout_marginHorizontal="32.0dp"
+        android:layout_marginVertical="20.0dp"
+        android:text="@string/common.continue"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>

@@ -1,17 +1,140 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.google.android.material.imageview.ShapeableImageView android:layout_width="0.0dp" android:layout_height="0.0dp" android:foreground="@drawable/border_white_16" android:src="@drawable/chats_info_item_background" app:layout_constraintBottom_toBottomOf="@id/userInputExtraHintTextView" app:layout_constraintEnd_toEndOf="@id/userInputHintTextView" app:layout_constraintStart_toStartOf="@id/userInputHintTextView" app:layout_constraintTop_toTopOf="parent" app:shapeAppearanceOverlay="@style/ImageRoundedCorners16" />
-    <com.google.android.material.imageview.ShapeableImageView android:id="@id/userInputHintExpandedBackground" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="1.0dp" android:src="@drawable/chats_info_item_background" android:layout_marginHorizontal="1.0dp" app:layout_constraintBottom_toBottomOf="@id/userInputHintTextView" app:layout_constraintEnd_toEndOf="@id/userInputHintTextView" app:layout_constraintStart_toStartOf="@id/userInputHintTextView" app:layout_constraintTop_toTopOf="@id/userInputHintTextView" app:shapeAppearanceOverlay="@style/ChatHintTopRoundedCorners" />
-    <TextView android:textColor="@color/text_label02" android:id="@id/userInputHintTextView" android:paddingTop="24.0dp" android:paddingBottom="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" android:textAlignment="center" android:paddingHorizontal="20.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading03" />
-    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/userInputHintButton" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="44.0dp" app:layout_constraintBottom_toBottomOf="@id/userInputHintTextView" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/userInputHintTextView">
-        <ImageView android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_hint_24_glassy" android:scaleType="centerInside" android:layout_marginStart="10.0dp" />
-        <TextView android:textColor="@color/text_label01" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chats.conversation.guided.speaking.meaning.hint" android:layout_marginHorizontal="8.0dp" style="@style/body01" />
-        <View android:id="@id/userInputHintButtonChevron" android:background="@drawable/ic_chevron_down_glassy" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_marginEnd="10.0dp" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:layout_width="0.0dp"
+        android:layout_height="0.0dp"
+        android:foreground="@drawable/border_white_16"
+        android:src="@drawable/chats_info_item_background"
+        app:layout_constraintBottom_toBottomOf="@id/userInputExtraHintTextView"
+        app:layout_constraintEnd_toEndOf="@id/userInputHintTextView"
+        app:layout_constraintStart_toStartOf="@id/userInputHintTextView"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/ImageRoundedCorners16" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@id/userInputHintExpandedBackground"
+        android:layout_width="0.0dp"
+        android:layout_height="0.0dp"
+        android:layout_marginHorizontal="1.0dp"
+        android:layout_marginTop="1.0dp"
+        android:src="@drawable/chats_info_item_background"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/userInputHintTextView"
+        app:layout_constraintEnd_toEndOf="@id/userInputHintTextView"
+        app:layout_constraintStart_toStartOf="@id/userInputHintTextView"
+        app:layout_constraintTop_toTopOf="@id/userInputHintTextView"
+        app:shapeAppearanceOverlay="@style/ChatHintTopRoundedCorners" />
+
+    <TextView
+        android:id="@id/userInputHintTextView"
+        style="@style/heading03"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:paddingHorizontal="20.0dp"
+        android:paddingTop="24.0dp"
+        android:paddingBottom="24.0dp"
+        android:textAlignment="center"
+        android:textColor="@color/text_label02"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@id/userInputHintButton"
+        android:layout_width="wrap_content"
+        android:layout_height="44.0dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/userInputHintTextView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/userInputHintTextView">
+
+        <ImageView
+            android:layout_width="24.0dp"
+            android:layout_height="24.0dp"
+            android:layout_marginStart="10.0dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_hint_24_glassy" />
+
+        <TextView
+            style="@style/body01"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8.0dp"
+            android:text="@string/chats.conversation.guided.speaking.meaning.hint"
+            android:textColor="@color/text_label01" />
+
+        <View
+            android:id="@id/userInputHintButtonChevron"
+            android:layout_width="24.0dp"
+            android:layout_height="24.0dp"
+            android:layout_marginEnd="10.0dp"
+            android:background="@drawable/ic_chevron_down_glassy" />
     </LinearLayout>
-    <TextView android:textColor="@color/text_label02" android:id="@id/userInputExtraHintTextView" android:paddingTop="36.0dp" android:paddingBottom="24.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="100.0dp" android:includeFontPadding="false" android:textAlignment="center" android:paddingHorizontal="20.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/userInputHintTextView" style="@style/heading03" />
-    <com.lolaspeak.lolaspeak.components.ShimmerLayout android:id="@id/userInputHintSkeleton" android:paddingTop="36.0dp" android:paddingBottom="24.0dp" android:visibility="gone" android:layout_width="match_parent" android:layout_height="100.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/userInputHintTextView" app:shimmer_baseColor="#cfd5e2" app:shimmer_highlightAlpha="0.3" app:shimmer_speed="1.5" app:shimmer_tiltDegrees="30.0">
-        <View android:id="@id/line1" android:layout_width="0.0dp" android:layout_height="12.0dp" android:layout_marginHorizontal="24.0dp" app:layout_constraintBottom_toTopOf="@id/line2" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_chainStyle="packed" app:shimmer_cornerRadius="3.0dp" app:shimmer_placeholder="true" />
-        <View android:id="@id/line2" android:layout_width="0.0dp" android:layout_height="12.0dp" android:layout_marginTop="8.0dp" android:layout_marginHorizontal="60.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/line1" app:shimmer_cornerRadius="3.0dp" app:shimmer_placeholder="true" />
+
+    <TextView
+        android:id="@id/userInputExtraHintTextView"
+        style="@style/heading03"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:minHeight="100.0dp"
+        android:paddingHorizontal="20.0dp"
+        android:paddingTop="36.0dp"
+        android:paddingBottom="24.0dp"
+        android:textAlignment="center"
+        android:textColor="@color/text_label02"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/userInputHintTextView" />
+
+    <com.lolaspeak.lolaspeak.components.ShimmerLayout
+        android:id="@id/userInputHintSkeleton"
+        android:layout_width="match_parent"
+        android:layout_height="100.0dp"
+        android:paddingTop="36.0dp"
+        android:paddingBottom="24.0dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/userInputHintTextView"
+        app:shimmer_baseColor="#cfd5e2"
+        app:shimmer_highlightAlpha="0.3"
+        app:shimmer_speed="1.5"
+        app:shimmer_tiltDegrees="30.0">
+
+        <View
+            android:id="@id/line1"
+            android:layout_width="0.0dp"
+            android:layout_height="12.0dp"
+            android:layout_marginHorizontal="24.0dp"
+            app:layout_constraintBottom_toTopOf="@id/line2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed"
+            app:shimmer_cornerRadius="3.0dp"
+            app:shimmer_placeholder="true" />
+
+        <View
+            android:id="@id/line2"
+            android:layout_width="0.0dp"
+            android:layout_height="12.0dp"
+            android:layout_marginHorizontal="60.0dp"
+            android:layout_marginTop="8.0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/line1"
+            app:shimmer_cornerRadius="3.0dp"
+            app:shimmer_placeholder="true" />
     </com.lolaspeak.lolaspeak.components.ShimmerLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

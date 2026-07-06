@@ -1,11 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:background="@color/bg_ui04" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <ImageButton android:layout_gravity="end" android:id="@id/closeDialog" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_close" android:layout_marginEnd="16.0dp" />
-    <ImageView android:layout_gravity="center_horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="98.0dp" android:src="@drawable/ic_mail_new" />
-    <TextView android:textSize="24.0dp" android:textColor="@color/text_label01" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="30.0dp" android:text="@string/screen.setting.auth.confirm.title" android:fontFamily="sans-serif-medium" android:textAlignment="center" android:paddingHorizontal="32.0dp" />
-    <TextView android:textSize="16.0dp" android:textColor="@color/text_label01" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/screen.setting.auth.confirm.message" android:fontFamily="sans-serif-light" android:textAlignment="center" android:paddingHorizontal="32.0dp" />
-    <TextView android:textSize="16.0dp" android:textColor="@color/text_label01" android:id="@id/emailLabel" android:layout_width="match_parent" android:layout_height="24.0dp" android:fontFamily="sans-serif-black" android:textAlignment="center" android:paddingHorizontal="32.0dp" />
-    <androidx.legacy.widget.Space android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_weight="1.0" />
-    <Button android:id="@id/openEmail" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="20.0dp" android:text="@string/screen.setting.auth.open.email" android:layout_marginHorizontal="32.0dp" style="@style/PrimaryButtonStyle" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_ui04"
+    android:orientation="vertical">
+
+    <ImageButton
+        android:id="@id/closeDialog"
+        android:layout_width="48.0dp"
+        android:layout_height="48.0dp"
+        android:layout_gravity="end"
+        android:layout_marginTop="24.0dp"
+        android:layout_marginEnd="16.0dp"
+        android:background="@null"
+        android:src="@drawable/ic_close" />
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="98.0dp"
+        android:src="@drawable/ic_mail_new" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30.0dp"
+        android:fontFamily="sans-serif-medium"
+        android:paddingHorizontal="32.0dp"
+        android:text="@string/screen.setting.auth.confirm.title"
+        android:textAlignment="center"
+        android:textColor="@color/text_label01"
+        android:textSize="24.0dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24.0dp"
+        android:fontFamily="sans-serif-light"
+        android:paddingHorizontal="32.0dp"
+        android:text="@string/screen.setting.auth.confirm.message"
+        android:textAlignment="center"
+        android:textColor="@color/text_label01"
+        android:textSize="16.0dp" />
+
+    <TextView
+        android:id="@id/emailLabel"
+        android:layout_width="match_parent"
+        android:layout_height="24.0dp"
+        android:fontFamily="sans-serif-black"
+        android:paddingHorizontal="32.0dp"
+        android:textAlignment="center"
+        android:textColor="@color/text_label01"
+        android:textSize="16.0dp" />
+
+    <androidx.legacy.widget.Space
+        android:layout_width="0.0dp"
+        android:layout_height="0.0dp"
+        android:layout_weight="1.0" />
+
+    <Button
+        android:id="@id/openEmail"
+        style="@style/PrimaryButtonStyle"
+        android:layout_width="match_parent"
+        android:layout_height="56.0dp"
+        android:layout_marginHorizontal="32.0dp"
+        android:layout_marginBottom="20.0dp"
+        android:text="@string/screen.setting.auth.open.email" />
 </LinearLayout>

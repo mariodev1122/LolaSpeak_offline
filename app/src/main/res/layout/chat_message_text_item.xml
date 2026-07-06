@@ -1,17 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16.0dp" android:paddingEnd="40.0dp" android:layout_marginVertical="12.0dp"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/textMessageContainer" android:background="@drawable/chat_partner_text_message_default_bg" android:paddingTop="16.0dp" android:paddingBottom="64.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="16.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-        <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-            <TextView android:textColor="@color/text_label01" android:id="@id/translationTextView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAlignment="textStart" android:textFontWeight="400" style="@style/heading02" />
-            <TextView android:textColor="@color/text_label01" android:id="@id/messageTextView" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="This is a text message!" android:textAlignment="textStart" android:textFontWeight="400" style="@style/heading02" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="12.0dp"
+    android:paddingStart="16.0dp"
+    android:paddingEnd="40.0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/textMessageContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/chat_partner_text_message_default_bg"
+        android:paddingHorizontal="16.0dp"
+        android:paddingTop="16.0dp"
+        android:paddingBottom="64.0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@id/translationTextView"
+                style="@style/heading02"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAlignment="textStart"
+                android:textColor="@color/text_label01"
+                android:textFontWeight="400"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@id/messageTextView"
+                style="@style/heading02"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="This is a text message!"
+                android:textAlignment="textStart"
+                android:textColor="@color/text_label01"
+                android:textFontWeight="400" />
         </FrameLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <androidx.constraintlayout.widget.ConstraintLayout android:orientation="horizontal" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="@id/textMessageContainer" app:layout_constraintStart_toStartOf="@id/textMessageContainer">
-        <FrameLayout android:id="@id/messageImageContainer" android:layout_width="64.0dp" android:layout_height="64.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/favoritesButton" app:layout_constraintHorizontal_bias="1.0" app:layout_constraintHorizontal_chainStyle="spread_inside" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-            <com.google.android.material.imageview.ShapeableImageView android:layout_gravity="center" android:id="@id/messageImage" android:layout_width="32.0dp" android:layout_height="32.0dp" android:scaleType="centerCrop" app:shapeAppearanceOverlay="@style/ShareImageRoundedCorners16" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/textMessageContainer"
+        app:layout_constraintStart_toStartOf="@id/textMessageContainer">
+
+        <FrameLayout
+            android:id="@id/messageImageContainer"
+            android:layout_width="64.0dp"
+            android:layout_height="64.0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/favoritesButton"
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintHorizontal_chainStyle="spread_inside"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@id/messageImage"
+                android:layout_width="32.0dp"
+                android:layout_height="32.0dp"
+                android:layout_gravity="center"
+                android:scaleType="centerCrop"
+                app:shapeAppearanceOverlay="@style/ShareImageRoundedCorners16" />
         </FrameLayout>
-        <ImageButton android:id="@id/favoritesButton" android:background="@null" android:layout_width="64.0dp" android:layout_height="64.0dp" android:src="@drawable/ic_favorites_add_white_48" android:alpha="0.5" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/translateButton" app:layout_constraintStart_toEndOf="@id/messageImageContainer" app:layout_constraintTop_toTopOf="parent" />
-        <ImageButton android:id="@id/translateButton" android:background="@null" android:layout_width="64.0dp" android:layout_height="64.0dp" android:src="@drawable/ic_translate_white" android:alpha="0.5" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="1.0" app:layout_constraintStart_toEndOf="@id/favoritesButton" app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
+            android:id="@id/favoritesButton"
+            android:layout_width="64.0dp"
+            android:layout_height="64.0dp"
+            android:alpha="0.5"
+            android:background="@null"
+            android:src="@drawable/ic_favorites_add_white_48"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/translateButton"
+            app:layout_constraintStart_toEndOf="@id/messageImageContainer"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
+            android:id="@id/translateButton"
+            android:layout_width="64.0dp"
+            android:layout_height="64.0dp"
+            android:alpha="0.5"
+            android:background="@null"
+            android:src="@drawable/ic_translate_white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintStart_toEndOf="@id/favoritesButton"
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

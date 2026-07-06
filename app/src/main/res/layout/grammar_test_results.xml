@@ -1,25 +1,184 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.airbnb.lottie.LottieAnimationView android:id="@id/resultsAnimation" android:layout_width="match_parent" android:layout_height="0.0dp" android:scaleX="@integer/layout.direction.sign" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintDimensionRatio="103:163" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="@id/resultsAnimation" app:layout_constraintEnd_toEndOf="@id/resultsAnimation" app:layout_constraintStart_toStartOf="@id/resultsAnimation" app:layout_constraintTop_toTopOf="@id/resultsAnimation">
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/onboarding.vocabulary.test.grammar.result.header.title" android:breakStrategy="balanced" android:layout_marginHorizontal="32.0dp" app:layout_constraintBottom_toBottomOf="@id/topStartInset" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/topStartInset" app:layout_constraintVertical_bias="0.2" style="@style/heading01" />
-        <View android:id="@id/topStartInset" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintHeight_percent="0.5454" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintWidth_percent="0.247" />
-        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:paddingHorizontal="8.0dp" app:layout_constraintBottom_toBottomOf="@id/topStartInset" app:layout_constraintEnd_toEndOf="@id/topStartInset" app:layout_constraintStart_toEndOf="@id/topStartInset" app:layout_constraintWidth_percent="0.475">
-            <TextView android:textColor="@color/text_label04" android:id="@id/estimatedText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:text="@string/onboarding.vocabulary.test.grammar.result.now.title" android:alpha="0.0" style="@style/heading03" />
-            <TextView android:textSize="36.0dp" android:textColor="@color/text_label01" android:id="@id/todayLevel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="A2" android:alpha="0.0" style="@style/display02" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@id/resultsAnimation"
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:scaleX="@integer/layout.direction.sign"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintDimensionRatio="103:163"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="0.0dp"
+        android:layout_height="0.0dp"
+        app:layout_constraintBottom_toBottomOf="@id/resultsAnimation"
+        app:layout_constraintEnd_toEndOf="@id/resultsAnimation"
+        app:layout_constraintStart_toStartOf="@id/resultsAnimation"
+        app:layout_constraintTop_toTopOf="@id/resultsAnimation">
+
+        <TextView
+            style="@style/heading01"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="32.0dp"
+            android:breakStrategy="balanced"
+            android:gravity="center"
+            android:text="@string/onboarding.vocabulary.test.grammar.result.header.title"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toBottomOf="@id/topStartInset"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/topStartInset"
+            app:layout_constraintVertical_bias="0.2" />
+
+        <View
+            android:id="@id/topStartInset"
+            android:layout_width="0.0dp"
+            android:layout_height="0.0dp"
+            app:layout_constraintHeight_percent="0.5454"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.247" />
+
+        <LinearLayout
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="8.0dp"
+            app:layout_constraintBottom_toBottomOf="@id/topStartInset"
+            app:layout_constraintEnd_toEndOf="@id/topStartInset"
+            app:layout_constraintStart_toEndOf="@id/topStartInset"
+            app:layout_constraintWidth_percent="0.475">
+
+            <TextView
+                android:id="@id/estimatedText"
+                style="@style/heading03"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8.0dp"
+                android:alpha="0.0"
+                android:text="@string/onboarding.vocabulary.test.grammar.result.now.title"
+                android:textColor="@color/text_label04" />
+
+            <TextView
+                android:id="@id/todayLevel"
+                style="@style/display02"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.0"
+                android:text="A2"
+                android:textColor="@color/text_label01"
+                android:textSize="36.0dp" />
         </LinearLayout>
-        <View android:id="@id/topEndInset" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHeight_percent="0.5454" app:layout_constraintTop_toTopOf="parent" app:layout_constraintWidth_percent="0.2745" />
-        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:paddingHorizontal="8.0dp" app:layout_constraintBottom_toBottomOf="@id/topStartInset" app:layout_constraintEnd_toStartOf="@id/topEndInset" app:layout_constraintStart_toStartOf="@id/topEndInset" app:layout_constraintWidth_percent="0.475">
-            <TextView android:textColor="@color/text_label04" android:id="@id/nextMilestoneText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:text="@string/words.test.result.future.count" android:alpha="0.0" style="@style/heading03" />
-            <TextView android:textSize="36.0dp" android:textColor="@color/text_label01" android:id="@id/nextLevel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="A2+" android:alpha="0.0" style="@style/display02" />
+
+        <View
+            android:id="@id/topEndInset"
+            android:layout_width="0.0dp"
+            android:layout_height="0.0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.5454"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.2745" />
+
+        <LinearLayout
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="8.0dp"
+            app:layout_constraintBottom_toBottomOf="@id/topStartInset"
+            app:layout_constraintEnd_toStartOf="@id/topEndInset"
+            app:layout_constraintStart_toStartOf="@id/topEndInset"
+            app:layout_constraintWidth_percent="0.475">
+
+            <TextView
+                android:id="@id/nextMilestoneText"
+                style="@style/heading03"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8.0dp"
+                android:alpha="0.0"
+                android:text="@string/words.test.result.future.count"
+                android:textColor="@color/text_label04" />
+
+            <TextView
+                android:id="@id/nextLevel"
+                style="@style/display02"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.0"
+                android:text="A2+"
+                android:textColor="@color/text_label01"
+                android:textSize="36.0dp" />
         </LinearLayout>
-        <View android:id="@id/bottomStartInset" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintHeight_percent="0.1583" app:layout_constraintStart_toStartOf="parent" app:layout_constraintWidth_percent="0.247" />
-        <TextView android:textColor="@color/text_label01" android:id="@id/todayText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/paywall.guide.option_1.title" android:alpha="0.0" android:paddingHorizontal="8.0dp" app:layout_constraintBottom_toTopOf="@id/bottomStartInset" app:layout_constraintEnd_toEndOf="@id/bottomStartInset" app:layout_constraintStart_toEndOf="@id/bottomStartInset" app:layout_constraintWidth_percent="0.475" style="@style/heading03" />
-        <View android:id="@id/bottomEndInset" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHeight_percent="0.1583" app:layout_constraintWidth_percent="0.2745" />
-        <LinearLayout android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:paddingHorizontal="8.0dp" app:layout_constraintBottom_toTopOf="@id/bottomEndInset" app:layout_constraintEnd_toStartOf="@id/bottomEndInset" app:layout_constraintStart_toStartOf="@id/bottomEndInset" app:layout_constraintWidth_percent="0.475">
-            <TextView android:textSize="36.0dp" android:textColor="@color/text_label01" android:id="@id/nextLevelDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="28" android:alpha="0.0" style="@style/display02" />
-            <TextView android:textColor="@color/text_label01" android:id="@id/nextLevelMonth" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="-4.0dp" android:text="October" android:alpha="0.0" style="@style/heading03" />
+
+        <View
+            android:id="@id/bottomStartInset"
+            android:layout_width="0.0dp"
+            android:layout_height="0.0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHeight_percent="0.1583"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintWidth_percent="0.247" />
+
+        <TextView
+            android:id="@id/todayText"
+            style="@style/heading03"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:alpha="0.0"
+            android:paddingHorizontal="8.0dp"
+            android:text="@string/paywall.guide.option_1.title"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toTopOf="@id/bottomStartInset"
+            app:layout_constraintEnd_toEndOf="@id/bottomStartInset"
+            app:layout_constraintStart_toEndOf="@id/bottomStartInset"
+            app:layout_constraintWidth_percent="0.475" />
+
+        <View
+            android:id="@id/bottomEndInset"
+            android:layout_width="0.0dp"
+            android:layout_height="0.0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.1583"
+            app:layout_constraintWidth_percent="0.2745" />
+
+        <LinearLayout
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="8.0dp"
+            app:layout_constraintBottom_toTopOf="@id/bottomEndInset"
+            app:layout_constraintEnd_toStartOf="@id/bottomEndInset"
+            app:layout_constraintStart_toStartOf="@id/bottomEndInset"
+            app:layout_constraintWidth_percent="0.475">
+
+            <TextView
+                android:id="@id/nextLevelDate"
+                style="@style/display02"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:alpha="0.0"
+                android:text="28"
+                android:textColor="@color/text_label01"
+                android:textSize="36.0dp" />
+
+            <TextView
+                android:id="@id/nextLevelMonth"
+                style="@style/heading03"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-4.0dp"
+                android:alpha="0.0"
+                android:text="October"
+                android:textColor="@color/text_label01" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

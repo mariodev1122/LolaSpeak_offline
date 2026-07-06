@@ -1,7 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:orientation="horizontal" android:background="@drawable/goal_achieved_notification_bg" android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:id="@id/starImage" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_marginTop="16.0dp" android:src="@drawable/ic_star_24_yellow" android:layout_marginStart="16.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/congratulationsText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="18.0dp" android:text="@string/chats.conversation.free.speaking.goals.popup.header" android:textAlignment="textStart" android:layout_marginStart="16.0dp" android:layout_marginEnd="20.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/starImage" app:layout_constraintTop_toTopOf="parent" style="@style/heading03" />
-    <TextView android:textColor="@color/text_label04" android:id="@id/taskText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="4.0dp" android:layout_marginBottom="20.0dp" android:text="@string/chats.conversation.free.speaking.goals.popup.header" android:textAlignment="textStart" android:layout_marginStart="16.0dp" android:layout_marginEnd="20.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/starImage" app:layout_constraintTop_toBottomOf="@id/congratulationsText" style="@style/body02" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/goal_achieved_notification_bg"
+    android:orientation="horizontal">
+
+    <ImageView
+        android:id="@id/starImage"
+        android:layout_width="24.0dp"
+        android:layout_height="24.0dp"
+        android:layout_marginStart="16.0dp"
+        android:layout_marginTop="16.0dp"
+        android:src="@drawable/ic_star_24_yellow"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/congratulationsText"
+        style="@style/heading03"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16.0dp"
+        android:layout_marginTop="18.0dp"
+        android:layout_marginEnd="20.0dp"
+        android:text="@string/chats.conversation.free.speaking.goals.popup.header"
+        android:textAlignment="textStart"
+        android:textColor="@color/text_label01"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/starImage"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/taskText"
+        style="@style/body02"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16.0dp"
+        android:layout_marginTop="4.0dp"
+        android:layout_marginEnd="20.0dp"
+        android:layout_marginBottom="20.0dp"
+        android:text="@string/chats.conversation.free.speaking.goals.popup.header"
+        android:textAlignment="textStart"
+        android:textColor="@color/text_label04"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/starImage"
+        app:layout_constraintTop_toBottomOf="@id/congratulationsText" />
 </androidx.constraintlayout.widget.ConstraintLayout>

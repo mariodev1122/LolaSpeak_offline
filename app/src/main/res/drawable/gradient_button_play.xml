@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector android:height="68.0dp" android:width="68.0dp" android:viewportWidth="68.0" android:viewportHeight="68.0"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
-    <path android:fillColor="@drawable/gradient_button_play__0" android:pathData="M34,34m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" />
-    <path android:fillColor="#ffffff" android:pathData="M26.142,33.821L26.142,23.114C26.142,21.64 27.78,20.756 29.012,21.566L45.29,32.274C46.402,33.006 46.402,34.637 45.29,35.368L29.012,46.076C27.78,46.886 26.142,46.002 26.142,44.528L26.142,33.821Z" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="68.0dp"
+    android:height="68.0dp"
+    android:viewportWidth="68.0"
+    android:viewportHeight="68.0">
+    <path
+        android:fillColor="@drawable/gradient_button_play__0"
+        android:pathData="M34,34m-34,0a34,34 0,1 1,68 0a34,34 0,1 1,-68 0" />
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M26.142,33.821L26.142,23.114C26.142,21.64 27.78,20.756 29.012,21.566L45.29,32.274C46.402,33.006 46.402,34.637 45.29,35.368L29.012,46.076C27.78,46.886 26.142,46.002 26.142,44.528L26.142,33.821Z" />
 </vector>

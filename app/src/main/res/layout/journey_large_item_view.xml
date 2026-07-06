@@ -1,17 +1,145 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <androidx.cardview.widget.CardView android:id="@id/itemImageContainer" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginHorizontal="24.0dp" app:cardBackgroundColor="@color/bg_ui15" app:cardCornerRadius="16.0dp" app:cardElevation="0.0dp" app:layout_constraintDimensionRatio="1:1" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-        <ImageView android:id="@id/itemImageView" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" />
-        <TextureView android:id="@id/videoTexture" android:layout_width="match_parent" android:layout_height="match_parent" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <androidx.cardview.widget.CardView
+        android:id="@id/itemImageContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:layout_marginHorizontal="24.0dp"
+        app:cardBackgroundColor="@color/bg_ui15"
+        app:cardCornerRadius="16.0dp"
+        app:cardElevation="0.0dp"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@id/itemImageView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop" />
+
+        <TextureView
+            android:id="@id/videoTexture"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
     </androidx.cardview.widget.CardView>
-    <TextView android:textColor="@color/journey_color_episodes" android:gravity="start|center" android:id="@id/typeTextView" android:background="@drawable/background_journey_grey_r8" android:padding="12.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:minHeight="24.0dp" android:text="@string/content.kind.episode" android:drawablePadding="8.0dp" android:textAlignment="gravity" android:layout_marginStart="12.0dp" app:drawableStartCompat="@drawable/ic_journey_episode_24" app:layout_constraintStart_toStartOf="@id/itemImageContainer" app:layout_constraintTop_toTopOf="@id/itemImageContainer" style="@style/heading03" />
-    <ImageView android:id="@id/starsImage" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:src="@drawable/journey_episode_stars" app:layout_constraintBottom_toTopOf="@id/completionsText" app:layout_constraintStart_toStartOf="@id/completionsText" />
-    <TextView android:textSize="13.0dp" android:textColor="@color/text_label01" android:id="@id/completionsText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="20.0dp" android:text="@string/screen.journey.first.item.completions" android:fontFamily="sans-serif-medium" android:layout_marginStart="20.0dp" app:layout_constraintBottom_toBottomOf="@id/itemImageContainer" app:layout_constraintStart_toStartOf="@id/itemImageContainer" />
-    <TextView android:textSize="15.0dp" android:textColor="@color/text_label02" android:gravity="center" android:id="@id/timerTextView" android:background="@drawable/bg_white_16" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="32.0dp" android:layout_marginBottom="20.0dp" android:text="00 : 00 : 00" android:drawablePadding="8.0dp" android:fontFamily="sans-serif" android:textAlignment="gravity" android:layoutDirection="ltr" android:paddingStart="5.0dp" android:paddingEnd="16.0dp" android:textFontWeight="600" app:drawableStartCompat="@drawable/ic_timer_black_24" app:layout_constraintBottom_toBottomOf="@id/itemImageContainer" app:layout_constraintEnd_toEndOf="@id/itemImageContainer" app:layout_constraintStart_toStartOf="@id/itemImageContainer" />
-    <LinearLayout android:gravity="center" android:id="@id/startButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginTop="24.0dp" android:layout_marginHorizontal="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/itemImageContainer">
-        <ImageView android:layout_gravity="end|center" android:id="@id/startButtonLockIcon" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_journey_star" android:layout_marginEnd="4.0dp" app:tint="@color/primary_button_text" />
-        <TextView android:textSize="20.0dp" android:gravity="center" android:layout_gravity="center" android:id="@id/startButtonText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/personalizing.button.start" android:maxLines="1" android:textAlignment="gravity" android:lineHeight="28.0dp" app:autoSizeMaxTextSize="20.0dp" app:autoSizeMinTextSize="6.0dp" app:autoSizeTextType="uniform" style="@style/PrimaryButtonStyle" />
+
+    <TextView
+        android:id="@id/typeTextView"
+        style="@style/heading03"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12.0dp"
+        android:layout_marginTop="12.0dp"
+        android:background="@drawable/background_journey_grey_r8"
+        android:drawablePadding="8.0dp"
+        android:gravity="start|center"
+        android:minHeight="24.0dp"
+        android:padding="12.0dp"
+        android:text="@string/content.kind.episode"
+        android:textAlignment="gravity"
+        android:textColor="@color/journey_color_episodes"
+        app:drawableStartCompat="@drawable/ic_journey_episode_24"
+        app:layout_constraintStart_toStartOf="@id/itemImageContainer"
+        app:layout_constraintTop_toTopOf="@id/itemImageContainer" />
+
+    <ImageView
+        android:id="@id/starsImage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8.0dp"
+        android:src="@drawable/journey_episode_stars"
+        app:layout_constraintBottom_toTopOf="@id/completionsText"
+        app:layout_constraintStart_toStartOf="@id/completionsText" />
+
+    <TextView
+        android:id="@id/completionsText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20.0dp"
+        android:layout_marginBottom="20.0dp"
+        android:fontFamily="sans-serif-medium"
+        android:text="@string/screen.journey.first.item.completions"
+        android:textColor="@color/text_label01"
+        android:textSize="13.0dp"
+        app:layout_constraintBottom_toBottomOf="@id/itemImageContainer"
+        app:layout_constraintStart_toStartOf="@id/itemImageContainer" />
+
+    <TextView
+        android:id="@id/timerTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="32.0dp"
+        android:layout_marginBottom="20.0dp"
+        android:background="@drawable/bg_white_16"
+        android:drawablePadding="8.0dp"
+        android:fontFamily="sans-serif"
+        android:gravity="center"
+        android:layoutDirection="ltr"
+        android:paddingStart="5.0dp"
+        android:paddingEnd="16.0dp"
+        android:text="00 : 00 : 00"
+        android:textAlignment="gravity"
+        android:textColor="@color/text_label02"
+        android:textFontWeight="600"
+        android:textSize="15.0dp"
+        android:visibility="gone"
+        app:drawableStartCompat="@drawable/ic_timer_black_24"
+        app:layout_constraintBottom_toBottomOf="@id/itemImageContainer"
+        app:layout_constraintEnd_toEndOf="@id/itemImageContainer"
+        app:layout_constraintStart_toStartOf="@id/itemImageContainer" />
+
+    <LinearLayout
+        android:id="@id/startButton"
+        android:layout_width="match_parent"
+        android:layout_height="56.0dp"
+        android:layout_marginHorizontal="24.0dp"
+        android:layout_marginTop="24.0dp"
+        android:gravity="center"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/itemImageContainer">
+
+        <ImageView
+            android:id="@id/startButtonLockIcon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|center"
+            android:layout_marginEnd="4.0dp"
+            android:src="@drawable/ic_journey_star"
+            android:visibility="gone"
+            app:tint="@color/primary_button_text" />
+
+        <TextView
+            android:id="@id/startButtonText"
+            style="@style/PrimaryButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:lineHeight="28.0dp"
+            android:maxLines="1"
+            android:text="@string/personalizing.button.start"
+            android:textAlignment="gravity"
+            android:textSize="20.0dp"
+            app:autoSizeMaxTextSize="20.0dp"
+            app:autoSizeMinTextSize="6.0dp"
+            app:autoSizeTextType="uniform" />
     </LinearLayout>
-    <ImageView android:id="@id/trailImageView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/journey_item_curve_left" android:adjustViewBounds="true" android:layout_marginStart="71.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/startButton" />
+
+    <ImageView
+        android:id="@id/trailImageView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="71.0dp"
+        android:adjustViewBounds="true"
+        android:src="@drawable/journey_item_curve_left"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/startButton" />
 </androidx.constraintlayout.widget.ConstraintLayout>

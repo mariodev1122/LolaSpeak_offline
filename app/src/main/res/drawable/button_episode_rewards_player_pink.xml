@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<selector android:autoMirrored="true"
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<selector xmlns:android="http://schemas.android.com/apk/res/android" android:autoMirrored="true">
     <item android:state_selected="true">
         <layer-list>
             <item android:drawable="@drawable/ic_round_border_40_pink" />
-            <item android:gravity="center" android:drawable="@drawable/ic_stop" />
+            <item android:drawable="@drawable/ic_stop" android:gravity="center" />
         </layer-list>
     </item>
     <item>
         <layer-list>
             <item android:drawable="@drawable/ic_round_border_40_pink" />
-            <item android:gravity="center" android:drawable="@drawable/ic_sound" />
+            <item android:drawable="@drawable/ic_sound" android:gravity="center" />
         </layer-list>
     </item>
 </selector>

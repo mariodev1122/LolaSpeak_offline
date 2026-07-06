@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape android:dither="true" android:shape="oval"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <size android:height="126.0dp" android:width="126.0dp" />
-    <gradient android:startColor="#001984b8" android:endColor="#ff2280b6" android:angle="90.0" android:type="linear" />
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:dither="true"
+    android:shape="oval">
+    <size
+        android:width="126.0dp"
+        android:height="126.0dp" />
+    <gradient
+        android:angle="90.0"
+        android:endColor="#ff2280b6"
+        android:startColor="#001984b8"
+        android:type="linear" />
 </shape>

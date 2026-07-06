@@ -1,16 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageButton android:id="@id/favoritesButton" android:background="@color/transparent" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="32.0dp" android:src="@drawable/ic_favorites_add_pronunciation_48_glassy" android:scaleType="centerInside" android:layout_marginStart="32.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <ImageButton android:id="@id/translateButton" android:background="@color/transparent" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="32.0dp" android:src="@drawable/ic_translate_glassy" android:scaleType="centerInside" android:layout_marginEnd="32.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <androidx.cardview.widget.CardView android:id="@id/videoViewContainer" android:layout_width="116.0dp" android:layout_height="116.0dp" android:layout_marginTop="32.0dp" app:cardBackgroundColor="@color/transparent" app:cardCornerRadius="58.0dp" app:cardElevation="0.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-        <com.lolaspeak.lolaspeak.components.PronunciationProgress android:id="@id/pronunciationProgress" android:layout_width="116.0dp" android:layout_height="116.0dp" />
-        <ImageView android:id="@id/imageView" android:layout_width="116.0dp" android:layout_height="116.0dp" android:scaleType="centerCrop" />
-        <TextureView android:id="@id/videoTexture" android:layout_width="116.0dp" android:layout_height="116.0dp" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageButton
+        android:id="@id/favoritesButton"
+        android:layout_width="48.0dp"
+        android:layout_height="48.0dp"
+        android:layout_marginStart="32.0dp"
+        android:layout_marginTop="32.0dp"
+        android:background="@color/transparent"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_favorites_add_pronunciation_48_glassy"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@id/translateButton"
+        android:layout_width="48.0dp"
+        android:layout_height="48.0dp"
+        android:layout_marginTop="32.0dp"
+        android:layout_marginEnd="32.0dp"
+        android:background="@color/transparent"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_translate_glassy"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@id/videoViewContainer"
+        android:layout_width="116.0dp"
+        android:layout_height="116.0dp"
+        android:layout_marginTop="32.0dp"
+        app:cardBackgroundColor="@color/transparent"
+        app:cardCornerRadius="58.0dp"
+        app:cardElevation="0.0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.lolaspeak.lolaspeak.components.PronunciationProgress
+            android:id="@id/pronunciationProgress"
+            android:layout_width="116.0dp"
+            android:layout_height="116.0dp" />
+
+        <ImageView
+            android:id="@id/imageView"
+            android:layout_width="116.0dp"
+            android:layout_height="116.0dp"
+            android:scaleType="centerCrop" />
+
+        <TextureView
+            android:id="@id/videoTexture"
+            android:layout_width="116.0dp"
+            android:layout_height="116.0dp" />
     </androidx.cardview.widget.CardView>
-    <com.lolaspeak.lolaspeak.components.NativeSpeakerPlayer android:id="@id/pronunciationPlayer" android:layout_width="match_parent" android:layout_height="72.0dp" android:layout_marginHorizontal="20.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/videoViewContainer" />
-    <com.lolaspeak.lolaspeak.components.WordClickableTextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/phraseText" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginTop="16.0dp" android:layout_marginBottom="16.0dp" android:text="Does he look like a bitch?" android:layout_marginHorizontal="16.0dp" app:autoSizeMaxTextSize="24.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" app:layout_constraintBottom_toTopOf="@id/phraseTranscriptionContainer" app:layout_constraintTop_toBottomOf="@id/pronunciationPlayer" style="@style/heading01" />
-    <FrameLayout android:id="@id/phraseTranscriptionContainer" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginBottom="32.0dp" android:layout_marginHorizontal="16.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/phraseText">
-        <com.lolaspeak.lolaspeak.components.PronunciationTranscriptionView android:textColor="@color/text_label04" android:layout_gravity="center" android:id="@id/phraseTranscription" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="dʌz hiː lʊk laɪk eɪ bɪtʃ" android:paddingHorizontal="8.0dp" app:autoSizeMaxTextSize="24.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/phraseText" style="@style/heading01" />
+
+    <com.lolaspeak.lolaspeak.components.NativeSpeakerPlayer
+        android:id="@id/pronunciationPlayer"
+        android:layout_width="match_parent"
+        android:layout_height="72.0dp"
+        android:layout_marginHorizontal="20.0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/videoViewContainer" />
+
+    <com.lolaspeak.lolaspeak.components.WordClickableTextView
+        android:id="@id/phraseText"
+        style="@style/heading01"
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:layout_marginHorizontal="16.0dp"
+        android:layout_marginTop="16.0dp"
+        android:layout_marginBottom="16.0dp"
+        android:gravity="center"
+        android:text="Does he look like a bitch?"
+        android:textColor="@color/text_label01"
+        app:autoSizeMaxTextSize="24.0dp"
+        app:autoSizeMinTextSize="8.0dp"
+        app:autoSizeTextType="uniform"
+        app:layout_constraintBottom_toTopOf="@id/phraseTranscriptionContainer"
+        app:layout_constraintTop_toBottomOf="@id/pronunciationPlayer" />
+
+    <FrameLayout
+        android:id="@id/phraseTranscriptionContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:layout_marginHorizontal="16.0dp"
+        android:layout_marginBottom="32.0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/phraseText">
+
+        <com.lolaspeak.lolaspeak.components.PronunciationTranscriptionView
+            android:id="@id/phraseTranscription"
+            style="@style/heading01"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:paddingHorizontal="8.0dp"
+            android:text="dʌz hiː lʊk laɪk eɪ bɪtʃ"
+            android:textColor="@color/text_label04"
+            app:autoSizeMaxTextSize="24.0dp"
+            app:autoSizeMinTextSize="8.0dp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/phraseText" />
     </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

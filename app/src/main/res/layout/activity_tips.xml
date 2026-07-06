@@ -1,35 +1,285 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/container" android:background="@color/bg_ui04" android:layout_width="match_parent" android:layout_height="match_parent" android:keepScreenOn="true"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <SurfaceView android:id="@id/videoSurfaceView" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="0.0" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <LinearLayout android:gravity="center" android:id="@id/loader" android:background="@color/bg_ui04" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent">
-        <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_width="40.0dp" android:layout_height="40.0dp" android:indeterminate="true" android:minWidth="40.0dp" android:minHeight="40.0dp" android:progressTint="@color/text_label01" app:indicatorColor="#074572" app:trackCornerRadius="2.0dp" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@id/container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_ui04"
+    android:keepScreenOn="true">
+
+    <SurfaceView
+        android:id="@id/videoSurfaceView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.0"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@id/loader"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_ui04"
+        android:gravity="center"
+        android:visibility="visible">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:layout_width="40.0dp"
+            android:layout_height="40.0dp"
+            android:indeterminate="true"
+            android:minWidth="40.0dp"
+            android:minHeight="40.0dp"
+            android:progressTint="@color/text_label01"
+            app:indicatorColor="#074572"
+            app:trackCornerRadius="2.0dp" />
     </LinearLayout>
-    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" app:insetsMode="top|bottom">
-        <View android:orientation="horizontal" android:id="@id/subtitlesGuideLine" android:clickable="false" android:layout_width="match_parent" android:layout_height="90.0dp" app:layout_constraintBottom_toTopOf="@id/progressBottomContainer" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
-        <ImageView android:id="@id/fire" android:visibility="gone" android:layout_width="70.0dp" android:layout_height="240.0dp" android:layout_marginBottom="80.0dp" android:layout_marginEnd="16.0dp" app:layout_constraintBottom_toTopOf="@id/progressBottomContainer" app:layout_constraintEnd_toEndOf="parent" />
-        <com.lolaspeak.lolaspeak.components.MultiProgressLine android:id="@id/progressBar" android:visibility="gone" android:layout_width="match_parent" android:layout_height="2.0dp" android:layout_marginTop="16.0dp" android:transitionName="tips_transition" android:elevation="10.0dp" android:layout_marginHorizontal="12.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <LinearLayout android:id="@id/recognitionProgressContainer" android:visibility="invisible" android:layout_width="108.0dp" android:layout_height="88.0dp" android:layout_marginBottom="2.0dp" app:layout_constraintBottom_toTopOf="@id/progressBottomContainer" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
-            <com.lolaspeak.lolaspeak.components.ArcProgress android:id="@id/arcProgress" android:layout_width="108.0dp" android:layout_height="108.0dp" android:scaleX="@integer/layout.direction.sign" app:arc_angle="252.0" app:arc_finished_color="@color/text_label07" app:arc_stroke_width="3.0dp" app:arc_unfinished_color="#4dffffff" />
+
+    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:insetsMode="top|bottom">
+
+        <View
+            android:id="@id/subtitlesGuideLine"
+            android:layout_width="match_parent"
+            android:layout_height="90.0dp"
+            android:clickable="false"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toTopOf="@id/progressBottomContainer"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <ImageView
+            android:id="@id/fire"
+            android:layout_width="70.0dp"
+            android:layout_height="240.0dp"
+            android:layout_marginEnd="16.0dp"
+            android:layout_marginBottom="80.0dp"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@id/progressBottomContainer"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <com.lolaspeak.lolaspeak.components.MultiProgressLine
+            android:id="@id/progressBar"
+            android:layout_width="match_parent"
+            android:layout_height="2.0dp"
+            android:layout_marginHorizontal="12.0dp"
+            android:layout_marginTop="16.0dp"
+            android:elevation="10.0dp"
+            android:transitionName="tips_transition"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@id/recognitionProgressContainer"
+            android:layout_width="108.0dp"
+            android:layout_height="88.0dp"
+            android:layout_marginBottom="2.0dp"
+            android:visibility="invisible"
+            app:layout_constraintBottom_toTopOf="@id/progressBottomContainer"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <com.lolaspeak.lolaspeak.components.ArcProgress
+                android:id="@id/arcProgress"
+                android:layout_width="108.0dp"
+                android:layout_height="108.0dp"
+                android:scaleX="@integer/layout.direction.sign"
+                app:arc_angle="252.0"
+                app:arc_finished_color="@color/text_label07"
+                app:arc_stroke_width="3.0dp"
+                app:arc_unfinished_color="#4dffffff" />
         </LinearLayout>
-        <androidx.cardview.widget.CardView android:id="@id/micAnimationContainer" android:visibility="invisible" android:layout_width="64.0dp" android:layout_height="64.0dp" android:layout_marginTop="22.0dp" app:cardBackgroundColor="@color/bg_ui04" app:cardCornerRadius="32.0dp" app:layout_constraintEnd_toEndOf="@id/recognitionProgressContainer" app:layout_constraintStart_toStartOf="@id/recognitionProgressContainer" app:layout_constraintTop_toTopOf="@id/recognitionProgressContainer">
-            <com.airbnb.lottie.LottieAnimationView android:layout_gravity="center" android:id="@id/micAnimation" android:layout_width="32.0dp" android:layout_height="32.0dp" />
+
+        <androidx.cardview.widget.CardView
+            android:id="@id/micAnimationContainer"
+            android:layout_width="64.0dp"
+            android:layout_height="64.0dp"
+            android:layout_marginTop="22.0dp"
+            android:visibility="invisible"
+            app:cardBackgroundColor="@color/bg_ui04"
+            app:cardCornerRadius="32.0dp"
+            app:layout_constraintEnd_toEndOf="@id/recognitionProgressContainer"
+            app:layout_constraintStart_toStartOf="@id/recognitionProgressContainer"
+            app:layout_constraintTop_toTopOf="@id/recognitionProgressContainer">
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@id/micAnimation"
+                android:layout_width="32.0dp"
+                android:layout_height="32.0dp"
+                android:layout_gravity="center" />
         </androidx.cardview.widget.CardView>
-        <ImageButton android:id="@id/mic" android:background="@drawable/button_circle_76_yellow" android:visibility="gone" android:clipChildren="false" android:clipToPadding="false" android:layout_width="76.0dp" android:layout_height="76.0dp" android:src="@drawable/ic_mic" app:layout_constraintBottom_toBottomOf="@id/micAnimationContainer" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/micAnimationContainer" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/speedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12.0dp" android:text="@string/playback.speed.1x" android:layoutDirection="ltr" android:paddingStart="8.0dp" android:layout_marginEnd="16.0dp" android:textFontWeight="600" app:drawableEndCompat="@drawable/ic_speed_normal" app:layout_constraintBottom_toTopOf="@id/progressBottomContainer" app:layout_constraintEnd_toEndOf="parent" style="@style/body02" />
-        <TextView android:id="@id/subtitleTranslation" android:background="@drawable/subtitles_background_black" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12.0dp" android:layout_marginHorizontal="16.0dp" android:paddingHorizontal="8.0dp" android:paddingVertical="4.0dp" app:layout_constrainedWidth="true" app:layout_constraintBottom_toTopOf="@id/subtitlesGuideLine" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/SubtitlesTranslationsStyle" />
-        <LinearLayout android:orientation="horizontal" android:id="@id/subtitleContainer" android:background="@drawable/subtitles_background_white" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="12.0dp" android:layout_marginStart="24.0dp" android:layout_marginEnd="24.0dp" android:paddingHorizontal="8.0dp" app:layout_constrainedWidth="true" app:layout_constraintBottom_toTopOf="@id/subtitleTranslation" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
-            <ImageView android:id="@id/favoritesButton" android:layout_width="wrap_content" android:layout_height="36.0dp" android:src="@drawable/ic_favorites_add_practice_black_24" android:paddingStart="8.0dp" />
-            <com.lolaspeak.lolaspeak.components.WordClickableTextView android:id="@id/subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="8.0dp" android:paddingVertical="4.0dp" style="@style/SubtitlesStyle" />
+
+        <ImageButton
+            android:id="@id/mic"
+            android:layout_width="76.0dp"
+            android:layout_height="76.0dp"
+            android:background="@drawable/button_circle_76_yellow"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:src="@drawable/ic_mic"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/micAnimationContainer"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/micAnimationContainer" />
+
+        <TextView
+            android:id="@id/speedButton"
+            style="@style/body02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16.0dp"
+            android:layout_marginBottom="12.0dp"
+            android:gravity="center"
+            android:layoutDirection="ltr"
+            android:paddingStart="8.0dp"
+            android:text="@string/playback.speed.1x"
+            android:textColor="@color/text_label01"
+            android:textFontWeight="600"
+            app:drawableEndCompat="@drawable/ic_speed_normal"
+            app:layout_constraintBottom_toTopOf="@id/progressBottomContainer"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@id/subtitleTranslation"
+            style="@style/SubtitlesTranslationsStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16.0dp"
+            android:layout_marginBottom="12.0dp"
+            android:background="@drawable/subtitles_background_black"
+            android:paddingHorizontal="8.0dp"
+            android:paddingVertical="4.0dp"
+            android:visibility="gone"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toTopOf="@id/subtitlesGuideLine"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <LinearLayout
+            android:id="@id/subtitleContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24.0dp"
+            android:layout_marginEnd="24.0dp"
+            android:layout_marginBottom="12.0dp"
+            android:background="@drawable/subtitles_background_white"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8.0dp"
+            android:visibility="gone"
+            app:layout_constrainedWidth="true"
+            app:layout_constraintBottom_toTopOf="@id/subtitleTranslation"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <ImageView
+                android:id="@id/favoritesButton"
+                android:layout_width="wrap_content"
+                android:layout_height="36.0dp"
+                android:paddingStart="8.0dp"
+                android:src="@drawable/ic_favorites_add_practice_black_24" />
+
+            <com.lolaspeak.lolaspeak.components.WordClickableTextView
+                android:id="@id/subtitle"
+                style="@style/SubtitlesStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="8.0dp"
+                android:paddingVertical="4.0dp" />
         </LinearLayout>
-        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/progressBottomContainer" android:paddingBottom="8.0dp" android:focusable="true" android:clickable="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layoutDirection="ltr" android:paddingHorizontal="16.0dp" app:layout_constraintBottom_toBottomOf="parent">
-            <ImageButton android:id="@id/rewindBack" android:background="@null" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_rewind_arr_back" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" />
-            <ImageButton android:id="@id/rewindForward" android:background="@null" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_rewind_arr_forward" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" />
-            <ProgressBar android:id="@id/progressBottom" android:layout_width="0.0dp" android:layout_height="3.0dp" android:max="100000" android:progressDrawable="@drawable/linear_progress_drawable" android:layout_marginHorizontal="8.0dp" app:layout_constraintBottom_toBottomOf="@id/rewindBack" app:layout_constraintEnd_toStartOf="@id/rewindForward" app:layout_constraintStart_toEndOf="@id/rewindBack" app:layout_constraintTop_toTopOf="@id/rewindBack" style="@style/Widget.AppCompat.ProgressBar.Horizontal" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@id/progressBottomContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
+            android:layoutDirection="ltr"
+            android:paddingHorizontal="16.0dp"
+            android:paddingBottom="8.0dp"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <ImageButton
+                android:id="@id/rewindBack"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:src="@drawable/ic_rewind_arr_back"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <ImageButton
+                android:id="@id/rewindForward"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:src="@drawable/ic_rewind_arr_forward"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+            <ProgressBar
+                android:id="@id/progressBottom"
+                style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                android:layout_width="0.0dp"
+                android:layout_height="3.0dp"
+                android:layout_marginHorizontal="8.0dp"
+                android:max="100000"
+                android:progressDrawable="@drawable/linear_progress_drawable"
+                app:layout_constraintBottom_toBottomOf="@id/rewindBack"
+                app:layout_constraintEnd_toStartOf="@id/rewindForward"
+                app:layout_constraintStart_toEndOf="@id/rewindBack"
+                app:layout_constraintTop_toTopOf="@id/rewindBack" />
         </androidx.constraintlayout.widget.ConstraintLayout>
-        <include android:id="@id/nextVideoContainer" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/next_video_modal" />
-        <ImageButton android:id="@id/settingButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_setting" android:layout_marginStart="16.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/titleLabel" android:layout_width="0.0dp" android:layout_height="wrap_content" android:minHeight="48.0dp" android:textAlignment="gravity" android:elevation="10.0dp" android:layout_marginHorizontal="64.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/closeButton" style="@style/heading03" />
-        <ImageButton android:id="@id/closeButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_close" android:layout_marginEnd="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+
+        <include
+            android:id="@id/nextVideoContainer"
+            layout="@layout/next_video_modal"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@id/settingButton"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:layout_marginStart="16.0dp"
+            android:layout_marginTop="24.0dp"
+            android:background="@null"
+            android:src="@drawable/ic_setting"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@id/titleLabel"
+            style="@style/heading03"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="64.0dp"
+            android:elevation="10.0dp"
+            android:gravity="center"
+            android:minHeight="48.0dp"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_label01"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/closeButton" />
+
+        <ImageButton
+            android:id="@id/closeButton"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:layout_marginTop="24.0dp"
+            android:layout_marginEnd="16.0dp"
+            android:background="@null"
+            android:src="@drawable/ic_close"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
     </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector android:height="50.0dp" android:width="50.0dp" android:autoMirrored="true" android:viewportWidth="50.0" android:viewportHeight="50.0"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <path android:fillColor="#d7ff19" android:pathData="M25,25m-25,0a25,25 0,1 1,50 0a25,25 0,1 1,-50 0" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="50.0dp"
+    android:height="50.0dp"
+    android:autoMirrored="true"
+    android:viewportWidth="50.0"
+    android:viewportHeight="50.0">
+    <path
+        android:fillColor="#d7ff19"
+        android:pathData="M25,25m-25,0a25,25 0,1 1,50 0a25,25 0,1 1,-50 0" />
     <group>
         <clip-path android:pathData="M37,37l-24,-0l-0,-24l24,-0z" />
-        <path android:fillColor="#000000" android:pathData="M16,26L30.17,26L26.59,29.59L28,31L34,25L28,19L26.59,20.41L30.17,24L16,24L16,26Z" />
+        <path
+            android:fillColor="#000000"
+            android:pathData="M16,26L30.17,26L26.59,29.59L28,31L34,25L28,19L26.59,20.41L30.17,24L16,24L16,26Z" />
     </group>
 </vector>

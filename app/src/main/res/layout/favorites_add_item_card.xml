@@ -1,14 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/bg_pronunciation_card" android:paddingBottom="60.0dp" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.airbnb.lottie.LottieAnimationView android:id="@id/bookmarkAnimation" android:layout_width="33.0dp" android:layout_height="44.0dp" android:layout_marginStart="24.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <FrameLayout android:id="@id/buttonsContainer" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="12.0dp" android:layout_marginEnd="12.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent">
-        <ImageButton android:id="@id/buttonPlay" android:background="@color/transparent" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_sound_glassy" android:scaleType="centerInside" />
-        <ImageButton android:id="@id/buttonStop" android:background="@color/transparent" android:visibility="gone" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_stop_glassy" android:scaleType="centerInside" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_pronunciation_card"
+    android:paddingBottom="60.0dp">
+
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@id/bookmarkAnimation"
+        android:layout_width="33.0dp"
+        android:layout_height="44.0dp"
+        android:layout_marginStart="24.0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <FrameLayout
+        android:id="@id/buttonsContainer"
+        android:layout_width="48.0dp"
+        android:layout_height="48.0dp"
+        android:layout_marginTop="12.0dp"
+        android:layout_marginEnd="12.0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@id/buttonPlay"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:background="@color/transparent"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_sound_glassy" />
+
+        <ImageButton
+            android:id="@id/buttonStop"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:background="@color/transparent"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_stop_glassy"
+            android:visibility="gone" />
     </FrameLayout>
-    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/wordTextViewContainer" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginHorizontal="20.0dp" app:layout_constraintBottom_toTopOf="@id/translationTextView" app:layout_constraintTop_toBottomOf="@id/buttonsContainer" app:layout_constraintVertical_weight="0.55" style="@style/display02">
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/wordTextView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textAlignment="gravity" android:layout_marginHorizontal="20.0dp" app:autoSizeMaxTextSize="32.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" style="@style/display02" />
-        <TextView android:textColor="@color/text_label04" android:gravity="center" android:id="@id/clarificationTextView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:textAlignment="gravity" android:layout_marginHorizontal="20.0dp" android:textFontWeight="500" app:autoSizeMaxTextSize="16.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" style="@style/heading03" />
+
+    <LinearLayout
+        android:id="@id/wordTextViewContainer"
+        style="@style/display02"
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:layout_marginHorizontal="20.0dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@id/translationTextView"
+        app:layout_constraintTop_toBottomOf="@id/buttonsContainer"
+        app:layout_constraintVertical_weight="0.55">
+
+        <TextView
+            android:id="@id/wordTextView"
+            style="@style/display02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20.0dp"
+            android:gravity="center"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_label01"
+            app:autoSizeMaxTextSize="32.0dp"
+            app:autoSizeMinTextSize="8.0dp"
+            app:autoSizeTextType="uniform" />
+
+        <TextView
+            android:id="@id/clarificationTextView"
+            style="@style/heading03"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20.0dp"
+            android:layout_marginTop="16.0dp"
+            android:gravity="center"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_label04"
+            android:textFontWeight="500"
+            app:autoSizeMaxTextSize="16.0dp"
+            app:autoSizeMinTextSize="8.0dp"
+            app:autoSizeTextType="uniform" />
     </LinearLayout>
-    <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/translationTextView" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginTop="24.0dp" android:textAlignment="gravity" android:layout_marginHorizontal="20.0dp" app:autoSizeMaxTextSize="20.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/wordTextViewContainer" app:layout_constraintVertical_weight="0.45" style="@style/heading02" />
+
+    <TextView
+        android:id="@id/translationTextView"
+        style="@style/heading02"
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:layout_marginHorizontal="20.0dp"
+        android:layout_marginTop="24.0dp"
+        android:gravity="center"
+        android:textAlignment="gravity"
+        android:textColor="@color/text_label01"
+        app:autoSizeMaxTextSize="20.0dp"
+        app:autoSizeMinTextSize="8.0dp"
+        app:autoSizeTextType="uniform"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/wordTextViewContainer"
+        app:layout_constraintVertical_weight="0.45" />
 </androidx.constraintlayout.widget.ConstraintLayout>

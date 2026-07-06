@@ -1,16 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:background="@drawable/words_background" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" app:bottomGradientSize="system_inset">
-        <androidx.core.widget.NestedScrollView android:id="@id/contentScrollView" android:layout_width="match_parent" android:layout_height="match_parent">
-            <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:insetsMode="top|bottom">
-                <ImageButton android:id="@id/closeButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_arrow_back_glassy" android:scaleType="centerInside" android:scaleX="@integer/layout.direction.sign" android:layout_marginStart="16.0dp" android:autoMirrored="true" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                <TextView android:textColor="@color/text_label01" android:id="@id/title" android:paddingTop="32.0dp" android:paddingBottom="12.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/screen.setting.title" android:paddingHorizontal="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading01" />
-                <androidx.recyclerview.widget.RecyclerView android:id="@id/settingRecyclerView" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:overScrollMode="never" app:layout_constraintTop_toBottomOf="@id/title" />
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/words_background">
+
+    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:bottomGradientSize="system_inset">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@id/contentScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:insetsMode="top|bottom">
+
+                <ImageButton
+                    android:id="@id/closeButton"
+                    android:layout_width="48.0dp"
+                    android:layout_height="48.0dp"
+                    android:layout_marginStart="16.0dp"
+                    android:layout_marginTop="24.0dp"
+                    android:autoMirrored="true"
+                    android:background="@null"
+                    android:scaleType="centerInside"
+                    android:scaleX="@integer/layout.direction.sign"
+                    android:src="@drawable/ic_arrow_back_glassy"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@id/title"
+                    style="@style/heading01"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="16.0dp"
+                    android:paddingTop="32.0dp"
+                    android:paddingBottom="12.0dp"
+                    android:text="@string/screen.setting.title"
+                    android:textColor="@color/text_label01"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@id/settingRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:overScrollMode="never"
+                    app:layout_constraintTop_toBottomOf="@id/title" />
             </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
         </androidx.core.widget.NestedScrollView>
     </com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout>
-    <FrameLayout android:gravity="center" android:id="@id/loaderProfile" android:background="@color/bg_ui04" android:layout_width="match_parent" android:layout_height="match_parent">
-        <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_gravity="center" android:layout_width="40.0dp" android:layout_height="40.0dp" android:indeterminate="true" android:minWidth="40.0dp" android:minHeight="40.0dp" android:progressTint="@color/text_label01" app:indicatorColor="#074572" app:trackCornerRadius="2.0dp" />
+
+    <FrameLayout
+        android:id="@id/loaderProfile"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_ui04"
+        android:gravity="center">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:layout_width="40.0dp"
+            android:layout_height="40.0dp"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:minWidth="40.0dp"
+            android:minHeight="40.0dp"
+            android:progressTint="@color/text_label01"
+            app:indicatorColor="#074572"
+            app:trackCornerRadius="2.0dp" />
     </FrameLayout>
 </FrameLayout>

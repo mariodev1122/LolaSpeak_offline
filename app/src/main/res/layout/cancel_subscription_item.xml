@@ -1,8 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56.0dp"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:id="@id/topLineView" android:layout_width="match_parent" android:layout_height="1.0dp" android:src="@drawable/words_category_top_line" android:scaleType="fitXY" app:layout_constraintTop_toTopOf="parent" />
-    <ImageView android:id="@id/bottomLineView" android:layout_width="match_parent" android:layout_height="1.0dp" android:src="@drawable/words_category_top_line" android:scaleType="fitXY" app:layout_constraintBottom_toBottomOf="parent" />
-    <TextView android:textColor="@color/text_label01" android:gravity="start|center" android:id="@id/titleTextView" android:layout_width="0.0dp" android:layout_height="wrap_content" android:minHeight="48.0dp" android:textAlignment="gravity" android:layout_marginHorizontal="16.0dp" android:paddingVertical="12.0dp" app:layout_constraintBottom_toTopOf="@id/bottomLineView" app:layout_constraintEnd_toStartOf="@id/itemIcon" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/topLineView" style="@style/body01" />
-    <ImageView android:id="@id/itemIcon" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/list_icon_multiselect_unselected_32" android:scaleType="centerInside" android:layout_marginEnd="16.0dp" app:layout_constraintBottom_toBottomOf="@id/titleTextView" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="@id/titleTextView" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="56.0dp">
+
+    <ImageView
+        android:id="@id/topLineView"
+        android:layout_width="match_parent"
+        android:layout_height="1.0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/words_category_top_line"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@id/bottomLineView"
+        android:layout_width="match_parent"
+        android:layout_height="1.0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/words_category_top_line"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <TextView
+        android:id="@id/titleTextView"
+        style="@style/body01"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16.0dp"
+        android:gravity="start|center"
+        android:minHeight="48.0dp"
+        android:paddingVertical="12.0dp"
+        android:textAlignment="gravity"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toTopOf="@id/bottomLineView"
+        app:layout_constraintEnd_toStartOf="@id/itemIcon"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/topLineView" />
+
+    <ImageView
+        android:id="@id/itemIcon"
+        android:layout_width="32.0dp"
+        android:layout_height="32.0dp"
+        android:layout_marginEnd="16.0dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/list_icon_multiselect_unselected_32"
+        app:layout_constraintBottom_toBottomOf="@id/titleTextView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/titleTextView" />
 </androidx.constraintlayout.widget.ConstraintLayout>

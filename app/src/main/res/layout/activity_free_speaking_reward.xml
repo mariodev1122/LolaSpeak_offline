@@ -1,38 +1,265 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/words_background" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout android:layout_width="match_parent" android:layout_height="0.0dp" app:bottomGradientSize="48.0dp" app:layout_constraintBottom_toTopOf="@id/continueView" app:layout_constraintTop_toTopOf="parent">
-        <androidx.core.widget.NestedScrollView android:id="@id/contentScrollView" android:layout_width="match_parent" android:layout_height="match_parent">
-            <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:insetsMode="top">
-                <TextView android:textColor="@color/text_label01" android:id="@id/titleLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="60.0dp" android:text="@string/screen.chats.free.speaking.your.scorecard" android:layout_marginHorizontal="52.0dp" app:layout_constraintTop_toTopOf="parent" style="@style/heading01" />
-                <ImageButton android:id="@id/closeButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_close_glassy" android:scaleType="centerInside" android:layout_marginEnd="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                <LinearLayout android:orientation="vertical" android:id="@id/scoreContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:layout_marginHorizontal="24.0dp" android:paddingHorizontal="1.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/titleLabel">
-                    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="76.0dp">
-                        <TextView android:textColor="@color/text_label01" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:text="@string/chats.conversation.free.speaking.reward.grammar.correct" android:layout_marginStart="24.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading03" />
-                        <TextView android:textColor="@color/text_label01" android:id="@id/grammarTextView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:text="0%" android:layout_marginEnd="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading03" />
-                        <com.lolaspeak.lolaspeak.components.GradientProgress android:id="@id/grammarProgress" android:layout_width="match_parent" android:layout_height="4.0dp" android:layout_marginBottom="20.0dp" android:layout_marginHorizontal="24.0dp" app:gpBackgroundColor="@color/interface_int04" app:gpRadius="2.0" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/words_background">
+
+    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        app:bottomGradientSize="48.0dp"
+        app:layout_constraintBottom_toTopOf="@id/continueView"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@id/contentScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:insetsMode="top">
+
+                <TextView
+                    android:id="@id/titleLabel"
+                    style="@style/heading01"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="52.0dp"
+                    android:layout_marginTop="60.0dp"
+                    android:text="@string/screen.chats.free.speaking.your.scorecard"
+                    android:textColor="@color/text_label01"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageButton
+                    android:id="@id/closeButton"
+                    android:layout_width="48.0dp"
+                    android:layout_height="48.0dp"
+                    android:layout_marginTop="24.0dp"
+                    android:layout_marginEnd="16.0dp"
+                    android:background="@null"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_close_glassy"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <LinearLayout
+                    android:id="@id/scoreContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="24.0dp"
+                    android:layout_marginTop="32.0dp"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="1.0dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/titleLabel">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="76.0dp">
+
+                        <TextView
+                            style="@style/heading03"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="24.0dp"
+                            android:layout_marginTop="20.0dp"
+                            android:text="@string/chats.conversation.free.speaking.reward.grammar.correct"
+                            android:textColor="@color/text_label01"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@id/grammarTextView"
+                            style="@style/heading03"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20.0dp"
+                            android:layout_marginEnd="24.0dp"
+                            android:text="0%"
+                            android:textColor="@color/text_label01"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <com.lolaspeak.lolaspeak.components.GradientProgress
+                            android:id="@id/grammarProgress"
+                            android:layout_width="match_parent"
+                            android:layout_height="4.0dp"
+                            android:layout_marginHorizontal="24.0dp"
+                            android:layout_marginBottom="20.0dp"
+                            app:gpBackgroundColor="@color/interface_int04"
+                            app:gpRadius="2.0"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
-                    <View android:background="@drawable/dashed_list_item_divider" android:layout_width="match_parent" android:layout_height="1.0dp" app:layout_constraintTop_toTopOf="parent" />
-                    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="76.0dp">
-                        <TextView android:textColor="@color/text_label01" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:text="@string/chats.conversation.free.speaking.nativeness" android:layout_marginStart="24.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading03" />
-                        <TextView android:textColor="@color/text_label01" android:id="@id/nativenessTextView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:text="0%" android:layout_marginEnd="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading03" />
-                        <com.lolaspeak.lolaspeak.components.GradientProgress android:id="@id/nativenessProgress" android:layout_width="match_parent" android:layout_height="4.0dp" android:layout_marginBottom="20.0dp" android:layout_marginHorizontal="24.0dp" app:gpBackgroundColor="@color/interface_int04" app:gpRadius="2.0" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1.0dp"
+                        android:background="@drawable/dashed_list_item_divider"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="76.0dp">
+
+                        <TextView
+                            style="@style/heading03"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="24.0dp"
+                            android:layout_marginTop="20.0dp"
+                            android:text="@string/chats.conversation.free.speaking.nativeness"
+                            android:textColor="@color/text_label01"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@id/nativenessTextView"
+                            style="@style/heading03"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20.0dp"
+                            android:layout_marginEnd="24.0dp"
+                            android:text="0%"
+                            android:textColor="@color/text_label01"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <com.lolaspeak.lolaspeak.components.GradientProgress
+                            android:id="@id/nativenessProgress"
+                            android:layout_width="match_parent"
+                            android:layout_height="4.0dp"
+                            android:layout_marginHorizontal="24.0dp"
+                            android:layout_marginBottom="20.0dp"
+                            app:gpBackgroundColor="@color/interface_int04"
+                            app:gpRadius="2.0"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
-                    <View android:background="@drawable/dashed_list_item_divider" android:layout_width="match_parent" android:layout_height="1.0dp" app:layout_constraintTop_toTopOf="parent" />
-                    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="76.0dp">
-                        <TextView android:textColor="@color/text_label01" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/chats.conversation.free.speaking.reward.average.level" android:layout_marginStart="24.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading03" />
-                        <TextView android:textColor="@color/interface_int01" android:id="@id/levelTextView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:text="A1" android:layout_marginEnd="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading01" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1.0dp"
+                        android:background="@drawable/dashed_list_item_divider"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="76.0dp">
+
+                        <TextView
+                            style="@style/heading03"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="24.0dp"
+                            android:text="@string/chats.conversation.free.speaking.reward.average.level"
+                            android:textColor="@color/text_label01"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
+
+                        <TextView
+                            android:id="@id/levelTextView"
+                            style="@style/heading01"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20.0dp"
+                            android:layout_marginEnd="24.0dp"
+                            android:text="A1"
+                            android:textColor="@color/interface_int01"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </LinearLayout>
-                <com.lolaspeak.lolaspeak.components.GradientBorderView android:layout_width="0.0dp" android:layout_height="0.0dp" app:cornerRadius="16.0dp" app:gradientBitmap="@drawable/gradient_border_green_purple" app:layout_constraintBottom_toBottomOf="@id/scoreContainer" app:layout_constraintEnd_toEndOf="@id/scoreContainer" app:layout_constraintStart_toStartOf="@id/scoreContainer" app:layout_constraintTop_toTopOf="@id/scoreContainer" app:strokeWidth="1.0dp" />
-                <TextView android:textColor="@color/text_label01" android:id="@id/goalsCompletedTextView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="40.0dp" android:text="Goals completed 2/3" android:layout_marginHorizontal="52.0dp" app:layout_constraintTop_toBottomOf="@id/scoreContainer" style="@style/heading02" />
-                <com.lolaspeak.lolaspeak.components.ImageViewProgressComponent android:id="@id/tasksProgressComponent" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:layout_marginHorizontal="16.0dp" app:completed="3" app:emptyDrawable="@drawable/ic_star_24_border" app:filledDrawable="@drawable/ic_star_24_yellow" app:imageMargin="8.0dp" app:imageSize="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/goalsCompletedTextView" app:total="5" />
-                <com.lolaspeak.lolaspeak.modules.profile.components.ProfilePalmComponent android:id="@id/wordsSpoken" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:layout_marginBottom="42.0dp" app:description="@string/screen.profile.progress.words.spoken" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/tasksProgressComponent" />
+
+                <com.lolaspeak.lolaspeak.components.GradientBorderView
+                    android:layout_width="0.0dp"
+                    android:layout_height="0.0dp"
+                    app:cornerRadius="16.0dp"
+                    app:gradientBitmap="@drawable/gradient_border_green_purple"
+                    app:layout_constraintBottom_toBottomOf="@id/scoreContainer"
+                    app:layout_constraintEnd_toEndOf="@id/scoreContainer"
+                    app:layout_constraintStart_toStartOf="@id/scoreContainer"
+                    app:layout_constraintTop_toTopOf="@id/scoreContainer"
+                    app:strokeWidth="1.0dp" />
+
+                <TextView
+                    android:id="@id/goalsCompletedTextView"
+                    style="@style/heading02"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="52.0dp"
+                    android:layout_marginTop="40.0dp"
+                    android:text="Goals completed 2/3"
+                    android:textColor="@color/text_label01"
+                    app:layout_constraintTop_toBottomOf="@id/scoreContainer" />
+
+                <com.lolaspeak.lolaspeak.components.ImageViewProgressComponent
+                    android:id="@id/tasksProgressComponent"
+                    android:layout_width="0.0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="16.0dp"
+                    android:layout_marginTop="16.0dp"
+                    app:completed="3"
+                    app:emptyDrawable="@drawable/ic_star_24_border"
+                    app:filledDrawable="@drawable/ic_star_24_yellow"
+                    app:imageMargin="8.0dp"
+                    app:imageSize="24.0dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/goalsCompletedTextView"
+                    app:total="5" />
+
+                <com.lolaspeak.lolaspeak.modules.profile.components.ProfilePalmComponent
+                    android:id="@id/wordsSpoken"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32.0dp"
+                    android:layout_marginBottom="42.0dp"
+                    app:description="@string/screen.profile.progress.words.spoken"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/tasksProgressComponent" />
             </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
         </androidx.core.widget.NestedScrollView>
     </com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout>
-    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:id="@id/continueView" android:layout_width="match_parent" android:layout_height="wrap_content" app:insetsMode="bottom" app:layout_constraintBottom_toBottomOf="parent">
-        <Button android:textColor="@color/interface_int03" android:id="@id/startOverButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="20.0dp" android:text="@string/common.start.over" android:textAllCaps="false" android:layout_marginHorizontal="32.0dp" app:layout_constraintBottom_toTopOf="@id/continueButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/SecondaryButtonStyle" />
-        <Button android:id="@id/continueButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="20.0dp" android:text="@string/common.continue" android:layout_marginHorizontal="32.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/PrimaryButtonStyle" />
+
+    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout
+        android:id="@id/continueView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:insetsMode="bottom"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <Button
+            android:id="@id/startOverButton"
+            style="@style/SecondaryButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="56.0dp"
+            android:layout_marginHorizontal="32.0dp"
+            android:layout_marginBottom="20.0dp"
+            android:text="@string/common.start.over"
+            android:textAllCaps="false"
+            android:textColor="@color/interface_int03"
+            app:layout_constraintBottom_toTopOf="@id/continueButton"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <Button
+            android:id="@id/continueButton"
+            style="@style/PrimaryButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="56.0dp"
+            android:layout_marginHorizontal="32.0dp"
+            android:layout_marginBottom="20.0dp"
+            android:text="@string/common.continue"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
     </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

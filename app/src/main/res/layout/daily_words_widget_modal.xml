@@ -1,11 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.google.android.material.imageview.ShapeableImageView android:layout_width="match_parent" android:layout_height="0.0dp" android:src="@drawable/bottom_sheet_dialog_background" android:scaleType="fitXY" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toTopOf="parent" app:shapeAppearanceOverlay="@style/BottomSheetDialogRoundedShape" />
-    <com.google.android.material.bottomsheet.BottomSheetDragHandleView android:id="@id/dragHandle" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toTopOf="parent" />
-    <ImageView android:id="@id/icon" android:layout_width="32.0dp" android:layout_height="32.0dp" android:layout_marginTop="48.0dp" android:src="@drawable/ic_widget_glassy" android:scaleType="centerInside" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/message" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/daily.words.widget.modal.description" android:breakStrategy="balanced" android:layout_marginHorizontal="32.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/icon" style="@style/heading02" />
-    <include android:id="@id/widgetPreview" android:layout_width="0.0dp" android:layout_height="170.0dp" android:layout_marginTop="40.0dp" android:layout_marginHorizontal="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/message" layout="@layout/daily_words_widget_preview" />
-    <View android:background="@drawable/bg_grey_border_20" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="@id/widgetPreview" app:layout_constraintEnd_toEndOf="@id/widgetPreview" app:layout_constraintStart_toStartOf="@id/widgetPreview" app:layout_constraintTop_toTopOf="@id/widgetPreview" />
-    <Button android:id="@id/addButton" android:layout_width="0.0dp" android:layout_height="56.0dp" android:layout_marginTop="52.0dp" android:layout_marginBottom="20.0dp" android:text="@string/common.add" android:layout_marginStart="24.0dp" android:layout_marginEnd="24.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/widgetPreview" style="@style/PrimaryButtonStyle" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/bottom_sheet_dialog_background"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/BottomSheetDialogRoundedShape" />
+
+    <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+        android:id="@id/dragHandle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@id/icon"
+        android:layout_width="32.0dp"
+        android:layout_height="32.0dp"
+        android:layout_marginTop="48.0dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_widget_glassy"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/message"
+        style="@style/heading02"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32.0dp"
+        android:layout_marginTop="24.0dp"
+        android:breakStrategy="balanced"
+        android:text="@string/daily.words.widget.modal.description"
+        android:textColor="@color/text_label01"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/icon" />
+
+    <include
+        android:id="@id/widgetPreview"
+        layout="@layout/daily_words_widget_preview"
+        android:layout_width="0.0dp"
+        android:layout_height="170.0dp"
+        android:layout_marginHorizontal="24.0dp"
+        android:layout_marginTop="40.0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/message" />
+
+    <View
+        android:layout_width="0.0dp"
+        android:layout_height="0.0dp"
+        android:background="@drawable/bg_grey_border_20"
+        app:layout_constraintBottom_toBottomOf="@id/widgetPreview"
+        app:layout_constraintEnd_toEndOf="@id/widgetPreview"
+        app:layout_constraintStart_toStartOf="@id/widgetPreview"
+        app:layout_constraintTop_toTopOf="@id/widgetPreview" />
+
+    <Button
+        android:id="@id/addButton"
+        style="@style/PrimaryButtonStyle"
+        android:layout_width="0.0dp"
+        android:layout_height="56.0dp"
+        android:layout_marginStart="24.0dp"
+        android:layout_marginTop="52.0dp"
+        android:layout_marginEnd="24.0dp"
+        android:layout_marginBottom="20.0dp"
+        android:text="@string/common.add"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/widgetPreview" />
 </androidx.constraintlayout.widget.ConstraintLayout>

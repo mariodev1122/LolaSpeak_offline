@@ -1,7 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="wrap_content" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:id="@id/borderView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dp" android:src="@drawable/list_item_gradient_border_round_96" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <View android:background="@drawable/ic_arrow_forward_white" android:layout_width="48.0dp" android:layout_height="48.0dp" android:scaleType="centerCrop" app:layout_constraintBottom_toBottomOf="@id/borderView" app:layout_constraintEnd_toEndOf="@id/borderView" app:layout_constraintStart_toStartOf="@id/borderView" app:layout_constraintTop_toTopOf="@id/borderView" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/seeMoreText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22.0dp" android:text="@string/screen.watch.lists.see.more.button" app:layout_constraintEnd_toEndOf="@id/borderView" app:layout_constraintStart_toStartOf="@id/borderView" app:layout_constraintTop_toBottomOf="@id/borderView" style="@style/body02" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@id/borderView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14.0dp"
+        android:src="@drawable/list_item_gradient_border_round_96"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:layout_width="48.0dp"
+        android:layout_height="48.0dp"
+        android:background="@drawable/ic_arrow_forward_white"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="@id/borderView"
+        app:layout_constraintEnd_toEndOf="@id/borderView"
+        app:layout_constraintStart_toStartOf="@id/borderView"
+        app:layout_constraintTop_toTopOf="@id/borderView" />
+
+    <TextView
+        android:id="@id/seeMoreText"
+        style="@style/body02"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="22.0dp"
+        android:text="@string/screen.watch.lists.see.more.button"
+        android:textColor="@color/text_label01"
+        app:layout_constraintEnd_toEndOf="@id/borderView"
+        app:layout_constraintStart_toStartOf="@id/borderView"
+        app:layout_constraintTop_toBottomOf="@id/borderView" />
 </androidx.constraintlayout.widget.ConstraintLayout>

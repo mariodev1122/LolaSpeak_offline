@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector android:height="32.0dp" android:width="32.0dp" android:viewportWidth="32.0" android:viewportHeight="32.0"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <path android:fillColor="#ffffff" android:pathData="M5.333,8.627L7.68,13.333H26.667V24H5.333V8.627ZM29.333,5.333H24L26.667,10.667H22.667L20,5.333H17.333L20,10.667H16L13.333,5.333H10.667L13.333,10.667H9.333L6.667,5.333H5.333C3.867,5.333 2.68,6.533 2.68,8L2.667,24C2.667,25.467 3.867,26.667 5.333,26.667H26.667C28.133,26.667 29.333,25.467 29.333,24V5.333Z" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32.0dp"
+    android:height="32.0dp"
+    android:viewportWidth="32.0"
+    android:viewportHeight="32.0">
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M5.333,8.627L7.68,13.333H26.667V24H5.333V8.627ZM29.333,5.333H24L26.667,10.667H22.667L20,5.333H17.333L20,10.667H16L13.333,5.333H10.667L13.333,10.667H9.333L6.667,5.333H5.333C3.867,5.333 2.68,6.533 2.68,8L2.667,24C2.667,25.467 3.867,26.667 5.333,26.667H26.667C28.133,26.667 29.333,25.467 29.333,24V5.333Z" />
 </vector>

@@ -1,7 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
-<merge android:background="@drawable/bg_award_progress_gradient"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/awardProgressText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="72.0dp" android:text="@string/screen.journey.completed.award.progress.header.label" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/display02" />
-    <androidx.recyclerview.widget.RecyclerView android:id="@id/awardProgressRecyclerView" android:paddingBottom="30.0dp" android:clipChildren="false" android:clipToPadding="false" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_marginTop="16.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/awardProgressText" />
-    <ImageView android:id="@id/bottomGradient" android:layout_width="match_parent" android:layout_height="40.0dp" android:src="@drawable/unit_completed_bottom_gradient" android:scaleType="fitXY" app:layout_constraintBottom_toBottomOf="parent" />
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/bg_award_progress_gradient">
+
+    <TextView
+        android:id="@id/awardProgressText"
+        style="@style/display02"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="72.0dp"
+        android:gravity="center"
+        android:text="@string/screen.journey.completed.award.progress.header.label"
+        android:textColor="@color/text_label01"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@id/awardProgressRecyclerView"
+        android:layout_width="0.0dp"
+        android:layout_height="0.0dp"
+        android:layout_marginTop="16.0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:paddingBottom="30.0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/awardProgressText" />
+
+    <ImageView
+        android:id="@id/bottomGradient"
+        android:layout_width="match_parent"
+        android:layout_height="40.0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/unit_completed_bottom_gradient"
+        app:layout_constraintBottom_toBottomOf="parent" />
 </merge>

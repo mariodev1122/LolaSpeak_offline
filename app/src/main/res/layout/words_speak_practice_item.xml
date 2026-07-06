@@ -1,23 +1,220 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.lolaspeak.lolaspeak.components.ScalingAmplitudeCirclesView android:id="@id/scalingAmplitudeCirclesView" android:layout_width="wrap_content" android:layout_height="wrap_content" app:circleLayout="@layout/speaking_scaling_amplitude_circles_view" app:layout_constraintBottom_toBottomOf="@id/recordButtonContainer" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/recordButtonContainer" app:minCircleSize="72.0dp" app:sizeDifference="72.0dp" />
-    <View android:background="#010e17" android:layout_width="match_parent" android:layout_height="0.0dp" app:layout_constraintBottom_toTopOf="@id/wordsSpeakItemGradient" app:layout_constraintTop_toTopOf="parent" />
-    <ImageView android:id="@id/wordsSpeakItemGradient" android:layout_width="match_parent" android:layout_height="288.0dp" android:src="@drawable/words_speak_item_gradient" android:scaleType="fitXY" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
-    <TextView android:textColor="@color/text_label04" android:id="@id/taskDescriptionTextView" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/screen.unspeakable.modes.translate.single.choice.title" android:layout_marginHorizontal="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading02" />
-    <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/wordTextView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="58.0dp" android:layout_marginTop="32.0dp" android:text="Word to translate" android:maxLines="1" android:layout_marginHorizontal="24.0dp" app:autoSizeMaxTextSize="26.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/taskDescriptionTextView" style="@style/body03" />
-    <View android:id="@id/wordBottomLine" android:background="@color/bg_ui05" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="2.0dp" android:layout_marginHorizontal="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/wordTextView" />
-    <com.lolaspeak.lolaspeak.components.NativeSpeakerPlayer android:id="@id/nativeSpeakerPlayer" android:layout_width="0.0dp" android:layout_height="72.0dp" android:layout_marginTop="24.0dp" android:layout_marginHorizontal="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/wordBottomLine" />
-    <TextView android:textColor="@color/text_label01" android:gravity="start|center" android:id="@id/answerTextView" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="180.0dp" android:text="Call me every day, you are really cute" android:textAlignment="gravity" android:layout_marginHorizontal="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/nativeSpeakerPlayer" style="@style/body03" />
-    <TextView android:textColor="@color/text_label01" android:gravity="start|center" android:id="@id/translationTextView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="180.0dp" android:text="Звони мне каждый день, ты очень милый" android:textAlignment="gravity" android:layout_marginHorizontal="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/nativeSpeakerPlayer" style="@style/body03" />
-    <TextView android:textColor="@color/warnings_green" android:id="@id/resultTextView" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/screen.unspeakable.modes.answer.bravo" android:drawablePadding="8.0dp" app:drawableTopCompat="@drawable/ic_tick_in_green_circle_32" app:layout_constraintBottom_toBottomOf="@id/recordButtonContainer" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/recordButtonContainer" style="@style/heading03" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/tapToSpeakText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="30.0dp" android:text="@string/screen.pronunciation.tooltips.mic.tooltip" app:layout_constraintBottom_toTopOf="@id/recordButtonContainer" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/button01" />
-    <FrameLayout android:id="@id/recordButtonContainer" android:layout_width="72.0dp" android:layout_height="72.0dp" android:layout_marginBottom="108.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
-        <ImageButton android:id="@id/recordButton" android:background="@null" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/ic_mic" />
-        <com.airbnb.lottie.LottieAnimationView android:layout_gravity="center" android:id="@id/micAnimation" android:visibility="invisible" android:layout_width="32.0dp" android:layout_height="32.0dp" />
-        <ProgressBar android:layout_gravity="center" android:id="@id/recordButtonProgress" android:visibility="gone" android:layout_width="32.0dp" android:layout_height="32.0dp" android:indeterminate="true" android:progressTint="@color/m_black" android:indeterminateTint="@color/m_black" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <com.lolaspeak.lolaspeak.components.ScalingAmplitudeCirclesView
+        android:id="@id/scalingAmplitudeCirclesView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:circleLayout="@layout/speaking_scaling_amplitude_circles_view"
+        app:layout_constraintBottom_toBottomOf="@id/recordButtonContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/recordButtonContainer"
+        app:minCircleSize="72.0dp"
+        app:sizeDifference="72.0dp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:background="#010e17"
+        app:layout_constraintBottom_toTopOf="@id/wordsSpeakItemGradient"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@id/wordsSpeakItemGradient"
+        android:layout_width="match_parent"
+        android:layout_height="288.0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/words_speak_item_gradient"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@id/taskDescriptionTextView"
+        style="@style/heading02"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24.0dp"
+        android:text="@string/screen.unspeakable.modes.translate.single.choice.title"
+        android:textColor="@color/text_label04"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/wordTextView"
+        style="@style/body03"
+        android:layout_width="match_parent"
+        android:layout_height="58.0dp"
+        android:layout_marginHorizontal="24.0dp"
+        android:layout_marginTop="32.0dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="Word to translate"
+        android:textColor="@color/text_label01"
+        android:visibility="gone"
+        app:autoSizeMaxTextSize="26.0dp"
+        app:autoSizeMinTextSize="8.0dp"
+        app:autoSizeTextType="uniform"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/taskDescriptionTextView" />
+
+    <View
+        android:id="@id/wordBottomLine"
+        android:layout_width="0.0dp"
+        android:layout_height="2.0dp"
+        android:layout_marginHorizontal="24.0dp"
+        android:background="@color/bg_ui05"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/wordTextView" />
+
+    <com.lolaspeak.lolaspeak.components.NativeSpeakerPlayer
+        android:id="@id/nativeSpeakerPlayer"
+        android:layout_width="0.0dp"
+        android:layout_height="72.0dp"
+        android:layout_marginHorizontal="24.0dp"
+        android:layout_marginTop="24.0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/wordBottomLine" />
+
+    <TextView
+        android:id="@id/answerTextView"
+        style="@style/body03"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24.0dp"
+        android:gravity="start|center"
+        android:minHeight="180.0dp"
+        android:text="Call me every day, you are really cute"
+        android:textAlignment="gravity"
+        android:textColor="@color/text_label01"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/nativeSpeakerPlayer" />
+
+    <TextView
+        android:id="@id/translationTextView"
+        style="@style/body03"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="24.0dp"
+        android:gravity="start|center"
+        android:minHeight="180.0dp"
+        android:text="Звони мне каждый день, ты очень милый"
+        android:textAlignment="gravity"
+        android:textColor="@color/text_label01"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/nativeSpeakerPlayer" />
+
+    <TextView
+        android:id="@id/resultTextView"
+        style="@style/heading03"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawablePadding="8.0dp"
+        android:text="@string/screen.unspeakable.modes.answer.bravo"
+        android:textColor="@color/warnings_green"
+        android:visibility="gone"
+        app:drawableTopCompat="@drawable/ic_tick_in_green_circle_32"
+        app:layout_constraintBottom_toBottomOf="@id/recordButtonContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/recordButtonContainer" />
+
+    <TextView
+        android:id="@id/tapToSpeakText"
+        style="@style/button01"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="30.0dp"
+        android:text="@string/screen.pronunciation.tooltips.mic.tooltip"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toTopOf="@id/recordButtonContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <FrameLayout
+        android:id="@id/recordButtonContainer"
+        android:layout_width="72.0dp"
+        android:layout_height="72.0dp"
+        android:layout_marginBottom="108.0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageButton
+            android:id="@id/recordButton"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@null"
+            android:src="@drawable/ic_mic" />
+
+        <com.airbnb.lottie.LottieAnimationView
+            android:id="@id/micAnimation"
+            android:layout_width="32.0dp"
+            android:layout_height="32.0dp"
+            android:layout_gravity="center"
+            android:visibility="invisible" />
+
+        <ProgressBar
+            android:id="@id/recordButtonProgress"
+            android:layout_width="32.0dp"
+            android:layout_height="32.0dp"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/m_black"
+            android:progressTint="@color/m_black"
+            android:visibility="gone" />
     </FrameLayout>
-    <ImageButton android:id="@id/userAudioButton" android:background="@color/transparent" android:visibility="gone" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_record_voice_over_glassy" android:scaleType="centerInside" android:layout_marginStart="20.0dp" app:layout_constraintBottom_toBottomOf="@id/recordButtonContainer" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/recordButtonContainer" />
-    <ImageButton android:id="@id/translateButton" android:background="@color/transparent" android:visibility="gone" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_translate_glassy" android:layout_marginEnd="20.0dp" app:layout_constraintBottom_toBottomOf="@id/recordButtonContainer" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="@id/recordButtonContainer" />
-    <Button android:textColor="@color/interface_int03" android:id="@id/cantSpeakButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="20.0dp" android:text="@string/words.practice.speak.mode.skip.button" android:textAllCaps="false" android:layout_marginHorizontal="24.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/SecondaryButtonStyle" />
+
+    <ImageButton
+        android:id="@id/userAudioButton"
+        android:layout_width="48.0dp"
+        android:layout_height="48.0dp"
+        android:layout_marginStart="20.0dp"
+        android:background="@color/transparent"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_record_voice_over_glassy"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/recordButtonContainer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/recordButtonContainer" />
+
+    <ImageButton
+        android:id="@id/translateButton"
+        android:layout_width="48.0dp"
+        android:layout_height="48.0dp"
+        android:layout_marginEnd="20.0dp"
+        android:background="@color/transparent"
+        android:src="@drawable/ic_translate_glassy"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/recordButtonContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/recordButtonContainer" />
+
+    <Button
+        android:id="@id/cantSpeakButton"
+        style="@style/SecondaryButtonStyle"
+        android:layout_width="match_parent"
+        android:layout_height="56.0dp"
+        android:layout_marginHorizontal="24.0dp"
+        android:layout_marginBottom="20.0dp"
+        android:text="@string/words.practice.speak.mode.skip.button"
+        android:textAllCaps="false"
+        android:textColor="@color/interface_int03"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

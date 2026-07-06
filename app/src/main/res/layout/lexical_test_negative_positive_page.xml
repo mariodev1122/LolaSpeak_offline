@@ -1,18 +1,148 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <TextView android:textColor="@color/text_label01" android:id="@id/taskText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:breakStrategy="balanced" android:layout_marginHorizontal="32.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading01" />
-    <TextView android:textSize="38.0dp" android:textColor="@color/text_label01" android:gravity="center" android:id="@id/singleText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:maxLines="1" android:layout_marginHorizontal="32.0dp" app:autoSizeMaxTextSize="38.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" app:layout_constraintBottom_toTopOf="@id/negativeButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/taskText" style="@style/display01" />
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/negativeButton" android:layout_width="0.0dp" android:layout_height="236.0dp" android:layout_marginStart="32.0dp" android:layout_marginEnd="10.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/positiveButton" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/singleText">
-        <com.google.android.material.imageview.ShapeableImageView android:id="@id/negativeBackgroundImage" android:background="@drawable/lexical_test_negative_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" app:shapeAppearanceOverlay="@style/ImageRoundedCorners24" />
-        <com.lolaspeak.lolaspeak.components.GradientBorderView android:id="@id/negativeBorderView" android:layout_width="match_parent" android:layout_height="match_parent" app:cornerRadius="24.0dp" app:gradientBitmap="@drawable/gradient_border_glass" app:strokeWidth="1.0dp" />
-        <ImageView android:id="@id/negativeThumbImage" android:layout_width="100.0dp" android:layout_height="100.0dp" android:layout_marginTop="32.0dp" android:src="@drawable/thumb_down_100" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:text="@string/onboarding.lexical.test.meaning.negative" android:maxLines="1" android:layout_marginHorizontal="16.0dp" android:textFontWeight="700" app:autoSizeMaxTextSize="24.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/negativeThumbImage" style="@style/heading01" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@id/taskText"
+        style="@style/heading01"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32.0dp"
+        android:breakStrategy="balanced"
+        android:textColor="@color/text_label01"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/singleText"
+        style="@style/display01"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32.0dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="@color/text_label01"
+        android:textSize="38.0dp"
+        app:autoSizeMaxTextSize="38.0dp"
+        app:autoSizeMinTextSize="8.0dp"
+        app:autoSizeTextType="uniform"
+        app:layout_constraintBottom_toTopOf="@id/negativeButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/taskText" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/negativeButton"
+        android:layout_width="0.0dp"
+        android:layout_height="236.0dp"
+        android:layout_marginStart="32.0dp"
+        android:layout_marginEnd="10.0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/positiveButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/singleText">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@id/negativeBackgroundImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/lexical_test_negative_bg"
+            android:scaleType="fitXY"
+            app:shapeAppearanceOverlay="@style/ImageRoundedCorners24" />
+
+        <com.lolaspeak.lolaspeak.components.GradientBorderView
+            android:id="@id/negativeBorderView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cornerRadius="24.0dp"
+            app:gradientBitmap="@drawable/gradient_border_glass"
+            app:strokeWidth="1.0dp" />
+
+        <ImageView
+            android:id="@id/negativeThumbImage"
+            android:layout_width="100.0dp"
+            android:layout_height="100.0dp"
+            android:layout_marginTop="32.0dp"
+            android:src="@drawable/thumb_down_100"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            style="@style/heading01"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16.0dp"
+            android:layout_marginTop="32.0dp"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/onboarding.lexical.test.meaning.negative"
+            android:textColor="@color/text_label01"
+            android:textFontWeight="700"
+            app:autoSizeMaxTextSize="24.0dp"
+            app:autoSizeMinTextSize="8.0dp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/negativeThumbImage" />
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/positiveButton" android:layout_width="0.0dp" android:layout_height="236.0dp" android:layout_marginStart="10.0dp" android:layout_marginEnd="32.0dp" app:layout_constraintBottom_toBottomOf="@id/negativeButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/negativeButton" app:layout_constraintTop_toTopOf="@id/negativeButton">
-        <com.google.android.material.imageview.ShapeableImageView android:id="@id/positiveBackgroundImage" android:background="@drawable/lexical_test_positive_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" app:shapeAppearanceOverlay="@style/ImageRoundedCorners24" />
-        <com.lolaspeak.lolaspeak.components.GradientBorderView android:id="@id/positiveBorderView" android:layout_width="match_parent" android:layout_height="match_parent" app:cornerRadius="24.0dp" app:gradientBitmap="@drawable/gradient_border_glass" app:strokeWidth="1.0dp" />
-        <ImageView android:id="@id/positiveThumbImage" android:layout_width="100.0dp" android:layout_height="100.0dp" android:layout_marginTop="32.0dp" android:src="@drawable/thumb_up_100" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:text="@string/onboarding.lexical.test.meaning.positive" android:maxLines="1" android:layout_marginHorizontal="16.0dp" android:textFontWeight="700" app:autoSizeMaxTextSize="24.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/positiveThumbImage" style="@style/heading01" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/positiveButton"
+        android:layout_width="0.0dp"
+        android:layout_height="236.0dp"
+        android:layout_marginStart="10.0dp"
+        android:layout_marginEnd="32.0dp"
+        app:layout_constraintBottom_toBottomOf="@id/negativeButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/negativeButton"
+        app:layout_constraintTop_toTopOf="@id/negativeButton">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@id/positiveBackgroundImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/lexical_test_positive_bg"
+            android:scaleType="fitXY"
+            app:shapeAppearanceOverlay="@style/ImageRoundedCorners24" />
+
+        <com.lolaspeak.lolaspeak.components.GradientBorderView
+            android:id="@id/positiveBorderView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cornerRadius="24.0dp"
+            app:gradientBitmap="@drawable/gradient_border_glass"
+            app:strokeWidth="1.0dp" />
+
+        <ImageView
+            android:id="@id/positiveThumbImage"
+            android:layout_width="100.0dp"
+            android:layout_height="100.0dp"
+            android:layout_marginTop="32.0dp"
+            android:src="@drawable/thumb_up_100"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            style="@style/heading01"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16.0dp"
+            android:layout_marginTop="32.0dp"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/onboarding.lexical.test.meaning.positive"
+            android:textColor="@color/text_label01"
+            android:textFontWeight="700"
+            app:autoSizeMaxTextSize="24.0dp"
+            app:autoSizeMinTextSize="8.0dp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/positiveThumbImage" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

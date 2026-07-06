@@ -1,10 +1,58 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/short_onboarding_background" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <TextView android:textColor="@color/text_label01" android:gravity="center|top" android:id="@id/titleTextView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="26.0dp" android:text="@string/onboarding.good.company.header" android:maxLines="2" android:textAlignment="gravity" android:breakStrategy="balanced" android:layout_marginHorizontal="32.0dp" app:layout_constraintBottom_toTopOf="@id/appAchievementsContainer" app:layout_constraintTop_toTopOf="parent" style="@style/heading01" />
-    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/appAchievementsContainer" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="76.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/titleTextView">
-        <ImageView android:id="@id/usersView" android:layout_width="278.0dp" android:layout_height="106.0dp" android:src="@drawable/amount_of_app_users" />
-        <ImageView android:id="@id/ratingsView" android:layout_width="278.0dp" android:layout_height="106.0dp" android:layout_marginTop="50.0dp" android:src="@drawable/amount_of_app_ratings" />
-        <ImageView android:id="@id/averageRatingView" android:layout_width="278.0dp" android:layout_height="106.0dp" android:layout_marginTop="50.0dp" android:src="@drawable/average_app_rating" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/short_onboarding_background"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <TextView
+        android:id="@id/titleTextView"
+        style="@style/heading01"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32.0dp"
+        android:layout_marginTop="26.0dp"
+        android:breakStrategy="balanced"
+        android:gravity="center|top"
+        android:maxLines="2"
+        android:text="@string/onboarding.good.company.header"
+        android:textAlignment="gravity"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toTopOf="@id/appAchievementsContainer"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <LinearLayout
+        android:id="@id/appAchievementsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="76.0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titleTextView">
+
+        <ImageView
+            android:id="@id/usersView"
+            android:layout_width="278.0dp"
+            android:layout_height="106.0dp"
+            android:src="@drawable/amount_of_app_users" />
+
+        <ImageView
+            android:id="@id/ratingsView"
+            android:layout_width="278.0dp"
+            android:layout_height="106.0dp"
+            android:layout_marginTop="50.0dp"
+            android:src="@drawable/amount_of_app_ratings" />
+
+        <ImageView
+            android:id="@id/averageRatingView"
+            android:layout_width="278.0dp"
+            android:layout_height="106.0dp"
+            android:layout_marginTop="50.0dp"
+            android:src="@drawable/average_app_rating" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

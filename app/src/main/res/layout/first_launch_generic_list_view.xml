@@ -1,7 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/short_onboarding_background" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="26.0dp" android:layout_marginBottom="76.0dp" app:bottomGradientSize="48.0dp" app:topGradientSize="48.0dp">
-        <androidx.recyclerview.widget.RecyclerView android:id="@id/firstLaunchStepRecycler" android:paddingBottom="32.0dp" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingHorizontal="32.0dp" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/short_onboarding_background">
+
+    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="26.0dp"
+        android:layout_marginBottom="76.0dp"
+        app:bottomGradientSize="48.0dp"
+        app:topGradientSize="48.0dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@id/firstLaunchStepRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingHorizontal="32.0dp"
+            android:paddingBottom="32.0dp" />
     </com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

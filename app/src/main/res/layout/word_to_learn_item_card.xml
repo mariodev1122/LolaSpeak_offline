@@ -1,13 +1,84 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/wordTextView" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="garden" android:layout_marginHorizontal="16.0dp" app:layout_constraintBottom_toTopOf="@id/audioButtonsContainer" app:layout_constraintTop_toTopOf="parent" style="@style/display02" />
-    <androidx.cardview.widget.CardView android:id="@id/audioButtonsContainer" android:focusable="true" android:clickable="true" android:layout_width="48.0dp" android:layout_height="48.0dp" app:cardBackgroundColor="@color/transparent" app:cardCornerRadius="24.0dp" app:cardElevation="0.0dp" app:layout_constraintBottom_toTopOf="@id/translationContainer" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/wordTextView">
-        <ImageButton android:id="@id/wordButtonPlay" android:background="@color/transparent" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_sound_glassy" android:scaleType="centerInside" />
-        <ImageButton android:id="@id/wordButtonStop" android:background="@color/transparent" android:visibility="gone" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_stop_glassy" android:scaleType="centerInside" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@id/wordTextView"
+        style="@style/display02"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16.0dp"
+        android:gravity="center"
+        android:text="garden"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toTopOf="@id/audioButtonsContainer"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@id/audioButtonsContainer"
+        android:layout_width="48.0dp"
+        android:layout_height="48.0dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="@color/transparent"
+        app:cardCornerRadius="24.0dp"
+        app:cardElevation="0.0dp"
+        app:layout_constraintBottom_toTopOf="@id/translationContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/wordTextView">
+
+        <ImageButton
+            android:id="@id/wordButtonPlay"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:background="@color/transparent"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_sound_glassy" />
+
+        <ImageButton
+            android:id="@id/wordButtonStop"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:background="@color/transparent"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_stop_glassy"
+            android:visibility="gone" />
     </androidx.cardview.widget.CardView>
-    <FrameLayout android:id="@id/translationContainer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="36.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/audioButtonsContainer">
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:layout_gravity="center" android:id="@id/translationTextView" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="295.0dp" android:maxHeight="180.0dp" android:maxLines="5" app:autoSizeMaxTextSize="26.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" style="@style/body03" />
-        <ImageView android:layout_gravity="center" android:id="@id/translationImageView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/words_mask_3" />
+
+    <FrameLayout
+        android:id="@id/translationContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:minHeight="36.0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/audioButtonsContainer">
+
+        <TextView
+            android:id="@id/translationTextView"
+            style="@style/body03"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:maxWidth="295.0dp"
+            android:maxHeight="180.0dp"
+            android:maxLines="5"
+            android:textColor="@color/text_label01"
+            android:visibility="gone"
+            app:autoSizeMaxTextSize="26.0dp"
+            app:autoSizeMinTextSize="8.0dp"
+            app:autoSizeTextType="uniform" />
+
+        <ImageView
+            android:id="@id/translationImageView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:src="@drawable/words_mask_3" />
     </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

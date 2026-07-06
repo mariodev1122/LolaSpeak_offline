@@ -1,18 +1,123 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:id="@id/starImage" android:layout_width="match_parent" android:layout_height="0.0dp" android:src="@drawable/achievement_star_glow" app:layout_constraintBottom_toBottomOf="@id/newLeagueImage" app:layout_constraintDimensionRatio="1:1" app:layout_constraintEnd_toEndOf="@id/newLeagueImage" app:layout_constraintStart_toStartOf="@id/newLeagueImage" app:layout_constraintTop_toTopOf="@id/newLeagueImage" />
-    <com.lolaspeak.lolaspeak.components.BitmapShaderTextView android:id="@id/titleTextView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dp" android:text="@string/screen.leaderboard.result.promotion.title" android:breakStrategy="balanced" android:paddingHorizontal="24.0dp" app:bitmapShaderDrawable="@drawable/gradient_yellow_blue_purple" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/display02" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/descriptionTextView" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/screen.leaderboard.result.promotion.description" android:breakStrategy="balanced" android:layout_marginHorizontal="48.0dp" app:layout_constraintBottom_toTopOf="@id/newLeagueImage" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/titleTextView" style="@style/heading02" />
-    <ImageView android:id="@id/newLeagueImage" android:layout_width="117.0dp" android:layout_height="117.0dp" app:layout_constraintBottom_toTopOf="@id/userContainer" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/descriptionTextView" />
-    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/userContainer" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/newLeagueImage">
-        <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content">
-            <ImageView android:layout_width="40.0dp" android:layout_height="84.0dp" android:src="@drawable/palm_left" android:scaleX="@integer/layout.direction.sign" />
-            <ImageView android:id="@id/avatarImage" android:layout_width="60.0dp" android:layout_height="60.0dp" android:scaleType="fitCenter" />
-            <ImageView android:layout_width="40.0dp" android:layout_height="84.0dp" android:src="@drawable/palm_right" android:scaleX="@integer/layout.direction.sign" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@id/starImage"
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        android:src="@drawable/achievement_star_glow"
+        app:layout_constraintBottom_toBottomOf="@id/newLeagueImage"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="@id/newLeagueImage"
+        app:layout_constraintStart_toStartOf="@id/newLeagueImage"
+        app:layout_constraintTop_toTopOf="@id/newLeagueImage" />
+
+    <com.lolaspeak.lolaspeak.components.BitmapShaderTextView
+        android:id="@id/titleTextView"
+        style="@style/display02"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8.0dp"
+        android:breakStrategy="balanced"
+        android:paddingHorizontal="24.0dp"
+        android:text="@string/screen.leaderboard.result.promotion.title"
+        app:bitmapShaderDrawable="@drawable/gradient_yellow_blue_purple"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/descriptionTextView"
+        style="@style/heading02"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="48.0dp"
+        android:breakStrategy="balanced"
+        android:text="@string/screen.leaderboard.result.promotion.description"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toTopOf="@id/newLeagueImage"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titleTextView" />
+
+    <ImageView
+        android:id="@id/newLeagueImage"
+        android:layout_width="117.0dp"
+        android:layout_height="117.0dp"
+        app:layout_constraintBottom_toTopOf="@id/userContainer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/descriptionTextView" />
+
+    <LinearLayout
+        android:id="@id/userContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/newLeagueImage">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="40.0dp"
+                android:layout_height="84.0dp"
+                android:scaleX="@integer/layout.direction.sign"
+                android:src="@drawable/palm_left" />
+
+            <ImageView
+                android:id="@id/avatarImage"
+                android:layout_width="60.0dp"
+                android:layout_height="60.0dp"
+                android:scaleType="fitCenter" />
+
+            <ImageView
+                android:layout_width="40.0dp"
+                android:layout_height="84.0dp"
+                android:scaleX="@integer/layout.direction.sign"
+                android:src="@drawable/palm_right" />
         </LinearLayout>
-        <ImageView android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/leaderboard_cup_32" />
-        <TextView android:textColor="@color/text_label01" android:id="@id/placeTextView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6.0dp" android:text="5th" android:breakStrategy="balanced" android:layout_marginHorizontal="48.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/heading02" />
-        <TextView android:textColor="@color/text_label01" android:id="@id/wishTextView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/screen.leaderboard.result.promotion.wish" android:breakStrategy="balanced" android:layout_marginHorizontal="48.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/heading02" />
+
+        <ImageView
+            android:layout_width="32.0dp"
+            android:layout_height="32.0dp"
+            android:src="@drawable/leaderboard_cup_32" />
+
+        <TextView
+            android:id="@id/placeTextView"
+            style="@style/heading02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="48.0dp"
+            android:layout_marginTop="6.0dp"
+            android:breakStrategy="balanced"
+            android:text="5th"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@id/wishTextView"
+            style="@style/heading02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="48.0dp"
+            android:breakStrategy="balanced"
+            android:text="@string/screen.leaderboard.result.promotion.wish"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

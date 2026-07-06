@@ -1,19 +1,153 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/words_practice_background" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:id="@id/bottomGradient" android:layout_width="0.0dp" android:layout_height="214.0dp" android:src="@drawable/words_correct_bottom_gradient" android:scaleType="fitXY" android:alpha="0.0" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
-    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" app:insetsMode="top|bottom">
-        <com.lolaspeak.lolaspeak.components.SegmentedProgressBar android:id="@id/segmentedProgressBar" android:layout_width="0.0dp" android:layout_height="4.0dp" android:layout_marginBottom="12.0dp" android:layout_marginHorizontal="16.0dp" app:layout_constraintBottom_toTopOf="@id/closeButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:segmentSpacing="4.0dp" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/theoryButton" android:layout_width="wrap_content" android:layout_height="40.0dp" android:text="@string/grammar.kind.theory" android:drawablePadding="2.0dp" android:paddingStart="6.0dp" android:paddingEnd="16.0dp" app:drawableStartCompat="@drawable/grammar_theory_title_cover_32" app:layout_constraintBottom_toBottomOf="@id/closeButton" app:layout_constraintEnd_toStartOf="@id/closeButton" app:layout_constraintStart_toEndOf="@id/issueButton" app:layout_constraintTop_toTopOf="@id/closeButton" style="@style/body02" />
-        <ImageButton android:id="@id/closeButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_close_glassy" android:scaleType="centerInside" android:layout_marginEnd="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <ImageButton android:id="@id/issueButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_issue_glassy" android:scaleType="centerInside" android:layout_marginStart="16.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <androidx.viewpager2.widget.ViewPager2 android:id="@id/wordsTaskPager" android:clipChildren="false" android:clipToPadding="false" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/closeButton" />
-        <FrameLayout android:gravity="center" android:id="@id/nextButton" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="20.0dp" android:layout_marginHorizontal="24.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
-            <TextView android:gravity="center" android:layout_gravity="center" android:id="@id/nextButtonText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/screen.practice.guide.control.next" android:maxLines="1" android:textAlignment="gravity" android:layout_marginHorizontal="36.0dp" app:autoSizeMaxTextSize="16.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" style="@style/PrimaryButtonStyle" />
-            <ImageView android:layout_gravity="end|center" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_arrow_back_black_24" android:layout_marginEnd="12.0dp" app:tint="@color/primary_button_text" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/words_practice_background"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <ImageView
+        android:id="@id/bottomGradient"
+        android:layout_width="0.0dp"
+        android:layout_height="214.0dp"
+        android:alpha="0.0"
+        android:scaleType="fitXY"
+        android:src="@drawable/words_correct_bottom_gradient"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:insetsMode="top|bottom">
+
+        <com.lolaspeak.lolaspeak.components.SegmentedProgressBar
+            android:id="@id/segmentedProgressBar"
+            android:layout_width="0.0dp"
+            android:layout_height="4.0dp"
+            android:layout_marginHorizontal="16.0dp"
+            android:layout_marginBottom="12.0dp"
+            app:layout_constraintBottom_toTopOf="@id/closeButton"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:segmentSpacing="4.0dp" />
+
+        <TextView
+            android:id="@id/theoryButton"
+            style="@style/body02"
+            android:layout_width="wrap_content"
+            android:layout_height="40.0dp"
+            android:drawablePadding="2.0dp"
+            android:gravity="center"
+            android:paddingStart="6.0dp"
+            android:paddingEnd="16.0dp"
+            android:text="@string/grammar.kind.theory"
+            android:textColor="@color/text_label01"
+            app:drawableStartCompat="@drawable/grammar_theory_title_cover_32"
+            app:layout_constraintBottom_toBottomOf="@id/closeButton"
+            app:layout_constraintEnd_toStartOf="@id/closeButton"
+            app:layout_constraintStart_toEndOf="@id/issueButton"
+            app:layout_constraintTop_toTopOf="@id/closeButton" />
+
+        <ImageButton
+            android:id="@id/closeButton"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:layout_marginTop="24.0dp"
+            android:layout_marginEnd="16.0dp"
+            android:background="@null"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_close_glassy"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
+            android:id="@id/issueButton"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:layout_marginStart="16.0dp"
+            android:layout_marginTop="24.0dp"
+            android:background="@null"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_issue_glassy"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@id/wordsTaskPager"
+            android:layout_width="0.0dp"
+            android:layout_height="0.0dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/closeButton" />
+
+        <FrameLayout
+            android:id="@id/nextButton"
+            android:layout_width="match_parent"
+            android:layout_height="56.0dp"
+            android:layout_marginHorizontal="24.0dp"
+            android:layout_marginBottom="20.0dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <TextView
+                android:id="@id/nextButtonText"
+                style="@style/PrimaryButtonStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginHorizontal="36.0dp"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/screen.practice.guide.control.next"
+                android:textAlignment="gravity"
+                app:autoSizeMaxTextSize="16.0dp"
+                app:autoSizeMinTextSize="8.0dp"
+                app:autoSizeTextType="uniform" />
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end|center"
+                android:layout_marginEnd="12.0dp"
+                android:src="@drawable/ic_arrow_back_black_24"
+                app:tint="@color/primary_button_text" />
         </FrameLayout>
     </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
-    <include android:id="@id/spacedRepetitionModal" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" layout="@layout/words_spaced_repetition_modal" />
-    <FrameLayout android:id="@id/loader" android:background="@drawable/words_practice_background" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:elevation="10.0dp" />
-    <com.lolaspeak.lolaspeak.components.PracticeCounterComponent android:id="@id/counter" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:elevation="10.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+
+    <include
+        android:id="@id/spacedRepetitionModal"
+        layout="@layout/words_spaced_repetition_modal"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:id="@id/loader"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/words_practice_background"
+        android:clickable="true"
+        android:elevation="10.0dp" />
+
+    <com.lolaspeak.lolaspeak.components.PracticeCounterComponent
+        android:id="@id/counter"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="true"
+        android:elevation="10.0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

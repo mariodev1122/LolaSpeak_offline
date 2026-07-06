@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector android:height="116.0dp" android:width="116.0dp" android:viewportWidth="116.0" android:viewportHeight="116.0"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
-    <path android:fillColor="#00000000" android:pathData="M58,58m-57.5,0a57.5,57.5 0,1 1,115 0a57.5,57.5 0,1 1,-115 0" android:strokeColor="@drawable/list_item_gradient_border_round_116__0" android:strokeWidth="1.0" android:strokeLineCap="round" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="116.0dp"
+    android:height="116.0dp"
+    android:viewportWidth="116.0"
+    android:viewportHeight="116.0">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M58,58m-57.5,0a57.5,57.5 0,1 1,115 0a57.5,57.5 0,1 1,-115 0"
+        android:strokeWidth="1.0"
+        android:strokeColor="@drawable/list_item_gradient_border_round_116__0"
+        android:strokeLineCap="round" />
 </vector>

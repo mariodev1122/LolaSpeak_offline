@@ -1,22 +1,210 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:background="@drawable/words_practice_background" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:alpha="10.0" android:elevation="10.0dp" app:insetsMode="top|bottom"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.lolaspeak.lolaspeak.components.BitmapShaderTextView android:id="@id/titleView" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="40.0dp" android:text="@string/screen.unspeakable.spaced.repetition.title" android:layout_marginHorizontal="52.0dp" app:bitmapShaderDrawable="@drawable/gradient_yellow_blue_purple" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading01" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/subtitleView" android:layout_width="242.0dp" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/screen.unspeakable.spaced.repetition.subtitle" android:breakStrategy="balanced" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/titleView" style="@style/heading03" />
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/graphContainer" android:layout_width="match_parent" android:layout_height="296.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.47">
-        <ImageView android:id="@id/graphImage" android:layout_width="280.0dp" android:layout_height="200.0dp" android:src="@drawable/spaced_repetition_graph" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <ImageView android:id="@id/brainImage" android:layout_width="166.0dp" android:layout_height="153.0dp" android:src="@drawable/spaced_repetition_brain" app:layout_constraintBottom_toBottomOf="@id/graphImage" app:layout_constraintEnd_toEndOf="@id/graphImage" app:layout_constraintStart_toStartOf="@id/graphImage" />
-        <TextView android:textColor="@color/text_label01" android:id="@id/day1Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="36.0dp" android:text="1" app:layout_constraintEnd_toStartOf="@id/graphImage" app:layout_constraintStart_toStartOf="@id/graphImage" app:layout_constraintTop_toTopOf="@id/graphImage" style="@style/heading02" />
-        <TextView android:textColor="@color/text_label04" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/screen.unspeakable.spaced.repetition.day" app:layout_constraintEnd_toStartOf="@id/graphImage" app:layout_constraintStart_toStartOf="@id/graphImage" app:layout_constraintTop_toBottomOf="@id/day1Text" style="@style/body02" />
-        <TextView android:textColor="@color/text_label01" android:id="@id/day3Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="-48.0dp" android:text="3" app:layout_constraintEnd_toEndOf="@id/graphImage" app:layout_constraintStart_toStartOf="@id/graphImage" app:layout_constraintTop_toTopOf="@id/graphImage" style="@style/heading02" />
-        <TextView android:textColor="@color/text_label04" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/screen.unspeakable.spaced.repetition.day" app:layout_constraintEnd_toEndOf="@id/graphImage" app:layout_constraintStart_toStartOf="@id/graphImage" app:layout_constraintTop_toBottomOf="@id/day3Text" style="@style/body02" />
-        <TextView android:textColor="@color/text_label01" android:id="@id/day7Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="36.0dp" android:text="7" app:layout_constraintEnd_toEndOf="@id/graphImage" app:layout_constraintStart_toEndOf="@id/graphImage" app:layout_constraintTop_toTopOf="@id/graphImage" style="@style/heading02" />
-        <TextView android:textColor="@color/text_label04" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/screen.unspeakable.spaced.repetition.day" app:layout_constraintEnd_toEndOf="@id/graphImage" app:layout_constraintStart_toEndOf="@id/graphImage" app:layout_constraintTop_toBottomOf="@id/day7Text" style="@style/body02" />
-        <TextView android:textColor="@color/text_label01" android:id="@id/day15Text" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="30.0dp" android:text="15" app:layout_constraintBottom_toBottomOf="@id/graphImage" app:layout_constraintEnd_toEndOf="@id/graphImage" app:layout_constraintStart_toEndOf="@id/graphImage" style="@style/heading02" />
-        <TextView android:textColor="@color/text_label04" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/screen.unspeakable.spaced.repetition.day" app:layout_constraintEnd_toEndOf="@id/graphImage" app:layout_constraintStart_toEndOf="@id/graphImage" app:layout_constraintTop_toBottomOf="@id/day15Text" style="@style/body02" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/newWordText" android:layout_width="0.0dp" android:layout_height="32.0dp" android:text="@string/screen.unspeakable.spaced.repetition.new.word" android:textAlignment="gravity" android:layout_marginStart="16.0dp" app:layout_constraintEnd_toStartOf="@id/rememberedText" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/graphImage" style="@style/body01" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/rememberedText" android:layout_width="0.0dp" android:layout_height="32.0dp" android:text="@string/screen.unspeakable.spaced.repetition.remembered" android:textAlignment="gravity" android:layout_marginEnd="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/newWordText" app:layout_constraintTop_toBottomOf="@id/graphImage" style="@style/body01" />
+<com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:alpha="10.0"
+    android:background="@drawable/words_practice_background"
+    android:clickable="true"
+    android:elevation="10.0dp"
+    app:insetsMode="top|bottom">
+
+    <com.lolaspeak.lolaspeak.components.BitmapShaderTextView
+        android:id="@id/titleView"
+        style="@style/heading01"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="52.0dp"
+        android:layout_marginTop="40.0dp"
+        android:text="@string/screen.unspeakable.spaced.repetition.title"
+        app:bitmapShaderDrawable="@drawable/gradient_yellow_blue_purple"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/subtitleView"
+        style="@style/heading03"
+        android:layout_width="242.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24.0dp"
+        android:breakStrategy="balanced"
+        android:text="@string/screen.unspeakable.spaced.repetition.subtitle"
+        android:textColor="@color/text_label01"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titleView" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/graphContainer"
+        android:layout_width="match_parent"
+        android:layout_height="296.0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.47">
+
+        <ImageView
+            android:id="@id/graphImage"
+            android:layout_width="280.0dp"
+            android:layout_height="200.0dp"
+            android:src="@drawable/spaced_repetition_graph"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@id/brainImage"
+            android:layout_width="166.0dp"
+            android:layout_height="153.0dp"
+            android:src="@drawable/spaced_repetition_brain"
+            app:layout_constraintBottom_toBottomOf="@id/graphImage"
+            app:layout_constraintEnd_toEndOf="@id/graphImage"
+            app:layout_constraintStart_toStartOf="@id/graphImage" />
+
+        <TextView
+            android:id="@id/day1Text"
+            style="@style/heading02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36.0dp"
+            android:text="1"
+            android:textColor="@color/text_label01"
+            app:layout_constraintEnd_toStartOf="@id/graphImage"
+            app:layout_constraintStart_toStartOf="@id/graphImage"
+            app:layout_constraintTop_toTopOf="@id/graphImage" />
+
+        <TextView
+            style="@style/body02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/screen.unspeakable.spaced.repetition.day"
+            android:textColor="@color/text_label04"
+            app:layout_constraintEnd_toStartOf="@id/graphImage"
+            app:layout_constraintStart_toStartOf="@id/graphImage"
+            app:layout_constraintTop_toBottomOf="@id/day1Text" />
+
+        <TextView
+            android:id="@id/day3Text"
+            style="@style/heading02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-48.0dp"
+            android:text="3"
+            android:textColor="@color/text_label01"
+            app:layout_constraintEnd_toEndOf="@id/graphImage"
+            app:layout_constraintStart_toStartOf="@id/graphImage"
+            app:layout_constraintTop_toTopOf="@id/graphImage" />
+
+        <TextView
+            style="@style/body02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/screen.unspeakable.spaced.repetition.day"
+            android:textColor="@color/text_label04"
+            app:layout_constraintEnd_toEndOf="@id/graphImage"
+            app:layout_constraintStart_toStartOf="@id/graphImage"
+            app:layout_constraintTop_toBottomOf="@id/day3Text" />
+
+        <TextView
+            android:id="@id/day7Text"
+            style="@style/heading02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36.0dp"
+            android:text="7"
+            android:textColor="@color/text_label01"
+            app:layout_constraintEnd_toEndOf="@id/graphImage"
+            app:layout_constraintStart_toEndOf="@id/graphImage"
+            app:layout_constraintTop_toTopOf="@id/graphImage" />
+
+        <TextView
+            style="@style/body02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/screen.unspeakable.spaced.repetition.day"
+            android:textColor="@color/text_label04"
+            app:layout_constraintEnd_toEndOf="@id/graphImage"
+            app:layout_constraintStart_toEndOf="@id/graphImage"
+            app:layout_constraintTop_toBottomOf="@id/day7Text" />
+
+        <TextView
+            android:id="@id/day15Text"
+            style="@style/heading02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="30.0dp"
+            android:text="15"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toBottomOf="@id/graphImage"
+            app:layout_constraintEnd_toEndOf="@id/graphImage"
+            app:layout_constraintStart_toEndOf="@id/graphImage" />
+
+        <TextView
+            style="@style/body02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/screen.unspeakable.spaced.repetition.day"
+            android:textColor="@color/text_label04"
+            app:layout_constraintEnd_toEndOf="@id/graphImage"
+            app:layout_constraintStart_toEndOf="@id/graphImage"
+            app:layout_constraintTop_toBottomOf="@id/day15Text" />
+
+        <TextView
+            android:id="@id/newWordText"
+            style="@style/body01"
+            android:layout_width="0.0dp"
+            android:layout_height="32.0dp"
+            android:layout_marginStart="16.0dp"
+            android:gravity="center"
+            android:text="@string/screen.unspeakable.spaced.repetition.new.word"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_label01"
+            app:layout_constraintEnd_toStartOf="@id/rememberedText"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/graphImage" />
+
+        <TextView
+            android:id="@id/rememberedText"
+            style="@style/body01"
+            android:layout_width="0.0dp"
+            android:layout_height="32.0dp"
+            android:layout_marginEnd="16.0dp"
+            android:gravity="center"
+            android:text="@string/screen.unspeakable.spaced.repetition.remembered"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_label01"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/newWordText"
+            app:layout_constraintTop_toBottomOf="@id/graphImage" />
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <TextView android:textColor="@color/text_label03" android:id="@id/clarificationView" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/screen.unspeakable.spaced.repetition.clarification" android:textAlignment="center" android:layout_marginHorizontal="75.0dp" app:layout_constraintBottom_toTopOf="@id/startButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/graphContainer" app:layout_constraintVertical_bias="0.53" style="@style/caption02" />
-    <Button android:id="@id/startButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="20.0dp" android:text="@string/screen.unspeakable.spaced.repetition.start" android:layout_marginHorizontal="24.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/PrimaryButtonStyle" />
+
+    <TextView
+        android:id="@id/clarificationView"
+        style="@style/caption02"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="75.0dp"
+        android:text="@string/screen.unspeakable.spaced.repetition.clarification"
+        android:textAlignment="center"
+        android:textColor="@color/text_label03"
+        app:layout_constraintBottom_toTopOf="@id/startButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/graphContainer"
+        app:layout_constraintVertical_bias="0.53" />
+
+    <Button
+        android:id="@id/startButton"
+        style="@style/PrimaryButtonStyle"
+        android:layout_width="match_parent"
+        android:layout_height="56.0dp"
+        android:layout_marginHorizontal="24.0dp"
+        android:layout_marginBottom="20.0dp"
+        android:text="@string/screen.unspeakable.spaced.repetition.start"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>

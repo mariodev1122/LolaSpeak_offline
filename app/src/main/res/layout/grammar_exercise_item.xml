@@ -1,15 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <androidx.constraintlayout.widget.ConstraintLayout android:layout_gravity="bottom" android:id="@id/contentContainer" android:clipChildren="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:foreground="@drawable/ripple_effect_32">
-        <com.google.android.material.imageview.ShapeableImageView android:id="@id/itemGlowView" android:layout_width="0.0dp" android:layout_height="0.0dp" android:src="@drawable/grammar_glow_theory" android:scaleType="fitXY" app:layout_constraintDimensionRatio="1:1" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:shapeAppearanceOverlay="@style/ImageRoundedCorners32" />
-        <com.lolaspeak.lolaspeak.components.GradientBorderView android:id="@id/borderView" android:layout_width="0.0dp" android:layout_height="0.0dp" app:cornerRadius="32.0dp" app:gradientBitmap="@drawable/gradient_border_grammar_task_theory" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:strokeWidth="2.0dp" />
-        <ImageView android:layout_gravity="center_horizontal" android:id="@id/imageCover" android:layout_width="68.0dp" android:layout_height="68.0dp" android:layout_marginTop="16.0dp" android:src="@drawable/grammar_task_theory_cover" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/itemTitleText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="@string/grammar.kind.theory" android:maxLines="1" android:layout_marginHorizontal="16.0dp" app:autoSizeMaxTextSize="20.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" app:layout_constraintTop_toBottomOf="@id/imageCover" style="@style/heading02" />
-        <View android:id="@id/completedIcon" android:background="@drawable/ic_tick_yellow_circle_24" android:layout_width="24.0dp" android:layout_height="24.0dp" android:layout_marginTop="16.0dp" android:layout_marginEnd="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <TextView android:gravity="center" android:id="@id/startText" android:layout_width="0.0dp" android:layout_height="48.0dp" android:layout_marginTop="14.0dp" android:layout_marginBottom="20.0dp" android:text="@string/personalizing.button.start" android:maxLines="1" android:layout_marginHorizontal="20.0dp" android:paddingHorizontal="12.0dp" app:autoSizeMaxTextSize="20.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/itemTitleText" app:layout_constraintVertical_bias="1.0" style="@style/PrimaryButtonStyle" />
-        <View android:id="@id/firstCurrentLink" android:background="@drawable/grammar_exercise_link" android:layout_width="112.0dp" android:layout_height="48.0dp" android:alpha="0.3" android:scaleX="-1.0" android:scaleY="-1.0" app:layout_constraintStart_toEndOf="parent" app:layout_constraintTop_toBottomOf="parent" />
-        <View android:id="@id/evenBottomLink" android:background="@drawable/grammar_exercise_link" android:layout_width="112.0dp" android:layout_height="48.0dp" android:alpha="0.3" android:layout_marginEnd="-16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toBottomOf="parent" />
-        <View android:id="@id/oddBottomLink" android:background="@drawable/grammar_exercise_link" android:layout_width="112.0dp" android:layout_height="48.0dp" android:alpha="0.3" android:scaleX="-1.0" android:layout_marginStart="-16.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="parent" />
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/contentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:clipChildren="false"
+        android:foreground="@drawable/ripple_effect_32">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@id/itemGlowView"
+            android:layout_width="0.0dp"
+            android:layout_height="0.0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/grammar_glow_theory"
+            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/ImageRoundedCorners32" />
+
+        <com.lolaspeak.lolaspeak.components.GradientBorderView
+            android:id="@id/borderView"
+            android:layout_width="0.0dp"
+            android:layout_height="0.0dp"
+            app:cornerRadius="32.0dp"
+            app:gradientBitmap="@drawable/gradient_border_grammar_task_theory"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:strokeWidth="2.0dp" />
+
+        <ImageView
+            android:id="@id/imageCover"
+            android:layout_width="68.0dp"
+            android:layout_height="68.0dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16.0dp"
+            android:src="@drawable/grammar_task_theory_cover"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@id/itemTitleText"
+            style="@style/heading02"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16.0dp"
+            android:layout_marginTop="10.0dp"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="@string/grammar.kind.theory"
+            android:textColor="@color/text_label01"
+            app:autoSizeMaxTextSize="20.0dp"
+            app:autoSizeMinTextSize="8.0dp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintTop_toBottomOf="@id/imageCover" />
+
+        <View
+            android:id="@id/completedIcon"
+            android:layout_width="24.0dp"
+            android:layout_height="24.0dp"
+            android:layout_marginTop="16.0dp"
+            android:layout_marginEnd="16.0dp"
+            android:background="@drawable/ic_tick_yellow_circle_24"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@id/startText"
+            style="@style/PrimaryButtonStyle"
+            android:layout_width="0.0dp"
+            android:layout_height="48.0dp"
+            android:layout_marginHorizontal="20.0dp"
+            android:layout_marginTop="14.0dp"
+            android:layout_marginBottom="20.0dp"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingHorizontal="12.0dp"
+            android:text="@string/personalizing.button.start"
+            app:autoSizeMaxTextSize="20.0dp"
+            app:autoSizeMinTextSize="8.0dp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/itemTitleText"
+            app:layout_constraintVertical_bias="1.0" />
+
+        <View
+            android:id="@id/firstCurrentLink"
+            android:layout_width="112.0dp"
+            android:layout_height="48.0dp"
+            android:alpha="0.3"
+            android:background="@drawable/grammar_exercise_link"
+            android:scaleX="-1.0"
+            android:scaleY="-1.0"
+            app:layout_constraintStart_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="parent" />
+
+        <View
+            android:id="@id/evenBottomLink"
+            android:layout_width="112.0dp"
+            android:layout_height="48.0dp"
+            android:layout_marginEnd="-16.0dp"
+            android:alpha="0.3"
+            android:background="@drawable/grammar_exercise_link"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="parent" />
+
+        <View
+            android:id="@id/oddBottomLink"
+            android:layout_width="112.0dp"
+            android:layout_height="48.0dp"
+            android:layout_marginStart="-16.0dp"
+            android:alpha="0.3"
+            android:background="@drawable/grammar_exercise_link"
+            android:scaleX="-1.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </FrameLayout>

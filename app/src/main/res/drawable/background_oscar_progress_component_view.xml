@@ -1,12 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <gradient android:startColor="#0b0b0b" android:endColor="#ff121212" android:angle="90.0" />
-            <corners android:topLeftRadius="24.0dp" android:topRightRadius="24.0dp" android:bottomLeftRadius="0.0dp" android:bottomRightRadius="0.0dp" />
+            <gradient
+                android:angle="90.0"
+                android:endColor="#ff121212"
+                android:startColor="#0b0b0b" />
+            <corners
+                android:bottomLeftRadius="0.0dp"
+                android:bottomRightRadius="0.0dp"
+                android:topLeftRadius="24.0dp"
+                android:topRightRadius="24.0dp" />
         </shape>
     </item>
-    <item android:drawable="@drawable/oscar_progress_component_view_gradient" android:left="0.0dp" android:top="24.0dp" android:right="0.0dp" android:bottom="32.0dp" />
-    <item android:gravity="bottom" android:height="32.0dp" android:drawable="@drawable/oscar_progress_component_view_gradient_flour" android:left="0.0dp" android:top="0.0dp" android:right="0.0dp" android:bottom="16.0dp" />
+    <item
+        android:bottom="32.0dp"
+        android:drawable="@drawable/oscar_progress_component_view_gradient"
+        android:left="0.0dp"
+        android:right="0.0dp"
+        android:top="24.0dp" />
+    <item
+        android:height="32.0dp"
+        android:bottom="16.0dp"
+        android:drawable="@drawable/oscar_progress_component_view_gradient_flour"
+        android:gravity="bottom"
+        android:left="0.0dp"
+        android:right="0.0dp"
+        android:top="0.0dp" />
 </layer-list>

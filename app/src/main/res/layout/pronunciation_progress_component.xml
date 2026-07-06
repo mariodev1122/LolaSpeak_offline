@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:layout_width="116.0dp" android:layout_height="116.0dp"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ProgressBar android:layout_gravity="center" android:id="@id/progressBar" android:layout_width="108.0dp" android:layout_height="108.0dp" android:max="100000" android:indeterminate="false" android:progressDrawable="@drawable/bg_pronunciation_progress" style="?android:progressBarStyleHorizontal" />
-    <com.lolaspeak.lolaspeak.components.BitmapShaderTextView android:layout_gravity="center" android:id="@id/progressLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" app:bitmapShaderDrawable="@drawable/pronunciation_score_gradient" style="@style/heading01" />
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="116.0dp"
+    android:layout_height="116.0dp">
+
+    <ProgressBar
+        android:id="@id/progressBar"
+        style="?android:progressBarStyleHorizontal"
+        android:layout_width="108.0dp"
+        android:layout_height="108.0dp"
+        android:layout_gravity="center"
+        android:indeterminate="false"
+        android:max="100000"
+        android:progressDrawable="@drawable/bg_pronunciation_progress" />
+
+    <com.lolaspeak.lolaspeak.components.BitmapShaderTextView
+        android:id="@id/progressLabel"
+        style="@style/heading01"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        app:bitmapShaderDrawable="@drawable/pronunciation_score_gradient" />
 </FrameLayout>

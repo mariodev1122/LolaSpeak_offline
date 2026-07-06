@@ -1,13 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="88.0dp" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <View android:id="@id/backgroundView" android:layout_width="88.0dp" android:layout_height="88.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <androidx.cardview.widget.CardView android:id="@id/logoContainer" android:layout_width="72.0dp" android:layout_height="72.0dp" android:layout_marginTop="8.0dp" android:layout_marginStart="8.0dp" app:cardBackgroundColor="@color/transparent" app:cardCornerRadius="36.0dp" app:cardElevation="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-        <ImageView android:id="@id/logoView" android:layout_width="match_parent" android:layout_height="match_parent" android:foreground="@drawable/ripple_effect_24" android:scaleType="centerCrop" />
-        <com.lolaspeak.lolaspeak.components.GradientBorderView android:layout_width="match_parent" android:layout_height="match_parent" app:cornerRadius="36.0dp" app:gradientBitmap="@drawable/gradient_button_border" app:strokeWidth="1.0dp" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="88.0dp"
+    android:layout_height="wrap_content">
+
+    <View
+        android:id="@id/backgroundView"
+        android:layout_width="88.0dp"
+        android:layout_height="88.0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@id/logoContainer"
+        android:layout_width="72.0dp"
+        android:layout_height="72.0dp"
+        android:layout_marginStart="8.0dp"
+        android:layout_marginTop="8.0dp"
+        app:cardBackgroundColor="@color/transparent"
+        app:cardCornerRadius="36.0dp"
+        app:cardElevation="0.0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@id/logoView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:foreground="@drawable/ripple_effect_24"
+            android:scaleType="centerCrop" />
+
+        <com.lolaspeak.lolaspeak.components.GradientBorderView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cornerRadius="36.0dp"
+            app:gradientBitmap="@drawable/gradient_button_border"
+            app:strokeWidth="1.0dp" />
     </androidx.cardview.widget.CardView>
-    <TextView android:textColor="@color/bg_ui01" android:gravity="center" android:id="@id/partnerNameView" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14.0dp" android:text="Ethan" android:textAlignment="gravity" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/backgroundView" style="@style/caption01" />
-    <TextView android:textColor="@color/text_label04" android:gravity="center" android:id="@id/topicTitleView" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Tiktoker" android:textAlignment="gravity" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/partnerNameView" style="@style/caption01" />
-    <View android:id="@id/completedIcon" android:background="@drawable/list_item_completed_in_circle" android:visibility="gone" android:layout_width="32.0dp" android:layout_height="32.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <View android:id="@id/lockedIcon" android:background="@drawable/list_item_lock_glassy" android:visibility="gone" android:layout_width="32.0dp" android:layout_height="32.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/partnerNameView"
+        style="@style/caption01"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14.0dp"
+        android:gravity="center"
+        android:text="Ethan"
+        android:textAlignment="gravity"
+        android:textColor="@color/bg_ui01"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/backgroundView" />
+
+    <TextView
+        android:id="@id/topicTitleView"
+        style="@style/caption01"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Tiktoker"
+        android:textAlignment="gravity"
+        android:textColor="@color/text_label04"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/partnerNameView" />
+
+    <View
+        android:id="@id/completedIcon"
+        android:layout_width="32.0dp"
+        android:layout_height="32.0dp"
+        android:background="@drawable/list_item_completed_in_circle"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@id/lockedIcon"
+        android:layout_width="32.0dp"
+        android:layout_height="32.0dp"
+        android:background="@drawable/list_item_lock_glassy"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector android:height="216.0dp" android:width="343.0dp" android:viewportWidth="343.0" android:viewportHeight="216.0"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
-    <path android:fillColor="@drawable/course_list_item_bg__0" android:pathData="M0,0h343v216h-343z" />
-    <path android:fillColor="@drawable/course_list_item_bg__1" android:pathData="M0,0h343v216h-343z" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="343.0dp"
+    android:height="216.0dp"
+    android:viewportWidth="343.0"
+    android:viewportHeight="216.0">
+    <path
+        android:fillColor="@drawable/course_list_item_bg__0"
+        android:pathData="M0,0h343v216h-343z" />
+    <path
+        android:fillColor="@drawable/course_list_item_bg__1"
+        android:pathData="M0,0h343v216h-343z" />
 </vector>

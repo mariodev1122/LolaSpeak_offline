@@ -1,11 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/short_onboarding_background" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <TextView android:textSize="38.0dp" android:textColor="@color/text_label01" android:gravity="center" android:id="@id/invitationTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="76.0dp" android:text="@string/onboarding.vocabulary.test.entrance.title" android:maxLines="1" android:breakStrategy="balanced" android:layout_marginHorizontal="32.0dp" app:autoSizeMaxTextSize="38.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" app:layout_constraintTop_toTopOf="parent" style="@style/display01" />
-    <ImageView android:id="@id/logoImage" android:layout_width="280.0dp" android:layout_height="280.0dp" android:layout_marginTop="16.0dp" android:src="@drawable/vocabulary_test_logo" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintHorizontal_bias="0.495" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/invitationTitle" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/invitationSubtitle" android:layout_width="225.0dp" android:layout_height="wrap_content" android:text="@string/onboarding.vocabulary.test.entrance.subtitle" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/logoImage" style="@style/heading03" />
-    <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/timeContainer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="80.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/invitationSubtitle">
-        <View android:background="@drawable/ic_clock_32" android:layout_width="32.0dp" android:layout_height="32.0dp" />
-        <TextView android:textColor="@color/text_label01" android:id="@id/timeTextView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:text="@string/onboarding.test.takes.one.minute" style="@style/body02" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/short_onboarding_background">
+
+    <TextView
+        android:id="@id/invitationTitle"
+        style="@style/display01"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32.0dp"
+        android:layout_marginTop="76.0dp"
+        android:breakStrategy="balanced"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="@string/onboarding.vocabulary.test.entrance.title"
+        android:textColor="@color/text_label01"
+        android:textSize="38.0dp"
+        app:autoSizeMaxTextSize="38.0dp"
+        app:autoSizeMinTextSize="8.0dp"
+        app:autoSizeTextType="uniform"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@id/logoImage"
+        android:layout_width="280.0dp"
+        android:layout_height="280.0dp"
+        android:layout_marginTop="16.0dp"
+        android:src="@drawable/vocabulary_test_logo"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.495"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/invitationTitle" />
+
+    <TextView
+        android:id="@id/invitationSubtitle"
+        style="@style/heading03"
+        android:layout_width="225.0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/onboarding.vocabulary.test.entrance.subtitle"
+        android:textColor="@color/text_label01"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/logoImage" />
+
+    <LinearLayout
+        android:id="@id/timeContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="80.0dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/invitationSubtitle">
+
+        <View
+            android:layout_width="32.0dp"
+            android:layout_height="32.0dp"
+            android:background="@drawable/ic_clock_32" />
+
+        <TextView
+            android:id="@id/timeTextView"
+            style="@style/body02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12.0dp"
+            android:text="@string/onboarding.test.takes.one.minute"
+            android:textColor="@color/text_label01" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

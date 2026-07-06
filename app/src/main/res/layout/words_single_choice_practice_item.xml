@@ -1,10 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" android:paddingHorizontal="24.0dp"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <TextView android:textColor="@color/text_label04" android:id="@id/taskDescriptionTextView" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/screen.unspeakable.modes.translate.single.choice.title" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading02" />
-    <com.lolaspeak.lolaspeak.components.NativeSpeakerPlayer android:id="@id/nativeSpeakerPlayer" android:layout_width="0.0dp" android:layout_height="72.0dp" android:layout_marginTop="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/taskDescriptionTextView" />
-    <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/wordTextView" android:layout_width="match_parent" android:layout_height="58.0dp" android:layout_marginTop="32.0dp" android:text="Word to translate" android:maxLines="1" app:autoSizeMaxTextSize="26.0dp" app:autoSizeMinTextSize="8.0dp" app:autoSizeTextType="uniform" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/taskDescriptionTextView" style="@style/body03" />
-    <View android:id="@id/wordBottomLine" android:background="@color/bg_ui05" android:layout_width="0.0dp" android:layout_height="2.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/wordTextView" />
-    <androidx.recyclerview.widget.RecyclerView android:id="@id/optionsRecyclerView" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginBottom="108.0dp" android:overScrollMode="never" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
-    <TextView android:textColor="@color/warnings_green" android:id="@id/resultTextView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/screen.unspeakable.modes.answer.bravo" android:drawablePadding="12.0dp" android:alpha="0.0" app:drawableStartCompat="@drawable/ic_tick_in_green_circle_20" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/optionsRecyclerView" style="@style/heading03" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingHorizontal="24.0dp">
+
+    <TextView
+        android:id="@id/taskDescriptionTextView"
+        style="@style/heading02"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/screen.unspeakable.modes.translate.single.choice.title"
+        android:textColor="@color/text_label04"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.lolaspeak.lolaspeak.components.NativeSpeakerPlayer
+        android:id="@id/nativeSpeakerPlayer"
+        android:layout_width="0.0dp"
+        android:layout_height="72.0dp"
+        android:layout_marginTop="24.0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/taskDescriptionTextView" />
+
+    <TextView
+        android:id="@id/wordTextView"
+        style="@style/body03"
+        android:layout_width="match_parent"
+        android:layout_height="58.0dp"
+        android:layout_marginTop="32.0dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="Word to translate"
+        android:textColor="@color/text_label01"
+        app:autoSizeMaxTextSize="26.0dp"
+        app:autoSizeMinTextSize="8.0dp"
+        app:autoSizeTextType="uniform"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/taskDescriptionTextView" />
+
+    <View
+        android:id="@id/wordBottomLine"
+        android:layout_width="0.0dp"
+        android:layout_height="2.0dp"
+        android:background="@color/bg_ui05"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/wordTextView" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@id/optionsRecyclerView"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="108.0dp"
+        android:overScrollMode="never"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@id/resultTextView"
+        style="@style/heading03"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:alpha="0.0"
+        android:drawablePadding="12.0dp"
+        android:text="@string/screen.unspeakable.modes.answer.bravo"
+        android:textColor="@color/warnings_green"
+        app:drawableStartCompat="@drawable/ic_tick_in_green_circle_20"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/optionsRecyclerView" />
 </androidx.constraintlayout.widget.ConstraintLayout>

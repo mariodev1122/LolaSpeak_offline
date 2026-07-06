@@ -1,10 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:id="@id/topLine" android:visibility="gone" android:layout_width="match_parent" android:layout_height="1.0dp" android:src="@drawable/words_category_top_line" android:scaleType="fitXY" />
-    <androidx.constraintlayout.widget.ConstraintLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56.0dp">
-        <TextView android:textColor="@color/text_label01" android:id="@id/buttonLabel" android:padding="16.0dp" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/screen.settings.change.language.title" android:textAlignment="textStart" android:lineHeight="24.0dp" android:textFontWeight="400" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/chevron" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/body01" />
-        <ImageView android:id="@id/chevron" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:src="@drawable/ic_keyboard_arrow_right" android:layout_marginEnd="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@id/topLine"
+        android:layout_width="match_parent"
+        android:layout_height="1.0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/words_category_top_line"
+        android:visibility="gone" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="56.0dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@id/buttonLabel"
+            style="@style/body01"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:lineHeight="24.0dp"
+            android:padding="16.0dp"
+            android:text="@string/screen.settings.change.language.title"
+            android:textAlignment="textStart"
+            android:textColor="@color/text_label01"
+            android:textFontWeight="400"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/chevron"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@id/chevron"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16.0dp"
+            android:layout_marginEnd="16.0dp"
+            android:src="@drawable/ic_keyboard_arrow_right"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <ImageView android:layout_width="match_parent" android:layout_height="1.0dp" android:src="@drawable/words_category_top_line" android:scaleType="fitXY" />
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="1.0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/words_category_top_line" />
 </LinearLayout>

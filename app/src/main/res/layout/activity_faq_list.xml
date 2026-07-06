@@ -1,19 +1,127 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout android:background="@drawable/words_background" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" app:bottomGradientSize="system_inset">
-        <androidx.core.widget.NestedScrollView android:id="@id/contentScrollView" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent">
-            <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-                <ImageButton android:id="@id/closeButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_arrow_back_glassy" android:scaleType="centerInside" android:scaleX="@integer/layout.direction.sign" android:layout_marginStart="16.0dp" android:autoMirrored="true" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                <TextView android:textColor="@color/text_label01" android:id="@id/title" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/screen.faq.title" android:layout_marginHorizontal="80.0dp" android:lineHeight="24.0dp" android:textFontWeight="400" app:layout_constraintBottom_toBottomOf="@id/closeButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/closeButton" style="@style/body01" />
-                <androidx.recyclerview.widget.RecyclerView android:id="@id/faqRecyclerView" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:overScrollMode="never" app:layout_constraintTop_toBottomOf="@id/closeButton" />
-                <TextView android:textColor="@color/text_label01" android:id="@id/questionTextInputHeader" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="40.0dp" android:text="@string/screen.faq.textarea.title" android:layout_marginHorizontal="20.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/faqRecyclerView" style="@style/heading02" />
-                <EditText android:textColor="@color/text_label01" android:textColorHighlight="@color/text_label03" android:textColorHint="@color/text_label03" android:gravity="start|top" android:id="@id/questionTextInput" android:padding="16.0dp" android:layout_width="match_parent" android:layout_height="140.0dp" android:layout_marginTop="16.0dp" android:hint="@string/screen.faq.textarea.placeholder" android:inputType="textMultiLine" android:textCursorDrawable="@drawable/feedback_textarea_cursor" android:textAlignment="viewStart" android:layout_marginHorizontal="16.0dp" android:lineHeight="24.0dp" app:layout_constraintTop_toBottomOf="@id/questionTextInputHeader" style="@style/body01" />
-                <Button android:enabled="false" android:id="@id/sendButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:text="@string/common.send" android:layout_marginHorizontal="16.0dp" android:layout_marginVertical="20.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/questionTextInput" style="@style/PrimaryButtonStyle" />
+<com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/words_background">
+
+    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:bottomGradientSize="system_inset">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@id/contentScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageButton
+                    android:id="@id/closeButton"
+                    android:layout_width="48.0dp"
+                    android:layout_height="48.0dp"
+                    android:layout_marginStart="16.0dp"
+                    android:layout_marginTop="24.0dp"
+                    android:autoMirrored="true"
+                    android:background="@null"
+                    android:scaleType="centerInside"
+                    android:scaleX="@integer/layout.direction.sign"
+                    android:src="@drawable/ic_arrow_back_glassy"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@id/title"
+                    style="@style/body01"
+                    android:layout_width="0.0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="80.0dp"
+                    android:lineHeight="24.0dp"
+                    android:text="@string/screen.faq.title"
+                    android:textColor="@color/text_label01"
+                    android:textFontWeight="400"
+                    app:layout_constraintBottom_toBottomOf="@id/closeButton"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/closeButton" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@id/faqRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24.0dp"
+                    android:clipToPadding="false"
+                    android:overScrollMode="never"
+                    app:layout_constraintTop_toBottomOf="@id/closeButton" />
+
+                <TextView
+                    android:id="@id/questionTextInputHeader"
+                    style="@style/heading02"
+                    android:layout_width="0.0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20.0dp"
+                    android:layout_marginTop="40.0dp"
+                    android:text="@string/screen.faq.textarea.title"
+                    android:textColor="@color/text_label01"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/faqRecyclerView" />
+
+                <EditText
+                    android:id="@id/questionTextInput"
+                    style="@style/body01"
+                    android:layout_width="match_parent"
+                    android:layout_height="140.0dp"
+                    android:layout_marginHorizontal="16.0dp"
+                    android:layout_marginTop="16.0dp"
+                    android:gravity="start|top"
+                    android:hint="@string/screen.faq.textarea.placeholder"
+                    android:inputType="textMultiLine"
+                    android:lineHeight="24.0dp"
+                    android:padding="16.0dp"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/text_label01"
+                    android:textColorHighlight="@color/text_label03"
+                    android:textColorHint="@color/text_label03"
+                    android:textCursorDrawable="@drawable/feedback_textarea_cursor"
+                    app:layout_constraintTop_toBottomOf="@id/questionTextInputHeader" />
+
+                <Button
+                    android:id="@id/sendButton"
+                    style="@style/PrimaryButtonStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="56.0dp"
+                    android:layout_marginHorizontal="16.0dp"
+                    android:layout_marginVertical="20.0dp"
+                    android:enabled="false"
+                    android:text="@string/common.send"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/questionTextInput" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.core.widget.NestedScrollView>
     </com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout>
-    <FrameLayout android:id="@id/loader" android:background="@color/bg_ui04" android:layout_width="match_parent" android:layout_height="match_parent">
-        <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_gravity="center" android:layout_width="40.0dp" android:layout_height="40.0dp" android:indeterminate="true" android:minWidth="40.0dp" android:minHeight="40.0dp" android:progressTint="@color/text_label01" app:indicatorColor="#074572" app:trackCornerRadius="2.0dp" />
+
+    <FrameLayout
+        android:id="@id/loader"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_ui04">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:layout_width="40.0dp"
+            android:layout_height="40.0dp"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:minWidth="40.0dp"
+            android:minHeight="40.0dp"
+            android:progressTint="@color/text_label01"
+            app:indicatorColor="#074572"
+            app:trackCornerRadius="2.0dp" />
     </FrameLayout>
 </com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout>

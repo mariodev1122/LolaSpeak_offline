@@ -1,39 +1,295 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <androidx.constraintlayout.widget.ConstraintLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="0.0dp" android:layout_height="56.0dp" app:layout_constraintBottom_toBottomOf="@id/searchTextContainer" app:layout_constraintEnd_toEndOf="@id/searchTextContainer" app:layout_constraintStart_toStartOf="@id/searchTextContainer" app:layout_constraintTop_toTopOf="@id/searchTextContainer">
-        <ImageView android:id="@id/searchGlow" android:layout_width="match_parent" android:layout_height="160.0dp" android:layout_marginTop="-12.0dp" android:src="@drawable/speak_search_glow_green" android:scaleType="fitXY" android:layout_marginStart="-80.0dp" android:layout_marginEnd="-80.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="0.0dp"
+        android:layout_height="56.0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintBottom_toBottomOf="@id/searchTextContainer"
+        app:layout_constraintEnd_toEndOf="@id/searchTextContainer"
+        app:layout_constraintStart_toStartOf="@id/searchTextContainer"
+        app:layout_constraintTop_toTopOf="@id/searchTextContainer">
+
+        <ImageView
+            android:id="@id/searchGlow"
+            android:layout_width="match_parent"
+            android:layout_height="160.0dp"
+            android:layout_marginStart="-80.0dp"
+            android:layout_marginTop="-12.0dp"
+            android:layout_marginEnd="-80.0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/speak_search_glow_green"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/searchTextContainer" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginStart="24.0dp" android:layout_marginEnd="24.0dp" android:transitionName="search_text_container_transition" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-        <com.lolaspeak.lolaspeak.components.GradientBorderView android:id="@id/searchBorder" android:background="@drawable/bg_radius_16_black" android:layout_width="0.0dp" android:layout_height="56.0dp" app:cornerRadius="16.0dp" app:gradientBitmap="@drawable/speak_search_border_gradient_green" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:strokeWidth="1.0dp" />
-        <ImageView android:id="@id/searchTypeIcon" android:padding="6.0dp" android:layout_width="56.0dp" android:layout_height="56.0dp" android:src="@drawable/ic_ai_stars_gradient_48" app:layout_constraintBottom_toBottomOf="@id/searchBorder" app:layout_constraintStart_toStartOf="@id/searchBorder" app:layout_constraintTop_toTopOf="@id/searchBorder" />
-        <TextView android:textColor="@color/text_label03" android:ellipsize="end" android:gravity="start|center" android:id="@id/searchTextView" android:layout_width="0.0dp" android:layout_height="56.0dp" android:text="@string/screen.speak.search.placeholder" android:maxLines="1" android:singleLine="true" android:textAlignment="textStart" android:layout_marginStart="56.0dp" app:layout_constraintEnd_toStartOf="@id/clearTextButton" app:layout_constraintStart_toStartOf="@id/searchBorder" app:layout_constraintTop_toTopOf="@id/searchBorder" style="@style/body01" />
-        <View android:id="@id/textGradientView" android:background="@drawable/speak_search_text_gradient" android:visibility="gone" android:layout_width="54.0dp" android:layout_height="54.0dp" android:layout_marginTop="1.0dp" android:scaleX="@integer/layout.direction.sign" app:layout_constraintEnd_toStartOf="@id/clearTextButton" app:layout_constraintTop_toTopOf="parent" />
-        <ImageView android:id="@id/clearTextButton" android:visibility="gone" android:layout_width="48.0dp" android:layout_height="56.0dp" android:src="@drawable/ic_cross_glassy_16" android:scaleType="centerInside" app:layout_constraintEnd_toEndOf="@id/searchBorder" app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/searchTextContainer"
+        android:layout_width="match_parent"
+        android:layout_height="56.0dp"
+        android:layout_marginStart="24.0dp"
+        android:layout_marginEnd="24.0dp"
+        android:transitionName="search_text_container_transition"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.lolaspeak.lolaspeak.components.GradientBorderView
+            android:id="@id/searchBorder"
+            android:layout_width="0.0dp"
+            android:layout_height="56.0dp"
+            android:background="@drawable/bg_radius_16_black"
+            app:cornerRadius="16.0dp"
+            app:gradientBitmap="@drawable/speak_search_border_gradient_green"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:strokeWidth="1.0dp" />
+
+        <ImageView
+            android:id="@id/searchTypeIcon"
+            android:layout_width="56.0dp"
+            android:layout_height="56.0dp"
+            android:padding="6.0dp"
+            android:src="@drawable/ic_ai_stars_gradient_48"
+            app:layout_constraintBottom_toBottomOf="@id/searchBorder"
+            app:layout_constraintStart_toStartOf="@id/searchBorder"
+            app:layout_constraintTop_toTopOf="@id/searchBorder" />
+
+        <TextView
+            android:id="@id/searchTextView"
+            style="@style/body01"
+            android:layout_width="0.0dp"
+            android:layout_height="56.0dp"
+            android:layout_marginStart="56.0dp"
+            android:ellipsize="end"
+            android:gravity="start|center"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:text="@string/screen.speak.search.placeholder"
+            android:textAlignment="textStart"
+            android:textColor="@color/text_label03"
+            app:layout_constraintEnd_toStartOf="@id/clearTextButton"
+            app:layout_constraintStart_toStartOf="@id/searchBorder"
+            app:layout_constraintTop_toTopOf="@id/searchBorder" />
+
+        <View
+            android:id="@id/textGradientView"
+            android:layout_width="54.0dp"
+            android:layout_height="54.0dp"
+            android:layout_marginTop="1.0dp"
+            android:background="@drawable/speak_search_text_gradient"
+            android:scaleX="@integer/layout.direction.sign"
+            android:visibility="gone"
+            app:layout_constraintEnd_toStartOf="@id/clearTextButton"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@id/clearTextButton"
+            android:layout_width="48.0dp"
+            android:layout_height="56.0dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_cross_glassy_16"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@id/searchBorder"
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <com.lolaspeak.lolaspeak.components.NestedScrollableHost android:id="@id/promptsContainer" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="64.0dp" android:layout_marginTop="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/searchTextContainer">
-        <androidx.recyclerview.widget.RecyclerView android:id="@id/promptsRecyclerView" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" android:paddingHorizontal="24.0dp" />
+
+    <com.lolaspeak.lolaspeak.components.NestedScrollableHost
+        android:id="@id/promptsContainer"
+        android:layout_width="0.0dp"
+        android:layout_height="64.0dp"
+        android:layout_marginTop="16.0dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/searchTextContainer">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@id/promptsRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingHorizontal="24.0dp" />
     </com.lolaspeak.lolaspeak.components.NestedScrollableHost>
-    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_constraintTop_toBottomOf="@id/promptsContainer">
-        <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/generatedAiContentContainer" android:layout_width="match_parent" android:layout_height="0.0dp">
-            <View android:id="@id/topLine" android:background="#1c343d" android:layout_width="match_parent" android:layout_height="1.0dp" android:layout_marginTop="16.0dp" app:layout_constraintTop_toTopOf="parent" />
-            <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/generatedAiContentClickableArea" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:layout_marginHorizontal="24.0dp" app:layout_constraintTop_toBottomOf="@id/topLine">
-                <androidx.cardview.widget.CardView android:id="@id/generatedAiContentLogoContainer" android:layout_width="132.0dp" android:layout_height="132.0dp" app:cardBackgroundColor="@color/transparent" app:cardCornerRadius="20.0dp" app:cardElevation="0.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-                    <View android:background="@drawable/speak_generated_ai_content_bg" android:layout_width="match_parent" android:layout_height="match_parent" />
-                    <ImageView android:layout_gravity="center_horizontal" android:id="@id/generatedAiContentLogo" android:layout_width="200.0dp" android:layout_height="200.0dp" android:scaleType="fitCenter" />
-                    <com.lolaspeak.lolaspeak.components.GradientBorderView android:layout_width="match_parent" android:layout_height="match_parent" app:cornerRadius="20.0dp" app:gradientBitmap="@drawable/gradient_border_glass" app:strokeWidth="1.0dp" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/promptsContainer">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@id/generatedAiContentContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0.0dp">
+
+            <View
+                android:id="@id/topLine"
+                android:layout_width="match_parent"
+                android:layout_height="1.0dp"
+                android:layout_marginTop="16.0dp"
+                android:background="#1c343d"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@id/generatedAiContentClickableArea"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="24.0dp"
+                android:layout_marginTop="16.0dp"
+                app:layout_constraintTop_toBottomOf="@id/topLine">
+
+                <androidx.cardview.widget.CardView
+                    android:id="@id/generatedAiContentLogoContainer"
+                    android:layout_width="132.0dp"
+                    android:layout_height="132.0dp"
+                    app:cardBackgroundColor="@color/transparent"
+                    app:cardCornerRadius="20.0dp"
+                    app:cardElevation="0.0dp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/speak_generated_ai_content_bg" />
+
+                    <ImageView
+                        android:id="@id/generatedAiContentLogo"
+                        android:layout_width="200.0dp"
+                        android:layout_height="200.0dp"
+                        android:layout_gravity="center_horizontal"
+                        android:scaleType="fitCenter" />
+
+                    <com.lolaspeak.lolaspeak.components.GradientBorderView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        app:cornerRadius="20.0dp"
+                        app:gradientBitmap="@drawable/gradient_border_glass"
+                        app:strokeWidth="1.0dp" />
                 </androidx.cardview.widget.CardView>
-                <com.lolaspeak.lolaspeak.components.DashedCircularProgressView android:id="@id/generatedAiContentProgress" android:visibility="gone" android:layout_width="28.0dp" android:layout_height="28.0dp" android:layout_marginBottom="12.0dp" android:layout_marginStart="12.0dp" app:bgDashWidth="2.0dp" app:bgGradientEndColor="#b3707076" app:bgGradientStartColor="#b3707076" app:dashCount="3" app:gapLength="2.0dp" app:layout_constraintBottom_toBottomOf="@id/generatedAiContentLogoContainer" app:layout_constraintStart_toStartOf="@id/generatedAiContentLogoContainer" app:progressDashWidth="2.0dp" app:progressGradientEndColor="#fef6ad" app:progressGradientStartColor="#eab449" app:topElement="gap" />
-                <ImageView android:id="@id/generatedAiContentGoalsStar" android:visibility="gone" android:layout_width="14.0dp" android:layout_height="14.0dp" android:src="@drawable/ic_star_24_label03_70" app:layout_constraintBottom_toBottomOf="@id/generatedAiContentProgress" app:layout_constraintEnd_toEndOf="@id/generatedAiContentProgress" app:layout_constraintStart_toStartOf="@id/generatedAiContentProgress" app:layout_constraintTop_toTopOf="@id/generatedAiContentProgress" />
-                <ImageView android:id="@id/generatedAiContentTypeIcon" android:visibility="visible" android:layout_width="36.0dp" android:layout_height="36.0dp" android:src="@drawable/ic_ai_chat_glassy" android:scaleType="centerInside" android:alpha="0.6" android:layout_marginStart="18.0dp" app:layout_constraintBottom_toBottomOf="@id/generatedAiContentTypeText" app:layout_constraintStart_toEndOf="@id/generatedAiContentLogoContainer" app:layout_constraintTop_toTopOf="@id/generatedAiContentTypeText" />
-                <TextView android:textColor="@color/text_label01" android:id="@id/generatedAiContentTypeText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dp" android:text="@string/screen.speak.search.ai.chat" android:alpha="0.6" android:textAlignment="viewStart" android:layout_marginStart="4.0dp" app:layout_constraintBottom_toTopOf="@id/generatedAiContentTitle" app:layout_constraintStart_toEndOf="@id/generatedAiContentTypeIcon" app:layout_constraintTop_toTopOf="@id/generatedAiContentLogoContainer" style="@style/body02" />
-                <TextView android:textColor="@color/text_label01" android:ellipsize="end" android:id="@id/generatedAiContentTitle" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginBottom="10.0dp" android:maxLines="4" android:textAlignment="viewStart" android:layout_marginStart="24.0dp" app:layout_constraintBottom_toBottomOf="@id/generatedAiContentLogoContainer" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/generatedAiContentLogoContainer" app:layout_constraintTop_toBottomOf="@id/generatedAiContentTypeText" style="@style/body01" />
-                <LinearLayout android:gravity="center" android:id="@id/startGeneratedAiContentButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginTop="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/generatedAiContentLogoContainer">
-                    <ImageView android:id="@id/startGeneratedAiContentButtonLockIcon" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_journey_star" android:layout_marginEnd="4.0dp" app:tint="@color/primary_button_text" />
-                    <TextView android:textSize="20.0dp" android:id="@id/startGeneratedAiContentButtonText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/personalizing.button.start" android:lineHeight="28.0dp" style="@style/PrimaryButtonStyle" />
+
+                <com.lolaspeak.lolaspeak.components.DashedCircularProgressView
+                    android:id="@id/generatedAiContentProgress"
+                    android:layout_width="28.0dp"
+                    android:layout_height="28.0dp"
+                    android:layout_marginStart="12.0dp"
+                    android:layout_marginBottom="12.0dp"
+                    android:visibility="gone"
+                    app:bgDashWidth="2.0dp"
+                    app:bgGradientEndColor="#b3707076"
+                    app:bgGradientStartColor="#b3707076"
+                    app:dashCount="3"
+                    app:gapLength="2.0dp"
+                    app:layout_constraintBottom_toBottomOf="@id/generatedAiContentLogoContainer"
+                    app:layout_constraintStart_toStartOf="@id/generatedAiContentLogoContainer"
+                    app:progressDashWidth="2.0dp"
+                    app:progressGradientEndColor="#fef6ad"
+                    app:progressGradientStartColor="#eab449"
+                    app:topElement="gap" />
+
+                <ImageView
+                    android:id="@id/generatedAiContentGoalsStar"
+                    android:layout_width="14.0dp"
+                    android:layout_height="14.0dp"
+                    android:src="@drawable/ic_star_24_label03_70"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="@id/generatedAiContentProgress"
+                    app:layout_constraintEnd_toEndOf="@id/generatedAiContentProgress"
+                    app:layout_constraintStart_toStartOf="@id/generatedAiContentProgress"
+                    app:layout_constraintTop_toTopOf="@id/generatedAiContentProgress" />
+
+                <ImageView
+                    android:id="@id/generatedAiContentTypeIcon"
+                    android:layout_width="36.0dp"
+                    android:layout_height="36.0dp"
+                    android:layout_marginStart="18.0dp"
+                    android:alpha="0.6"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_ai_chat_glassy"
+                    android:visibility="visible"
+                    app:layout_constraintBottom_toBottomOf="@id/generatedAiContentTypeText"
+                    app:layout_constraintStart_toEndOf="@id/generatedAiContentLogoContainer"
+                    app:layout_constraintTop_toTopOf="@id/generatedAiContentTypeText" />
+
+                <TextView
+                    android:id="@id/generatedAiContentTypeText"
+                    style="@style/body02"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4.0dp"
+                    android:layout_marginTop="10.0dp"
+                    android:alpha="0.6"
+                    android:text="@string/screen.speak.search.ai.chat"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/text_label01"
+                    app:layout_constraintBottom_toTopOf="@id/generatedAiContentTitle"
+                    app:layout_constraintStart_toEndOf="@id/generatedAiContentTypeIcon"
+                    app:layout_constraintTop_toTopOf="@id/generatedAiContentLogoContainer" />
+
+                <TextView
+                    android:id="@id/generatedAiContentTitle"
+                    style="@style/body01"
+                    android:layout_width="0.0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24.0dp"
+                    android:layout_marginBottom="10.0dp"
+                    android:ellipsize="end"
+                    android:maxLines="4"
+                    android:textAlignment="viewStart"
+                    android:textColor="@color/text_label01"
+                    app:layout_constraintBottom_toBottomOf="@id/generatedAiContentLogoContainer"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/generatedAiContentLogoContainer"
+                    app:layout_constraintTop_toBottomOf="@id/generatedAiContentTypeText" />
+
+                <LinearLayout
+                    android:id="@id/startGeneratedAiContentButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="56.0dp"
+                    android:layout_marginTop="24.0dp"
+                    android:gravity="center"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/generatedAiContentLogoContainer">
+
+                    <ImageView
+                        android:id="@id/startGeneratedAiContentButtonLockIcon"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4.0dp"
+                        android:src="@drawable/ic_journey_star"
+                        android:visibility="gone"
+                        app:tint="@color/primary_button_text" />
+
+                    <TextView
+                        android:id="@id/startGeneratedAiContentButtonText"
+                        style="@style/PrimaryButtonStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:lineHeight="28.0dp"
+                        android:text="@string/personalizing.button.start"
+                        android:textSize="20.0dp" />
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </FrameLayout>
-    <include android:id="@id/skeletonView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" app:layout_constraintTop_toBottomOf="@id/searchTextContainer" layout="@layout/speak_header_ai_content_skeleton" />
+
+    <include
+        android:id="@id/skeletonView"
+        layout="@layout/speak_header_ai_content_skeleton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24.0dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/searchTextContainer" />
 </androidx.constraintlayout.widget.ConstraintLayout>

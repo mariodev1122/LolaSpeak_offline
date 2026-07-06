@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
             <solid android:color="#ffffff" />
@@ -8,7 +7,13 @@
     </item>
     <item>
         <shape android:shape="rectangle">
-            <gradient android:startColor="#00ffffff" android:endColor="#c0bdc7d9" android:angle="270.0" android:type="linear" android:centerY="0.4" android:centerColor="#009ca4b4" />
+            <gradient
+                android:angle="270.0"
+                android:centerColor="#009ca4b4"
+                android:centerY="0.4"
+                android:endColor="#c0bdc7d9"
+                android:startColor="#00ffffff"
+                android:type="linear" />
         </shape>
     </item>
 </layer-list>

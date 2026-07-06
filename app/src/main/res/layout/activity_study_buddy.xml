@@ -1,28 +1,293 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:background="#010e17" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.lolaspeak.lolaspeak.components.ScalingAmplitudeImageView android:id="@id/taskAmplitudeView" android:layout_width="match_parent" android:layout_height="wrap_content" android:src="@drawable/playback_amplitude_visualizer_gradient" android:adjustViewBounds="true" android:alpha="0.8" android:translationY="150.0dp" app:layout_constraintBottom_toBottomOf="parent" />
-    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" app:insetsMode="top|bottom">
-        <ImageButton android:id="@id/issueButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_issue_glassy" android:scaleType="centerInside" android:layout_marginStart="16.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <ImageButton android:id="@id/closeButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_close_glassy" android:scaleType="centerInside" android:layout_marginEnd="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <TextView android:textColor="@color/interface_int03" android:gravity="center" android:id="@id/titleLabel" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/screen.study.buddy.title" android:textAlignment="gravity" android:layout_marginHorizontal="64.0dp" app:layout_constraintBottom_toBottomOf="@id/closeButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/closeButton" style="@style/heading02" />
-        <com.lolaspeak.lolaspeak.components.SegmentedProgressBar android:id="@id/segmentedProgressBar" android:layout_width="0.0dp" android:layout_height="4.0dp" android:layout_marginTop="8.0dp" android:layout_marginHorizontal="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/closeButton" app:segmentSpacing="4.0dp" />
-        <TextView android:textColor="@color/text_label01" android:id="@id/messageTextView" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="У попа была собака он ее любил, она съела кусок мяса, он её убил" android:layout_marginHorizontal="24.0dp" android:lineHeight="48.0dp" android:textFontWeight="300" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/segmentedProgressBar" app:layout_constraintVertical_bias="0.15" style="@style/display02" />
-        <TextView android:textColor="@color/text_label01" android:ellipsize="end" android:gravity="bottom" android:id="@id/taskTextView" android:paddingTop="32.0dp" android:paddingBottom="24.0dp" android:layout_width="match_parent" android:layout_height="0.0dp" android:text="У меня есть собака" android:layout_marginHorizontal="24.0dp" android:lineHeight="48.0dp" android:textFontWeight="300" app:autoSizeMaxTextSize="32.0dp" app:autoSizeMinTextSize="16.0dp" app:autoSizeTextType="uniform" app:layout_constraintBottom_toTopOf="@id/answerTextView" app:layout_constraintTop_toBottomOf="@id/segmentedProgressBar" style="@style/display02" />
-        <TextView android:textSize="48.0dp" android:textColor="@color/text_label01" android:ellipsize="end" android:gravity="top" android:id="@id/answerTextView" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginBottom="300.0dp" android:text="I have a dog" android:layout_marginHorizontal="24.0dp" android:paddingVertical="20.0dp" android:lineHeight="56.0dp" android:textFontWeight="200" app:autoSizeMaxTextSize="48.0dp" app:autoSizeMinTextSize="16.0dp" app:autoSizeTextType="uniform" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/taskTextView" style="@style/display01" />
-        <ImageView android:id="@id/resultImage" android:layout_width="56.0dp" android:layout_height="56.0dp" android:layout_marginBottom="244.0dp" android:src="@drawable/ic_green_tick_in_circle_56" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:layout_gravity="center" android:id="@id/mistakeButton" android:layout_width="wrap_content" android:layout_height="56.0dp" android:layout_marginBottom="148.0dp" android:text="@string/screen.study.buddy.mistake.details" android:drawablePadding="12.0dp" android:textAlignment="gravity" android:paddingHorizontal="24.0dp" app:drawableStartCompat="@drawable/ic_glasses_glassy_24" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/button01" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:layout_gravity="center" android:id="@id/favoritesButton" android:layout_width="wrap_content" android:layout_height="56.0dp" android:layout_marginBottom="148.0dp" android:text="@string/screen.study.buddy.add.to.favorites" android:drawablePadding="12.0dp" android:textAlignment="gravity" android:paddingHorizontal="24.0dp" app:drawableStartCompat="@drawable/ic_favorites_add_glassy_24" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/button01" />
-        <com.lolaspeak.lolaspeak.components.ScalingAmplitudeCirclesView android:id="@id/answerAmplitudeView" android:layout_width="wrap_content" android:layout_height="wrap_content" app:circleLayout="@layout/study_buddy_scaling_amplitude_circles_view" app:layout_constraintBottom_toBottomOf="@id/micView" app:layout_constraintEnd_toEndOf="@id/micView" app:layout_constraintStart_toStartOf="@id/micView" app:layout_constraintTop_toTopOf="@id/micView" app:minCircleSize="0.0dp" app:sizeDifference="72.0dp" />
-        <View android:layout_gravity="center" android:id="@id/micCircleView" android:background="@drawable/bg_study_buddy_mic_circle" android:layout_width="126.0dp" android:layout_height="126.0dp" android:alpha="0.2" app:layout_constraintBottom_toBottomOf="@id/micView" app:layout_constraintEnd_toEndOf="@id/micView" app:layout_constraintStart_toStartOf="@id/micView" app:layout_constraintTop_toTopOf="@id/micView" />
-        <ImageView android:id="@id/micView" android:layout_width="40.0dp" android:layout_height="40.0dp" android:src="@drawable/ic_mic_40_white" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_bias="0.8" />
-        <ImageButton android:id="@id/pauseButton" android:background="@null" android:layout_width="68.0dp" android:layout_height="68.0dp" android:layout_marginBottom="40.0dp" android:foreground="@drawable/ripple_effect_34" android:src="@drawable/ic_pause_round_bg_68" android:layout_marginEnd="32.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" />
-        <ImageButton android:id="@id/resumeButton" android:background="@null" android:layout_width="68.0dp" android:layout_height="68.0dp" android:layout_marginBottom="40.0dp" android:foreground="@drawable/ripple_effect_34" android:src="@drawable/gradient_button_play" android:layout_marginEnd="32.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" />
-        <ImageButton android:id="@id/playHintButton" android:background="@null" android:layout_width="68.0dp" android:layout_height="68.0dp" android:layout_marginBottom="40.0dp" android:foreground="@drawable/ripple_effect_34" android:src="@drawable/ic_speaker_round_bg_68" android:layout_marginStart="32.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" />
-        <ImageButton android:id="@id/showHintButton" android:background="@null" android:layout_width="68.0dp" android:layout_height="68.0dp" android:layout_marginBottom="40.0dp" android:foreground="@drawable/ripple_effect_34" android:src="@drawable/ic_hint_round_bg_68" android:layout_marginStart="32.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" />
-        <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/skipButton" android:layout_width="wrap_content" android:layout_height="68.0dp" android:layout_marginBottom="40.0dp" android:foreground="@drawable/ripple_effect_34" android:text="@string/common.skip" android:paddingHorizontal="24.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/body01" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#010e17">
+
+    <com.lolaspeak.lolaspeak.components.ScalingAmplitudeImageView
+        android:id="@id/taskAmplitudeView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
+        android:alpha="0.8"
+        android:src="@drawable/playback_amplitude_visualizer_gradient"
+        android:translationY="150.0dp"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:insetsMode="top|bottom">
+
+        <ImageButton
+            android:id="@id/issueButton"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:layout_marginStart="16.0dp"
+            android:layout_marginTop="24.0dp"
+            android:background="@null"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_issue_glassy"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageButton
+            android:id="@id/closeButton"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:layout_marginTop="24.0dp"
+            android:layout_marginEnd="16.0dp"
+            android:background="@null"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_close_glassy"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@id/titleLabel"
+            style="@style/heading02"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="64.0dp"
+            android:gravity="center"
+            android:text="@string/screen.study.buddy.title"
+            android:textAlignment="gravity"
+            android:textColor="@color/interface_int03"
+            app:layout_constraintBottom_toBottomOf="@id/closeButton"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/closeButton" />
+
+        <com.lolaspeak.lolaspeak.components.SegmentedProgressBar
+            android:id="@id/segmentedProgressBar"
+            android:layout_width="0.0dp"
+            android:layout_height="4.0dp"
+            android:layout_marginHorizontal="24.0dp"
+            android:layout_marginTop="8.0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/closeButton"
+            app:segmentSpacing="4.0dp" />
+
+        <TextView
+            android:id="@id/messageTextView"
+            style="@style/display02"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24.0dp"
+            android:lineHeight="48.0dp"
+            android:text="У попа была собака он ее любил, она съела кусок мяса, он её убил"
+            android:textColor="@color/text_label01"
+            android:textFontWeight="300"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/segmentedProgressBar"
+            app:layout_constraintVertical_bias="0.15" />
+
+        <TextView
+            android:id="@id/taskTextView"
+            style="@style/display02"
+            android:layout_width="match_parent"
+            android:layout_height="0.0dp"
+            android:layout_marginHorizontal="24.0dp"
+            android:ellipsize="end"
+            android:gravity="bottom"
+            android:lineHeight="48.0dp"
+            android:paddingTop="32.0dp"
+            android:paddingBottom="24.0dp"
+            android:text="У меня есть собака"
+            android:textColor="@color/text_label01"
+            android:textFontWeight="300"
+            app:autoSizeMaxTextSize="32.0dp"
+            app:autoSizeMinTextSize="16.0dp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintBottom_toTopOf="@id/answerTextView"
+            app:layout_constraintTop_toBottomOf="@id/segmentedProgressBar" />
+
+        <TextView
+            android:id="@id/answerTextView"
+            style="@style/display01"
+            android:layout_width="match_parent"
+            android:layout_height="0.0dp"
+            android:layout_marginHorizontal="24.0dp"
+            android:layout_marginBottom="300.0dp"
+            android:ellipsize="end"
+            android:gravity="top"
+            android:lineHeight="56.0dp"
+            android:paddingVertical="20.0dp"
+            android:text="I have a dog"
+            android:textColor="@color/text_label01"
+            android:textFontWeight="200"
+            android:textSize="48.0dp"
+            app:autoSizeMaxTextSize="48.0dp"
+            app:autoSizeMinTextSize="16.0dp"
+            app:autoSizeTextType="uniform"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/taskTextView" />
+
+        <ImageView
+            android:id="@id/resultImage"
+            android:layout_width="56.0dp"
+            android:layout_height="56.0dp"
+            android:layout_marginBottom="244.0dp"
+            android:src="@drawable/ic_green_tick_in_circle_56"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@id/mistakeButton"
+            style="@style/button01"
+            android:layout_width="wrap_content"
+            android:layout_height="56.0dp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="148.0dp"
+            android:drawablePadding="12.0dp"
+            android:gravity="center"
+            android:paddingHorizontal="24.0dp"
+            android:text="@string/screen.study.buddy.mistake.details"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_label01"
+            app:drawableStartCompat="@drawable/ic_glasses_glassy_24"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@id/favoritesButton"
+            style="@style/button01"
+            android:layout_width="wrap_content"
+            android:layout_height="56.0dp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="148.0dp"
+            android:drawablePadding="12.0dp"
+            android:gravity="center"
+            android:paddingHorizontal="24.0dp"
+            android:text="@string/screen.study.buddy.add.to.favorites"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_label01"
+            app:drawableStartCompat="@drawable/ic_favorites_add_glassy_24"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <com.lolaspeak.lolaspeak.components.ScalingAmplitudeCirclesView
+            android:id="@id/answerAmplitudeView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:circleLayout="@layout/study_buddy_scaling_amplitude_circles_view"
+            app:layout_constraintBottom_toBottomOf="@id/micView"
+            app:layout_constraintEnd_toEndOf="@id/micView"
+            app:layout_constraintStart_toStartOf="@id/micView"
+            app:layout_constraintTop_toTopOf="@id/micView"
+            app:minCircleSize="0.0dp"
+            app:sizeDifference="72.0dp" />
+
+        <View
+            android:id="@id/micCircleView"
+            android:layout_width="126.0dp"
+            android:layout_height="126.0dp"
+            android:layout_gravity="center"
+            android:alpha="0.2"
+            android:background="@drawable/bg_study_buddy_mic_circle"
+            app:layout_constraintBottom_toBottomOf="@id/micView"
+            app:layout_constraintEnd_toEndOf="@id/micView"
+            app:layout_constraintStart_toStartOf="@id/micView"
+            app:layout_constraintTop_toTopOf="@id/micView" />
+
+        <ImageView
+            android:id="@id/micView"
+            android:layout_width="40.0dp"
+            android:layout_height="40.0dp"
+            android:src="@drawable/ic_mic_40_white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.8" />
+
+        <ImageButton
+            android:id="@id/pauseButton"
+            android:layout_width="68.0dp"
+            android:layout_height="68.0dp"
+            android:layout_marginEnd="32.0dp"
+            android:layout_marginBottom="40.0dp"
+            android:background="@null"
+            android:foreground="@drawable/ripple_effect_34"
+            android:src="@drawable/ic_pause_round_bg_68"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <ImageButton
+            android:id="@id/resumeButton"
+            android:layout_width="68.0dp"
+            android:layout_height="68.0dp"
+            android:layout_marginEnd="32.0dp"
+            android:layout_marginBottom="40.0dp"
+            android:background="@null"
+            android:foreground="@drawable/ripple_effect_34"
+            android:src="@drawable/gradient_button_play"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <ImageButton
+            android:id="@id/playHintButton"
+            android:layout_width="68.0dp"
+            android:layout_height="68.0dp"
+            android:layout_marginStart="32.0dp"
+            android:layout_marginBottom="40.0dp"
+            android:background="@null"
+            android:foreground="@drawable/ripple_effect_34"
+            android:src="@drawable/ic_speaker_round_bg_68"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <ImageButton
+            android:id="@id/showHintButton"
+            android:layout_width="68.0dp"
+            android:layout_height="68.0dp"
+            android:layout_marginStart="32.0dp"
+            android:layout_marginBottom="40.0dp"
+            android:background="@null"
+            android:foreground="@drawable/ripple_effect_34"
+            android:src="@drawable/ic_hint_round_bg_68"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@id/skipButton"
+            style="@style/body01"
+            android:layout_width="wrap_content"
+            android:layout_height="68.0dp"
+            android:layout_marginBottom="40.0dp"
+            android:foreground="@drawable/ripple_effect_34"
+            android:gravity="center"
+            android:paddingHorizontal="24.0dp"
+            android:text="@string/common.skip"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
     </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
-    <FrameLayout android:id="@id/loader" android:background="@color/bg_ui04" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
-        <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_gravity="center" android:layout_width="40.0dp" android:layout_height="40.0dp" android:indeterminate="true" android:minWidth="40.0dp" android:minHeight="40.0dp" android:progressTint="@color/text_label01" app:indicatorColor="#074572" app:trackCornerRadius="2.0dp" />
+
+    <FrameLayout
+        android:id="@id/loader"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_ui04"
+        android:visibility="gone">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:layout_width="40.0dp"
+            android:layout_height="40.0dp"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:minWidth="40.0dp"
+            android:minHeight="40.0dp"
+            android:progressTint="@color/text_label01"
+            app:indicatorColor="#074572"
+            app:trackCornerRadius="2.0dp" />
     </FrameLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

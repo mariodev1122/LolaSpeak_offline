@@ -1,10 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<merge
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <View android:layout_gravity="center" android:background="@drawable/bg_amplitude_visualiser_circle" android:layout_width="72.0dp" android:layout_height="72.0dp" android:backgroundTint="#1a1e82b7" />
-    <View android:layout_gravity="center" android:background="@drawable/bg_amplitude_visualiser_circle" android:layout_width="72.0dp" android:layout_height="72.0dp" android:backgroundTint="#1a1e82b7" />
-    <View android:layout_gravity="center" android:background="@drawable/bg_amplitude_visualiser_circle" android:layout_width="72.0dp" android:layout_height="72.0dp" android:backgroundTint="#1a1e82b7" />
-    <View android:layout_gravity="center" android:background="@drawable/bg_amplitude_visualiser_circle" android:layout_width="72.0dp" android:layout_height="72.0dp" android:backgroundTint="#1a1e82b7" />
-    <View android:layout_gravity="center" android:background="@drawable/bg_amplitude_visualiser_circle" android:layout_width="72.0dp" android:layout_height="72.0dp" android:backgroundTint="#1a1e82b7" />
-    <View android:layout_gravity="center" android:background="@drawable/bg_amplitude_visualiser_circle" android:layout_width="72.0dp" android:layout_height="72.0dp" android:backgroundTint="#1a1e82b7" />
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <View
+        android:layout_width="72.0dp"
+        android:layout_height="72.0dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_amplitude_visualiser_circle"
+        android:backgroundTint="#1a1e82b7" />
+
+    <View
+        android:layout_width="72.0dp"
+        android:layout_height="72.0dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_amplitude_visualiser_circle"
+        android:backgroundTint="#1a1e82b7" />
+
+    <View
+        android:layout_width="72.0dp"
+        android:layout_height="72.0dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_amplitude_visualiser_circle"
+        android:backgroundTint="#1a1e82b7" />
+
+    <View
+        android:layout_width="72.0dp"
+        android:layout_height="72.0dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_amplitude_visualiser_circle"
+        android:backgroundTint="#1a1e82b7" />
+
+    <View
+        android:layout_width="72.0dp"
+        android:layout_height="72.0dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_amplitude_visualiser_circle"
+        android:backgroundTint="#1a1e82b7" />
+
+    <View
+        android:layout_width="72.0dp"
+        android:layout_height="72.0dp"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_amplitude_visualiser_circle"
+        android:backgroundTint="#1a1e82b7" />
 </merge>

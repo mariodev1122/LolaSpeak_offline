@@ -1,11 +1,86 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <View android:id="@id/gradientBackgroundView" android:layout_width="match_parent" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <com.google.android.material.imageview.ShapeableImageView android:id="@id/itemBackgroundImage" android:layout_width="0.0dp" android:layout_height="56.0dp" android:layout_marginBottom="4.0dp" android:src="@drawable/bg_leaderboard_1_place" android:scaleType="fitXY" android:layout_marginHorizontal="20.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:shapeAppearanceOverlay="@style/ImageRoundedCorners4" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/placeTextView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1" android:layout_marginStart="44.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/body02" />
-    <View android:id="@id/placeIcon" android:background="@drawable/ic_leaderboard_1_place_32" android:layout_width="32.0dp" android:layout_height="32.0dp" app:layout_constraintBottom_toBottomOf="@id/placeTextView" app:layout_constraintEnd_toEndOf="@id/placeTextView" app:layout_constraintStart_toStartOf="@id/placeTextView" app:layout_constraintTop_toTopOf="@id/placeTextView" />
-    <com.google.android.material.imageview.ShapeableImageView android:id="@id/avatarView" android:layout_width="40.0dp" android:layout_height="40.0dp" android:scaleType="fitCenter" android:layout_marginStart="76.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:shapeAppearanceOverlay="@style/ImageRoundedCorners20" />
-    <TextView android:textColor="@color/m_white_08" android:id="@id/nameTextView" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="Cheerful Dolphin" android:textAlignment="viewStart" android:layout_marginHorizontal="12.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/xpTextView" app:layout_constraintStart_toEndOf="@id/avatarView" app:layout_constraintTop_toTopOf="parent" style="@style/body02" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/xpTextView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="100 XP" android:layout_marginEnd="36.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/body02" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <View
+        android:id="@id/gradientBackgroundView"
+        android:layout_width="match_parent"
+        android:layout_height="0.0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@id/itemBackgroundImage"
+        android:layout_width="0.0dp"
+        android:layout_height="56.0dp"
+        android:layout_marginHorizontal="20.0dp"
+        android:layout_marginBottom="4.0dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_leaderboard_1_place"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/ImageRoundedCorners4" />
+
+    <TextView
+        android:id="@id/placeTextView"
+        style="@style/body02"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="44.0dp"
+        android:text="1"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@id/placeIcon"
+        android:layout_width="32.0dp"
+        android:layout_height="32.0dp"
+        android:background="@drawable/ic_leaderboard_1_place_32"
+        app:layout_constraintBottom_toBottomOf="@id/placeTextView"
+        app:layout_constraintEnd_toEndOf="@id/placeTextView"
+        app:layout_constraintStart_toStartOf="@id/placeTextView"
+        app:layout_constraintTop_toTopOf="@id/placeTextView" />
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@id/avatarView"
+        android:layout_width="40.0dp"
+        android:layout_height="40.0dp"
+        android:layout_marginStart="76.0dp"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/ImageRoundedCorners20" />
+
+    <TextView
+        android:id="@id/nameTextView"
+        style="@style/body02"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12.0dp"
+        android:text="Cheerful Dolphin"
+        android:textAlignment="viewStart"
+        android:textColor="@color/m_white_08"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/xpTextView"
+        app:layout_constraintStart_toEndOf="@id/avatarView"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/xpTextView"
+        style="@style/body02"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="36.0dp"
+        android:text="100 XP"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector android:height="24.0dp" android:width="24.0dp" android:autoMirrored="true" android:viewportWidth="24.0" android:viewportHeight="24.0"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <path android:fillColor="#000000" android:pathData="M14.256,7.053V5.182C14.256,4.134 15.606,3.605 16.394,4.346L22.134,9.748C22.622,10.208 22.622,10.949 22.134,11.408L16.394,16.81C15.606,17.552 14.256,17.034 14.256,15.986V13.997C8.003,13.997 3.626,15.88 0.5,20C1.751,14.115 5.502,8.23 14.256,7.053Z" android:strokeAlpha="0.9" android:fillAlpha="0.9" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24.0dp"
+    android:height="24.0dp"
+    android:autoMirrored="true"
+    android:viewportWidth="24.0"
+    android:viewportHeight="24.0">
+    <path
+        android:fillAlpha="0.9"
+        android:fillColor="#000000"
+        android:pathData="M14.256,7.053V5.182C14.256,4.134 15.606,3.605 16.394,4.346L22.134,9.748C22.622,10.208 22.622,10.949 22.134,11.408L16.394,16.81C15.606,17.552 14.256,17.034 14.256,15.986V13.997C8.003,13.997 3.626,15.88 0.5,20C1.751,14.115 5.502,8.23 14.256,7.053Z"
+        android:strokeAlpha="0.9" />
 </vector>

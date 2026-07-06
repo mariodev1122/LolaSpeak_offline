@@ -1,10 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:gravity="center" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:alpha="10.0"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <TextView android:textColor="@color/text_label01" android:id="@id/correctSentenceTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:text="@string/screen.unspeakable.modes.answer.correct.answer" android:alpha="0.5" app:layout_constraintBottom_toTopOf="@id/correctSentenceText" style="@style/body01" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/correctSentenceText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="25.0dp" android:text="@string/screen.unspeakable.modes.answer.correct.answer" android:textFontWeight="500" app:layout_constraintBottom_toTopOf="@id/resultTextView" style="@style/heading02" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/meaningTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:text="@string/screen.unspeakable.modes.answer.meaning" android:alpha="0.5" app:layout_constraintBottom_toTopOf="@id/meaningText" style="@style/body01" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/meaningText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="25.0dp" android:text="@string/screen.unspeakable.modes.answer.meaning" android:textFontWeight="500" app:layout_constraintBottom_toTopOf="@id/resultTextView" style="@style/heading02" />
-    <TextView android:textColor="@color/warnings_green" android:id="@id/resultTextView" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="25.0dp" android:text="@string/screen.unspeakable.modes.answer.bravo" android:drawablePadding="12.0dp" app:drawableStartCompat="@drawable/ic_tick_in_green_circle_20" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/heading03" />
-    <ImageButton android:id="@id/translateButton" android:background="@null" android:layout_width="72.0dp" android:layout_height="72.0dp" android:src="@drawable/ic_translate_glassy" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:alpha="10.0"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@id/correctSentenceTitle"
+        style="@style/body01"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8.0dp"
+        android:alpha="0.5"
+        android:text="@string/screen.unspeakable.modes.answer.correct.answer"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toTopOf="@id/correctSentenceText" />
+
+    <TextView
+        android:id="@id/correctSentenceText"
+        style="@style/heading02"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="25.0dp"
+        android:text="@string/screen.unspeakable.modes.answer.correct.answer"
+        android:textColor="@color/text_label01"
+        android:textFontWeight="500"
+        app:layout_constraintBottom_toTopOf="@id/resultTextView" />
+
+    <TextView
+        android:id="@id/meaningTitle"
+        style="@style/body01"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8.0dp"
+        android:alpha="0.5"
+        android:text="@string/screen.unspeakable.modes.answer.meaning"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toTopOf="@id/meaningText" />
+
+    <TextView
+        android:id="@id/meaningText"
+        style="@style/heading02"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="25.0dp"
+        android:text="@string/screen.unspeakable.modes.answer.meaning"
+        android:textColor="@color/text_label01"
+        android:textFontWeight="500"
+        app:layout_constraintBottom_toTopOf="@id/resultTextView" />
+
+    <TextView
+        android:id="@id/resultTextView"
+        style="@style/heading03"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="25.0dp"
+        android:drawablePadding="12.0dp"
+        android:text="@string/screen.unspeakable.modes.answer.bravo"
+        android:textColor="@color/warnings_green"
+        app:drawableStartCompat="@drawable/ic_tick_in_green_circle_20"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageButton
+        android:id="@id/translateButton"
+        android:layout_width="72.0dp"
+        android:layout_height="72.0dp"
+        android:background="@null"
+        android:src="@drawable/ic_translate_glassy"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

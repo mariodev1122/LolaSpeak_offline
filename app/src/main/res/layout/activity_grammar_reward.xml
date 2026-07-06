@@ -1,10 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:background="@drawable/words_background" android:layout_width="match_parent" android:layout_height="match_parent" app:insetsMode="top|bottom"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/tryAgain" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/common.try.again" android:paddingEnd="10.0dp" android:layout_marginStart="16.0dp" app:drawableStartCompat="@drawable/ic_try_again_button" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/body02" />
-    <ImageButton android:id="@id/closeButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_close_glassy" android:scaleType="centerInside" android:layout_marginEnd="16.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/titleLabel" android:visibility="invisible" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="40.0dp" android:text="You’ve outdone yourself!" android:layout_marginHorizontal="48.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/closeButton" style="@style/heading01" />
-    <com.lolaspeak.lolaspeak.components.RewardProgress android:id="@id/progressBar" android:layout_width="wrap_content" android:layout_height="wrap_content" app:layout_constraintBottom_toTopOf="@id/continueButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/titleLabel" app:layout_constraintVertical_bias="0.3" />
-    <Button android:id="@id/continueButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="20.0dp" android:text="@string/common.continue" android:layout_marginHorizontal="24.0dp" app:layout_constraintBottom_toTopOf="@id/finishTextView" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/PrimaryButtonStyle" />
-    <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/finishTextView" android:layout_width="match_parent" android:layout_height="48.0dp" android:layout_marginBottom="10.0dp" android:text="@string/screen.practice.modal.exit.button.close" android:layout_marginHorizontal="24.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/button01" />
+<com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/words_background"
+    app:insetsMode="top|bottom">
+
+    <TextView
+        android:id="@id/tryAgain"
+        style="@style/body02"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16.0dp"
+        android:layout_marginTop="24.0dp"
+        android:gravity="center"
+        android:paddingEnd="10.0dp"
+        android:text="@string/common.try.again"
+        android:textColor="@color/text_label01"
+        app:drawableStartCompat="@drawable/ic_try_again_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@id/closeButton"
+        android:layout_width="48.0dp"
+        android:layout_height="48.0dp"
+        android:layout_marginTop="24.0dp"
+        android:layout_marginEnd="16.0dp"
+        android:background="@null"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_close_glassy"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/titleLabel"
+        style="@style/heading01"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="48.0dp"
+        android:layout_marginTop="40.0dp"
+        android:text="You’ve outdone yourself!"
+        android:textColor="@color/text_label01"
+        android:visibility="invisible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/closeButton" />
+
+    <com.lolaspeak.lolaspeak.components.RewardProgress
+        android:id="@id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toTopOf="@id/continueButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/titleLabel"
+        app:layout_constraintVertical_bias="0.3" />
+
+    <Button
+        android:id="@id/continueButton"
+        style="@style/PrimaryButtonStyle"
+        android:layout_width="match_parent"
+        android:layout_height="56.0dp"
+        android:layout_marginHorizontal="24.0dp"
+        android:layout_marginBottom="20.0dp"
+        android:text="@string/common.continue"
+        app:layout_constraintBottom_toTopOf="@id/finishTextView"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@id/finishTextView"
+        style="@style/button01"
+        android:layout_width="match_parent"
+        android:layout_height="48.0dp"
+        android:layout_marginHorizontal="24.0dp"
+        android:layout_marginBottom="10.0dp"
+        android:gravity="center"
+        android:text="@string/screen.practice.modal.exit.button.close"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>

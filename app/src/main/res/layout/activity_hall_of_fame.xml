@@ -1,42 +1,189 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:background="@drawable/words_background" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout android:layout_width="match_parent" android:layout_height="match_parent" app:bottomGradientSize="system_inset">
-        <androidx.core.widget.NestedScrollView android:id="@id/contentScrollView" android:layout_width="match_parent" android:layout_height="match_parent">
-            <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:insetsMode="top|bottom">
-                <ImageButton android:id="@id/closeButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_close_glassy" android:scaleType="centerInside" android:layout_marginEnd="16.0dp" android:autoMirrored="true" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                <TextView android:textColor="@color/text_label01" android:id="@id/title" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/screen.profile.progress.hall.of.fame.title" android:layout_marginHorizontal="80.0dp" app:layout_constraintBottom_toBottomOf="@id/closeButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/closeButton" style="@style/heading01" />
-                <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:paddingHorizontal="16.0dp" app:layout_constraintTop_toBottomOf="@id/closeButton">
-                    <com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer android:id="@id/loscarAwardsContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="12.0dp" app:descriptionText="@string/screen.profile.progress.subtitle" app:headerText="@string/screen.profile.progress.hall.of.fame.loscar.awards">
-                        <com.lolaspeak.lolaspeak.components.NestedScrollableHost android:layout_width="match_parent" android:layout_height="wrap_content">
-                            <androidx.recyclerview.widget.RecyclerView android:id="@id/loscarAwardsRecyclerView" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="1.0dp" android:paddingHorizontal="16.0dp" />
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/words_background">
+
+    <com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:bottomGradientSize="system_inset">
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@id/contentScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:insetsMode="top|bottom">
+
+                <ImageButton
+                    android:id="@id/closeButton"
+                    android:layout_width="48.0dp"
+                    android:layout_height="48.0dp"
+                    android:layout_marginTop="24.0dp"
+                    android:layout_marginEnd="16.0dp"
+                    android:autoMirrored="true"
+                    android:background="@null"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_close_glassy"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <TextView
+                    android:id="@id/title"
+                    style="@style/heading01"
+                    android:layout_width="0.0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="80.0dp"
+                    android:text="@string/screen.profile.progress.hall.of.fame.title"
+                    android:textColor="@color/text_label01"
+                    app:layout_constraintBottom_toBottomOf="@id/closeButton"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/closeButton" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12.0dp"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16.0dp"
+                    app:layout_constraintTop_toBottomOf="@id/closeButton">
+
+                    <com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer
+                        android:id="@id/loscarAwardsContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="12.0dp"
+                        app:descriptionText="@string/screen.profile.progress.subtitle"
+                        app:headerText="@string/screen.profile.progress.hall.of.fame.loscar.awards">
+
+                        <com.lolaspeak.lolaspeak.components.NestedScrollableHost
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@id/loscarAwardsRecyclerView"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="1.0dp"
+                                android:clipToPadding="false"
+                                android:paddingHorizontal="16.0dp" />
                         </com.lolaspeak.lolaspeak.components.NestedScrollableHost>
                     </com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer>
-                    <com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer android:id="@id/lordOfTimeContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="12.0dp" app:descriptionText="@string/achievements.lord.of.time.description" app:headerText="@string/achievements.lord.of.time.title">
-                        <com.lolaspeak.lolaspeak.components.NestedScrollableHost android:layout_width="match_parent" android:layout_height="wrap_content">
-                            <androidx.recyclerview.widget.RecyclerView android:id="@id/lordOfTimeRecyclerView" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="1.0dp" android:paddingHorizontal="16.0dp" />
+
+                    <com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer
+                        android:id="@id/lordOfTimeContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="12.0dp"
+                        app:descriptionText="@string/achievements.lord.of.time.description"
+                        app:headerText="@string/achievements.lord.of.time.title">
+
+                        <com.lolaspeak.lolaspeak.components.NestedScrollableHost
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@id/lordOfTimeRecyclerView"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="1.0dp"
+                                android:clipToPadding="false"
+                                android:paddingHorizontal="16.0dp" />
                         </com.lolaspeak.lolaspeak.components.NestedScrollableHost>
                     </com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer>
-                    <com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer android:id="@id/pronunciationGuruContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="12.0dp" app:descriptionText="@string/achievements.pronunciation.guru.description" app:headerText="@string/achievements.pronunciation.guru.title">
-                        <com.lolaspeak.lolaspeak.components.NestedScrollableHost android:layout_width="match_parent" android:layout_height="wrap_content">
-                            <androidx.recyclerview.widget.RecyclerView android:id="@id/pronunciationGuruRecyclerView" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="1.0dp" android:paddingHorizontal="16.0dp" />
+
+                    <com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer
+                        android:id="@id/pronunciationGuruContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="12.0dp"
+                        app:descriptionText="@string/achievements.pronunciation.guru.description"
+                        app:headerText="@string/achievements.pronunciation.guru.title">
+
+                        <com.lolaspeak.lolaspeak.components.NestedScrollableHost
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@id/pronunciationGuruRecyclerView"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="1.0dp"
+                                android:clipToPadding="false"
+                                android:paddingHorizontal="16.0dp" />
                         </com.lolaspeak.lolaspeak.components.NestedScrollableHost>
                     </com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer>
-                    <com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer android:id="@id/speakingMasterContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="12.0dp" app:descriptionText="@string/achievements.speaking.master.description" app:headerText="@string/achievements.speaking.master.title">
-                        <com.lolaspeak.lolaspeak.components.NestedScrollableHost android:layout_width="match_parent" android:layout_height="wrap_content">
-                            <androidx.recyclerview.widget.RecyclerView android:id="@id/speakingMasterRecyclerView" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="1.0dp" android:paddingHorizontal="16.0dp" />
+
+                    <com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer
+                        android:id="@id/speakingMasterContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="12.0dp"
+                        app:descriptionText="@string/achievements.speaking.master.description"
+                        app:headerText="@string/achievements.speaking.master.title">
+
+                        <com.lolaspeak.lolaspeak.components.NestedScrollableHost
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@id/speakingMasterRecyclerView"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="1.0dp"
+                                android:clipToPadding="false"
+                                android:paddingHorizontal="16.0dp" />
                         </com.lolaspeak.lolaspeak.components.NestedScrollableHost>
                     </com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer>
-                    <com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer android:id="@id/streakPowerContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="12.0dp" app:descriptionText="@string/achievements.streak.power.description" app:headerText="@string/achievements.streak.power.title">
-                        <com.lolaspeak.lolaspeak.components.NestedScrollableHost android:layout_width="match_parent" android:layout_height="wrap_content">
-                            <androidx.recyclerview.widget.RecyclerView android:id="@id/streakPowerRecyclerView" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="1.0dp" android:paddingHorizontal="16.0dp" />
+
+                    <com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer
+                        android:id="@id/streakPowerContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="12.0dp"
+                        app:descriptionText="@string/achievements.streak.power.description"
+                        app:headerText="@string/achievements.streak.power.title">
+
+                        <com.lolaspeak.lolaspeak.components.NestedScrollableHost
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@id/streakPowerRecyclerView"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginHorizontal="1.0dp"
+                                android:clipToPadding="false"
+                                android:paddingHorizontal="16.0dp" />
                         </com.lolaspeak.lolaspeak.components.NestedScrollableHost>
                     </com.lolaspeak.lolaspeak.modules.halloffame.components.HallOfFameAchievementsContainer>
                 </LinearLayout>
             </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
         </androidx.core.widget.NestedScrollView>
     </com.lolaspeak.lolaspeak.components.AlphaGradientConstraintLayout>
-    <FrameLayout android:gravity="center" android:id="@id/loader" android:background="@color/bg_ui04" android:layout_width="match_parent" android:layout_height="match_parent">
-        <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_gravity="center" android:layout_width="40.0dp" android:layout_height="40.0dp" android:indeterminate="true" android:minWidth="40.0dp" android:minHeight="40.0dp" android:progressTint="@color/text_label01" app:indicatorColor="#074572" app:trackCornerRadius="2.0dp" />
+
+    <FrameLayout
+        android:id="@id/loader"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_ui04"
+        android:gravity="center">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:layout_width="40.0dp"
+            android:layout_height="40.0dp"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:minWidth="40.0dp"
+            android:minHeight="40.0dp"
+            android:progressTint="@color/text_label01"
+            app:indicatorColor="#074572"
+            app:trackCornerRadius="2.0dp" />
     </FrameLayout>
 </FrameLayout>

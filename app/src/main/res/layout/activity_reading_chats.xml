@@ -1,35 +1,217 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:background="@drawable/background_linear_gradient_bottom_green" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="match_parent" app:insetsMode="bottom">
-        <ImageView android:layout_width="match_parent" android:layout_height="0.0dp" android:src="@drawable/grammar_header_bg" android:scaleType="fitXY" app:layout_constraintBottom_toBottomOf="@id/partnersRecyclerViewContainer" app:layout_constraintTop_toTopOf="parent" />
-        <com.lolaspeak.lolaspeak.components.NestedScrollableConstraintLayout android:id="@id/partnersRecyclerViewContainer" android:layout_width="match_parent" android:layout_height="160.0dp" app:layout_constraintTop_toBottomOf="@id/chatsHeaderContainer">
-            <androidx.recyclerview.widget.RecyclerView android:id="@id/partnersRecyclerView" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="160.0dp" android:paddingHorizontal="10.0dp" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background_linear_gradient_bottom_green"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:insetsMode="bottom">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="0.0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/grammar_header_bg"
+            app:layout_constraintBottom_toBottomOf="@id/partnersRecyclerViewContainer"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.lolaspeak.lolaspeak.components.NestedScrollableConstraintLayout
+            android:id="@id/partnersRecyclerViewContainer"
+            android:layout_width="match_parent"
+            android:layout_height="160.0dp"
+            app:layout_constraintTop_toBottomOf="@id/chatsHeaderContainer">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@id/partnersRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="160.0dp"
+                android:clipToPadding="false"
+                android:paddingHorizontal="10.0dp" />
         </com.lolaspeak.lolaspeak.components.NestedScrollableConstraintLayout>
-        <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:id="@id/chatsHeaderContainer" android:layout_width="match_parent" android:layout_height="wrap_content" app:insetsMode="top" app:layout_constraintTop_toTopOf="parent">
-            <ImageButton android:id="@id/closeButton" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_arrow_back_glassy" android:scaleType="centerInside" android:scaleX="@integer/layout.direction.sign" android:layout_marginStart="16.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-            <LinearLayout android:gravity="center_horizontal" android:id="@id/titleContainer" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:minHeight="56.0dp" android:layout_marginHorizontal="80.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-                <ImageView android:id="@id/iconImage" android:layout_width="32.0dp" android:layout_height="32.0dp" android:layout_marginTop="12.0dp" android:src="@drawable/ic_speak_chats_glassy" android:scaleType="centerInside" android:layout_marginEnd="12.0dp" />
-                <TextView android:textColor="@color/interface_int03" android:gravity="center_vertical" android:id="@id/titleLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="56.0dp" android:text="@string/screen.speak.practice.reading.chats" android:textAlignment="gravity" style="@style/heading02" />
+
+        <com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout
+            android:id="@id/chatsHeaderContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:insetsMode="top"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageButton
+                android:id="@id/closeButton"
+                android:layout_width="48.0dp"
+                android:layout_height="48.0dp"
+                android:layout_marginStart="16.0dp"
+                android:layout_marginTop="24.0dp"
+                android:background="@null"
+                android:scaleType="centerInside"
+                android:scaleX="@integer/layout.direction.sign"
+                android:src="@drawable/ic_arrow_back_glassy"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <LinearLayout
+                android:id="@id/titleContainer"
+                android:layout_width="0.0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="80.0dp"
+                android:layout_marginTop="20.0dp"
+                android:gravity="center_horizontal"
+                android:minHeight="56.0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@id/iconImage"
+                    android:layout_width="32.0dp"
+                    android:layout_height="32.0dp"
+                    android:layout_marginTop="12.0dp"
+                    android:layout_marginEnd="12.0dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_speak_chats_glassy" />
+
+                <TextView
+                    android:id="@id/titleLabel"
+                    style="@style/heading02"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:minHeight="56.0dp"
+                    android:text="@string/screen.speak.practice.reading.chats"
+                    android:textAlignment="gravity"
+                    android:textColor="@color/interface_int03" />
             </LinearLayout>
         </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
-        <androidx.constraintlayout.widget.ConstraintLayout android:orientation="vertical" android:id="@id/chatDetailsPanel" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/partnersRecyclerViewContainer">
-            <com.lolaspeak.lolaspeak.components.NestedScrollableConstraintLayout android:id="@id/chatPreviewPagerContainer" android:clipChildren="false" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="0.0dp" app:layout_constraintBottom_toTopOf="@id/startChatButton" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-                <androidx.viewpager2.widget.ViewPager2 android:id="@id/chatPreviewPager" android:clipChildren="false" android:clipToPadding="false" android:layout_width="0.0dp" android:layout_height="wrap_content" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-                <View android:id="@id/viewPagerSwipeViewLeft" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="@id/chatPreviewPager" app:layout_constraintEnd_toStartOf="@id/chatPreviewPager" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="@id/chatPreviewPager" />
-                <View android:id="@id/viewPagerSwipeViewRight" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="@id/chatPreviewPager" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/chatPreviewPager" app:layout_constraintTop_toTopOf="@id/chatPreviewPager" />
-                <FrameLayout android:id="@id/chatDifficultyButtonContainer" android:background="@color/transparent" android:layout_width="64.0dp" android:layout_height="64.0dp" android:foreground="?selectableItemBackgroundBorderless" android:layout_marginEnd="24.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent">
-                    <ImageView android:id="@id/chatDifficultyButtonBase" android:layout_width="64.0dp" android:layout_height="64.0dp" android:src="@drawable/chat_level_button_intermediate" android:scaleType="centerCrop" android:alpha="0.0" />
-                    <ImageView android:id="@id/chatDifficultyButtonOverlay" android:layout_width="64.0dp" android:layout_height="64.0dp" android:src="@drawable/chat_level_button_intermediate" android:scaleType="centerCrop" android:alpha="0.0" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@id/chatDetailsPanel"
+            android:layout_width="match_parent"
+            android:layout_height="0.0dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/partnersRecyclerViewContainer">
+
+            <com.lolaspeak.lolaspeak.components.NestedScrollableConstraintLayout
+                android:id="@id/chatPreviewPagerContainer"
+                android:layout_width="match_parent"
+                android:layout_height="0.0dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                app:layout_constraintBottom_toTopOf="@id/startChatButton"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@id/chatPreviewPager"
+                    android:layout_width="0.0dp"
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <View
+                    android:id="@id/viewPagerSwipeViewLeft"
+                    android:layout_width="0.0dp"
+                    android:layout_height="0.0dp"
+                    app:layout_constraintBottom_toBottomOf="@id/chatPreviewPager"
+                    app:layout_constraintEnd_toStartOf="@id/chatPreviewPager"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/chatPreviewPager" />
+
+                <View
+                    android:id="@id/viewPagerSwipeViewRight"
+                    android:layout_width="0.0dp"
+                    android:layout_height="0.0dp"
+                    app:layout_constraintBottom_toBottomOf="@id/chatPreviewPager"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/chatPreviewPager"
+                    app:layout_constraintTop_toTopOf="@id/chatPreviewPager" />
+
+                <FrameLayout
+                    android:id="@id/chatDifficultyButtonContainer"
+                    android:layout_width="64.0dp"
+                    android:layout_height="64.0dp"
+                    android:layout_marginEnd="24.0dp"
+                    android:background="@color/transparent"
+                    android:foreground="?selectableItemBackgroundBorderless"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:id="@id/chatDifficultyButtonBase"
+                        android:layout_width="64.0dp"
+                        android:layout_height="64.0dp"
+                        android:alpha="0.0"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/chat_level_button_intermediate" />
+
+                    <ImageView
+                        android:id="@id/chatDifficultyButtonOverlay"
+                        android:layout_width="64.0dp"
+                        android:layout_height="64.0dp"
+                        android:alpha="0.0"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/chat_level_button_intermediate" />
                 </FrameLayout>
             </com.lolaspeak.lolaspeak.components.NestedScrollableConstraintLayout>
-            <LinearLayout android:gravity="center" android:id="@id/startChatButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="20.0dp" android:layout_marginHorizontal="24.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
-                <ImageView android:id="@id/startChatButtonLockIcon" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/ic_journey_star" android:layout_marginEnd="4.0dp" />
-                <TextView android:id="@id/startChatButtonText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/screen.chats.action.button.label" style="@style/PrimaryButtonStyle" />
+
+            <LinearLayout
+                android:id="@id/startChatButton"
+                android:layout_width="match_parent"
+                android:layout_height="56.0dp"
+                android:layout_marginHorizontal="24.0dp"
+                android:layout_marginBottom="20.0dp"
+                android:gravity="center"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <ImageView
+                    android:id="@id/startChatButtonLockIcon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="4.0dp"
+                    android:src="@drawable/ic_journey_star"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@id/startChatButtonText"
+                    style="@style/PrimaryButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/screen.chats.action.button.label" />
             </LinearLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>
-    <LinearLayout android:gravity="center" android:id="@id/loader" android:background="@color/bg_ui04" android:layout_width="match_parent" android:layout_height="match_parent">
-        <com.google.android.material.progressindicator.CircularProgressIndicator android:layout_width="40.0dp" android:layout_height="40.0dp" android:indeterminate="true" android:minWidth="40.0dp" android:minHeight="40.0dp" android:progressTint="@color/text_label01" app:indicatorColor="#074572" app:trackCornerRadius="2.0dp" />
+
+    <LinearLayout
+        android:id="@id/loader"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_ui04"
+        android:gravity="center">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:layout_width="40.0dp"
+            android:layout_height="40.0dp"
+            android:indeterminate="true"
+            android:minWidth="40.0dp"
+            android:minHeight="40.0dp"
+            android:progressTint="@color/text_label01"
+            app:indicatorColor="#074572"
+            app:trackCornerRadius="2.0dp" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

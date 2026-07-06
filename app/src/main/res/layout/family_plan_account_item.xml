@@ -1,12 +1,78 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.aitsuki.swipe.SwipeLayout android:layout_width="match_parent" android:layout_height="wrap_content" app:autoClose="true" app:designer="@string/classic_designer" app:preview="none"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:layout_gravity="end" android:id="@id/buttonDelete" android:background="@color/warnings_red" android:layout_width="64.0dp" android:layout_height="match_parent" android:src="@drawable/ic_delete_white_24" android:scaleType="center" />
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/itemContainer" android:layout_width="match_parent" android:layout_height="wrap_content">
-        <ImageView android:id="@id/topLineView" android:layout_width="match_parent" android:layout_height="1.0dp" android:src="@drawable/words_category_top_line" android:scaleType="fitXY" app:layout_constraintTop_toTopOf="parent" />
-        <ImageView android:id="@id/bottomLineView" android:layout_width="match_parent" android:layout_height="1.0dp" android:src="@drawable/words_category_top_line" android:scaleType="fitXY" app:layout_constraintBottom_toBottomOf="parent" />
-        <TextView android:textColor="@color/text_label01" android:gravity="start|center" android:id="@id/accountEmail" android:layout_width="0.0dp" android:layout_height="wrap_content" android:minHeight="64.0dp" android:textAlignment="viewStart" android:paddingHorizontal="16.0dp" android:paddingVertical="8.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/accountStatus" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/body01" />
-        <TextView android:textColor="@color/warnings_green" android:id="@id/accountStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/settings.family.members.state.activated" android:layout_marginEnd="24.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/chevronIcon" app:layout_constraintTop_toTopOf="parent" style="@style/body02" />
-        <ImageView android:id="@id/chevronIcon" android:layout_width="24.0dp" android:layout_height="24.0dp" android:src="@drawable/ic_chevron_right" android:layout_marginEnd="16.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+<com.aitsuki.swipe.SwipeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:autoClose="true"
+    app:designer="@string/classic_designer"
+    app:preview="none">
+
+    <ImageView
+        android:id="@id/buttonDelete"
+        android:layout_width="64.0dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:background="@color/warnings_red"
+        android:scaleType="center"
+        android:src="@drawable/ic_delete_white_24" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/itemContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@id/topLineView"
+            android:layout_width="match_parent"
+            android:layout_height="1.0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/words_category_top_line"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@id/bottomLineView"
+            android:layout_width="match_parent"
+            android:layout_height="1.0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/words_category_top_line"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <TextView
+            android:id="@id/accountEmail"
+            style="@style/body01"
+            android:layout_width="0.0dp"
+            android:layout_height="wrap_content"
+            android:gravity="start|center"
+            android:minHeight="64.0dp"
+            android:paddingHorizontal="16.0dp"
+            android:paddingVertical="8.0dp"
+            android:textAlignment="viewStart"
+            android:textColor="@color/text_label01"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/accountStatus"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@id/accountStatus"
+            style="@style/body02"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="24.0dp"
+            android:text="@string/settings.family.members.state.activated"
+            android:textColor="@color/warnings_green"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/chevronIcon"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@id/chevronIcon"
+            android:layout_width="24.0dp"
+            android:layout_height="24.0dp"
+            android:layout_marginEnd="16.0dp"
+            android:src="@drawable/ic_chevron_right"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.aitsuki.swipe.SwipeLayout>

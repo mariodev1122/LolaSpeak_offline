@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@android:id/background">
-        <shape android:shape="ring" android:useLevel="false" android:innerRadius="23.0dp" android:thickness="2.0dp">
+        <shape
+            android:innerRadius="23.0dp"
+            android:shape="ring"
+            android:thickness="2.0dp"
+            android:useLevel="false">
             <solid android:color="@color/text_label04" />
         </shape>
     </item>
     <item android:id="@android:id/progress">
-        <rotate android:fromDegrees="270.0" android:toDegrees="270.0" android:pivotX="50.0%" android:pivotY="50.0%">
-            <shape android:shape="ring" android:useLevel="true" android:innerRadius="23.0dp" android:thickness="2.0dp">
+        <rotate
+            android:fromDegrees="270.0"
+            android:pivotX="50.0%"
+            android:pivotY="50.0%"
+            android:toDegrees="270.0">
+            <shape
+                android:innerRadius="23.0dp"
+                android:shape="ring"
+                android:thickness="2.0dp"
+                android:useLevel="true">
                 <solid android:color="@color/interface_int01" />
             </shape>
         </rotate>

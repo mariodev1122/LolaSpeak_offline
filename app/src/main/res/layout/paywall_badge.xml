@@ -1,13 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:gravity="center" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="60.0dp"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <View android:layout_gravity="center" android:id="@id/iconView" android:background="@drawable/ic_rocket" android:layout_width="24.0dp" android:layout_height="24.0dp" android:scaleType="centerCrop" android:layout_marginStart="22.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <FrameLayout android:id="@id/timerContainer" android:layout_width="wrap_content" android:layout_height="30.0dp" android:layout_marginStart="15.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-        <TextView android:textColor="@color/text_label02" android:gravity="center" android:layout_gravity="center" android:id="@id/timerTextView" android:background="@drawable/paywall_badge_timer_bg" android:layout_width="wrap_content" android:layout_height="30.0dp" android:textAlignment="gravity" android:layoutDirection="ltr" android:paddingHorizontal="10.0dp" android:textFontWeight="600" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/body02" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="60.0dp"
+    android:gravity="center"
+    android:orientation="horizontal">
+
+    <View
+        android:id="@id/iconView"
+        android:layout_width="24.0dp"
+        android:layout_height="24.0dp"
+        android:layout_gravity="center"
+        android:layout_marginStart="22.0dp"
+        android:background="@drawable/ic_rocket"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <FrameLayout
+        android:id="@id/timerContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="30.0dp"
+        android:layout_marginStart="15.0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@id/timerTextView"
+            style="@style/body02"
+            android:layout_width="wrap_content"
+            android:layout_height="30.0dp"
+            android:layout_gravity="center"
+            android:background="@drawable/paywall_badge_timer_bg"
+            android:gravity="center"
+            android:layoutDirection="ltr"
+            android:paddingHorizontal="10.0dp"
+            android:textAlignment="gravity"
+            android:textColor="@color/text_label02"
+            android:textFontWeight="600"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
     </FrameLayout>
-    <TextView android:textColor="@color/text_label01" android:id="@id/badgeTextLeft" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/banner.paywall.discount.offer" android:layout_marginStart="12.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toEndOf="@id/timerContainer" app:layout_constraintTop_toTopOf="parent" style="@style/button01" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/badgeTextCenter" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/banner.paywall.free.trial" android:layout_marginHorizontal="12.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/arrowView" app:layout_constraintStart_toEndOf="@id/iconView" app:layout_constraintTop_toTopOf="parent" style="@style/button01" />
-    <ImageView android:id="@id/giftForYouImage" android:layout_width="75.0dp" android:layout_height="75.0dp" android:layout_marginBottom="4.0dp" android:src="@drawable/gift_box_small" android:layout_marginStart="8.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <TextView android:textColor="@color/text_label01" android:gravity="center" android:id="@id/giftForYouText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/paywall.gift.for.you" android:maxLines="1" android:textAlignment="gravity" android:layout_marginHorizontal="88.0dp" app:autoSizeMaxTextSize="24.0dp" app:autoSizeMinTextSize="16.0dp" app:autoSizeTextType="uniform" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="parent" app:layout_constraintStart_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading01" />
-    <View android:layout_gravity="center" android:id="@id/arrowView" android:background="@drawable/ic_arrow_paywall_badge" android:layout_width="24.0dp" android:layout_height="24.0dp" android:scaleType="centerCrop" android:layout_marginEnd="22.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/badgeTextLeft"
+        style="@style/button01"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12.0dp"
+        android:text="@string/banner.paywall.discount.offer"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/timerContainer"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/badgeTextCenter"
+        style="@style/button01"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12.0dp"
+        android:text="@string/banner.paywall.free.trial"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/arrowView"
+        app:layout_constraintStart_toEndOf="@id/iconView"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@id/giftForYouImage"
+        android:layout_width="75.0dp"
+        android:layout_height="75.0dp"
+        android:layout_marginStart="8.0dp"
+        android:layout_marginBottom="4.0dp"
+        android:src="@drawable/gift_box_small"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/giftForYouText"
+        style="@style/heading01"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="88.0dp"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="@string/paywall.gift.for.you"
+        android:textAlignment="gravity"
+        android:textColor="@color/text_label01"
+        app:autoSizeMaxTextSize="24.0dp"
+        app:autoSizeMinTextSize="16.0dp"
+        app:autoSizeTextType="uniform"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="parent"
+        app:layout_constraintStart_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@id/arrowView"
+        android:layout_width="24.0dp"
+        android:layout_height="24.0dp"
+        android:layout_gravity="center"
+        android:layout_marginEnd="22.0dp"
+        android:background="@drawable/ic_arrow_paywall_badge"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

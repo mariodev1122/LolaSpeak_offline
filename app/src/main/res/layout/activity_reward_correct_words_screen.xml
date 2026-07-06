@@ -1,15 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:background="@color/bg_ui04" android:layout_width="match_parent" android:layout_height="match_parent" app:insetsMode="top|bottom"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <VideoView android:id="@id/negativeVideoView" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="0.0dp" app:layout_constraintBottom_toBottomOf="@id/oscarProgress" app:layout_constraintEnd_toEndOf="@id/oscarProgress" app:layout_constraintStart_toStartOf="@id/oscarProgress" />
-    <VideoView android:id="@id/videoView" android:visibility="invisible" android:layout_width="1280.0dp" android:layout_height="720.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <VideoView android:id="@id/congratulationVideoView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/titleLabel" android:visibility="invisible" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="104.0dp" android:text="You’ve outdone yourself!" android:layout_marginHorizontal="48.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading01" />
-    <com.lolaspeak.lolaspeak.components.RewardProgress android:id="@id/progressBar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="212.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-    <com.lolaspeak.lolaspeak.components.OscarProgressComponent android:id="@id/oscarProgress" android:layout_width="108.0dp" android:layout_height="260.0dp" android:layout_marginBottom="64.0dp" android:layout_marginStart="32.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" />
-    <com.lolaspeak.lolaspeak.components.OscarReflectionProgressComponent android:id="@id/reflectionProgressComponent" android:layout_width="108.0dp" android:layout_height="260.0dp" app:layout_constraintEnd_toEndOf="@id/oscarProgress" app:layout_constraintStart_toStartOf="@id/oscarProgress" app:layout_constraintTop_toBottomOf="@id/oscarProgress" />
-    <LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="0.0dp" android:layout_height="117.0dp" android:layout_marginBottom="124.0dp" android:layout_marginStart="48.0dp" android:layout_marginEnd="24.0dp" app:layout_constraintBottom_toBottomOf="@id/oscarProgress" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/oscarProgress">
-        <TextView android:textColor="@color/text_label01" android:id="@id/description" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/episode.reward.oscar.success.description" android:textAlignment="textStart" style="@style/body01" />
+<com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_ui04"
+    app:insetsMode="top|bottom">
+
+    <VideoView
+        android:id="@id/negativeVideoView"
+        android:layout_width="0.0dp"
+        android:layout_height="0.0dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/oscarProgress"
+        app:layout_constraintEnd_toEndOf="@id/oscarProgress"
+        app:layout_constraintStart_toStartOf="@id/oscarProgress" />
+
+    <VideoView
+        android:id="@id/videoView"
+        android:layout_width="1280.0dp"
+        android:layout_height="720.0dp"
+        android:visibility="invisible"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <VideoView
+        android:id="@id/congratulationVideoView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/titleLabel"
+        style="@style/heading01"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="48.0dp"
+        android:layout_marginTop="104.0dp"
+        android:text="You’ve outdone yourself!"
+        android:textColor="@color/text_label01"
+        android:visibility="invisible"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.lolaspeak.lolaspeak.components.RewardProgress
+        android:id="@id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="212.0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.lolaspeak.lolaspeak.components.OscarProgressComponent
+        android:id="@id/oscarProgress"
+        android:layout_width="108.0dp"
+        android:layout_height="260.0dp"
+        android:layout_marginStart="32.0dp"
+        android:layout_marginBottom="64.0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <com.lolaspeak.lolaspeak.components.OscarReflectionProgressComponent
+        android:id="@id/reflectionProgressComponent"
+        android:layout_width="108.0dp"
+        android:layout_height="260.0dp"
+        app:layout_constraintEnd_toEndOf="@id/oscarProgress"
+        app:layout_constraintStart_toStartOf="@id/oscarProgress"
+        app:layout_constraintTop_toBottomOf="@id/oscarProgress" />
+
+    <LinearLayout
+        android:layout_width="0.0dp"
+        android:layout_height="117.0dp"
+        android:layout_marginStart="48.0dp"
+        android:layout_marginEnd="24.0dp"
+        android:layout_marginBottom="124.0dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="@id/oscarProgress"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/oscarProgress">
+
+        <TextView
+            android:id="@id/description"
+            style="@style/body01"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/episode.reward.oscar.success.description"
+            android:textAlignment="textStart"
+            android:textColor="@color/text_label01"
+            android:visibility="invisible" />
     </LinearLayout>
-    <ImageButton android:id="@id/correctWordsContinueArrow" android:background="@null" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="24.0dp" android:src="@drawable/ic_arrow_yellow_circle" android:layout_marginEnd="24.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" />
+
+    <ImageButton
+        android:id="@id/correctWordsContinueArrow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="24.0dp"
+        android:layout_marginBottom="24.0dp"
+        android:background="@null"
+        android:src="@drawable/ic_arrow_yellow_circle"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>

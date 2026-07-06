@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout android:id="@id/messenger_send_button" style="@style/MessengerButton.White.Large"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <TextView android:text="@string/messenger_send_button_text" style="@style/MessengerButtonText.White.Large" />
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@id/messenger_send_button"
+    style="@style/MessengerButton.White.Large">
+
+    <TextView
+        style="@style/MessengerButtonText.White.Large"
+        android:text="@string/messenger_send_button_text" />
 </FrameLayout>

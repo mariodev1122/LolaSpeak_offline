@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector android:height="12.0dp" android:width="12.0dp" android:viewportWidth="12.0" android:viewportHeight="12.0"
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="12.0dp"
+    android:height="12.0dp"
+    android:viewportWidth="12.0"
+    android:viewportHeight="12.0">
     <group>
         <clip-path android:pathData="M0,0h12v12h-12z" />
-        <path android:fillColor="#00000000" android:pathData="M11,1L1,11" android:strokeColor="#707076" android:strokeWidth="2.0" android:strokeLineCap="round" />
-        <path android:fillColor="#00000000" android:pathData="M11,11L1,1" android:strokeColor="#707076" android:strokeWidth="2.0" android:strokeLineCap="round" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M11,1L1,11"
+            android:strokeWidth="2.0"
+            android:strokeColor="#707076"
+            android:strokeLineCap="round" />
+        <path
+            android:fillColor="#00000000"
+            android:pathData="M11,11L1,1"
+            android:strokeWidth="2.0"
+            android:strokeColor="#707076"
+            android:strokeLineCap="round" />
     </group>
 </vector>

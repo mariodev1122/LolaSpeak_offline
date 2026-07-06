@@ -1,43 +1,266 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="10.0dp"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/textMessageContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="24.0dp" android:layout_marginEnd="40.0dp" app:layout_constraintBottom_toBottomOf="parent">
-        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:layout_marginHorizontal="24.0dp" app:layout_constraintBottom_toTopOf="@id/textMessageButtonsContainer" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-            <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
-                <TextView android:textColor="@color/text_label01" android:id="@id/translationTextView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAlignment="textStart" android:textFontWeight="400" style="@style/heading02" />
-                <TextView android:textColor="@color/text_label01" android:id="@id/messageTextView" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAlignment="textStart" android:textFontWeight="400" style="@style/heading02" />
-                <FrameLayout android:id="@id/messageWaveContainer" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:alpha="0.5">
-                    <com.airbnb.lottie.LottieAnimationView android:id="@id/messageWaveAnimation" android:padding="3.5dp" android:visibility="invisible" android:layout_width="match_parent" android:layout_height="27.0dp" android:scaleType="fitXY" />
-                    <ImageView android:id="@id/messageWaveImage" android:padding="3.5dp" android:layout_width="match_parent" android:layout_height="27.0dp" android:src="@drawable/audio_wave_long_1" android:scaleType="fitXY" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="10.0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/textMessageContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24.0dp"
+        android:layout_marginEnd="40.0dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="24.0dp"
+            android:layout_marginTop="24.0dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toTopOf="@id/textMessageButtonsContainer"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@id/translationTextView"
+                    style="@style/heading02"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAlignment="textStart"
+                    android:textColor="@color/text_label01"
+                    android:textFontWeight="400"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@id/messageTextView"
+                    style="@style/heading02"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAlignment="textStart"
+                    android:textColor="@color/text_label01"
+                    android:textFontWeight="400" />
+
+                <FrameLayout
+                    android:id="@id/messageWaveContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:alpha="0.5"
+                    android:visibility="gone">
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:id="@id/messageWaveAnimation"
+                        android:layout_width="match_parent"
+                        android:layout_height="27.0dp"
+                        android:padding="3.5dp"
+                        android:scaleType="fitXY"
+                        android:visibility="invisible" />
+
+                    <ImageView
+                        android:id="@id/messageWaveImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="27.0dp"
+                        android:padding="3.5dp"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/audio_wave_long_1" />
                 </FrameLayout>
             </FrameLayout>
-            <com.lolaspeak.lolaspeak.components.PronunciationTranscriptionView android:id="@id/transcriptionView" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dp" android:text="dʌz hiː lʊk laɪk eɪ bɪtʃ" android:textAlignment="textStart" android:textFontWeight="400" style="@style/heading02" />
+
+            <com.lolaspeak.lolaspeak.components.PronunciationTranscriptionView
+                android:id="@id/transcriptionView"
+                style="@style/heading02"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12.0dp"
+                android:text="dʌz hiː lʊk laɪk eɪ bɪtʃ"
+                android:textAlignment="textStart"
+                android:textFontWeight="400"
+                android:visibility="gone" />
         </LinearLayout>
-        <androidx.constraintlayout.widget.ConstraintLayout android:orientation="horizontal" android:id="@id/textMessageButtonsContainer" android:paddingTop="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" android:layout_marginStart="8.0dp" android:layout_marginEnd="8.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
-            <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/playMediaButton" android:clickable="true" android:layout_width="0.0dp" android:layout_height="64.0dp" android:minWidth="64.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/favoritesButton" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
-                <com.lolaspeak.lolaspeak.components.MaskableFrameLayout android:id="@id/maskedCoverImageContainer" android:layout_width="64.0dp" android:layout_height="64.0dp" android:layout_marginStart="18.0dp" android:layout_marginEnd="-18.0dp" app:layout_constraintBottom_toBottomOf="@id/textMessageContainer" app:layout_constraintStart_toStartOf="@id/textMessageContainer" app:mask="@drawable/chat_partner_video_cover_mask" app:porterduffxfermode="DST_IN">
-                    <ImageView android:id="@id/maskedCoverImage" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@id/textMessageButtonsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8.0dp"
+            android:layout_marginEnd="8.0dp"
+            android:layout_marginBottom="8.0dp"
+            android:orientation="horizontal"
+            android:paddingTop="8.0dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent">
+
+            <LinearLayout
+                android:id="@id/playMediaButton"
+                android:layout_width="0.0dp"
+                android:layout_height="64.0dp"
+                android:clickable="true"
+                android:gravity="center"
+                android:minWidth="64.0dp"
+                android:orientation="horizontal"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/favoritesButton"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <com.lolaspeak.lolaspeak.components.MaskableFrameLayout
+                    android:id="@id/maskedCoverImageContainer"
+                    android:layout_width="64.0dp"
+                    android:layout_height="64.0dp"
+                    android:layout_marginStart="18.0dp"
+                    android:layout_marginEnd="-18.0dp"
+                    app:layout_constraintBottom_toBottomOf="@id/textMessageContainer"
+                    app:layout_constraintStart_toStartOf="@id/textMessageContainer"
+                    app:mask="@drawable/chat_partner_video_cover_mask"
+                    app:porterduffxfermode="DST_IN">
+
+                    <ImageView
+                        android:id="@id/maskedCoverImage"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:scaleType="centerCrop" />
                 </com.lolaspeak.lolaspeak.components.MaskableFrameLayout>
-                <FrameLayout android:layout_width="64.0dp" android:layout_height="64.0dp">
-                    <ImageView android:id="@id/playMediaImage" android:layout_width="64.0dp" android:layout_height="64.0dp" android:src="@drawable/ic_play_round_glassy" android:scaleType="center" />
-                    <com.airbnb.lottie.LottieAnimationView android:layout_gravity="center" android:id="@id/playMediaAnimation" android:visibility="gone" android:layout_width="24.0dp" android:layout_height="24.0dp" />
+
+                <FrameLayout
+                    android:layout_width="64.0dp"
+                    android:layout_height="64.0dp">
+
+                    <ImageView
+                        android:id="@id/playMediaImage"
+                        android:layout_width="64.0dp"
+                        android:layout_height="64.0dp"
+                        android:scaleType="center"
+                        android:src="@drawable/ic_play_round_glassy" />
+
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:id="@id/playMediaAnimation"
+                        android:layout_width="24.0dp"
+                        android:layout_height="24.0dp"
+                        android:layout_gravity="center"
+                        android:visibility="gone" />
                 </FrameLayout>
             </LinearLayout>
-            <ImageButton android:id="@id/favoritesButton" android:background="@null" android:layout_width="0.0dp" android:layout_height="64.0dp" android:src="@drawable/ic_favorites_add_glassy_48" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/grammarButton" app:layout_constraintStart_toEndOf="@id/playMediaButton" app:layout_constraintTop_toTopOf="parent" />
-            <ImageButton android:id="@id/grammarButton" android:background="@null" android:layout_width="0.0dp" android:layout_height="64.0dp" android:src="@drawable/ic_glasses_with_dot" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toStartOf="@id/translateButton" app:layout_constraintStart_toEndOf="@id/favoritesButton" app:layout_constraintTop_toTopOf="parent" />
-            <FrameLayout android:id="@id/translateButton" android:clickable="true" android:layout_width="0.0dp" android:layout_height="64.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/grammarButton" app:layout_constraintTop_toTopOf="parent">
-                <ImageView android:layout_gravity="center" android:id="@id/translateImage" android:layout_width="64.0dp" android:layout_height="64.0dp" android:src="@drawable/ic_translate_glassy" android:scaleType="center" />
-                <com.airbnb.lottie.LottieAnimationView android:layout_gravity="center" android:id="@id/translateAnimation" android:visibility="gone" android:layout_width="48.0dp" android:layout_height="48.0dp" />
+
+            <ImageButton
+                android:id="@id/favoritesButton"
+                android:layout_width="0.0dp"
+                android:layout_height="64.0dp"
+                android:background="@null"
+                android:src="@drawable/ic_favorites_add_glassy_48"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/grammarButton"
+                app:layout_constraintStart_toEndOf="@id/playMediaButton"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageButton
+                android:id="@id/grammarButton"
+                android:layout_width="0.0dp"
+                android:layout_height="64.0dp"
+                android:background="@null"
+                android:src="@drawable/ic_glasses_with_dot"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/translateButton"
+                app:layout_constraintStart_toEndOf="@id/favoritesButton"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <FrameLayout
+                android:id="@id/translateButton"
+                android:layout_width="0.0dp"
+                android:layout_height="64.0dp"
+                android:clickable="true"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/grammarButton"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <ImageView
+                    android:id="@id/translateImage"
+                    android:layout_width="64.0dp"
+                    android:layout_height="64.0dp"
+                    android:layout_gravity="center"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_translate_glassy" />
+
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@id/translateAnimation"
+                    android:layout_width="48.0dp"
+                    android:layout_height="48.0dp"
+                    android:layout_gravity="center"
+                    android:visibility="gone" />
             </FrameLayout>
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
-    <androidx.constraintlayout.widget.ConstraintLayout android:id="@id/mediaPlayerContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
-        <com.lolaspeak.lolaspeak.modules.chatpractice.components.RoundMediaPlayer android:id="@id/mediaPlayer" android:layout_width="64.0dp" android:layout_height="64.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <ImageView android:id="@id/speedButton" android:visibility="gone" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/ic_chats_speed_normal" android:layout_marginEnd="12.0dp" app:layout_constraintBottom_toTopOf="@id/subtitlesContainer" app:layout_constraintEnd_toEndOf="parent" />
-        <ImageView android:id="@id/closeButton" android:padding="8.0dp" android:visibility="gone" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_close_small_glassy" android:layout_marginEnd="12.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
-        <LinearLayout android:orientation="vertical" android:id="@id/subtitlesContainer" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_marginHorizontal="20.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintTop_toBottomOf="@id/mediaPlayer">
-            <TextView android:textColor="@color/text_label01" android:id="@id/subtitlesView1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:includeFontPadding="false" style="@style/heading01" />
-            <TextView android:textColor="@color/text_label01" android:id="@id/subtitlesView2" android:paddingTop="6.0dp" android:layout_width="match_parent" android:layout_height="wrap_content" android:includeFontPadding="false" style="@style/heading01" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@id/mediaPlayerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8.0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.lolaspeak.lolaspeak.modules.chatpractice.components.RoundMediaPlayer
+            android:id="@id/mediaPlayer"
+            android:layout_width="64.0dp"
+            android:layout_height="64.0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <ImageView
+            android:id="@id/speedButton"
+            android:layout_width="48.0dp"
+            android:layout_height="48.0dp"
+            android:layout_marginEnd="12.0dp"
+            android:src="@drawable/ic_chats_speed_normal"
+            android:visibility="gone"
+            app:layout_constraintBottom_toTopOf="@id/subtitlesContainer"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <ImageView
+            android:id="@id/closeButton"
+            android:layout_width="32.0dp"
+            android:layout_height="32.0dp"
+            android:layout_marginEnd="12.0dp"
+            android:padding="8.0dp"
+            android:src="@drawable/ic_close_small_glassy"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@id/subtitlesContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0.0dp"
+            android:layout_marginHorizontal="20.0dp"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/mediaPlayer">
+
+            <TextView
+                android:id="@id/subtitlesView1"
+                style="@style/heading01"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24.0dp"
+                android:includeFontPadding="false"
+                android:textColor="@color/text_label01" />
+
+            <TextView
+                android:id="@id/subtitlesView2"
+                style="@style/heading01"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:paddingTop="6.0dp"
+                android:textColor="@color/text_label01" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

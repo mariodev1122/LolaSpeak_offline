@@ -1,9 +1,75 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout android:background="@drawable/words_background" android:clickable="true" android:layout_width="match_parent" android:layout_height="match_parent" android:elevation="10.0dp" app:insetsMode="top|bottom"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <ImageView android:id="@id/bookIcon" android:layout_width="56.0dp" android:layout_height="56.0dp" android:src="@drawable/ic_book_with_tick" app:layout_constraintBottom_toTopOf="@id/congratsText" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" app:layout_constraintVertical_chainStyle="packed" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/congratsText" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:text="@string/screen.select.words.congrats.title" android:layout_marginHorizontal="32.0dp" app:layout_constraintBottom_toTopOf="@id/congratsSubtitleTop" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/bookIcon" style="@style/heading01" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/congratsSubtitleTop" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:text="@string/screen.select.words.congrats.subtitle.1" android:layout_marginHorizontal="32.0dp" app:layout_constraintBottom_toTopOf="@id/congratsSubtitleBottom" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/congratsText" style="@style/body01" />
-    <TextView android:textColor="@color/text_label01" android:id="@id/congratsSubtitleBottom" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:text="@string/screen.select.words.congrats.subtitle.2" android:layout_marginHorizontal="32.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/congratsSubtitleTop" style="@style/body01" />
-    <Button android:id="@id/continueButton" android:layout_width="match_parent" android:layout_height="56.0dp" android:layout_marginBottom="20.0dp" android:text="@string/common.continue" android:layout_marginHorizontal="32.0dp" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" style="@style/PrimaryButtonStyle" />
+<com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/words_background"
+    android:clickable="true"
+    android:elevation="10.0dp"
+    app:insetsMode="top|bottom">
+
+    <ImageView
+        android:id="@id/bookIcon"
+        android:layout_width="56.0dp"
+        android:layout_height="56.0dp"
+        android:src="@drawable/ic_book_with_tick"
+        app:layout_constraintBottom_toTopOf="@id/congratsText"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <TextView
+        android:id="@id/congratsText"
+        style="@style/heading01"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32.0dp"
+        android:layout_marginTop="24.0dp"
+        android:text="@string/screen.select.words.congrats.title"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toTopOf="@id/congratsSubtitleTop"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/bookIcon" />
+
+    <TextView
+        android:id="@id/congratsSubtitleTop"
+        style="@style/body01"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32.0dp"
+        android:layout_marginTop="32.0dp"
+        android:text="@string/screen.select.words.congrats.subtitle.1"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toTopOf="@id/congratsSubtitleBottom"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/congratsText" />
+
+    <TextView
+        android:id="@id/congratsSubtitleBottom"
+        style="@style/body01"
+        android:layout_width="0.0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32.0dp"
+        android:layout_marginTop="32.0dp"
+        android:text="@string/screen.select.words.congrats.subtitle.2"
+        android:textColor="@color/text_label01"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/congratsSubtitleTop" />
+
+    <Button
+        android:id="@id/continueButton"
+        style="@style/PrimaryButtonStyle"
+        android:layout_width="match_parent"
+        android:layout_height="56.0dp"
+        android:layout_marginHorizontal="32.0dp"
+        android:layout_marginBottom="20.0dp"
+        android:text="@string/common.continue"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 </com.lolaspeak.lolaspeak.components.EdgeToEdgeConstraintLayout>

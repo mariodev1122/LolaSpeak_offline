@@ -1,11 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout android:paddingBottom="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
-    <TextView android:textColor="@color/text_label01" android:id="@id/collectionsText" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" android:text="@string/words.collections.header" android:layout_marginStart="36.0dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/heading01" />
-    <TextView android:textColor="@color/interface_int03" android:gravity="center" android:id="@id/seeAllButton" android:layout_width="wrap_content" android:layout_height="36.0dp" android:text="@string/common.all" android:drawablePadding="8.0dp" android:paddingStart="14.0dp" android:paddingEnd="12.0dp" android:layout_marginEnd="24.0dp" app:drawableEndCompat="@drawable/ic_arrow_forward_glassy_24" app:layout_constraintBottom_toBottomOf="@id/collectionsText" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="@id/collectionsText" style="@style/heading03" />
-    <ImageButton android:id="@id/addCollectionButtonSmall" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="24.0dp" android:src="@drawable/ic_plus_gradient_32" android:layout_marginStart="8.0dp" app:layout_constraintStart_toEndOf="@id/collectionsText" app:layout_constraintTop_toTopOf="parent" />
-    <com.lolaspeak.lolaspeak.components.NestedScrollableHost android:id="@id/userPacksRecyclerViewContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32.0dp" app:layout_constraintTop_toBottomOf="@id/collectionsText">
-        <androidx.recyclerview.widget.RecyclerView android:id="@id/userPacksRecyclerView" android:clipToPadding="false" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="16.0dp" />
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingBottom="24.0dp">
+
+    <TextView
+        android:id="@id/collectionsText"
+        style="@style/heading01"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="36.0dp"
+        android:layout_marginTop="32.0dp"
+        android:text="@string/words.collections.header"
+        android:textColor="@color/text_label01"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@id/seeAllButton"
+        style="@style/heading03"
+        android:layout_width="wrap_content"
+        android:layout_height="36.0dp"
+        android:layout_marginEnd="24.0dp"
+        android:drawablePadding="8.0dp"
+        android:gravity="center"
+        android:paddingStart="14.0dp"
+        android:paddingEnd="12.0dp"
+        android:text="@string/common.all"
+        android:textColor="@color/interface_int03"
+        app:drawableEndCompat="@drawable/ic_arrow_forward_glassy_24"
+        app:layout_constraintBottom_toBottomOf="@id/collectionsText"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/collectionsText" />
+
+    <ImageButton
+        android:id="@id/addCollectionButtonSmall"
+        android:layout_width="48.0dp"
+        android:layout_height="48.0dp"
+        android:layout_marginStart="8.0dp"
+        android:layout_marginTop="24.0dp"
+        android:background="@null"
+        android:src="@drawable/ic_plus_gradient_32"
+        app:layout_constraintStart_toEndOf="@id/collectionsText"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.lolaspeak.lolaspeak.components.NestedScrollableHost
+        android:id="@id/userPacksRecyclerViewContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32.0dp"
+        app:layout_constraintTop_toBottomOf="@id/collectionsText">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@id/userPacksRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:paddingHorizontal="16.0dp" />
     </com.lolaspeak.lolaspeak.components.NestedScrollableHost>
-    <ImageButton android:id="@id/addCollectionButtonBig" android:background="@null" android:layout_width="48.0dp" android:layout_height="48.0dp" android:layout_marginTop="56.0dp" android:src="@drawable/ic_plus_gradient_48" android:layout_marginStart="216.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/collectionsText" />
+
+    <ImageButton
+        android:id="@id/addCollectionButtonBig"
+        android:layout_width="48.0dp"
+        android:layout_height="48.0dp"
+        android:layout_marginStart="216.0dp"
+        android:layout_marginTop="56.0dp"
+        android:background="@null"
+        android:src="@drawable/ic_plus_gradient_48"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/collectionsText" />
 </androidx.constraintlayout.widget.ConstraintLayout>

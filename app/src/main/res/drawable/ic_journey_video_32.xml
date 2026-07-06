@@ -1,7 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector android:height="32.0dp" android:width="32.0dp" android:viewportWidth="32.0" android:viewportHeight="32.0"
-  xmlns:android="http://schemas.android.com/apk/res/android">
-    <path android:fillColor="#00000000" android:pathData="M10.667,29.333L16,24L21.333,29.333" android:strokeColor="#ffffff" android:strokeWidth="2.66667" android:strokeLineCap="round" android:strokeLineJoin="round" />
-    <path android:fillColor="#00000000" android:pathData="M20.747,13.449C21.527,13.844 21.53,14.34 20.747,14.787L14.691,18.493C13.93,18.861 13.413,18.644 13.359,17.846L13.334,10.09C13.316,9.356 13.983,9.148 14.618,9.5L20.747,13.449Z" android:strokeColor="#ffffff" android:strokeWidth="2.66667" />
-    <path android:fillColor="#00000000" android:pathData="M6.667,4L25.333,4A4,4 0,0 1,29.333 8L29.333,20A4,4 0,0 1,25.333 24L6.667,24A4,4 0,0 1,2.667 20L2.667,8A4,4 0,0 1,6.667 4z" android:strokeColor="#ffffff" android:strokeWidth="2.66667" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32.0dp"
+    android:height="32.0dp"
+    android:viewportWidth="32.0"
+    android:viewportHeight="32.0">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M10.667,29.333L16,24L21.333,29.333"
+        android:strokeWidth="2.66667"
+        android:strokeColor="#ffffff"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M20.747,13.449C21.527,13.844 21.53,14.34 20.747,14.787L14.691,18.493C13.93,18.861 13.413,18.644 13.359,17.846L13.334,10.09C13.316,9.356 13.983,9.148 14.618,9.5L20.747,13.449Z"
+        android:strokeWidth="2.66667"
+        android:strokeColor="#ffffff" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M6.667,4L25.333,4A4,4 0,0 1,29.333 8L29.333,20A4,4 0,0 1,25.333 24L6.667,24A4,4 0,0 1,2.667 20L2.667,8A4,4 0,0 1,6.667 4z"
+        android:strokeWidth="2.66667"
+        android:strokeColor="#ffffff" />
 </vector>
