@@ -1,9 +1,7 @@
 package com.lolaspeak.lolaspeak.services.remoteconfig
 
-import androidx.media3.exoplayer.ExoPlayer
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings
-import com.lolaspeak.lolaspeak.compat.MixpanelDbKeys
 import com.lolaspeak.lolaspeak.services.remoteconfig.model.FreeSpeakingConfig
 import com.lolaspeak.lolaspeak.services.remoteconfig.model.GuidedSpeakingConfig
 import com.lolaspeak.lolaspeak.services.remoteconfig.model.OnboardingSettings
@@ -189,7 +187,7 @@ class RemoteConfigService : RemoteConfigServiceInput {
             endTimeWord = 1500L,
             endTimePhrase = 2500L,
             phonemesPerSecond = 7,
-            additionalTime = ExoPlayer.DEFAULT_DETACH_SURFACE_TIMEOUT_MS,
+            additionalTime = 2000,
         )
     }
 
