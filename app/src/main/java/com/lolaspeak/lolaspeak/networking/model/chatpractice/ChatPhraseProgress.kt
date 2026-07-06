@@ -1,7 +1,6 @@
 package com.lolaspeak.lolaspeak.networking.model.chatpractice
 
 import com.google.gson.annotations.SerializedName
-import com.lolaspeak.lolaspeak.compat.MixpanelDbKeys
 import com.lolaspeak.lolaspeak.networking.model.pronunciation.PronunciationResult
 import com.lolaspeak.lolaspeak.services.grammar.model.GrammarResult
 
@@ -16,7 +15,7 @@ data class ChatPhraseProgress(
     @SerializedName("video_source")
     val videoSource: String?,
     val preview: String?,
-    @SerializedName(MixpanelDbKeys.KEY_CREATED_AT)
+    @SerializedName("created_at")
     val createdAt: String,
     @SerializedName("pronunciation_result")
     val pronunciationResult: List<PronunciationResult>?,

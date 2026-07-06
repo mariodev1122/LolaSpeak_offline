@@ -223,7 +223,7 @@ class RemoteConfigService : RemoteConfigServiceInput {
                             ReviewAccount(
                                 id = obj.getString("id"),
                                 email = obj.getString("email"),
-                                token = obj.getString(MixpanelDbKeys.KEY_TOKEN),
+                                token = obj.getString("token"),
                             ),
                         )
                     }

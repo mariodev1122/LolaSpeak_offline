@@ -7,15 +7,6 @@
         <item name="android:windowContentTransitions">true</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-        <item name="colorOnSecondaryContainer">@color/m3_sys_color_light_on_secondary_container</item>
-        <item name="colorSecondaryContainer">@color/m3_sys_color_light_secondary_container</item>
-        <item name="colorOnPrimaryContainer">@color/m3_sys_color_light_on_primary_container</item>
-        <item name="colorPrimaryContainer">@color/m3_sys_color_light_primary_container</item>
-        <item name="colorSurface">@color/m3_sys_color_light_surface</item>
-        <item name="colorOnSurface">@color/m3_sys_color_light_on_surface</item>
-        <item name="colorSurfaceVariant">@color/m3_sys_color_light_surface_variant</item>
-        <item name="colorOnSurfaceVariant">@color/m3_sys_color_light_on_surface_variant</item>
-        <item name="colorOutline">@color/m3_sys_color_light_outline</item>
     </style>
     <style name="AppTheme.NoActionBar.AppWidgetContainer" parent="@style/AppTheme.NoActionBar">
         <item name="appWidgetRadius">20.0dp</item>
