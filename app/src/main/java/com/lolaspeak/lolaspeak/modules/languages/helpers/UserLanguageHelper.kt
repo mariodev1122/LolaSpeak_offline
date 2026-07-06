@@ -13,10 +13,7 @@ class UserLanguageHelper private constructor() {
             labelResource = 0,
             selected = model.iso == currentLanguage,
             iconUrl = "",
-            iconResource = getIconResource(model.iso),
-            centerText = false,
-            showCheckBox = false,
-            showIcon = false,
+            iconResource = getIconResource(model.iso)
         )
 
     fun createOtherLanguageItem(selected: Boolean): FirstLaunchListItem =
@@ -27,10 +24,7 @@ class UserLanguageHelper private constructor() {
             labelResource = R.string.screen_language_other_language,
             selected = selected,
             iconUrl = "",
-            iconResource = R.drawable.flag_other,
-            centerText = false,
-            showCheckBox = false,
-            showIcon = false,
+            iconResource = R.drawable.flag_other
         )
 
     fun getIconResource(language: String): Int = when (language) {
@@ -45,8 +39,8 @@ class UserLanguageHelper private constructor() {
         "hi" -> R.drawable.flag_india
         "id" -> R.drawable.flag_indonesia
         "it" -> R.drawable.flag_italy
-        "ja" -> R.drawable.flag_japan
-        "ko" -> R.drawable.flag_korea
+        "ja" -> R.drawable.flag_english
+        "ko" -> R.drawable.flag_english
         "nb" -> R.drawable.flag_norway
         "nl" -> R.drawable.flag_dutch
         "pl" -> R.drawable.flag_poland
