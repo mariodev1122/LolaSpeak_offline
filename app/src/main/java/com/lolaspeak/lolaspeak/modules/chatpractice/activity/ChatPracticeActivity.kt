@@ -124,12 +124,6 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
     private val resultGrammarBalloon: Balloon by lazy {
         ResultHintBalloon.create(this, this)
     }
-
-    
-    
-    
-    
-    
     
     private lateinit var binding: ActivityChatPracticeBinding
     private lateinit var chatMessageAdapter: ChatMessageAdapter
@@ -168,12 +162,10 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
         interactor.close()
     }
 
-
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityChatPracticeBinding.inflate(layoutInflater)
-                setContentView(binding.root)
+        setContentView(binding.root)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         ChatPracticeConfigurator.configure(this)
         configureView()

@@ -239,7 +239,7 @@ interface NetworkApiService {
     @POST("/api/v1/free_speaking_hint")
     suspend fun freeSpeakingHint(
         @Body freeSpeakingHintRequest: FreeSpeakingHintRequest?,
-        @Query("is_user") i: Int): StringResponse
+        @Query("is_user") isUser: Int): StringResponse
 
     @POST("/api/v1/free_speaking_translate")
     suspend fun freeSpeakingTranslate(

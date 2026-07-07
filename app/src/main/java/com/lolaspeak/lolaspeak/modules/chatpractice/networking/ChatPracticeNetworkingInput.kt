@@ -15,7 +15,7 @@ interface ChatPracticeNetworkingInput {
 
     suspend fun deleteChat(i: Int, str: String): OkResponse?
     suspend fun deleteFreeSpeakingChat(topicId: Int, isUser: Boolean): OkResponse?
-    suspend fun freeSpeakingHint(request: FreeSpeakingHintRequest, z: Boolean): StringResponse?
+    suspend fun freeSpeakingHint(request: FreeSpeakingHintRequest, isUser: Boolean): StringResponse?
     suspend fun freeSpeakingTranslate(request: FreeSpeakingTranslateRequest): StringResponse?
     suspend fun getChatDetails(i: Int, str: String): ChatDetails?
     suspend fun getFreeSpeakingChatDetails(topicId: Int, isUser: Boolean): FreeSpeakingChatDetails?

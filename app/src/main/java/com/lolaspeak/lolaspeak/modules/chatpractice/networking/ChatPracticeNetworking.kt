@@ -40,9 +40,9 @@ class ChatPracticeNetworking(
         })
     }
 
-    override suspend fun freeSpeakingHint(request: FreeSpeakingHintRequest, z: Boolean): StringResponse? {
+    override suspend fun freeSpeakingHint(request: FreeSpeakingHintRequest, isUser: Boolean): StringResponse? {
         return (try {
-            apiService.freeSpeakingHint(request, if (z) 1 else 0)
+            apiService.freeSpeakingHint(request, if (isUser) 1 else 0)
         } catch (e: Exception) {
             null
         })

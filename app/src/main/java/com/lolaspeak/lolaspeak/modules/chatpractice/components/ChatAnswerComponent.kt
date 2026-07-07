@@ -79,7 +79,7 @@ class ChatAnswerComponent @JvmOverloads constructor(
             }
         })
         binding.actionAnimation.setAnimation("DancingDots_Black.json")
-        binding.actionAnimation.repeatMode = ValueAnimator.RESTART
+        binding.actionAnimation.repeatMode = LottieDrawable.RESTART
         binding.actionAnimation.repeatCount = LottieDrawable.INFINITE
         binding.actionAnimation.addAnimatorListener(object : Animator.AnimatorListener {
             override fun onAnimationStart(animation: Animator) = Unit
