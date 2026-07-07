@@ -15,5 +15,5 @@ data class StreakProgress(
     @SerializedName("challenge_streaks_days")
     val challengeStreaksDays: List<Int>,
     @SerializedName("reached_goal")
-    val reachedGoal: StreaksReachedGoal
+    val reachedGoal: StreaksReachedGoal?
 ) : Parcelable

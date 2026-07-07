@@ -235,7 +235,7 @@ class JourneyRouter(
 
     override fun openFutureJourneyContentHint() {
         fragment.get()?.let { journeyFragment ->
-            LockedContentHint.INSTANCE.newInstance(
+            LockedContentHint.newInstance(
                 R.drawable.ic_locked_content_glassy,
                 R.string.screen_journey_locked_content_hint_text,
                 0,

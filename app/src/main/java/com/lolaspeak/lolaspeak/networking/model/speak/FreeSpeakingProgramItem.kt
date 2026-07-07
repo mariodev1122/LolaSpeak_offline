@@ -12,7 +12,7 @@ data class FreeSpeakingProgramItem(
     val locked: Boolean,
     @SerializedName("max_users_phrase_count")
     val maxUsersPhraseCount: Int?,
-    val progress: FreeSpeakingItemProgress,
+    val progress: FreeSpeakingItemProgress?,
     @SerializedName("small_image")
     val smallImage: String?,
     @SerializedName("smallest_image")

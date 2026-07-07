@@ -140,15 +140,11 @@ class FreeSpeakingInteractor(
     }
 
     private suspend fun updateProgram() {
-        val responseDeferred = async {
-            freeSpeakingNetworking.getFreeSpeakingProgram() as? FreeSpeakingProgramResponse
-        }
-        val subscriptionDataDeferred = async {
-            paywallService.getSubscriptionData() as? SubscriptionData
-        }
+        val responseDeferred = async { freeSpeakingNetworking.getFreeSpeakingProgram() }
+        val subscriptionDataDeferred = async { paywallService.getSubscriptionData() }
         val response = responseDeferred.await() ?: return
         val subscriptionData = subscriptionDataDeferred.await()
-        val isSubscribed = subscriptionData?.isSubscribed == true
+        val isSubscribed = subscriptionData.isSubscribed
 
         var currentItemIndex = -1
         var currentItem: FreeSpeakingProgramItem? = null
@@ -156,23 +152,16 @@ class FreeSpeakingInteractor(
 
         speakingProgramSections = response.data.map { section ->
             val items = section.items.map { networkItem ->
-                val isCurrent = !networkItem.progress.completed &&
+                val isCurrent = networkItem.progress?.completed != true &&
                     networkItem.available &&
                     (isSubscribed || !networkItem.locked)
-                val uiItem = FreeSpeakingProgramItem(
-                    id = networkItem.id,
-                    description = networkItem.description.orEmpty(),
-                    goalsCount = networkItem.goalsCount,
-                    goalsPassed = networkItem.progress.goalsPassed,
-                    image = networkItem.image.orEmpty(),
-                    completed = networkItem.progress.completed,
-                    state = when {
-                        networkItem.locked && !isSubscribed -> FreeSpeakingProgramItemState.LOCKED
-                        !networkItem.available -> FreeSpeakingProgramItemState.FUTURE
-                        isCurrent && currentItem == null -> FreeSpeakingProgramItemState.CURRENT
-                        else -> FreeSpeakingProgramItemState.NORMAL
-                    },
-                )
+                val state = when {
+                    networkItem.locked && !isSubscribed -> FreeSpeakingProgramItemState.LOCKED
+                    !networkItem.available -> FreeSpeakingProgramItemState.FUTURE
+                    isCurrent && currentItem == null -> FreeSpeakingProgramItemState.CURRENT
+                    else -> FreeSpeakingProgramItemState.NORMAL
+                }
+                val uiItem = FreeSpeakingProgramItem(networkItem, state)
                 if (uiItem.state == FreeSpeakingProgramItemState.CURRENT) {
                     currentItem = uiItem
                     currentItemIndex = flatItems.size
@@ -182,7 +171,7 @@ class FreeSpeakingInteractor(
             }
             FreeSpeakingProgramSection(
                 id = section.id,
-                name = section.name.orEmpty(),
+                name = section.name,
                 image = section.image.orEmpty(),
                 available = section.available,
                 completed = section.completed,
