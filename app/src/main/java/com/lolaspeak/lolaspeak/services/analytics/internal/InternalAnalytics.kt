@@ -501,7 +501,7 @@ class InternalAnalytics(
 
     companion object {
         private const val MAX_TIME_FROM_CREATION_DATE_MILLIS = 86_400_000L
-        private const val isDebugMode = false
+        private const val isDebugMode = true
 
         private val osVersion: String = Build.VERSION.RELEASE
         private val deviceModel: String = "${Build.MANUFACTURER} ${Build.MODEL}"

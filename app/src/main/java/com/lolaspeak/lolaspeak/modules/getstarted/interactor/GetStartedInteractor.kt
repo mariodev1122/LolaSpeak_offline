@@ -30,21 +30,21 @@ class GetStartedInteractor(
     override fun initialize() {
         launch(Dispatchers.IO) {
             val paywallDeferred = async { paywallService.fetchCurrentPaywallInfo() }
-            val firstLaunchDeferred = async { internalAnalytics.eventFirstLaunch() }
+            //val firstLaunchDeferred = async { internalAnalytics.eventFirstLaunch() }
             paywallDeferred.await()
-            val firstLaunchResult = firstLaunchDeferred.await()
-            if (firstLaunchResult != null && firstLaunchResult.error) {
-                internalAnalyticsV2.firstLaunchEventProblem(
-                    true,
-                    firstLaunchResult.errorMessage.orEmpty(),
-                    firstLaunchResult.eventVersion ?: 0,
-                    firstLaunchResult.totalCores ?: 0,
-                    firstLaunchResult.screenDiagInch ?: 0f,
-                )
-            }
-            val instanceId = UUID.randomUUID().toString()
-            internalAnalytics.setInstanceId(instanceId)
-            internalAnalyticsV2.firstLaunch(instanceId)
+            //val firstLaunchResult = firstLaunchDeferred.await()
+            //if (firstLaunchResult != null && firstLaunchResult.error) {
+            //    internalAnalyticsV2.firstLaunchEventProblem(
+            //        true,
+            //        firstLaunchResult.errorMessage.orEmpty(),
+            //        firstLaunchResult.eventVersion ?: 0,
+            //        firstLaunchResult.totalCores ?: 0,
+            //        firstLaunchResult.screenDiagInch ?: 0f,
+            //    )
+            //}
+            //val instanceId = UUID.randomUUID().toString()
+            //internalAnalytics.setInstanceId(instanceId)
+            //internalAnalyticsV2.firstLaunch(instanceId)
             paywallFetched.set(true)
             if (videoIsReady.get()) {
                 withContext(Dispatchers.Main) {

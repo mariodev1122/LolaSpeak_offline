@@ -104,8 +104,8 @@ class MainInteractor(
     private suspend fun checkSoftAndForceUpdate() {
         remoteConfigService.fetch()
         val remoteConfig = remoteConfigService as RemoteConfigService
-        mixpanelAnalytics.setInactiveEvents(remoteConfig.getInactiveEvents())
-        mixpanelAnalytics.setMixpanelEnabled(remoteConfigService.isMixpanelEnabled())
+        //mixpanelAnalytics.setInactiveEvents(remoteConfig.getInactiveEvents())
+        //mixpanelAnalytics.setMixpanelEnabled(remoteConfigService.isMixpanelEnabled())
         withContext(Dispatchers.Main) {
             val updateStatus = remoteConfig.getUpdateStatus()
             val currentVersion = UpdateStatus.INSTANCE.getAppVersionFromString(BuildConfig.VERSION_NAME)

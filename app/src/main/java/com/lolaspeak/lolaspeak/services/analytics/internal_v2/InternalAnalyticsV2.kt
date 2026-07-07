@@ -441,11 +441,11 @@ class InternalAnalyticsV2(
     }
 
     private suspend fun sendEvent(event: EventKind, properties: Any) {
-        Companion.sendEvent(context, event.name.lowercase(Locale.ROOT), properties)
+        sendEvent(context, event.name.lowercase(Locale.ROOT), properties)
     }
 
     companion object {
-        private const val isDebugMode = false
+        private const val isDebugMode = true
 
         private val appSessionId: String = UUID.randomUUID().toString()
 

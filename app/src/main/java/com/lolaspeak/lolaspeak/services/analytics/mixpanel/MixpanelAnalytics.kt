@@ -32,11 +32,13 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     private var mixpanelEnabled: Boolean = true
 
     private fun trackEvent(event: String, props: JSONObject?) {
+        /*
         if (inactiveEvents.contains(event)) return
         if (mixpanelEnabled) {
             mixpanel.track(event, props)
         }
         flashFund.track(event, props)
+        */
     }
 
     override fun setInactiveEvents(inactiveEvents: List<String>) {
@@ -48,9 +50,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun APPLICATION_PERMISSIONS(source: Source, type: PermissionsType, result: PermissionsResult) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -74,8 +73,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun EPISODE_START(episodeName: String, courseName: String, episodeMode: EpisodeMode, source: Source) {
-        
-        
         try {
             val props = JSONObject()
             props.put("episodeName", episodeName)
@@ -88,7 +85,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun EPISODE_TRAINING_SETTING(episodeName: String, courseName: String, segmentIndex: Int, trainingSetting: TrainingSetting) {
-        
         try {
             val props = JSONObject()
             props.put("episodeName", episodeName)
@@ -101,7 +97,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun EPISODE_FINISH(episodeName: String, courseName: String, actionMode: Boolean, quality: Int, source: Source) {
-        
         try {
             val props = JSONObject()
             props.put("episodeName", episodeName)
@@ -115,10 +110,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun REVIEW_STARTED(episodeName: String, courseName: String, episodeMode: EpisodeMode, source: Source) {
-        
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("episodeName", episodeName)
@@ -131,8 +122,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun REVIEW_FINISHED(episodeName: String, courseName: String, episodeMode: EpisodeMode, source: Source) {
-        
-        
         try {
             val props = JSONObject()
             props.put("episodeName", episodeName)
@@ -145,8 +134,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun REVIEW_AUDIO_WAS_PROCESSED(episodeName: String, courseName: String, processingDuration: Float) {
-        
-        
         try {
             val props = JSONObject()
             props.put("episodeName", episodeName)
@@ -158,9 +145,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PAYWALL_VIEW(source: Source, type: String, episodeName: String) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("episodeName", episodeName)
@@ -172,9 +156,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PAYWALL_PRESS_PURCHASE(source: Source, type: String, duration: String) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -186,9 +167,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PAYWALL_PURCHASE_COMPLETED(source: Source, type: String, duration: String) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -200,10 +178,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PAYWALL_TAPPED_OPTION(source: Source, type: String, episodeName: String, duration: String, isRepeatTap: Boolean) {
-        
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("episodeName", episodeName)
@@ -225,7 +199,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun SETTINGS_PRESS_FIELD(fieldName: SettingFieldName) {
-        
         try {
             val props = JSONObject()
             props.put("fieldName", fieldName)
@@ -235,7 +208,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun FIRST_LAUNCH_LANGUAGE_SELECTED(language: String) {
-        
         try {
             val props = JSONObject()
             props.put("language", language)
@@ -253,7 +225,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun FIRST_LAUNCH_LEVEL_SELECTED(level: String) {
-        
         try {
             val props = JSONObject()
             props.put("level", level)
@@ -263,7 +234,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun FIRST_LAUNCH_SOURCE_OPTIONS_SELECTED(ids: List<Int>) {
-        
         try {
             val props = JSONObject()
             props.put("ids", ids)
@@ -273,7 +243,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun FIRST_LAUNCH_REASON_OPTIONS_SELECTED(ids: List<Int>) {
-        
         try {
             val props = JSONObject()
             props.put("ids", ids)
@@ -283,7 +252,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun FIRST_LAUNCH_HOW_YOU_FIND_US_SELECTED(id: Int, title: String) {
-        
         try {
             val props = JSONObject()
             props.put("id", id)
@@ -294,7 +262,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun FIRST_LAUNCH_AGE_SELECTED(id: Int, title: String) {
-        
         try {
             val props = JSONObject()
             props.put("id", id)
@@ -305,7 +272,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun FIRST_LAUNCH_TOPICS_SELECTED(topics: List<Int>) {
-        
         try {
             val props = JSONObject()
             props.put("topics", topics)
@@ -315,7 +281,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun FIRST_LAUNCH_GOAL_SELECTED(goal: String) {
-        
         try {
             val props = JSONObject()
             props.put("goal", goal)
@@ -325,7 +290,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun FIRST_LAUNCH_NOTIFICATIONS_TIME_SELECTED(time: String) {
-        
         try {
             val props = JSONObject()
             props.put("notificationTime", time)
@@ -335,7 +299,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun FIRST_LAUNCH_STRUGGLE_OPTIONS_SELECTED(chosenOptions: List<Int>) {
-        
         try {
             val props = JSONObject()
             props.put("chosenOptions", chosenOptions)
@@ -349,9 +312,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun TIPS_SEGMENT_FINISHED(tipName: String, episodeName: String, segmentIndex: Int, quality: Int, segmentText: String, recognizedText: String) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("episodeName", episodeName)
@@ -398,9 +358,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun EPISODE_INFO_OPENED(courseName: String, episodeName: String, source: Source) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("episodeName", episodeName)
@@ -412,7 +369,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun APPLICATION_OPENED_NOTIFICATION(text: String) {
-        
         try {
             val props = JSONObject()
             props.put("text", text)
@@ -443,8 +399,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PRONUNCIATION_OPENED(phrases: List<String>, source: Source) {
-        
-        
         try {
             val props = JSONObject()
             props.put("phrases", phrases)
@@ -455,8 +409,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PRONUNCIATION_CLOSED(qualities: Map<String, Int>, source: Source) {
-        
-        
         try {
             val props = JSONObject()
             props.put("qualities", JSONObject(qualities as Map<*, *>))
@@ -467,7 +419,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PRONUNCIATION_RECORD_LISTENED(phrase: String) {
-        
         try {
             val props = JSONObject()
             props.put("phrase", phrase)
@@ -486,8 +437,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PRONUNCIATION_SCORE_VIEW(courseName: String, episodeName: String, quality: Int) {
-        
-        
         try {
             val props = JSONObject()
             props.put("courseName", courseName)
@@ -499,8 +448,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PRONUNCIATION_SCORE_VIEW_ADVANCED_METRICS(courseName: String, episodeName: String, intonation: Int, fluency: Int) {
-        
-        
         try {
             val props = JSONObject()
             props.put("courseName", courseName)
@@ -513,7 +460,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PRONUNCIATION_SCORE_LISTEN_SAMPLE(sampleKind: String) {
-        
         try {
             val props = JSONObject()
             props.put("sampleKind", sampleKind)
@@ -523,7 +469,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PRONUNCIATION_SCORE_CLOSE(episodeName: String) {
-        
         try {
             val props = JSONObject()
             props.put("episodeName", episodeName)
@@ -533,7 +478,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PRONUNCIATION_SCORE_SKIP(episodeName: String) {
-        
         try {
             val props = JSONObject()
             props.put("episodeName", episodeName)
@@ -547,7 +491,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun WATCH_PACK_OPENED(packName: String) {
-        
         try {
             val props = JSONObject()
             props.put("packName", packName)
@@ -579,8 +522,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun ACHIEVEMENTS_VIEW_ACHIEVEMENT(source: Source, kind: AchievementKind, level: Int) {
-        
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -592,8 +533,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun ACHIEVEMENTS_VIEW_LOSCAR(source: Source, courseName: String) {
-        
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -604,7 +543,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun ACHIEVEMENTS_SHARE_ACHIEVEMENT(kind: AchievementKind) {
-        
         try {
             val props = JSONObject()
             props.put("kind", kind)
@@ -614,7 +552,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun ACHIEVEMENTS_SHARE_LOSCAR(courseName: String) {
-        
         try {
             val props = JSONObject()
             props.put("courseName", courseName)
@@ -628,7 +565,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun ACHIEVEMENTS_VIEW_PROGRESS_NESTED_AWARD_LIST(kind: AchievementKind) {
-        
         try {
             val props = JSONObject()
             props.put("kind", kind)
@@ -650,10 +586,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun CHATS_STARTED_TOPIC(partner: String, topic: String, level: String, source: Source) {
-        
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("partner", partner)
@@ -666,10 +598,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun CHATS_FINISHED_TOPIC(partner: String, topic: String, level: String, quality: Float, source: Source) {
-        
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("partner", partner)
@@ -683,11 +611,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun CHATS_PLAYED_RECORDED_PHRASE(partner: String, topic: String, level: String, phrase: String, mode: String) {
-        
-        
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("partner", partner)
@@ -701,9 +624,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun CHATS_TAPPED_FINISH(partner: String, topic: String, level: String, quality: Float) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("partner", partner)
@@ -716,9 +636,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun CHATS_TAPPED_CONTINUE(partner: String, topic: String, level: String) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("partner", partner)
@@ -730,9 +647,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun CHATS_TAPPED_START_OVER(partner: String, topic: String, level: String) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("partner", partner)
@@ -744,9 +658,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun CHATS_TAPPED_CLOSE(partner: String, topic: String, level: String) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("partner", partner)
@@ -758,10 +669,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun CHATS_TAPPED_NATIVE_PHRASE(partner: String, topic: String, level: String, phrase: String) {
-        
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("partner", partner)
@@ -774,10 +681,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun CHATS_TAPPED_EXERCISE_TRANSLATE(partner: String, topic: String, level: String, phrase: String) {
-        
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("partner", partner)
@@ -790,9 +693,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun CHATS_TAPPED_TRY_AGAIN_REWARD(partner: String, topic: String, level: String, quality: Float) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("partner", partner)
@@ -813,7 +713,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PRONUNCIATION_DETAILS_VIEW(phrase: String) {
-        
         try {
             val props = JSONObject()
             props.put("phrase", phrase)
@@ -823,8 +722,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PRONUNCIATION_DETAILS_NATIVE_LISTENED_WORD(phrase: String, word: String) {
-        
-        
         try {
             val props = JSONObject()
             props.put("phrase", phrase)
@@ -835,9 +732,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PRONUNCIATION_DETAILS_SCROLL_WORD(phrase: String, fromWord: String, toWord: String) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("phrase", phrase)
@@ -849,9 +743,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PRONUNCIATION_DETAILS_NATIVE_LISTENED_SYMBOL(phrase: String, word: String, symbol: String) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("phrase", phrase)
@@ -863,10 +754,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun PRONUNCIATION_DETAILS_SCROLL_SYMBOL(phrase: String, word: String, fromSymbol: String, toSymbol: String) {
-        
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("phrase", phrase)
@@ -888,7 +775,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun SETTINGS_LEVEL_SELECTED(level: String) {
-        
         try {
             val props = JSONObject()
             props.put("level", level)
@@ -942,9 +828,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun WORDS_START_DAILY_PRACTICE(difficulty: String, wordsCount: Int, source: Source, type: String) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("difficulty", difficulty)
@@ -957,7 +840,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun WORDS_VIEW_PACK(packName: String) {
-        
         try {
             val props = JSONObject()
             props.put("packName", packName)
@@ -975,7 +857,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun WORDS_CHANGE_DAILY(difficulty: String, wordsCount: Int) {
-        
         try {
             val props = JSONObject()
             props.put("difficulty", difficulty)
@@ -986,9 +867,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun WORDS_VIEW_DAILY_PRACTICE_RESULT(difficulty: String, wordsCount: Int, source: Source, type: String) {
-        
-        
-        
         try {
             val props = JSONObject()
             props.put("difficulty", difficulty)
@@ -1001,7 +879,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun WIDGET_ADD(source: Source) {
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -1011,7 +888,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun WIDGET_SKIP(source: Source) {
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -1021,7 +897,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun WIDGET_APP_OPENED(source: WidgetAppOpenedSource) {
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -1059,7 +934,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun GRAMMAR_TEST_VIEW_RESULT(cefrScore: String) {
-        
         try {
             val props = JSONObject()
             props.put("CEFR", cefrScore)
@@ -1185,7 +1059,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun SPEAK_READING_CHATS_DIFFICULTY_APPLY(level: String) {
-        
         try {
             val props = JSONObject()
             props.put("level", level)
@@ -1199,8 +1072,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun SPEAK_SEARCH_PRESS_SEARCH(searchText: String, type: SpeakSearchType) {
-        
-        
         try {
             val props = JSONObject()
             props.put("search_text", searchText)
@@ -1211,8 +1082,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun SPEAK_SEARCH_RETURN_RESULT(topic: String, type: SpeakSearchType) {
-        
-        
         try {
             val props = JSONObject()
             props.put("topic", topic)
@@ -1223,7 +1092,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun SPEAK_SEARCH_START_PRACTICE(type: SpeakSearchType) {
-        
         try {
             val props = JSONObject()
             props.put("type", type)
@@ -1233,7 +1101,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun SPEAK_SEARCH_PRESS_SUGGESTION(searchText: String) {
-        
         try {
             val props = JSONObject()
             props.put("search_text", searchText)
@@ -1243,7 +1110,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun JOURNEY_SETTINGS_EXTENDED_FEEDBACK_MODAL(kind: String) {
-        
         try {
             val props = JSONObject()
             props.put("kind", kind)
@@ -1253,7 +1119,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun JOURNEY_SETTINGS_DISABLED_KIND(kind: String) {
-        
         try {
             val props = JSONObject()
             props.put("kind", kind)
@@ -1263,7 +1128,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun JOURNEY_SETTINGS_OPEN_FULL_SCREEN(source: Source) {
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -1277,7 +1141,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun JOURNEY_SETTINGS_SAVE_DISABLED_KINDS(kinds: List<String>) {
-        
         try {
             val props = JSONObject()
             props.put("kinds", kinds)
@@ -1287,7 +1150,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun WORDS_COLLECTIONS_VIEW_COLLECTION_LIST(source: WordsCollectionsSourceKind, isAdding: Boolean) {
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -1315,7 +1177,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun WORDS_COLLECTIONS_VIEW_USER_COLLECTION(source: Source) {
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -1325,7 +1186,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun WORDS_COLLECTIONS_ADD_WORD(kind: AddWordsCollectionKind) {
-        
         try {
             val props = JSONObject()
             props.put("kind", kind)
@@ -1359,7 +1219,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun LEADERBOARD_JOIN_VIEW(source: LeaderboardSource) {
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -1373,7 +1232,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun LEADERBOARD_TABLE_VIEW(source: LeaderboardSource) {
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -1419,7 +1277,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun BUDDY_HINT(source: StudyBuddyTaskKind) {
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -1429,7 +1286,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun BUDDY_PAUSE(source: StudyBuddyTaskKind) {
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -1459,7 +1315,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun GRAMMAR_VIEW_THEORY(source: GrammarExerciseSource) {
-        
         try {
             val props = JSONObject()
             props.put("source", source)
@@ -1489,7 +1344,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun GRAMMAR_PRESS_NEXT_PRACTICE(type: GrammarExerciseType) {
-        
         try {
             val props = JSONObject()
             props.put("type", type)
@@ -1503,7 +1357,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun GRAMMAR_LEVEL_CHANGE(level: String) {
-        
         try {
             val props = JSONObject()
             props.put("level", level)
@@ -1522,7 +1375,6 @@ class MixpanelAnalytics private constructor(context: Context) : MixpanelAnalytic
     }
 
     override fun AI_SPEAKING_RECOGNITION_TEST(recognitionModel: String, recognitionTime: Float, userRecordedAudioTime: Float, phraseReRecordRate: Float, maxRecognitionTime: Float, phraseAttempts: Int, phraseSent: Int, avgRecognitionPerAttempt: Float) {
-        
         try {
             val props = JSONObject()
             props.put("recognition_model", recognitionModel)
