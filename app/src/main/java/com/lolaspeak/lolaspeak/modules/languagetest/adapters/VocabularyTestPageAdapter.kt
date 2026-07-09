@@ -14,10 +14,8 @@ import com.lolaspeak.lolaspeak.modules.languagetest.model.VocabularyTestPage
 import com.lolaspeak.lolaspeak.modules.languagetest.model.VocabularyTestWordsLevel
 
 class VocabularyTestPageAdapter(
-    private val onSelectionChanged: (VocabularyTestWordsLevel, List<FirstLaunchListItem>) -> Unit,
+    val onSelectionChanged: (VocabularyTestWordsLevel, List<FirstLaunchListItem>) -> Unit,
 ) : ListAdapter<VocabularyTestPage, RecyclerView.ViewHolder>(ItemDiffCallBack()) {
-
-    private val selectionOverrides = mutableMapOf<VocabularyTestWordsLevel, List<FirstLaunchListItem>>()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val binding = VocabularyTestPageBinding.inflate(
@@ -39,31 +37,31 @@ class VocabularyTestPageAdapter(
         private var viewAdapter: FirstLaunchListItemAdapter? = null
 
         init {
-            binding.wordsPageRecycler.layoutManager = FlexboxLayoutManager(itemView.context).apply {
-                flexDirection = FlexDirection.ROW
-            }
+            val flexboxLayoutManager = FlexboxLayoutManager(itemView.context)
+            flexboxLayoutManager.flexDirection = FlexDirection.ROW
+            binding.wordsPageRecycler.layoutManager = flexboxLayoutManager
         }
 
         fun bind(item: VocabularyTestPage) {
             binding.wordsPageTitle.setText(item.level.titleRes)
-            val items = selectionOverrides[item.level] ?: item.items
             viewAdapter = FirstLaunchListItemAdapter(
                 itemsMatchParentWidth = false,
                 multiselect = true,
                 onItemSelected = { listItem ->
-                    val updatedItems = items.map { current ->
-                        when {
-                            current == listItem -> current.copy(selected = !current.selected)
-                            else -> current.copy(selected = false)
+                    val updatedItems = item.items.map { current ->
+                        if (current == listItem) {
+                            current.copy(selected = !current.selected)
+                        } else {
+                            current.copy(selected = false)
                         }
                     }
-                    selectionOverrides[item.level] = updatedItems
-                    viewAdapter?.submitList(updatedItems)
-                    onSelectionChanged(item.level, updatedItems)
+                    item.items = updatedItems
+                    viewAdapter?.submitList(item.items)
+                    onSelectionChanged(item.level, item.items)
                 },
             )
             binding.wordsPageRecycler.adapter = viewAdapter
-            viewAdapter?.submitList(items)
+            viewAdapter?.submitList(item.items)
         }
     }
 
