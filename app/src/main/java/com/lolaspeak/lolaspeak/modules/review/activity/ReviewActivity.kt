@@ -270,8 +270,8 @@ class ReviewActivity :
         val rightTab = binding.tabLayout.getTabAt(1)!!
         val rightBinding = TabLayoutBinding.bind(rightTab.customView!!)
         if (needInitializeText) {
-            leftBinding.label.text = getString(R.string.screen_practice_review_voice_actor)
-            rightBinding.label.text = getString(R.string.screen_practice_review_voice_my)
+            leftBinding.label.text = getString(R.string.screen_practice_review_voice_my)
+            rightBinding.label.text = getString(R.string.screen_practice_review_voice_actor)
         }
         if (isNativeSpeaker) {
             leftBinding.container.setBackgroundResource(R.drawable.change_speeker_left)

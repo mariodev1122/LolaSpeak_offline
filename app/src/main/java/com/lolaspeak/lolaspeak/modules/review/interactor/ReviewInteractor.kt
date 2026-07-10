@@ -52,14 +52,15 @@ class ReviewInteractor(
     override fun initialize(filePath: String) {
         this.filePath = filePath
         launch(Dispatchers.IO) {
-            val episode = episodeInfoData ?: run {
-                withContext(Dispatchers.Main) { requestClose() }
+            val episode = episodeInfoData
+            if (episode == null) {
+                requestClose()
                 return@launch
             }
-            val data = networking.getEpisodeData(episode.id) as? EpisodeData
+            val data = networking.getEpisodeData(episode.id)
             episodeData = data
             if (data == null) {
-                withContext(Dispatchers.Main) { requestClose() }
+                requestClose()
                 return@launch
             }
             mixpanelAnalytics.REVIEW_STARTED(
@@ -77,78 +78,95 @@ class ReviewInteractor(
     }
 
     private suspend fun addAudioTracks(episodeData: EpisodeData) {
-        val segmentsProgress = episodeInfoData?.progress?.segmentsProgress.orEmpty()
-        val segments = episodeData.timeline
-        val progressFiltered = segmentsProgress.filter { progress ->
-            val segment = segments.find { it.id == progress.segmentId }
-            segment != null && segment.recognition && !segment.subtitlesAudio.isNullOrEmpty()
-        }
-
-        if (progressFiltered.isEmpty()) {
-            withContext(Dispatchers.Main) {
-                presenter.presentVideo(episodeData.video.orEmpty(), isNative)
+        withContext(Dispatchers.IO) {
+            val segmentsProgress = episodeInfoData?.progress?.segmentsProgress
+            if (segmentsProgress == null) {
+                withContext(Dispatchers.Main) { requestClose() }
+                return@withContext
             }
-            return
-        }
 
-        val segmentPairs = progressFiltered.mapNotNull { progress ->
-            val segment = segments.find { it.id == progress.segmentId } ?: return@mapNotNull null
-            val audioUrl = segment.subtitlesAudio ?: return@mapNotNull null
-            segment to audioUrl
-        }
-        val allUrls = segmentPairs.map { it.second }
-
-        val allFiles = downloaderService.downloadFiles(allUrls, true)
-        if (allFiles == null || allFiles.any { it.isNullOrEmpty() }) {
-            withContext(Dispatchers.Main) { requestClose() }
-            return
-        }
-
-        val videoPath = episodeData.video
-        val startMillis = System.currentTimeMillis()
-        val inputsSection = buildString {
-            append("-y -i \"$videoPath\"")
-            allFiles.forEach { file ->
-                append(" -i \"$file\"")
+            val video = episodeData.video
+            if (video.isNullOrEmpty()) {
+                withContext(Dispatchers.Main) { requestClose() }
+                return@withContext
             }
-        }
 
-        val filterBuilder = StringBuilder()
-        val mixInputs = StringBuilder("[0:a]")
-        segmentPairs.forEachIndexed { index, (segment, _) ->
-            val label = "a$index"
-            val delayMs = segment.startTime
-            val inputIndex = index + 1
-            filterBuilder.append("[$inputIndex:a]adelay=${delayMs}|${delayMs}[$label];")
-            mixInputs.append("[$label]")
-        }
-        val inputCount = segmentPairs.size + 1
-        filterBuilder.append(mixInputs)
-        filterBuilder.append("amix=inputs=$inputCount:duration=first:dropout_transition=0[aout]")
-
-        val exe = "$inputsSection -filter_complex \"${filterBuilder}\" -map 0:v -map [aout] -c:v copy -f mp4 \"$filePath\""
-
-        FFmpegKitConfig.enableStatisticsCallback { statistics ->
-            val progress = ((statistics.time.toFloat() / (episodeData.duration * 1000f)) * 100f).toInt()
-            presenter.presentLoadingProgress(max(progress, 0))
-        }
-
-        val session = FFmpegKit.execute(exe)
-        ffmpegSession = session
-        FFmpegKitConfig.enableStatisticsCallback(null)
-
-        val processingDuration = (System.currentTimeMillis() - startMillis) / 1000f
-        if (ReturnCode.isSuccess(session.returnCode)) {
-            mixpanelAnalytics.REVIEW_AUDIO_WAS_PROCESSED(
-                episodeInfoData?.name.orEmpty(),
-                episodeInfoData?.courseTitle.orEmpty(),
-                processingDuration,
-            )
-            withContext(Dispatchers.Main) {
-                presenter.presentVideo(filePath, isNative)
+            val startMillis = System.currentTimeMillis()
+            val segments = episodeData.timeline
+            val progressFiltered = segmentsProgress.filter { progress ->
+                !progress.file.isNullOrEmpty()
             }
-        } else {
-            withContext(Dispatchers.Main) { requestClose() }
+
+            if (progressFiltered.isEmpty()) {
+                withContext(Dispatchers.Main) {
+                    presenter.presentVideo(episodeData.video!!, isNative)
+                }
+                return@withContext
+            }
+
+            val videoPath = episodeData.video!!
+            val allUrls = listOf(videoPath) + progressFiltered.map { it.file!! }
+            val allFiles = downloaderService.downloadFiles(allUrls, true)
+            if (allFiles.any { it == null }) {
+                withContext(Dispatchers.Main) { requestClose() }
+                return@withContext
+            }
+
+            val videoFile = allFiles.first()!!
+            val audioFiles = allFiles.drop(1).filterNotNull()
+
+            val inputsSection = buildString {
+                append("-i $videoFile ")
+                audioFiles.forEach { file ->
+                    append("-i $file ")
+                }
+            }
+
+            val filterSection = buildString {
+                append('"')
+                progressFiltered.forEachIndexed { index, progress ->
+                    val segment = segments.find { it.id == progress.segmentId }
+                    val delaySeconds = (segment?.startTime ?: 0) / 1000.0
+                    append("anullsrc=channel_layout=stereo:sample_rate=48000:duration=$delaySeconds[silence$index];")
+                    append("[silence$index][${index + 1}:a]concat=n=2:v=0:a=1[delayed$index];")
+                }
+                append("[0:a]")
+                audioFiles.indices.forEach { index ->
+                    append("[delayed$index]")
+                }
+                append("amix=inputs=${audioFiles.size + 1}:duration=first[a]")
+                append('"')
+            }
+
+            val exe =
+                "-y $inputsSection-filter_complex $filterSection -map 0:v -map [a] -c:v copy -f mp4 -async 1 $filePath"
+
+            try {
+                FFmpegKitConfig.enableStatisticsCallback { statistics ->
+                    val progress =
+                        ((statistics.time.toFloat() / (episodeData.duration * 1000f)) * 100000f).toInt()
+                    presenter.presentLoadingProgress(progress)
+                }
+
+                val session = FFmpegKit.execute(exe)
+                ffmpegSession = session
+
+                if (ReturnCode.isSuccess(session.returnCode)) {
+                    val processingDuration = (System.currentTimeMillis() - startMillis) / 1000f
+                    mixpanelAnalytics.REVIEW_AUDIO_WAS_PROCESSED(
+                        episodeInfoData!!.name,
+                        episodeInfoData.courseTitle,
+                        processingDuration,
+                    )
+                    withContext(Dispatchers.Main) {
+                        presenter.presentVideo(filePath, isNative)
+                    }
+                } else {
+                    withContext(Dispatchers.Main) { requestClose() }
+                }
+            } finally {
+                FFmpegKitConfig.enableStatisticsCallback(null)
+            }
         }
     }
 
@@ -223,7 +241,7 @@ class ReviewInteractor(
 
     override fun notifyProgressWasUpdated(progress: Int, duration: Int) {
         lastPosition = progress
-        presenter.presentProgress(if (duration > 0) (progress * 100) / duration else 0)
+        presenter.presentProgress(((progress.toFloat() / duration.toFloat()) * 100000f).toInt())
         val segmentIndex = findSegmentIndex(progress)
         if (segmentIndex < 0) {
             setEmptySegment()
@@ -273,8 +291,8 @@ class ReviewInteractor(
     override fun notifyVideoFinished() {
         presenter.close()
         mixpanelAnalytics.REVIEW_FINISHED(
-            episodeInfoData?.name.orEmpty(),
-            episodeInfoData?.courseTitle.orEmpty(),
+            episodeInfoData?.name as String,
+            episodeInfoData?.courseTitle as String,
             episodeMode,
             source,
         )
