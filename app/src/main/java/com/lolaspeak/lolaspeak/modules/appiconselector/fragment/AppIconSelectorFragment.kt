@@ -120,10 +120,7 @@ class AppIconSelectorFragment : EdgeToEdgeBottomSheetDialogFragment(), AppIconSe
         }
         appIconsAdapter.submitList(models)
         binding.iconsRecyclerView.post {
-            val selectedIndex = models.indexOfFirst { it.isSelected }
-            if (selectedIndex >= 0) {
-                binding.iconsRecyclerView.smoothScrollToPosition(selectedIndex)
-            }
+            binding.iconsRecyclerView.smoothScrollToPosition(models.indexOfFirst { it.isSelected })
         }
     }
 
