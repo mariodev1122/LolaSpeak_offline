@@ -1,5 +1,6 @@
 package com.lolaspeak.lolaspeak.modules.grammardetails.adapters
 
+import android.content.res.Resources
 import android.transition.ChangeBounds
 import android.transition.TransitionManager
 import android.view.LayoutInflater
@@ -58,7 +59,7 @@ class GrammarDetailsItemAdapter(
                     notifyItemChanged(position)
                     expandedPosition = position
                 }
-                val parent = itemView.parent as? ViewGroup ?: return@setOnClickListener
+                val parent = itemView.parent as ViewGroup
                 TransitionManager.beginDelayedTransition(parent, ChangeBounds())
             }
             binding.correctionRecyclerView.layoutManager =
@@ -73,7 +74,7 @@ class GrammarDetailsItemAdapter(
             binding.correctionRecyclerView.adapter = correctionAdapter
             correctionAdapter.submitList(item.item.corrections)
 
-            val collapsedHeight = (68 * itemView.resources.displayMetrics.density).toInt()
+            val collapsedHeight = (68 * Resources.getSystem().displayMetrics.density).toInt()
             val params = itemView.layoutParams
 
             if (item.isExpanded) {

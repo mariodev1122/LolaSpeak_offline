@@ -7,7 +7,6 @@ import com.lolaspeak.lolaspeak.networking.model.practice.WordIndex
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
 import com.lolaspeak.lolaspeak.services.grammardetails.GrammarDetailsServiceType
-import com.lolaspeak.lolaspeak.services.grammardetails.model.GrammarDetailsItem as ServiceGrammarDetailsItem
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -34,17 +33,21 @@ class GrammarDetailsInteractor(
 
     override fun initialize() {
         launch(Dispatchers.IO) {
-            val language = localStorage.currentLanguage
-            val serviceItems: List<ServiceGrammarDetailsItem> =
-                grammarDetailsService.getGrammarDetails(
-                sentence = recognizedText,
-                targetSentence = targetText,
-                language = language,
-                task = grammarTask,
-                assignmentText = assignmentText,
-            ) ?: emptyList()
-            val grammarDetailsItems = serviceItems.map { GrammarDetailsItem(item = it) }
-            val correctedTextToShow = buildCorrectedText(serviceItems, recognizedText)
+            val grammarDetailsItems = if (!incorrectMeaning) {
+                val serviceItems = grammarDetailsService.getGrammarDetails(
+                    sentence = recognizedText,
+                    targetSentence = targetText,
+                    language = localStorage.currentLanguage,
+                    task = grammarTask,
+                    assignmentText = assignmentText,
+                ) ?: emptyList()
+                val items = serviceItems.map { GrammarDetailsItem(item = it) }
+                items.firstOrNull()?.isExpanded = true
+                items
+            } else {
+                emptyList()
+            }
+            val correctedTextToShow = if (incorrectMeaning) originalTextEnglish else targetText
             withContext(Dispatchers.Main) {
                 presenter.presentGrammarDetails(
                     originalText,
@@ -74,13 +77,4 @@ class GrammarDetailsInteractor(
         presenter.presentFavoritesScreen(phrase, wordsCollectionKind, wordsUserPackId)
     }
 
-    private fun buildCorrectedText(items: List<ServiceGrammarDetailsItem>, baseText: String): String {
-        var result = baseText
-        for (item in items) {
-            for (correction in item.corrections) {
-                result = result.replace(correction.wrong, correction.correct)
-            }
-        }
-        return result
-    }
 }
