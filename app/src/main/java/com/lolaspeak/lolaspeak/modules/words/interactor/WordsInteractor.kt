@@ -117,6 +117,7 @@ class WordsInteractor(
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
             val wordsData = wordsNetworking.getWordsData() as? WordsDataResponse ?: return@launch
+            isInitialized = true
             val subscriptionData = paywallService.getSubscriptionData() as? com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionData
             val isSubscribed = subscriptionData?.isSubscribed == true
 
@@ -160,23 +161,34 @@ class WordsInteractor(
                     showTooltips()
                     presenter.presentLoaderState(false)
                 }
-                isInitialized = true
             }
         }
     }
 
     private fun showTooltips(): Job {
         return launch(Dispatchers.Main) {
+            var showStartButtonTooltip = false
             if (!localStorage.getWordsStartButtonTooltipShown(user.id)) {
                 localStorage.setWordsStartButtonTooltipShown(user.id, true)
+                showStartButtonTooltip = true
+            }
+            var showInProgressTooltips = false
+            if (totalInProgress > 0 && !localStorage.getWordsInProgressTooltipsShown(user.id)) {
+                localStorage.setWordsInProgressTooltipsShown(user.id, true)
+                showInProgressTooltips = true
+            }
+            var showLearnedTooltips = false
+            if (totalCompleted > 0 && !localStorage.getWordsLearnedTooltipsShown(user.id)) {
+                localStorage.setWordsLearnedTooltipsShown(user.id, true)
+                showLearnedTooltips = true
+            }
+            if (showStartButtonTooltip) {
                 presenter.presentStartButtonTooltip()
             }
-            if (!localStorage.getWordsInProgressTooltipsShown(user.id)) {
-                localStorage.setWordsInProgressTooltipsShown(user.id, true)
+            if (showInProgressTooltips) {
                 presenter.presentInProgressTooltips()
             }
-            if (!localStorage.getWordsLearnedTooltipsShown(user.id)) {
-                localStorage.setWordsLearnedTooltipsShown(user.id, true)
+            if (showLearnedTooltips) {
                 presenter.presentLearnedTooltip()
             }
         }
@@ -394,10 +406,10 @@ class WordsInteractor(
             val data = UnspeakableItemFeedbackRequestData(
                 appName = "Lola Speak",
                 appVersion = BuildConfig.VERSION_NAME,
-                pack = 0,
-                platform = "android",
+                pack = null,
+                platform = "ANDROID",
                 rate = result,
-                words = feedbackWords.orEmpty(),
+                words = feedbackWords,
             )
             wordsNetworking.sendUnspeakableItemFeedback(data)
         }
