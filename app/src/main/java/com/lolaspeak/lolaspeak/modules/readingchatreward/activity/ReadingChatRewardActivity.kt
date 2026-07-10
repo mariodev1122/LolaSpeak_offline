@@ -136,7 +136,7 @@ class ReadingChatRewardActivity : LocalizedActivity(), ReadingChatRewardActivity
     }
 
     override fun playProgressCompletedAudio() {
-        fillingProgressCompletedAudioPlayer = MediaPlayer.create(this, R.raw.success)?.also { it.start() }
+        fillingProgressCompletedAudioPlayer = MediaPlayer.create(this, R.raw.success).also { it.start() }
     }
 
     override fun displayFiveStarRateModal() {
