@@ -5,7 +5,6 @@ import com.lolaspeak.lolaspeak.modules.grammartheory.presenter.GrammarTheoryPres
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarExerciseType
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarHistoryRequest
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarNextPractice
-import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarTheoryResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.GrammarExerciseSource
 import kotlinx.coroutines.CoroutineScope
@@ -30,25 +29,29 @@ class GrammarTheoryInteractor(
 
     override fun initialize() {
         launch(Dispatchers.IO) {
-            if (!isAiContent) {
+            mixpanelAnalytics.GRAMMAR_VIEW_THEORY(exerciseSource)
+            val response = if (isAiContent) {
+                networking.getGrammarTheoryByAiContentId(grammarTheoryId)
+            } else {
                 networking.postGrammarHistory(
                     GrammarHistoryRequest(grammarProgramId, grammarTheoryId, GrammarExerciseType.THEORY),
                 )
-            }
-            val response = if (isAiContent) {
-                networking.getGrammarTheoryByAiContentId(grammarTheoryId) as? GrammarTheoryResponse
-            } else {
-                networking.getGrammarTheoryByIdAndProgramId(grammarTheoryId, grammarProgramId) as? GrammarTheoryResponse
+                if (grammarProgramId == 0) {
+                    networking.getGrammarTheoryById(grammarTheoryId)
+                } else {
+                    networking.getGrammarTheoryByIdAndProgramId(grammarTheoryId, grammarProgramId)
+                }
             }
             if (response != null) {
-                nextPractice = response.nextPractice
-                grammarTheoryIssueId = response.id
                 networking.postGrammarTheoryProgress(grammarTheoryId)
-                mixpanelAnalytics.GRAMMAR_VIEW_THEORY(exerciseSource)
+                grammarTheoryIssueId = response.id
+                nextPractice = response.nextPractice
                 withContext(Dispatchers.Main) {
                     presenter.presentNextButtonState(showNextButton)
                     presenter.presentGrammarTheory(response.data)
                 }
+            } else {
+                presenter.close()
             }
         }
     }
