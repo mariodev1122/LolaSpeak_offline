@@ -9,7 +9,7 @@ data class CancelSubscriptionFeedbackData(
     val deviceModel: String,
     @SerializedName("os_version")
     val osVersion: String,
-    val platform: String,
+    val platform: String = "ANDROID",
     val reasons: List<String>,
     val source: String,
     val text: String

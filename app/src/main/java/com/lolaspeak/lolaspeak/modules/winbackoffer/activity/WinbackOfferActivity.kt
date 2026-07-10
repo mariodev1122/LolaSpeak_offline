@@ -210,14 +210,12 @@ class WinbackOfferActivity : LocalizedActivity(), WinbackOfferActivityInput {
         val label = getString(R.string.screen_winback_paywall_per_week_label, pricePerWeek)
         val spannable = SpannableString(label)
         val start = label.indexOf(pricePerWeek)
-        if (start >= 0) {
-            spannable.setSpan(
-                ForegroundColorSpan(ContextCompat.getColor(this, R.color.blue_diamond)),
-                start,
-                start + pricePerWeek.length,
-                SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE,
-            )
-        }
+        spannable.setSpan(
+            ForegroundColorSpan(ContextCompat.getColor(this, R.color.blue_diamond)),
+            start,
+            start + pricePerWeek.length,
+            SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE,
+        )
         binding.winBackSubscriptionScreen.pricePerWeekView.setText(spannable, TextView.BufferType.SPANNABLE)
     }
 
@@ -228,14 +226,12 @@ class WinbackOfferActivity : LocalizedActivity(), WinbackOfferActivityInput {
             val spannable = SpannableString(label)
             if (isUrgent) {
                 val start = label.indexOf(time)
-                if (start >= 0) {
-                    spannable.setSpan(
-                        ForegroundColorSpan(ContextCompat.getColor(this, R.color.warnings_red)),
-                        start,
-                        start + time.length,
-                        SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE,
-                    )
-                }
+                spannable.setSpan(
+                    ForegroundColorSpan(ContextCompat.getColor(this, R.color.warnings_red)),
+                    start,
+                    start + time.length,
+                    SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE,
+                )
             }
             binding.winBackSubscriptionScreen.offerEndsView.setText(spannable, TextView.BufferType.SPANNABLE)
         }

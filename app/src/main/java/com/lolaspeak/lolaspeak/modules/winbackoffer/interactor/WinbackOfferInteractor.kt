@@ -123,13 +123,12 @@ class WinbackOfferInteractor(
                 .map { it.reason.toString() }
             val deviceModel = "${Build.MANUFACTURER} ${Build.MODEL}"
             val feedbackData = CancelSubscriptionFeedbackData(
+                reasons = selectedReasons,
+                text = reasonText,
+                osVersion = Build.VERSION.RELEASE,
                 appVersion = BuildConfig.VERSION_NAME,
                 deviceModel = deviceModel,
-                osVersion = Build.VERSION.RELEASE,
-                platform = "Lola Speak",
-                reasons = selectedReasons,
                 source = Source.WINBACK.toString(),
-                text = reasonText,
             )
             networking.sendSubscriptionCancellationFeedback(feedbackData)
         }
