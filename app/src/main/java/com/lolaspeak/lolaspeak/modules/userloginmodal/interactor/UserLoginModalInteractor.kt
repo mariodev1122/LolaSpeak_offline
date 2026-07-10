@@ -3,9 +3,7 @@ package com.lolaspeak.lolaspeak.modules.userloginmodal.interactor
 import com.lolaspeak.lolaspeak.helpers.ValidationHelper
 import com.lolaspeak.lolaspeak.modules.userloginmodal.presenter.UserLoginModalPresenterInput
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
-import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigService
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
-import com.lolaspeak.lolaspeak.services.remoteconfig.model.ReviewAccount
 import com.lolaspeak.lolaspeak.services.user.User
 import com.lolaspeak.lolaspeak.services.user.UserInput
 import java.util.Locale
@@ -36,13 +34,23 @@ class UserLoginModalInteractor(
         presenter.presentButtonLoader(true, isLolaSpeakApp)
         presenter.presentHideKeyboard()
         val trimmedEmail = email.trim().lowercase(Locale.ROOT)
-        val reviewAccount = (remoteConfigService as RemoteConfigService)
-            .getReviewAccounts()
-            .firstOrNull { account ->
-                account.email.lowercase(Locale.ROOT) == trimmedEmail
-            }
+        val reviewAccount = remoteConfigService.getReviewAccounts().firstOrNull { account ->
+            account.email.lowercase(Locale.ROOT) == trimmedEmail
+        }
         if (reviewAccount != null) {
-            authorizeReviewAccount(reviewAccount)
+            launch(Dispatchers.IO) {
+                val success = user.authorize()
+                if (success) {
+                    localStorage.reviewAccountEmail = reviewAccount.email
+                    withContext(Dispatchers.Main) {
+                        presenter.presentMainActivity()
+                    }
+                } else {
+                    withContext(Dispatchers.Main) {
+                        presenter.presentButtonLoader(false, isLolaSpeakApp)
+                    }
+                }
+            }
             return
         }
         user.sendSignInLink(
@@ -60,22 +68,6 @@ class UserLoginModalInteractor(
                 }
             },
         )
-    }
-
-    private fun authorizeReviewAccount(reviewAccount: ReviewAccount) {
-        launch(Dispatchers.IO) {
-            val success = user.authorize()
-            if (success) {
-                localStorage.reviewAccountEmail = reviewAccount.email
-                withContext(Dispatchers.Main) {
-                    presenter.presentMainActivity()
-                }
-            } else {
-                withContext(Dispatchers.Main) {
-                    presenter.presentButtonLoader(false, isLolaSpeakApp)
-                }
-            }
-        }
     }
 
     override fun close() {
