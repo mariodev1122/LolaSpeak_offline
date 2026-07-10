@@ -10,5 +10,5 @@ data class UnspeakableItemFeedbackRequestData(
     val pack: Int?,
     val platform: String,
     val rate: Int?,
-    val words: List<Int?>?
+    val words: List<Int>?
 )

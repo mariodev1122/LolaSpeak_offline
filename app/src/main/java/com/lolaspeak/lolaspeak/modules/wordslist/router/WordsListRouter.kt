@@ -36,7 +36,7 @@ class WordsListRouter(
     override fun openWordsPractice(
         launcher: ActivityResultLauncher<Intent>,
         wordsCollectionKind: WordsCollectionKind,
-        selectedWords: List<Integer>,
+        selectedWords: List<Int>,
         packId: Int,
         difficulty: String,
         wordsCount: Int,
@@ -45,7 +45,7 @@ class WordsListRouter(
         val intent = Intent(wordsListActivity, WordsPracticeActivity::class.java).apply {
             putExtra("ACTIVITY_SOURCE_EXTRA", Source.WORDS)
             putExtra("WORDS_COLLECTION_KIND_EXTRA", wordsCollectionKind)
-            putExtra("WORDS_TO_LEARN_EXTRA", selectedWords.map { it.toInt() }.toIntArray())
+            putExtra("WORDS_TO_LEARN_EXTRA", selectedWords.toIntArray())
             putExtra("PACK_ID_EXTRA", packId)
             putExtra("DIFFICULTY_EXTRA", difficulty)
             putExtra("WORDS_COUNT_EXTRA", wordsCount)
@@ -82,19 +82,19 @@ class WordsListRouter(
 
     override fun openDailyWordsWidgetModal() {
         val wordsListActivity = activity.get() ?: return
-        DailyWordsWidgetModal.INSTANCE.newInstance(false)
+        DailyWordsWidgetModal.newInstance(false)
             .show(wordsListActivity.supportFragmentManager, DailyWordsWidgetModal.TAG)
     }
 
     override fun openWordInReviewHint() {
         val wordsListActivity = activity.get() ?: return
-        WordInReviewHint.INSTANCE.newInstance()
+        WordInReviewHint.newInstance()
             .show(wordsListActivity.supportFragmentManager, WordInReviewHint.TAG)
     }
 
     override fun openWordsUserPackMenuModal() {
         val wordsListActivity = activity.get() ?: return
-        WordsUserPackMenuModal.INSTANCE.newInstance()
+        WordsUserPackMenuModal.newInstance()
             .show(wordsListActivity.supportFragmentManager, WordsUserPackMenuModal.TAG)
     }
 

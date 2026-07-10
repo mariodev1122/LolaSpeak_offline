@@ -7,15 +7,15 @@ import com.lolaspeak.lolaspeak.modules.words.model.WordsCollectionKind
 
 interface WordsListRouterInput {
 
-    fun close(): Unit
-    fun openDailyWordsWidgetModal(): Unit
-    fun openFirstWordsFeedbackModal(packId: Int): Unit
-    fun openFiveStarRateModal(): Unit
-    fun openPaywall(): Unit
-    fun openRenameCollection(launcher: ActivityResultLauncher<Intent>, packId: Int, packTitle: String, packEmoji: String): Unit
-    fun openSortModal(sortOptions: List<SortKindItem>): Unit
-    fun openWinbackOffer(): Unit
-    fun openWordInReviewHint(): Unit
-    fun openWordsPractice(launcher: ActivityResultLauncher<Intent>, wordsCollectionKind: WordsCollectionKind, selectedWords: List<Integer>, packId: Int, difficulty: String, wordsCount: Int): Unit
-    fun openWordsUserPackMenuModal(): Unit
+    fun close()
+    fun openDailyWordsWidgetModal()
+    fun openFirstWordsFeedbackModal(packId: Int)
+    fun openFiveStarRateModal()
+    fun openPaywall()
+    fun openRenameCollection(launcher: ActivityResultLauncher<Intent>, packId: Int, packTitle: String, packEmoji: String)
+    fun openSortModal(sortOptions: List<SortKindItem>)
+    fun openWinbackOffer()
+    fun openWordInReviewHint()
+    fun openWordsPractice(launcher: ActivityResultLauncher<Intent>, wordsCollectionKind: WordsCollectionKind, selectedWords: List<Int>, packId: Int, difficulty: String, wordsCount: Int)
+    fun openWordsUserPackMenuModal()
 }

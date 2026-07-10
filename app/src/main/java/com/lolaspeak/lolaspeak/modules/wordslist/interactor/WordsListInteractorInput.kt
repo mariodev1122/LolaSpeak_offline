@@ -5,25 +5,25 @@ import com.lolaspeak.lolaspeak.modules.wordslist.model.WordListItem
 
 interface WordsListInteractorInput {
 
-    fun close(): Unit
-    fun initialize(): Unit
-    fun requestAudioFinished(): Unit
-    fun requestCollectionDataUpdate(newTitle: String, newEmoji: String): Unit
-    fun requestDeleteCollection(): Unit
-    fun requestDeleteCollectionAlert(): Unit
-    fun requestDeleteItem(position: Int): Unit
-    fun requestFeedback(packId: java.lang.Integer?, words: List<java.lang.Integer>): Unit
-    fun requestPlay(position: Int): Unit
-    fun requestRenameCollection(): Unit
-    fun requestSort(sortKind: SortKind): Unit
-    fun requestSortModal(): Unit
-    fun requestStop(): Unit
-    fun requestWordsPractice(): Unit
-    fun requestWordsUserPackMenuModal(): Unit
-    fun sendFiveStarRateResult(result: Int): Unit
-    fun setCanShowWidgetPicker(canShowWidgetPicker: Boolean): Unit
-    fun showFeedback(): Unit
-    fun trackDailyWordsWidgetModalResult(result: Boolean): Unit
-    fun wordItemClicked(item: WordListItem): Unit
-    fun wordsTimerFinished(): Unit
+    fun close()
+    fun initialize()
+    fun requestAudioFinished()
+    fun requestCollectionDataUpdate(newTitle: String, newEmoji: String)
+    fun requestDeleteCollection()
+    fun requestDeleteCollectionAlert()
+    fun requestDeleteItem(position: Int)
+    fun requestFeedback(packId: Int, words: List<Int>?)
+    fun requestPlay(position: Int)
+    fun requestRenameCollection()
+    fun requestSort(sortKind: SortKind)
+    fun requestSortModal()
+    fun requestStop()
+    fun requestWordsPractice()
+    fun requestWordsUserPackMenuModal()
+    fun sendFiveStarRateResult(result: Int)
+    fun setCanShowWidgetPicker(canShowWidgetPicker: Boolean)
+    fun showFeedback()
+    fun trackDailyWordsWidgetModalResult(result: Boolean)
+    fun wordItemClicked(item: WordListItem)
+    fun wordsTimerFinished()
 }

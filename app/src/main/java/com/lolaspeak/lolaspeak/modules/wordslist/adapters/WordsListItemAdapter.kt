@@ -3,7 +3,6 @@ package com.lolaspeak.lolaspeak.modules.wordslist.adapters
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -17,7 +16,7 @@ class WordsListItemAdapter(
     private val onStopClicked: () -> Unit,
     private val onDeleteClicked: (Int) -> Unit,
     private val onItemClicked: (WordListItem) -> Unit,
-) : ListAdapter<WordListItem, RecyclerView.ViewHolder>(WordsItemDiffCallback()) {
+) : ListAdapter<WordListItem, RecyclerView.ViewHolder>(WordsItemDiffCallBack()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val binding = WordsListRecyclerItemBinding.inflate(
@@ -31,19 +30,20 @@ class WordsListItemAdapter(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int, payloads: MutableList<Any>) {
         val payload = payloads.lastOrNull()
         if (payload is IsPlayingPayload) {
-            (holder as WordListItemViewHolder).bindIsPlaying(payload.isPlaying)
+            (holder as WordListItemViewHolder).bindIsPlaying(payload.isPLaying)
         } else {
             onBindViewHolder(holder, position)
         }
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        (holder as WordListItemViewHolder).bind(getItem(position))
+        val item = getItem(position)
+        (holder as WordListItemViewHolder).bind(item)
     }
 
     private inner class WordListItemViewHolder(
         private val binding: WordsListRecyclerItemBinding,
-    ) : RecyclerView.ViewHolder(binding.root as View) {
+    ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: WordListItem) {
             val context = itemView.context ?: return
@@ -55,13 +55,12 @@ class WordsListItemAdapter(
                 onDeleteClicked(bindingAdapterPosition)
             }
 
-            binding.buttonDelete.visibility = if (
-                item.wordsCollectionKind == WordsCollectionKind.FAVORITES ||
+            if (item.wordsCollectionKind == WordsCollectionKind.FAVORITES ||
                 item.wordsCollectionKind == WordsCollectionKind.USER_PACKS
             ) {
-                View.VISIBLE
+                binding.buttonDelete.visibility = View.VISIBLE
             } else {
-                View.GONE
+                binding.buttonDelete.visibility = View.GONE
             }
 
             binding.topLineView.visibility = if (item.showTopLine) View.VISIBLE else View.GONE
@@ -126,7 +125,7 @@ class WordsListItemAdapter(
         }
     }
 
-    private class WordsItemDiffCallback : DiffUtil.ItemCallback<WordListItem>() {
+    private class WordsItemDiffCallBack : DiffUtil.ItemCallback<WordListItem>() {
         override fun areItemsTheSame(oldItem: WordListItem, newItem: WordListItem): Boolean {
             return oldItem.id == newItem.id
         }
@@ -144,5 +143,5 @@ class WordsListItemAdapter(
         }
     }
 
-    private data class IsPlayingPayload(val isPlaying: Boolean)
+    private data class IsPlayingPayload(val isPLaying: Boolean)
 }

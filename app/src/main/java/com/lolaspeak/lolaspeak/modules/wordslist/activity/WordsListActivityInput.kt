@@ -6,22 +6,22 @@ import com.lolaspeak.lolaspeak.modules.wordslist.model.WordListItem
 
 interface WordsListActivityInput {
 
-    fun close(): Unit
-    fun displayDailyWordsWidgetModal(): Unit
-    fun displayDeleteCollectionAlert(packTitle: String): Unit
-    fun displayFirstWordsFeedbackModal(packId: Int): Unit
-    fun displayFiveStarRateModal(): Unit
-    fun displayItemUpdate(items: List<WordListItem>): Unit
-    fun displayLoaderState(visible: Boolean): Unit
-    fun displayPaywall(): Unit
-    fun displayPlay(text: String): Unit
-    fun displayRenameCollection(packId: Int, packTitle: String, packEmoji: String): Unit
-    fun displaySortModal(sortOptions: List<SortKindItem>): Unit
-    fun displayStop(): Unit
-    fun displayWinbackOffer(): Unit
-    fun displayWordInReviewHint(): Unit
-    fun displayWordItems(wordsCollectionKind: WordsCollectionKind, packTitle: String, packIcon: String, packEmoji: String, items: List<WordListItem>, practiceAvailable: Boolean, expiresInMillis: Long, hasWordsAvailableForPractice: Boolean): Unit
-    fun displayWordsListReviewButtonTooltip(): Unit
-    fun displayWordsPractice(wordsCollectionKind: WordsCollectionKind, selectedWords: List<Integer>, packId: Int, difficulty: String, wordsCount: Int): Unit
-    fun displayWordsUserPackMenuModal(): Unit
+    fun close()
+    fun displayDailyWordsWidgetModal()
+    fun displayDeleteCollectionAlert(packTitle: String)
+    fun displayFirstWordsFeedbackModal(packId: Int)
+    fun displayFiveStarRateModal()
+    fun displayItemUpdate(items: List<WordListItem>)
+    fun displayLoaderState(visible: Boolean)
+    fun displayPaywall()
+    fun displayPlay(text: String)
+    fun displayRenameCollection(packId: Int, packTitle: String, packEmoji: String)
+    fun displaySortModal(sortOptions: List<SortKindItem>)
+    fun displayStop()
+    fun displayWinbackOffer()
+    fun displayWordInReviewHint()
+    fun displayWordItems(wordsCollectionKind: WordsCollectionKind, packTitle: String, packIcon: String, packEmoji: String, items: List<WordListItem>, practiceAvailable: Boolean, expiresInMillis: Long, hasWordsAvailableForPractice: Boolean)
+    fun displayWordsListReviewButtonTooltip()
+    fun displayWordsPractice(wordsCollectionKind: WordsCollectionKind, selectedWords: List<Int>, packId: Int, difficulty: String, wordsCount: Int)
+    fun displayWordsUserPackMenuModal()
 }

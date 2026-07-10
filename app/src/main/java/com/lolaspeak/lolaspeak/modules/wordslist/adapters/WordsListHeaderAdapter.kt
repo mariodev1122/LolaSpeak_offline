@@ -45,52 +45,97 @@ class WordsListHeaderAdapter(
         packEmojiText: String,
         count: Int,
     ) {
-        itemsCountTextView?.text = itemsCountTextView?.resources?.getQuantityString(
-            R.plurals.common_plural_words,
-            count,
-            count,
-        )
-        sortButton?.visibility = if (count > 0) View.VISIBLE else View.INVISIBLE
-        menuButton?.visibility =
-            if (wordsCollectionKind == WordsCollectionKind.USER_PACKS) View.VISIBLE else View.INVISIBLE
-
-        if (wordsCollectionKind == WordsCollectionKind.USER_PACKS) {
-            packEmoji?.visibility = View.VISIBLE
-            packEmoji?.text = packEmojiText
-        } else {
-            packEmoji?.visibility = View.GONE
-            packEmoji?.text = ""
+        val itemsCountView = itemsCountTextView
+        if (itemsCountView != null) {
+            val resources = itemsCountTextView!!.resources
+            itemsCountView.text = resources.getQuantityString(
+                R.plurals.common_plural_words,
+                count,
+                count,
+            )
         }
-
+        val sortView = sortButton
+        if (sortView != null) {
+            sortView.visibility = if (count > 0) View.VISIBLE else View.INVISIBLE
+        }
+        val menuView = menuButton
+        if (menuView != null) {
+            menuView.visibility =
+                if (wordsCollectionKind == WordsCollectionKind.USER_PACKS) View.VISIBLE else View.INVISIBLE
+        }
+        if (wordsCollectionKind == WordsCollectionKind.USER_PACKS) {
+            val emojiView = packEmoji
+            if (emojiView != null) {
+                emojiView.visibility = View.VISIBLE
+            }
+            val emojiTextView = packEmoji
+            if (emojiTextView != null) {
+                emojiTextView.text = packEmojiText
+            }
+        } else {
+            val emojiView = packEmoji
+            if (emojiView != null) {
+                emojiView.visibility = View.GONE
+            }
+            val emojiTextView = packEmoji
+            if (emojiTextView != null) {
+                emojiTextView.text = ""
+            }
+        }
         when (wordsCollectionKind) {
             WordsCollectionKind.PACKS -> {
-                packIcon?.let { icon ->
-                    if (packIconUrl.isNotEmpty()) {
-                        icon.visibility = View.VISIBLE
-                        DownloadImageTask(icon).execute(packIconUrl, null)
+                val iconView = packIcon
+                if (iconView != null) {
+                    if (packIconUrl.length > 0) {
+                        iconView.visibility = View.VISIBLE
+                        DownloadImageTask(iconView).execute(packIconUrl, null)
                     } else {
-                        icon.visibility = View.GONE
+                        iconView.visibility = View.GONE
                     }
                 }
             }
             WordsCollectionKind.FAVORITES -> {
-                packIcon?.visibility = View.VISIBLE
-                packIcon?.setImageResource(R.drawable.ic_favorites_glassy)
+                val iconView = packIcon
+                if (iconView != null) {
+                    iconView.visibility = View.VISIBLE
+                }
+                val favoritesIcon = packIcon
+                if (favoritesIcon != null) {
+                    favoritesIcon.setImageResource(R.drawable.ic_favorites_glassy)
+                }
             }
             else -> {
-                packIcon?.visibility = View.GONE
+                val iconView = packIcon
+                if (iconView != null) {
+                    iconView.visibility = View.GONE
+                }
             }
         }
-
         when (wordsCollectionKind) {
-            WordsCollectionKind.FAVORITES ->
-                titleTextView?.setText(R.string.screen_favorites_title)
-            WordsCollectionKind.COMPLETED ->
-                titleTextView?.setText(R.string.screen_unspeakable_list_learned_header_title)
-            WordsCollectionKind.IN_PROGRESS ->
-                titleTextView?.setText(R.string.screen_unspeakable_list_inProgress_header_title)
-            else ->
-                titleTextView?.text = packTitle
+            WordsCollectionKind.FAVORITES -> {
+                val titleView = titleTextView
+                if (titleView != null) {
+                    titleView.setText(R.string.screen_favorites_title)
+                }
+            }
+            WordsCollectionKind.COMPLETED -> {
+                val titleView = titleTextView
+                if (titleView != null) {
+                    titleView.setText(R.string.screen_unspeakable_list_learned_header_title)
+                }
+            }
+            WordsCollectionKind.IN_PROGRESS -> {
+                val titleView = titleTextView
+                if (titleView != null) {
+                    titleView.setText(R.string.screen_unspeakable_list_inProgress_header_title)
+                }
+            }
+            else -> {
+                val titleView = titleTextView
+                if (titleView != null) {
+                    titleView.text = packTitle
+                }
+            }
         }
     }
 

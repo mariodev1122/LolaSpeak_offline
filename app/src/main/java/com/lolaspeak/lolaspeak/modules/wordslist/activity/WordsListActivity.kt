@@ -17,7 +17,6 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.aitsuki.swipe.SwipeMenuRecyclerView
 import com.lolaspeak.lolaspeak.R
 import com.lolaspeak.lolaspeak.components.DailyWordsWidgetModal
 import com.lolaspeak.lolaspeak.components.FiveStarRateModal
@@ -46,9 +45,8 @@ class WordsListActivity : LocalizedActivity(), WordsListActivityInput {
     private lateinit var interactor: WordsListInteractorInput
     private lateinit var router: WordsListRouterInput
     private lateinit var binding: ActivityWordsListBinding
-    private lateinit var wordsListHeaderAdapter: WordsListHeaderAdapter
-    private lateinit var wordsListItemAdapter: WordsListItemAdapter
-
+    private var wordsListHeaderAdapter: WordsListHeaderAdapter? = null
+    private var wordsListItemAdapter: WordsListItemAdapter? = null
     private var wordAudioPlayer: ExoPlayer? = null
     private val wordsTimer = CountDownTimerHelper()
 
@@ -56,22 +54,24 @@ class WordsListActivity : LocalizedActivity(), WordsListActivityInput {
         ActivityResultContracts.StartActivityForResult(),
     ) { result ->
         if (result.resultCode != RESULT_OK || result.data == null) return@registerForActivityResult
-        val packId = result.data?.getIntExtra(PACK_ID_EXTRA, 0) ?: 0
-        val wordsToLearn = result.data?.getIntArrayExtra("WORDS_TO_LEARN_EXTRA")?.toList()
-        val packIdInteger: java.lang.Integer? =
-            if (packId != 0) java.lang.Integer(packId) else null
-        val wordsInteger: List<java.lang.Integer> =
-            wordsToLearn?.map { java.lang.Integer(it) } ?: emptyList()
-        interactor.requestFeedback(packIdInteger, wordsInteger)
+        val data = result.data!!
+        val packId = data.getIntExtra(PACK_ID_EXTRA, 0)
+        val wordsToLearn = data.getIntArrayExtra("WORDS_TO_LEARN_EXTRA")
+        val words: List<Int>? = wordsToLearn?.map { it }
+        interactor.requestFeedback(packId, words)
     }
 
     private val wordsCollectionDataLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
     ) { result ->
         if (result.resultCode != RESULT_OK || result.data == null) return@registerForActivityResult
-        val packTitle = result.data?.getStringExtra(PACK_TITLE_EXTRA).orEmpty()
-        val packEmoji = result.data?.getStringExtra(PACK_EMOJI_EXTRA).orEmpty()
-        interactor.requestCollectionDataUpdate(packTitle, packEmoji)
+        val data = result.data!!
+        data.getIntExtra(PACK_ID_EXTRA, 0)
+        val packTitle = data.getStringExtra(PACK_TITLE_EXTRA)
+        val title = packTitle ?: ""
+        val packEmoji = data.getStringExtra(PACK_EMOJI_EXTRA)
+        val emoji = packEmoji ?: ""
+        interactor.requestCollectionDataUpdate(title, emoji)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -94,15 +94,15 @@ class WordsListActivity : LocalizedActivity(), WordsListActivityInput {
     }
 
     private fun configureView() {
-        wordAudioPlayer = ExoPlayer.Builder(this).build().apply {
-            addListener(object : Player.Listener {
-                override fun onPlaybackStateChanged(playbackState: Int) {
-                    if (playbackState == Player.STATE_ENDED) {
-                        interactor.requestAudioFinished()
-                    }
+        val player = ExoPlayer.Builder(this).build()
+        wordAudioPlayer = player
+        player.addListener(object : Player.Listener {
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_ENDED) {
+                    interactor.requestAudioFinished()
                 }
-            })
-        }
+            }
+        })
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout(),
@@ -159,11 +159,12 @@ class WordsListActivity : LocalizedActivity(), WordsListActivityInput {
                 interactor.wordItemClicked(item)
             },
         )
-        binding.wordsRecyclerView.adapter = ConcatAdapter(wordsListHeaderAdapter, wordsListItemAdapter)
+        binding.wordsRecyclerView.adapter =
+            ConcatAdapter(wordsListHeaderAdapter, wordsListItemAdapter)
         supportFragmentManager.setFragmentResultListener(SortKindSelectorFragment.SORT_RESULT_KEY, this) { _, bundle ->
-            val sortKind = bundle.getSerializable(SortKindSelectorFragment.SELECTED_SORT_KIND_PARAM) as? SortKind
-                ?: SortKind.CREATED_DESC
-            interactor.requestSort(sortKind)
+            val serializable = bundle.getSerializable(SortKindSelectorFragment.SELECTED_SORT_KIND_PARAM)
+            val sortKind = if (serializable is SortKind) serializable else null
+            interactor.requestSort(sortKind ?: SortKind.CREATED_DESC)
         }
         supportFragmentManager.setFragmentResultListener(FiveStarRateModal.FIVE_STAR_RATE_MODAL_RESULT_KEY, this) { _, bundle ->
             interactor.sendFiveStarRateResult(bundle.getInt(FiveStarRateModal.RATE_RESULT_PARAM, 1))
@@ -248,8 +249,8 @@ class WordsListActivity : LocalizedActivity(), WordsListActivityInput {
             binding.wordsTimerTextView.visibility = View.GONE
             wordsTimer.stop()
         }
-        wordsListHeaderAdapter.updateData(wordsCollectionKind, packTitle, packIcon, packEmoji, items.size)
-        wordsListItemAdapter.submitList(items)
+        wordsListHeaderAdapter?.updateData(wordsCollectionKind, packTitle, packIcon, packEmoji, items.size)
+        wordsListItemAdapter?.submitList(items)
     }
 
     private fun updateStartButtonAppearance(practiceAvailable: Boolean, expiresInMillis: Long) {
@@ -275,14 +276,23 @@ class WordsListActivity : LocalizedActivity(), WordsListActivityInput {
 
     override fun displayItemUpdate(items: List<WordListItem>) {
         binding.noItemsMessageText.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
-        wordsListItemAdapter.submitList(items)
+        wordsListItemAdapter?.submitList(items)
     }
 
     override fun displayPlay(text: String) {
         val mediaItem = MediaItem.fromUri(Uri.parse(text))
-        wordAudioPlayer?.setMediaItem(mediaItem)
-        wordAudioPlayer?.prepare()
-        wordAudioPlayer?.play()
+        val player = wordAudioPlayer
+        if (player != null) {
+            player.setMediaItem(mediaItem)
+        }
+        val preparedPlayer = wordAudioPlayer
+        if (preparedPlayer != null) {
+            preparedPlayer.prepare()
+        }
+        val playingPlayer = wordAudioPlayer
+        if (playingPlayer != null) {
+            playingPlayer.play()
+        }
     }
 
     override fun displayStop() {
@@ -295,7 +305,7 @@ class WordsListActivity : LocalizedActivity(), WordsListActivityInput {
 
     override fun displayWordsPractice(
         wordsCollectionKind: WordsCollectionKind,
-        selectedWords: List<java.lang.Integer>,
+        selectedWords: List<Int>,
         packId: Int,
         difficulty: String,
         wordsCount: Int,
@@ -356,13 +366,25 @@ class WordsListActivity : LocalizedActivity(), WordsListActivityInput {
             .setNegativeButton(R.string.common_cancel) { _, _ -> }
             .create()
         dialog.show()
-        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.apply {
-            setTextColor(getColor(R.color.warnings_blue))
-            (layoutParams as? LinearLayout.LayoutParams)?.gravity = Gravity.CENTER_HORIZONTAL
+        val negativeButton = dialog.getButton(AlertDialog.BUTTON_NEGATIVE)
+        if (negativeButton != null) {
+            negativeButton.setTextColor(getColor(R.color.warnings_blue))
+            val layoutParams = negativeButton.layoutParams
+            if (layoutParams != null) {
+                val params = layoutParams as LinearLayout.LayoutParams
+                params.gravity = Gravity.CENTER_HORIZONTAL
+                negativeButton.layoutParams = params
+            }
         }
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.apply {
-            setTextColor(getColor(R.color.warnings_red))
-            (layoutParams as? LinearLayout.LayoutParams)?.gravity = Gravity.CENTER_HORIZONTAL
+        val positiveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+        if (positiveButton != null) {
+            positiveButton.setTextColor(getColor(R.color.warnings_red))
+            val layoutParams = positiveButton.layoutParams
+            if (layoutParams != null) {
+                val params = layoutParams as LinearLayout.LayoutParams
+                params.gravity = Gravity.CENTER_HORIZONTAL
+                positiveButton.layoutParams = params
+            }
         }
     }
 

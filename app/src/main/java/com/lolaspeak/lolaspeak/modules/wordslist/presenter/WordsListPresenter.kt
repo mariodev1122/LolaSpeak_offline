@@ -58,7 +58,7 @@ class WordsListPresenter(
 
     override fun presentWordsPractice(
         wordsCollectionKind: WordsCollectionKind,
-        selectedWords: List<Integer>,
+        selectedWords: List<Int>,
         packId: Int,
         difficulty: String,
         wordsCount: Int,
