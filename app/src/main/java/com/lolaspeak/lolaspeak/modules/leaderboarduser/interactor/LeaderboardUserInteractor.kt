@@ -2,16 +2,13 @@ package com.lolaspeak.lolaspeak.modules.leaderboarduser.interactor
 
 import com.lolaspeak.lolaspeak.modules.leaderboard.networking.LeaderboardNetworkingInput
 import com.lolaspeak.lolaspeak.modules.leaderboarduser.presenter.LeaderboardUserPresenterInput
-import com.lolaspeak.lolaspeak.networking.model.common.OkResponse
-import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardAvatarResponse
-import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardUsernameResponse
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.InternalAnalyticsV2Input
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
+import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.LeaderboardSource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -38,16 +35,12 @@ class LeaderboardUserInteractor(
         }
         presenter.presentOnboardingMode()
         launch(Dispatchers.IO) {
-            val avatarDeferred = async { networking.generateLeaderboardAvatar() as? LeaderboardAvatarResponse }
-            val usernameDeferred = async { networking.generateLeaderboardUsername() as? LeaderboardUsernameResponse }
-            val avatarResponse = avatarDeferred.await()
-            val usernameResponse = usernameDeferred.await()
-            if (avatarResponse != null) {
-                avatarUrl = avatarResponse.avatar
-            }
-            if (usernameResponse != null) {
-                username = usernameResponse.username
-            }
+            val avatarDeferred = async { networking.generateLeaderboardAvatar() }
+            val usernameDeferred = async { networking.generateLeaderboardUsername() }
+            avatarChanged = true
+            avatarUrl = avatarDeferred.await()?.avatar ?: ""
+            usernameChanged = true
+            username = usernameDeferred.await()?.username ?: ""
             withContext(Dispatchers.Main) {
                 presenter.presentAvatar(avatarUrl)
                 presenter.presentUsername(username)
@@ -70,17 +63,21 @@ class LeaderboardUserInteractor(
 
     override fun requestCompetitionStart() {
         launch(Dispatchers.IO) {
-            networking.startLeaderboardCompetition()
-            withContext(Dispatchers.Main) {
-                presenter.close()
+            if (saveChanges()) {
+                val result = networking.startLeaderboardCompetition()
+                if (result?.ok == true) {
+                    mixpanelAnalytics.LEADERBOARD_TABLE_VIEW(LeaderboardSource.JOIN)
+                    withContext(Dispatchers.Main) {
+                        presenter.presentLeaderboardScreen()
+                    }
+                }
             }
         }
     }
 
     override fun requestSaveChanges() {
         launch(Dispatchers.IO) {
-            val success = saveChanges()
-            if (success) {
+            if (saveChanges()) {
                 withContext(Dispatchers.Main) {
                     presenter.close()
                 }
@@ -88,30 +85,25 @@ class LeaderboardUserInteractor(
         }
     }
 
-    private suspend fun saveChanges(): Boolean = coroutineScope {
-        val avatarJob = async {
-            if (avatarChanged) {
-                networking.saveLeaderboardAvatar(avatarUrl) as? OkResponse != null
-            } else {
-                true
-            }
+    private suspend fun saveChanges(): Boolean {
+        var avatarResult = true
+        if (avatarChanged) {
+            avatarResult = networking.saveLeaderboardAvatar(avatarUrl)?.ok == true
         }
-        val usernameJob = async {
-            if (usernameChanged) {
-                networking.saveLeaderboardUsername(username) as? OkResponse != null
-            } else {
-                true
-            }
+        var usernameResult = true
+        if (usernameChanged) {
+            usernameResult = networking.saveLeaderboardUsername(username)?.ok == true
         }
-        avatarJob.await() && usernameJob.await()
+        mixpanelAnalytics.LEADERBOARD_USER_INFO_SAVE()
+        return avatarResult && usernameResult
     }
 
     override fun requestGenerateAvatar() {
         launch(Dispatchers.IO) {
-            val response = networking.generateLeaderboardAvatar() as? LeaderboardAvatarResponse
-            if (response != null) {
-                avatarUrl = response.avatar
+            val avatar = networking.generateLeaderboardAvatar()?.avatar
+            if (!avatar.isNullOrEmpty()) {
                 avatarChanged = true
+                avatarUrl = avatar
                 withContext(Dispatchers.Main) {
                     presenter.presentAvatar(avatarUrl)
                 }
@@ -121,13 +113,14 @@ class LeaderboardUserInteractor(
 
     override fun requestGenerateUsername() {
         launch(Dispatchers.IO) {
-            val response = networking.generateLeaderboardUsername() as? LeaderboardUsernameResponse
-            if (response != null) {
-                username = response.username
+            val generatedUsername = networking.generateLeaderboardUsername()?.username
+            if (!generatedUsername.isNullOrEmpty()) {
                 usernameChanged = true
+                username = generatedUsername
                 withContext(Dispatchers.Main) {
                     presenter.presentUsername(username)
                 }
+                mixpanelAnalytics.LEADERBOARD_USER_INFO_GENERATE_NAME()
             }
         }
     }
