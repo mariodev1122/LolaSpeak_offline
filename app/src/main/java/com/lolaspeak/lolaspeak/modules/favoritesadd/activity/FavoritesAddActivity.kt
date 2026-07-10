@@ -1,5 +1,6 @@
 package com.lolaspeak.lolaspeak.modules.favoritesadd.activity
 
+import android.content.res.Resources
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
@@ -84,7 +85,7 @@ class FavoritesAddActivity : LocalizedActivity(), FavoritesAddActivityInput {
         }
         (binding.wordsPager.getChildAt(0) as RecyclerView).overScrollMode = View.OVER_SCROLL_NEVER
         val transformer = CompositePageTransformer().apply {
-            addTransformer(MarginPageTransformer((16 * resources.displayMetrics.density).toInt()))
+            addTransformer(MarginPageTransformer((16 * Resources.getSystem().displayMetrics.density).toInt()))
             addTransformer { page, position ->
                 page.alpha = 1f - min(1f, abs(position)) * 0.7f
             }

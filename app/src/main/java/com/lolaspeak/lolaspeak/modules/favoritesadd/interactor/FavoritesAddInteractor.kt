@@ -10,12 +10,10 @@ import com.lolaspeak.lolaspeak.modules.favoritesadd.presenter.FavoritesAddPresen
 import com.lolaspeak.lolaspeak.modules.languages.helpers.UserLanguageHelper
 import com.lolaspeak.lolaspeak.modules.words.model.WordsCollectionKind
 import com.lolaspeak.lolaspeak.modules.wordslist.networking.WordsListNetworkingInput
-import com.lolaspeak.lolaspeak.networking.model.common.OkResponse
-import com.lolaspeak.lolaspeak.networking.model.favorites.SentenceToWordsResponse
-import com.lolaspeak.lolaspeak.networking.model.favorites.SentenceToWordsResponseItem
 import com.lolaspeak.lolaspeak.networking.model.words.packs.WordsUserPackResponse
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.InternalAnalyticsV2Input
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
+import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.AddWordsCollectionKind
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,6 +21,8 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import java.lang.Integer
+import java.util.Locale
 import kotlin.text.Regex
 
 class FavoritesAddInteractor(
@@ -67,17 +67,17 @@ class FavoritesAddInteractor(
         }
         phraseText = Regex("\\s+").replace(phraseText, " ")
         launch(Dispatchers.IO) {
-            withContext(Dispatchers.Main) {
-                presenter.presentLoaderState(true)
-            }
             val sentenceToWordsResponse = favoritesAddNetworking.sentenceToWords(
                 phraseText,
-                phraseId ?: 0,
-                englishLevel.orEmpty(),
+                phraseId,
+                englishLevel,
             )
             if (sentenceToWordsResponse == null) {
                 withContext(Dispatchers.Main) { close() }
                 return@launch
+            }
+            val favoriteWordItems = sentenceToWordsResponse.data.mapIndexed { index, item ->
+                SentenceToWordsItem(item, index)
             }
             val sortKind = localStorage.currentWordsSortKind
             val wordsData = when (wordsCollectionKind) {
@@ -87,18 +87,16 @@ class FavoritesAddInteractor(
                     wordsListNetworking.getUserWordsPack(wordsUserPackId, sortKind) as? WordsUserPackResponse
                 else -> null
             }
-            val addedWordsListItems = wordsData?.data?.map { it.word.id }?.toSet() ?: emptySet()
-            val phraseLower = phraseText.lowercase()
-            val singleWords = mutableListOf<SentenceToWordsItem>()
+            val addedWordsListItems = wordsData?.data?.map { it.word.id } ?: emptyList()
+            favoriteWordItems.forEach { item ->
+                item.isAdded = addedWordsListItems.contains(item.id)
+            }
+            val phraseLower = phraseText.lowercase(Locale.ROOT)
+            val mutablePhrase = StringBuilder(phraseLower)
             val multiWordPhrases = mutableListOf<SentenceToWordsItem>()
-            var favoritesIndex = 0
-            for (responseItem in sentenceToWordsResponse.data) {
-                val item = responseItem.toSentenceToWordsItem(
-                    positionInData = favoritesIndex,
-                    isAdded = addedWordsListItems.contains(responseItem.id),
-                )
-                favoritesIndex++
-                if (responseItem.word.contains(' ')) {
+            val singleWords = mutableListOf<SentenceToWordsItem>()
+            favoriteWordItems.forEach { item ->
+                if (item.word.contains(' ')) {
                     multiWordPhrases.add(item)
                 } else {
                     singleWords.add(item)
@@ -109,39 +107,46 @@ class FavoritesAddInteractor(
             val wordsToMap = multiWordPhrases + singleWords
             val allRanges = mutableListOf<FoundRange>()
             for (wordItem in wordsToMap) {
-                val wordLower = wordItem.word.lowercase()
+                val wordLower = wordItem.word.lowercase(Locale.ROOT)
                 var searchFrom = 0
-                while (true) {
-                    val start = phraseLower.indexOf(wordLower, searchFrom)
+                while (searchFrom <= mutablePhrase.length - wordLower.length) {
+                    val start = mutablePhrase.indexOf(wordLower, searchFrom)
                     if (start == -1) break
                     val end = start + wordLower.length
-                    val overlaps = allRanges.any { range ->
-                        start < range.end && end > range.start
+                    allRanges.add(FoundRange(start, end, wordItem))
+                    for (i in start until end) {
+                        mutablePhrase.setCharAt(i, ' ')
                     }
-                    if (!overlaps) {
-                        allRanges.add(
-                            FoundRange(
-                                start,
-                                end,
-                                wordItem.copy(positionInData = allRanges.size),
-                            ),
-                        )
-                    }
-                    searchFrom = start + 1
+                    searchFrom = start + wordLower.length
                 }
             }
-            allRanges.sortBy { it.start }
-            wordItems = allRanges.map { it.item }.toMutableList()
+            if (allRanges.size > 1) {
+                allRanges.sortBy { it.start }
+            }
+            val wordItemsList = mutableListOf<SentenceToWordsItem>()
             selectableWordItems.clear()
             for (range in allRanges) {
+                val state = if (range.item.favorites) {
+                    SelectableWordItem.State.NORMAL
+                } else {
+                    SelectableWordItem.State.DISABLED
+                }
                 selectableWordItems.add(
                     SelectableWordItem(
-                        state = SelectableWordItem.State.NORMAL,
+                        state = state,
                         startIndex = range.start,
                         endIndex = range.end,
                     ),
                 )
+                if (range.item.favorites) {
+                    wordItemsList.add(
+                        range.item.copy(positionInData = selectableWordItems.size - 1),
+                    )
+                }
             }
+            wordItems = wordItemsList
+            selectableWordItems.firstOrNull { it.state != SelectableWordItem.State.DISABLED }?.state =
+                SelectableWordItem.State.SELECTED
             withContext(Dispatchers.Main) {
                 presenter.presentAddRemoveButtons(currentWordItem?.isAdded == true)
                 presenter.presentWords(
@@ -180,6 +185,7 @@ class FavoritesAddInteractor(
     override fun requestAdd() {
         launch(Dispatchers.IO) {
             val itemToAdd = currentWordItem ?: return@launch
+            sendWordsAddedEvent(itemToAdd.word)
             val result = when (wordsCollectionKind) {
                 WordsCollectionKind.FAVORITES ->
                     favoritesAddNetworking.addWordToFavorites(itemToAdd.id)
@@ -187,8 +193,18 @@ class FavoritesAddInteractor(
                     favoritesAddNetworking.addWordToCollection(wordsUserPackId, itemToAdd.id)
                 else -> null
             }
-            if (result?.ok == true) {
-                sendWordsAddedEvent(itemToAdd.word)
+            if (result != null) {
+                when (wordsCollectionKind) {
+                    WordsCollectionKind.FAVORITES -> {
+                        internalAnalyticsV2.wordsAddToCollection(itemToAdd.id, null as Integer)
+                        mixpanelAnalytics.WORDS_COLLECTIONS_ADD_WORD(AddWordsCollectionKind.FAVORITES)
+                    }
+                    WordsCollectionKind.USER_PACKS -> {
+                        internalAnalyticsV2.wordsAddToCollection(itemToAdd.id, Integer(wordsUserPackId))
+                        mixpanelAnalytics.WORDS_COLLECTIONS_ADD_WORD(AddWordsCollectionKind.USER_COLLECTION)
+                    }
+                    else -> Unit
+                }
                 withContext(Dispatchers.Main) {
                     wordItems.forEachIndexed { index, item ->
                         if (item.id == itemToAdd.id) {
@@ -209,13 +225,14 @@ class FavoritesAddInteractor(
             val itemToRemove = currentWordItem ?: return@launch
             val result = when (wordsCollectionKind) {
                 WordsCollectionKind.FAVORITES ->
-                    favoritesAddNetworking.deleteWordFromFavorites(itemToRemove.id) as? OkResponse
+                    favoritesAddNetworking.deleteWordFromFavorites(itemToRemove.id)
                 WordsCollectionKind.USER_PACKS ->
-                    favoritesAddNetworking.deleteWordFromCollection(wordsUserPackId, itemToRemove.id) as? OkResponse
+                    favoritesAddNetworking.deleteWordFromCollection(wordsUserPackId, itemToRemove.id)
                 else -> null
             }
             val success = result?.ok == true
             if (success) {
+                mixpanelAnalytics.FAVORITES_DELETE_WORD(itemToRemove.id)
                 withContext(Dispatchers.Main) {
                     wordItems.forEachIndexed { index, item ->
                         if (item.id == itemToRemove.id) {
@@ -289,24 +306,5 @@ class FavoritesAddInteractor(
             mixpanelAnalytics.FAVORITES_WORDS_ADDED(json)
         } catch (_: Exception) {
         }
-    }
-
-    private fun SentenceToWordsResponseItem.toSentenceToWordsItem(
-        positionInData: Int,
-        isAdded: Boolean,
-    ): SentenceToWordsItem {
-        return SentenceToWordsItem(
-            description = description?.joinToString("\n").orEmpty(),
-            favorites = favorites,
-            isAdded = isAdded,
-            id = id,
-            lemmaBase = lemma?.base.orEmpty(),
-            lemmaType = lemma?.type.orEmpty(),
-            positionInData = positionInData,
-            transcription = transcription.orEmpty(),
-            translation = translation.orEmpty(),
-            voiceOver = voiceOver.orEmpty(),
-            word = word,
-        )
     }
 }
