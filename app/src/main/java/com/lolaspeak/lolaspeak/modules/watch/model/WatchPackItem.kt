@@ -13,7 +13,7 @@ data class WatchPackItem(
     val totalCount: Int,
     val type: WatchPackItemType,
     val videos: List<WatchPackItemVideo>,
-    val youtubeVideo: YoutubeVideo,
+    val youtubeVideo: YoutubeVideo? = null,
 ) {
     constructor(data: WatchPackData) : this(
         completedCount = data.completedCount,
@@ -26,11 +26,10 @@ data class WatchPackItem(
         videos = data.items.map { preview ->
             preview.toWatchPackItemVideo(
                 data.id,
-                parseItemCoverShape(data.coverShape.orEmpty()),
+                parseItemCoverShape(data.coverShape),
                 parseItemType(data.meta.orEmpty()),
             )
-        },
-        youtubeVideo = YoutubeVideo("", 0, ""),
+        }
     )
 
     companion object {

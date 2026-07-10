@@ -205,9 +205,8 @@ class WordsInteractor(
         launch(Dispatchers.IO) {
             val achievementsProgressDeferred = async { profileNetworking.getAchievementsProgress() }
             val leaderboardResultDeferred = async { leaderboardNetworking.checkLeaderboardResult() }
-            val achievementsProgress = achievementsProgressDeferred.await() as? AchievementsProgressData
-                ?: return@launch
-            val leaderboardResult = leaderboardResultDeferred.await() as? LeaderboardResultResponse
+            val achievementsProgress = achievementsProgressDeferred.await() ?: return@launch
+            val leaderboardResult = leaderboardResultDeferred.await()
             val earnedAwards = achievementsProgress.completed.map { AchievementItem(it) }
             withContext(Dispatchers.Main) {
                 achievementsProgress.currentStreak?.let { presenter.presentStreakDayCompleted(it) }

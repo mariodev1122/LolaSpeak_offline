@@ -140,7 +140,7 @@ class WatchPackItemAdapter(
             binding.titleContainer.setOnClickListener { onYoutubePackClicked() }
             binding.statsLabel.text = item.totalCount.toString()
 
-            item.youtubeVideo.let { youtubeVideo ->
+            item.youtubeVideo?.let { youtubeVideo ->
                 binding.videoCoverImage.setOnClickListener {
                     onYoutubeVideoClicked(youtubeVideo)
                 }

@@ -66,7 +66,6 @@ class WatchListInteractor(
                 totalCount = watchPackData.totalCount,
                 type = itemType,
                 videos = videos,
-                youtubeVideo = YoutubeVideo("", 0, ""),
             )
             withContext(Dispatchers.Main) {
                 presenter.presentVideoList(watchPackItem)

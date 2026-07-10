@@ -59,7 +59,7 @@ class WatchInteractor(
             val achievementsProgressDeferred = async { profileNetworking.getAchievementsProgress() }
             val leaderboardResultDeferred = async { leaderboardNetworking.checkLeaderboardResult() }
             val achievementsProgress = achievementsProgressDeferred.await()
-            val leaderboardResult = leaderboardResultDeferred.await() as? LeaderboardResultResponse
+            val leaderboardResult = leaderboardResultDeferred.await()
             if (achievementsProgress != null) {
                 val earnedAwards = achievementsProgress.completed.map { AchievementItem(it) }
                 withContext(Dispatchers.Main) {
@@ -87,7 +87,7 @@ class WatchInteractor(
         }
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val watchPacksData = watchNetworking.getWatchPacks() as? WatchPacksData ?: return@launch
+            val watchPacksData = watchNetworking.getWatchPacks() ?: return@launch
             isInitialized = true
             val watchPackItems = buildWatchPackItems(watchPacksData)
             watchPacksData.recommendedVideos.forEach { video ->
