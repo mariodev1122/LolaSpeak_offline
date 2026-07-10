@@ -4,7 +4,6 @@ import com.lolaspeak.lolaspeak.modules.words.model.WordsCollectionKind
 import com.lolaspeak.lolaspeak.modules.wordscollectionlist.model.WordsCollectionListItem
 import com.lolaspeak.lolaspeak.modules.wordscollectionlist.networking.WordsCollectionListNetworkingInput
 import com.lolaspeak.lolaspeak.modules.wordscollectionlist.presenter.WordsCollectionListPresenterInput
-import com.lolaspeak.lolaspeak.networking.model.words.main.WordsCollectionsDataResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.WordsCollectionsSourceKind
@@ -33,11 +32,9 @@ class WordsCollectionListInteractor(
     private fun initialize() {
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val response = networking.getWordsCollectionsData() as? WordsCollectionsDataResponse
+            val response = networking.getWordsCollectionsData()
             if (response == null) {
-                withContext(Dispatchers.Main) {
-                    close()
-                }
+                close()
                 return@launch
             }
             val wordsCollections = mutableListOf(
@@ -56,9 +53,11 @@ class WordsCollectionListInteractor(
                     position = 1,
                 ),
             )
-            response.userPacks.forEachIndexed { index, pack ->
-                wordsCollections.add(WordsCollectionListItem(pack, index + 2))
-            }
+            wordsCollections.addAll(
+                response.userPacks.mapIndexed { index, pack ->
+                    WordsCollectionListItem(pack, index + 2)
+                },
+            )
             withContext(Dispatchers.Main) {
                 presenter.presentWordsCollectionsList(wordsCollections)
                 presenter.presentLoaderState(false)
