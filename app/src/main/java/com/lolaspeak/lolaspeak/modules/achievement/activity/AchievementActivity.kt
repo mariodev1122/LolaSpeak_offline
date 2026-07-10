@@ -38,7 +38,7 @@ class AchievementActivity : LocalizedActivity(), AchievementActivityInput {
             binding.noThanksTextView.performHapticFeedback()
             interactor.close()
         }
-        binding.shareButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        binding.shareButton.background = BackgroundFactory.primaryButton(this)
         binding.shareButton.setOnClickListener {
             binding.shareButton.performHapticFeedback()
             interactor.share()
