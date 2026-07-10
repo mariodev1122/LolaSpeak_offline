@@ -92,8 +92,8 @@ class FirstLaunchPresenter(
     override fun presentEstimatedResults(
         practiceGoal: PracticeGoal,
         engagementRate: Float,
-        ageTitle: String,
-        howId: Integer,
+        ageTitle: String?,
+        howId: Integer?,
         userLevel: String,
     ) {
         activity.get()?.displayEstimatedResults(practiceGoal, engagementRate, ageTitle, howId, userLevel)

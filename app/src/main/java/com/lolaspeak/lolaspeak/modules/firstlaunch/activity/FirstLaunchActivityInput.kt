@@ -13,7 +13,7 @@ interface FirstLaunchActivityInput {
     fun displayContinueButtonAsStart(showStartText: Boolean): Unit
     fun displayContinueButtonEnabled(enabled: Boolean): Unit
     fun displayEnglishLevelChangedBroadcast(englishLevel: EnglishLevel): Unit
-    fun displayEstimatedResults(practiceGoal: PracticeGoal, engagementRate: Float, ageTitle: String, howId: Integer, userLevel: String): Unit
+    fun displayEstimatedResults(practiceGoal: PracticeGoal, engagementRate: Float, ageTitle: String?, howId: Integer?, userLevel: String): Unit
     fun displayGoodCompanyStep(position: Int): Unit
     fun displayGoodHandsStep(position: Int): Unit
     fun displayGoodHandsVideoPause(position: Int): Unit

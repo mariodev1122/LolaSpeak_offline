@@ -41,8 +41,8 @@ class FirstLaunchRouter(
     override fun openEstimatedResults(
         practiceGoal: PracticeGoal,
         engagementRate: Float,
-        ageTitle: String,
-        howId: Integer,
+        ageTitle: String?,
+        howId: Integer?,
         userLevel: String,
     ) {
         val intent = Intent(activity.get(), EstimatedResultsActivity::class.java)

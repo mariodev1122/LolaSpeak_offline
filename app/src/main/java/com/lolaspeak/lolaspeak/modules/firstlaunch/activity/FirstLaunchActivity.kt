@@ -299,8 +299,8 @@ class FirstLaunchActivity : LocalizedActivity(), FirstLaunchActivityInput {
     override fun displayEstimatedResults(
         practiceGoal: PracticeGoal,
         engagementRate: Float,
-        ageTitle: String,
-        howId: Integer,
+        ageTitle: String?,
+        howId: Integer?,
         userLevel: String,
     ) {
         router.openEstimatedResults(practiceGoal, engagementRate, ageTitle, howId, userLevel)

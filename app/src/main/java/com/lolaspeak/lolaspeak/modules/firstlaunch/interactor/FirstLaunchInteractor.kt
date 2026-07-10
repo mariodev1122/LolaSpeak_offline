@@ -19,7 +19,6 @@ import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInpu
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import com.lolaspeak.lolaspeak.services.localstorage.model.DailyNotificationTime
 import com.lolaspeak.lolaspeak.services.paywall.PaywallServiceInput
-import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionData
 import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionSource
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
 import com.lolaspeak.lolaspeak.services.user.User
@@ -77,14 +76,13 @@ class FirstLaunchInteractor(
                 val howsDeferred = async { networking.getFirstLaunchHows() as? HowsResponse }
                 val whysDeferred = async { networking.getFirstLaunchWhys() as? WhysResponse }
                 val howDidYouFindDeferred = async { networking.getHowDidYouFindAndAge() as? HowDidYouFindAndAgeResponse }
-                val subscriptionDeferred = async { paywallService.getSubscriptionData() as? SubscriptionData }
+                val subscriptionDeferred = async { paywallService.getSubscriptionData() }
                 val data = dataDeferred.await()
                 val strugglesResponse = strugglesDeferred.await()
                 val howsResponse = howsDeferred.await()
                 val whysResponse = whysDeferred.await()
                 val howDidYouFindAndAgeResponse = howDidYouFindDeferred.await()
                 val subscriptionData = subscriptionDeferred.await()
-                    ?: SubscriptionData(false, SubscriptionSource.UNDEFINED)
                 if (data != null) {
                     topics = data.topics
                     reviews = data.reviews
@@ -98,11 +96,12 @@ class FirstLaunchInteractor(
                 if (whysResponse != null) {
                     whys = whysResponse.data
                 }
-                if (howDidYouFindAndAgeResponse != null) {
-                    howDidYouFindItems = howDidYouFindAndAgeResponse.data.howYouFind
-                    ageItems = howDidYouFindAndAgeResponse.data.age
-                }
-                firstLaunchHelper.setScreenScenario(isNewFlow)
+                val howDidYouFindAndAgeData = howDidYouFindAndAgeResponse?.data
+                howDidYouFindItems = howDidYouFindAndAgeData?.howYouFind ?: emptyList()
+                ageItems = howDidYouFindAndAgeData?.age ?: emptyList()
+                val isFamilyMember = subscriptionData.isSubscribed &&
+                    subscriptionData.subscriptionSource == SubscriptionSource.FAMILY_ATTACHMENT
+                firstLaunchHelper.setScreenScenario(isNewFlow && !isFamilyMember)
                 val pages = getFirstLaunchPages()
                 withContext(Dispatchers.Main) {
                     presenter.presentPager(pages)
@@ -178,12 +177,12 @@ class FirstLaunchInteractor(
             }
             val progress = answered.toFloat() / size
             val ageTitle = ageItems.firstOrNull { it.id == ageId }?.title
-            val howDidYouFind = howDidYouFindId.takeIf { it != -1 }
+            val howId = howDidYouFindId.takeIf { it != -1 }?.let { Integer(it) }
             presenter.presentEstimatedResults(
                 practiceGoal,
                 progress,
-                ageTitle.orEmpty(),
-                java.lang.Integer(howDidYouFindId.takeIf { it != -1 } ?: -1),
+                ageTitle,
+                howId,
                 englishLevel.name,
             )
             return
