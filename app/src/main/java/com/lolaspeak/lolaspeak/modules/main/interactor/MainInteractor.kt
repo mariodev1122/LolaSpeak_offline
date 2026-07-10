@@ -64,27 +64,33 @@ class MainInteractor(
 
     override fun initialize() {
         launch(Dispatchers.IO) {
-            withContext(Dispatchers.Main) {
-                presenter.presentLoaderTitle("Welcome!", false)
-                playLoaderMessageAnimation()
-            }
-            healthCheckResponse = networking.healthCheck() as? HealthCheckResponse
             if (!user.userHasAuthorized()) {
-                user.authorize()
-            }
-            checkSoftAndForceUpdate()
-            changeUserIdForAnalytics()
-            withContext(Dispatchers.Main) {
-                if (healthCheckResponse?.onboardingFinished == true) {
-                    presenter.presentLoaderTitle("Welcome back!", false)
+                withContext(Dispatchers.Main) {
+                    presenter.presentLoaderTitle("Welcome!", false)
                     playLoaderMessageAnimation()
-                } else {
-                    presenter.presentLoaderTitle("", true)
+                }
+                user.authorize()
+                changeUserIdForAnalytics()
+                healthCheckResponse = networking.healthCheck() as? HealthCheckResponse
+            } else {
+                if (openedFromLogout) {
+                    withContext(Dispatchers.Main) {
+                        presenter.presentLoaderTitle("", true)
+                    }
+                }
+                changeUserIdForAnalytics()
+                healthCheckResponse = networking.healthCheck() as? HealthCheckResponse
+                withContext(Dispatchers.Main) {
+                    if (healthCheckResponse?.onboardingFinished == true) {
+                        presenter.presentLoaderTitle("Welcome back!", false)
+                        playLoaderMessageAnimation()
+                    } else {
+                        presenter.presentLoaderTitle("", true)
+                    }
                 }
             }
-            if (healthCheckResponse?.onboardingFinished == true) {
-                updateSelectedLanguages()
-            }
+            user.revenueCatLogIn()
+            checkSoftAndForceUpdate()
         }
     }
 
@@ -104,8 +110,8 @@ class MainInteractor(
     private suspend fun checkSoftAndForceUpdate() {
         remoteConfigService.fetch()
         val remoteConfig = remoteConfigService as RemoteConfigService
-        //mixpanelAnalytics.setInactiveEvents(remoteConfig.getInactiveEvents())
-        //mixpanelAnalytics.setMixpanelEnabled(remoteConfigService.isMixpanelEnabled())
+        mixpanelAnalytics.setInactiveEvents(remoteConfigService.getInactiveEvents())
+        mixpanelAnalytics.setMixpanelEnabled(remoteConfigService.isMixpanelEnabled())
         withContext(Dispatchers.Main) {
             val updateStatus = remoteConfig.getUpdateStatus()
             val currentVersion = UpdateStatus.INSTANCE.getAppVersionFromString(BuildConfig.VERSION_NAME)
@@ -385,14 +391,21 @@ class MainInteractor(
         launch(Dispatchers.IO) {
             if (openWordsToLearn) {
                 openWordsToLearn = false
+                paywallService.getCurrentPaywallInfo()?.paywallType?.let { lastShownPaywall.add(it) }
                 withContext(Dispatchers.Main) { requestWordsToLearn() }
+                trackWidgetAppOpenedEvent(WidgetAppOpenedSource.PRACTICE)
+            } else if (openJourneyTab) {
+                openJourneyTab = false
+                paywallService.getCurrentPaywallInfo()?.paywallType?.let { lastShownPaywall.add(it) }
+                trackWidgetAppOpenedEvent(WidgetAppOpenedSource.STREAK)
+            } else {
+                checkAndShowPaywall(Source.START_APP)
             }
-            checkAndShowPaywall(Source.JOURNEY)
-            //internalAnalyticsV2.paywallLocale(paywallService.countryCode)
             withContext(Dispatchers.Main) {
                 hideLoader()
                 initializationComplete = true
             }
+            internalAnalyticsV2.paywallLocale(paywallService.getCountryCode())
         }
     }
 
