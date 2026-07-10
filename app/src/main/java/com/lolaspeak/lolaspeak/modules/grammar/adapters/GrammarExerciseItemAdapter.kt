@@ -48,10 +48,17 @@ class GrammarExerciseItemAdapter(
             if (bindingAdapterPosition % 2 == 0 &&
                 bindingAdapterPosition != itemCount - 1
             ) {
-                bottomMarginDp = 96f
+                bottomMarginDp = when {
+                    bindingAdapterPosition == 0 &&
+                        item.state == GrammarExerciseState.CURRENT -> 48f
+                    bindingAdapterPosition + 1 == currentItemIndex -> 144f
+                    else -> 96f
+                }
             }
-            (binding.contentContainer.layoutParams as ViewGroup.MarginLayoutParams)
-                .bottomMargin = UIHelper.dip2px(context, bottomMarginDp)
+            val contentLayoutParams =
+                binding.contentContainer.layoutParams as ViewGroup.MarginLayoutParams
+            contentLayoutParams.bottomMargin = UIHelper.dip2px(context, bottomMarginDp)
+            binding.contentContainer.layoutParams = contentLayoutParams
 
             binding.firstCurrentLink.visibility = View.GONE
             binding.oddBottomLink.visibility = View.GONE
@@ -63,8 +70,10 @@ class GrammarExerciseItemAdapter(
                         val width = (context.getFullScreenSize().width -
                             UIHelper.dip2px(context, 96f)) / 2f
                         binding.firstCurrentLink.visibility = View.VISIBLE
-                        (binding.firstCurrentLink.layoutParams as ViewGroup.MarginLayoutParams)
-                            .topMargin = -width.roundToInt()
+                        val firstCurrentLinkLayoutParams =
+                            binding.firstCurrentLink.layoutParams as ViewGroup.MarginLayoutParams
+                        firstCurrentLinkLayoutParams.topMargin = -width.roundToInt()
+                        binding.firstCurrentLink.layoutParams = firstCurrentLinkLayoutParams
                     }
                     bindingAdapterPosition % 2 == 0 -> {
                         binding.evenBottomLink.visibility = View.VISIBLE

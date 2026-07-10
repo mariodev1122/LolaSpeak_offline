@@ -75,38 +75,39 @@ class GrammarInteractor(
     }
 
     private fun updateGrammarData() {
-        nextPractice?.let { practice ->
-            val isSubscribed = paywallService.getCurrentPaywallInfo()?.isSubscribed == true
-            nextPractice = null
-            if (!practice.locked || isSubscribed) {
-                mixpanelAnalytics.GRAMMAR_PRESS_NEXT_PRACTICE(practice.type)
-                openGrammarExercise(practice.type, practice.id, practice.programId, GrammarExerciseSource.NEXT)
-            } else {
-                presenter.presentPaywall(Source.GRAMMAR)
-            }
-            return
-        }
         if (!isInitialized) {
             presenter.presentLoaderState(true)
         }
-        initializationJob?.cancel()
-        initializationJob = launch(Dispatchers.IO) {
-            grammarProgram = grammarNetworking.getGrammarProgram() as? GrammarProgramResponse
-            if (!isInitialized) {
-                mixpanelAnalytics.GRAMMAR_TAB_OPEN()
-            }
-            withContext(Dispatchers.Main) {
-                if (grammarHeaderState == GrammarHeaderState.SEARCH) {
-                    showCurrentSearchResult()
-                } else {
-                    showGrammarData()
-                    checkFeedbackNeeded()
-                    checkFirstLoadTooltip()
+        val practice = nextPractice
+        if (practice == null) {
+            initializationJob?.cancel()
+            initializationJob = launch(Dispatchers.IO) {
+                grammarProgram = grammarNetworking.getGrammarProgram() as? GrammarProgramResponse
+                if (!isInitialized) {
+                    mixpanelAnalytics.GRAMMAR_TAB_OPEN()
                 }
-                presenter.presentLoaderState(false)
+                withContext(Dispatchers.Main) {
+                    if (grammarHeaderState == GrammarHeaderState.SEARCH) {
+                        showCurrentSearchResult()
+                    } else {
+                        showGrammarData()
+                        checkFeedbackNeeded()
+                        checkFirstLoadTooltip()
+                    }
+                    presenter.presentLoaderState(false)
+                }
+                isInitialized = true
             }
-            isInitialized = true
+            return
         }
+        val isSubscribed = paywallService.getCurrentPaywallInfo()?.isSubscribed == true
+        nextPractice = null
+        if (practice.locked && !isSubscribed) {
+            presenter.presentPaywall(Source.GRAMMAR)
+            return
+        }
+        mixpanelAnalytics.GRAMMAR_PRESS_NEXT_PRACTICE(practice.type)
+        openGrammarExercise(practice.type, practice.id, practice.programId, GrammarExerciseSource.NEXT)
     }
 
     private fun showGrammarData() {
@@ -290,34 +291,36 @@ class GrammarInteractor(
     }
 
     private fun showCurrentSearchResult() {
-        val program = grammarProgram ?: return
-        val searchText = currentSearchText.trim()
-        if (searchText.isEmpty()) {
-            presenter.presentSearchResult(emptyList())
-            presenter.presentNoResultState(false)
-            return
-        }
         val isSubscribed = paywallService.getCurrentPaywallInfo()?.isSubscribed == true
-        val results = mutableListOf<GrammarSearchItem>()
-        for (level in program.data) {
-            val matchingTopics = level.data.filter { topic ->
-                topic.name.contains(searchText, ignoreCase = true)
+        val results = if (currentSearchText.isNotEmpty()) {
+            val program = grammarProgram
+            val levels = program?.data
+            if (levels != null) {
+                levels.mapNotNull { level ->
+                    val matchingTopics = level.data.filter { topic ->
+                        topic.name.contains(currentSearchText, ignoreCase = true)
+                    }
+                    if (matchingTopics.isEmpty()) {
+                        null
+                    } else {
+                        listOf(GrammarSearchItem(level.id, level.name, null)) +
+                            matchingTopics.map { topic ->
+                                GrammarSearchItem(
+                                    levelId = level.id,
+                                    levelName = level.name,
+                                    topic = GrammarTopic(topic, isSubscribed, false),
+                                )
+                            }
+                    }
+                }.flatten()
+            } else {
+                emptyList()
             }
-            if (matchingTopics.isNotEmpty()) {
-                results.add(GrammarSearchItem(level.id, level.name, null))
-                for (topic in matchingTopics) {
-                    results.add(
-                        GrammarSearchItem(
-                            levelId = level.id,
-                            levelName = level.name,
-                            topic = GrammarTopic(topic, isSubscribed, false),
-                        ),
-                    )
-                }
-            }
+        } else {
+            emptyList()
         }
         presenter.presentSearchResult(results)
-        presenter.presentNoResultState(results.isEmpty())
+        presenter.presentNoResultState(results.isEmpty() && currentSearchText.isNotEmpty())
     }
 
     override fun onSearchTopicClicked(item: GrammarSearchItem) {
