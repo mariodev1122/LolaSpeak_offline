@@ -381,12 +381,10 @@ class TipsInteractor(
         currentSegmentIndex = -1
         setState(PracticeState.PAUSED)
         playIndex(currentTipIndex - 1)
-        getTipDataAfterRewind()?.timeline?.lastOrNull { it.recognition }?.let {
+        tipData?.timeline?.firstOrNull { it.recognition }?.let {
             seekVideoTo(it.startTime)
         }
     }
-
-    private fun getTipDataAfterRewind(): TipData? = tipsData?.tips?.getOrNull(currentTipIndex)
 
     override fun requestRewindBackward() {
         presenter.hideSubtitles()
@@ -503,19 +501,19 @@ class TipsInteractor(
 
     override fun closeButtonClicked() {
         closeModule()
-        if (isStruggles) return
         launch(Dispatchers.IO) {
+            if (isStruggles || tipsData == null) return@launch
             when (tipsSource) {
                 TipsSource.EPISODE_TIPS -> {
-                    val completionRate = if (tipsData?.tips.isNullOrEmpty()) {
+                    val completionRate = if (tipsData!!.tips.isEmpty()) {
                         0f
                     } else {
                         finishedTips.size.toFloat() / tipsData!!.tips.size
                     }
                     internalAnalyticsV2.tipsClose(practiceSessionId, completionRate)
                 }
-                TipsSource.JOURNEY_VIDEO, TipsSource.WATCH_VIDEO, TipsSource.INBOX_VIDEO -> {
-                    val firstTip = tipsData?.tips?.firstOrNull()
+                TipsSource.JOURNEY_VIDEO, TipsSource.WATCH_VIDEO -> {
+                    val firstTip = tipsData!!.tips.firstOrNull()
                     val completionRate = if (firstTip != null) {
                         (progress / 1000f) / firstTip.duration
                     } else {
@@ -523,7 +521,7 @@ class TipsInteractor(
                     }
                     internalAnalyticsV2.watchVideoClose(practiceSessionId, completionRate)
                 }
-                TipsSource.TIP -> Unit
+                else -> Unit
             }
         }
     }
