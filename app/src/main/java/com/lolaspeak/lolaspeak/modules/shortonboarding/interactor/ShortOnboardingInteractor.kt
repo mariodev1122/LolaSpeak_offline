@@ -6,7 +6,6 @@ import com.lolaspeak.lolaspeak.modules.shortonboarding.model.ShortOnboardingPage
 import com.lolaspeak.lolaspeak.modules.shortonboarding.presenter.ShortOnboardingPresenterInput
 import com.lolaspeak.lolaspeak.services.analytics.internal.InternalAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
-import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigService
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,7 +25,7 @@ class ShortOnboardingInteractor(
     private var totalPageCount: Int = 0
     private var currentPageIndex: Int = 0
     private var pages: List<ShortOnboardingPageItem> = emptyList()
-    private val abTest19: Boolean = (remoteConfigService as RemoteConfigService).getAbTest19()
+    private val abTest19: Boolean = remoteConfigService.getAbTest19()
 
     override fun initialize() {
         launch(Dispatchers.IO) {

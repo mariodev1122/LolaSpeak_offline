@@ -21,7 +21,6 @@ import com.lolaspeak.lolaspeak.databinding.ShortOnboardingGetFeedbackPageBinding
 import com.lolaspeak.lolaspeak.databinding.ShortOnboardingImprovePronunciationPageBinding
 import com.lolaspeak.lolaspeak.databinding.ShortOnboardingLearnNewWordsPageBinding
 import com.lolaspeak.lolaspeak.databinding.ShortOnboardingProgressGrowPageBinding
-import androidx.viewpager.widget.ViewPager
 import com.lolaspeak.lolaspeak.databinding.ShortOnboardingWhatYouGetPageBinding
 import com.lolaspeak.lolaspeak.extensions.getFullScreenSize
 import com.lolaspeak.lolaspeak.extensions.getSystemInsets
@@ -215,17 +214,11 @@ class ShortOnboardingPageAdapter :
                     binding.whatYouGetPageIndicator.newTab().setCustomView(imageView),
                 )
             }
-            binding.whatYouGetPager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
-                override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
-                    if (positionOffset == 0f) {
-                        binding.whatYouGetPageIndicator.getTabAt(if (position % 2 == 0) 0 else 1)?.select()
-                    }
+            binding.whatYouGetPager.onIndicatorProgress = { position, positionOffset ->
+                if (positionOffset == 0f) {
+                    binding.whatYouGetPageIndicator.getTabAt(if (position % 2 == 0) 0 else 1)?.select()
                 }
-
-                override fun onPageSelected(position: Int) = Unit
-
-                override fun onPageScrollStateChanged(state: Int) = Unit
-            })
+            }
             binding.whatYouGetPageIndicator.touchables.forEach { it.isClickable = false }
         }
 
