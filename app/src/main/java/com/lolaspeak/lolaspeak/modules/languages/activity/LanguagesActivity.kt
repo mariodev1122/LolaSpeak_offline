@@ -99,9 +99,10 @@ class LanguagesActivity : LocalizedActivity(), LanguagesActivityInput {
     override fun displayHeadersAndList(screenType: LanguagesScreenType) {
         val scalingHeaderAdapter = if (screenType == LanguagesScreenType.FIRST_LAUNCH) {
             binding.closeButton.visibility = android.view.View.GONE
-            (binding.languagesAlphaGradientContainer.layoutParams as ViewGroup.MarginLayoutParams).apply {
-                topMargin = 0
-            }
+            binding.languagesAlphaGradientContainer.layoutParams =
+                (binding.languagesAlphaGradientContainer.layoutParams as ViewGroup.MarginLayoutParams).apply {
+                    topMargin = 0
+                }
             onBackPressedDispatcher.addCallback(
                 this,
                 object : OnBackPressedCallback(true) {
@@ -111,9 +112,10 @@ class LanguagesActivity : LocalizedActivity(), LanguagesActivityInput {
             ScalingHeaderAdapter(ScalingHeaderView.TextStyle.BIG)
         } else {
             binding.closeButton.visibility = android.view.View.VISIBLE
-            (binding.languagesAlphaGradientContainer.layoutParams as ViewGroup.MarginLayoutParams).apply {
-                topMargin = UIHelper.dip2px(this@LanguagesActivity, 60f)
-            }
+            binding.languagesAlphaGradientContainer.layoutParams =
+                (binding.languagesAlphaGradientContainer.layoutParams as ViewGroup.MarginLayoutParams).apply {
+                    topMargin = UIHelper.dip2px(this@LanguagesActivity, 60f)
+                }
             ScalingHeaderAdapter(ScalingHeaderView.TextStyle.SMALL)
         }
         val titleResId = when (screenType) {
