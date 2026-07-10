@@ -4,7 +4,6 @@ import android.media.MediaPlayer
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.view.View
 import com.lolaspeak.lolaspeak.R
 import com.lolaspeak.lolaspeak.components.LocalizedActivity
 import com.lolaspeak.lolaspeak.databinding.ActivityFreeSpeakingRewardBinding
@@ -41,9 +40,9 @@ class FreeSpeakingRewardActivity : LocalizedActivity(), FreeSpeakingRewardActivi
 
     private fun configureView() {
         binding.closeButton.setOnClickListener { interactor.requestToClose() }
-        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this)
         binding.continueButton.setOnClickListener { interactor.requestToClose() }
-        binding.startOverButton.background = BackgroundFactory.secondaryButton(this, 24f, 1f)
+        binding.startOverButton.background = BackgroundFactory.secondaryButton(this)
         binding.startOverButton.setOnClickListener { interactor.requestToRepeat() }
         fillingProgressAudioPlayer = MediaPlayer.create(this, R.raw.filling_progress)
         fillingProgressCompletedAudioPlayer = MediaPlayer.create(this, R.raw.success)

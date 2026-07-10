@@ -38,18 +38,18 @@ class FreeSpeakingRewardInteractor(
         launch(Dispatchers.IO) {
             val subscriptionData = paywallService.getSubscriptionData() as? SubscriptionData
             withContext(Dispatchers.Main) {
-                if (subscriptionData?.isSubscribed != true && !available) {
-                    val paywallType = paywallService.getCurrentPaywallInfo()?.paywallType
-                    if (paywallType != null && paywallType != PaywallType.NONE) {
-                        if (paywallType == PaywallType.WINBACK_OFFER) {
-                            presenter.presentWinbackOffer()
-                        } else {
-                            presenter.presentPaywall()
-                        }
-                        return@withContext
+                if (subscriptionData?.isSubscribed == true || available) {
+                    presenter.presentTryAgain()
+                    return@withContext
+                }
+                val paywallType = paywallService.getCurrentPaywallInfo()?.paywallType
+                if (paywallType != null && paywallType != PaywallType.NONE) {
+                    if (paywallType == PaywallType.WINBACK_OFFER) {
+                        presenter.presentWinbackOffer()
+                    } else {
+                        presenter.presentPaywall()
                     }
                 }
-                presenter.presentTryAgain()
             }
         }
     }
