@@ -1,7 +1,7 @@
 package com.lolaspeak.lolaspeak.modules.wordstolearn.activity
 
 import android.content.Intent
-import android.graphics.drawable.Drawable
+import android.content.res.Resources
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
@@ -90,7 +90,7 @@ class WordsToLearnActivity : LocalizedActivity(), WordsToLearnActivityInput {
         binding.wordsPager.offscreenPageLimit = 1
         binding.wordsPager.isUserInputEnabled = false
         binding.wordsPager.setPageTransformer(
-            MarginPageTransformer((16 * resources.displayMetrics.density).toInt()),
+            MarginPageTransformer((16 * Resources.getSystem().displayMetrics.density).toInt()),
         )
         wordsAdapter = WordsToLearnItemAdapter(
             { interactor.playCurrentWordSound() },

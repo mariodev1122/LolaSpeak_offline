@@ -6,10 +6,8 @@ import com.lolaspeak.lolaspeak.modules.wordstolearn.model.WordsToLearnItem
 import com.lolaspeak.lolaspeak.modules.wordstolearn.networking.WordsToLearnNetworkingInput
 import com.lolaspeak.lolaspeak.modules.wordstolearn.presenter.WordsToLearnPresenterInput
 import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
-import com.lolaspeak.lolaspeak.networking.model.words.main.WordsUpdateDataResponse
 import com.lolaspeak.lolaspeak.networking.model.words.wordstolearn.WordSelectionAnswer
 import com.lolaspeak.lolaspeak.networking.model.words.wordstolearn.WordsToLearnDataResponse
-import com.lolaspeak.lolaspeak.networking.model.words.wordstolearn.WordsToLearnItem as NetworkWordsToLearnItem
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.InternalAnalyticsV2Input
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.model.NewOldTestVariant
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
@@ -56,27 +54,56 @@ class WordsToLearnInteractor(
     override fun initialize() {
         launch(Dispatchers.IO) {
             presenter.presentLoaderState(true)
-            val wordsUpdateDataDeferred = async { wordsNetworking.getWordsUpdateData() as? WordsUpdateDataResponse }
-            val resultDeferred = async { fetchWordsToLearnData() }
-            val wordsUpdateData = wordsUpdateDataDeferred.await()
-            val result = resultDeferred.await()
-            if (wordsUpdateData != null) {
-                desiredWordsCount = wordsUpdateData.unspeakableWordsCount
+            val result = when {
+                aiContentId != 0 -> {
+                    val wordsUpdateDataDeferred = async { wordsNetworking.getWordsUpdateData() }
+                    val resultDeferred = async { wordsToLearnNetworking.getAiWordsToLearn(aiContentId) }
+                    wordsUpdateDataDeferred.await()?.let { wordsUpdateData ->
+                        desiredWordsCount = wordsUpdateData.unspeakableWordsCount
+                    }
+                    resultDeferred.await()
+                }
+                journeyItemId != 0 -> {
+                    var journeyResult = wordsToLearnNetworking.getJourneyWordsToLearn(journeyItemId)
+                    journeyResult?.let { desiredWordsCount = it.unspeakableWordsCount }
+                    if (journeyResult?.data.isNullOrEmpty()) {
+                        journeyResult = wordsToLearnNetworking.getWordsToLearn(
+                            false,
+                            NewOldTestVariant.OLD,
+                        )
+                        if (desiredWordsCount == 0) {
+                            journeyResult?.let { desiredWordsCount = it.unspeakableWordsCount }
+                        }
+                    }
+                    journeyResult
+                }
+                useWordFromWidget -> {
+                    wordsToLearnNetworking.getWordsToLearn(true, NewOldTestVariant.OLD)?.also { response ->
+                        desiredWordsCount = response.unspeakableWordsCount
+                    }
+                }
+                else -> {
+                    wordsToLearnNetworking.getWordsToLearn(false, wordAlgoModel)?.also { response ->
+                        desiredWordsCount = response.unspeakableWordsCount
+                    }
+                }
             }
             if (result != null) {
-                if (result.unspeakableWordsCount > 0) {
-                    desiredWordsCount = result.unspeakableWordsCount
-                }
-                wordsToLearn = result.data.map { it.toPresentationModel() }
+                wordsToLearn = result.data
+                    .filterNotNull()
+                    .map { WordsToLearnItem(it, showTranslation) }
+            } else {
+                requestToClose()
+                return@launch
             }
             withContext(Dispatchers.Main) {
                 presenter.presentTotalWordsCount(desiredWordsCount)
                 presenter.presentSelectedWordsCount(0)
                 if (wordsToLearn.isEmpty()) {
-                    if (aiContentId == 0) {
-                        presenter.presentNoMoreWordsModal()
-                    } else {
+                    if (aiContentId != 0) {
                         requestToClose()
+                    } else {
+                        presenter.presentNoMoreWordsModal()
                     }
                 } else {
                     presenter.presentWordsToLearn(wordsToLearn)
@@ -157,7 +184,7 @@ class WordsToLearnInteractor(
         isLoading.set(true)
         presenter.presentButtonsEnabledState(false)
         launch(Dispatchers.IO) {
-            internalAnalyticsV2.wordsAddToPractice(selectedWords.map { Integer.valueOf(it) })
+            internalAnalyticsV2.wordsAddToPractice(selectedWords.toList())
             if (journeyItemId == 0 && !useWordFromWidget) {
                 val totalWordsShown = skippedWords.size + selectedWords.size
                 if (totalWordsShown > 0) {
@@ -178,7 +205,7 @@ class WordsToLearnInteractor(
                 )
             }
             withContext(Dispatchers.Main) {
-                presenter.presentSelectedWordsResult(selectedWords.mapTo(linkedSetOf()) { Integer.valueOf(it) }, useWordFromWidget)
+                presenter.presentSelectedWordsResult(selectedWords, useWordFromWidget)
                 requestToClose()
             }
         }
@@ -220,10 +247,17 @@ class WordsToLearnInteractor(
                 if (wordSelectionAnswers.isNotEmpty()) {
                     wordsToLearnNetworking.saveSelectedWords(wordSelectionAnswers, true)
                 }
-                val result = fetchWordsToLearnData()
-                val moreWordsToLearn = result?.data?.map { it.toPresentationModel() } ?: emptyList()
-                if (moreWordsToLearn.isNotEmpty()) {
-                    wordsToLearn = wordsToLearn + moreWordsToLearn
+                val algo = if (useWordFromWidget) NewOldTestVariant.OLD else wordAlgoModel
+                val result = wordsToLearnNetworking.getWordsToLearn(useWordFromWidget, algo)
+                var moreWordsToLearn = emptyList<WordsToLearnItem>()
+                if (result != null) {
+                    wordSelectionAnswers.clear()
+                    moreWordsToLearn = result.data
+                        .filterNotNull()
+                        .map { WordsToLearnItem(it, showTranslation) }
+                    if (moreWordsToLearn.isNotEmpty()) {
+                        wordsToLearn = wordsToLearn + moreWordsToLearn
+                    }
                 }
                 withContext(Dispatchers.Main) {
                     if (moreWordsToLearn.isEmpty()) {
@@ -233,32 +267,12 @@ class WordsToLearnInteractor(
                         presenter.presentWordsToLearn(wordsToLearn)
                     }
                 }
+                isLoading.set(false)
                 withContext(Dispatchers.Main) {
                     presenter.presentButtonsEnabledState(true)
-                    isLoading.set(false)
                 }
             }
         }
-    }
-
-    private suspend fun fetchWordsToLearnData(): WordsToLearnDataResponse? {
-        return when {
-            aiContentId != 0 ->
-                wordsToLearnNetworking.getAiWordsToLearn(aiContentId) as? WordsToLearnDataResponse
-            journeyItemId != 0 ->
-                wordsToLearnNetworking.getJourneyWordsToLearn(journeyItemId) as? WordsToLearnDataResponse
-            else ->
-                wordsToLearnNetworking.getWordsToLearn(useWordFromWidget, wordAlgoModel) as? WordsToLearnDataResponse
-        }
-    }
-
-    private fun NetworkWordsToLearnItem.toPresentationModel(): WordsToLearnItem {
-        return WordsToLearnItem(
-            audio = voiceOver.orEmpty(),
-            id = id,
-            translation = translation,
-            word = word,
-        )
     }
 
     private companion object {
