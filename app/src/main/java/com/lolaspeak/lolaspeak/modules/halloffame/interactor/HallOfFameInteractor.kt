@@ -7,7 +7,6 @@ import com.lolaspeak.lolaspeak.modules.halloffame.presenter.HallOfFamePresenterI
 import com.lolaspeak.lolaspeak.modules.profile.networking.ProfileNetworkingInput
 import com.lolaspeak.lolaspeak.networking.model.progress.Achievement
 import com.lolaspeak.lolaspeak.networking.model.progress.LoscarAwardItem
-import com.lolaspeak.lolaspeak.networking.model.progress.ProgressData
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
 import kotlinx.coroutines.CoroutineScope
@@ -42,7 +41,7 @@ class HallOfFameInteractor(
         }
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val progressData = async { profileNetworking.getProgressData() as? ProgressData }.await()
+            val progressData = async { profileNetworking.getProgressData() }.await()
             if (progressData != null) {
                 isInitialized = true
                 val achievements = progressData.achievements
