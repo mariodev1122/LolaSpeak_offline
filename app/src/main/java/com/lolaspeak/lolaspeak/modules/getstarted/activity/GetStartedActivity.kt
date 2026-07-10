@@ -48,13 +48,13 @@ class GetStartedActivity : LocalizedActivity(), GetStartedActivityInput {
             interactor.trackCloseClicked()
             interactor.requestOnboardingStart()
         }
-        binding.getStartedButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        binding.getStartedButton.background = BackgroundFactory.primaryButton(this)
         binding.getStartedButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.trackGetStartedClicked()
             interactor.requestOnboardingStart()
         }
-        binding.haveAccountButton.background = BackgroundFactory.secondaryButton(this, 24f, 1f)
+        binding.haveAccountButton.background = BackgroundFactory.secondaryButton(this)
         binding.haveAccountButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.requestUserLoginModal()

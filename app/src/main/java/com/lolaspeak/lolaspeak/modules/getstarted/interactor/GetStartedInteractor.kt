@@ -1,18 +1,20 @@
 package com.lolaspeak.lolaspeak.modules.getstarted.interactor
 
+import com.google.firebase.Firebase
+import com.google.firebase.analytics.analytics
 import com.lolaspeak.lolaspeak.modules.getstarted.presenter.GetStartedPresenterInput
 import com.lolaspeak.lolaspeak.services.analytics.internal.InternalAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.InternalAnalyticsV2Input
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.paywall.PaywallServiceInput
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
-import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 
 class GetStartedInteractor(
@@ -29,28 +31,33 @@ class GetStartedInteractor(
 
     override fun initialize() {
         launch(Dispatchers.IO) {
+            mixpanelAnalytics.GET_STARTED_VIEW()
             val paywallDeferred = async { paywallService.fetchCurrentPaywallInfo() }
-            //val firstLaunchDeferred = async { internalAnalytics.eventFirstLaunch() }
+            val firstLaunchDeferred = async { internalAnalytics.eventFirstLaunch() }
             paywallDeferred.await()
-            //val firstLaunchResult = firstLaunchDeferred.await()
-            //if (firstLaunchResult != null && firstLaunchResult.error) {
-            //    internalAnalyticsV2.firstLaunchEventProblem(
-            //        true,
-            //        firstLaunchResult.errorMessage.orEmpty(),
-            //        firstLaunchResult.eventVersion ?: 0,
-            //        firstLaunchResult.totalCores ?: 0,
-            //        firstLaunchResult.screenDiagInch ?: 0f,
-            //    )
-            //}
-            //val instanceId = UUID.randomUUID().toString()
-            //internalAnalytics.setInstanceId(instanceId)
-            //internalAnalyticsV2.firstLaunch(instanceId)
+            val firstLaunchEventResult = firstLaunchDeferred.await()
             paywallFetched.set(true)
             if (videoIsReady.get()) {
                 withContext(Dispatchers.Main) {
                     presenter.presentLoaderState(false)
                 }
             }
+            firstLaunchEventResult?.let { result ->
+                internalAnalyticsV2.firstLaunchEventProblem(
+                    result.error,
+                    result.errorMessage.orEmpty(),
+                    result.eventVersion ?: 0,
+                    result.totalCores ?: 0,
+                    result.screenDiagInch ?: 0f,
+                )
+            }
+            var instanceId: String? = null
+            try {
+                instanceId = Firebase.analytics.appInstanceId.await()
+            } catch (_: Exception) {
+            }
+            internalAnalytics.setInstanceId(instanceId)
+            internalAnalyticsV2.firstLaunch(instanceId.orEmpty())
         }
     }
 
