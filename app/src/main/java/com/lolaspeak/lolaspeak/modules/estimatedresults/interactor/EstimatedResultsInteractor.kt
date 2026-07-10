@@ -51,10 +51,12 @@ class EstimatedResultsInteractor(
 
     private fun trackOnboardingFinishedEvent() {
         launch(Dispatchers.IO) {
+            val onboardingTime =
+                (System.currentTimeMillis() - localStorage.lastLaunchTimeMillis) / 1000f
             internalAnalyticsV2.onboardingFinished(
+                onboardingTime,
                 engagementRate,
-                0f,
-                age.orEmpty(),
+                age!!,
                 how ?: 0,
                 userLevel,
                 practiceGoal.minutesPerDay,

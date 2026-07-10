@@ -70,8 +70,8 @@ class EstimatedResultItemAdapter :
                 .setDuration(100L)
                 .withLayer()
                 .withEndAction {
-                    item?.resultColor?.let { color ->
-                        binding.resultValueText.setTextColor(Color.parseColor(color))
+                    item?.let {
+                        binding.resultValueText.setTextColor(Color.parseColor(it.resultColor))
                     }
                     binding.resultValueText.animate().scaleX(1f).scaleY(1f).setDuration(100L).withLayer().start()
                 }
@@ -87,8 +87,8 @@ class EstimatedResultItemAdapter :
                         .setDuration(100L)
                         .withLayer()
                         .withEndAction {
-                            item?.resultColor?.let { color ->
-                                binding.resultDescriptionLastText.setTextColor(Color.parseColor(color))
+                            item?.let {
+                                binding.resultDescriptionLastText.setTextColor(Color.parseColor(it.resultColor))
                             }
                             binding.resultDescriptionLastText.animate()
                                 .scaleX(1f)

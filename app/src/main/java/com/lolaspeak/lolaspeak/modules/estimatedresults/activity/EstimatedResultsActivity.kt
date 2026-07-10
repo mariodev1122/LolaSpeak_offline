@@ -1,5 +1,6 @@
 package com.lolaspeak.lolaspeak.modules.estimatedresults.activity
 
+import android.content.res.Resources
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
@@ -52,7 +53,7 @@ class EstimatedResultsActivity : LocalizedActivity(), EstimatedResultsActivityIn
     }
 
     private fun configureView() {
-        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this)
         binding.continueButton.setOnClickListener {
             interactor.requestNext()
         }
@@ -61,7 +62,7 @@ class EstimatedResultsActivity : LocalizedActivity(), EstimatedResultsActivityIn
         }
         (binding.resultsPager.getChildAt(0) as RecyclerView).overScrollMode = View.OVER_SCROLL_NEVER
         binding.resultsPager.setPageTransformer(
-            MarginPageTransformer((12 * resources.displayMetrics.density).toInt()),
+            MarginPageTransformer((12 * Resources.getSystem().displayMetrics.density).toInt()),
         )
         binding.resultsPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
