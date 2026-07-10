@@ -33,7 +33,7 @@ class BenefitsViewAdapter(
 
         fun bind(model: Benefit) {
             binding.benefitText.text = model.description
-            DownloadImageTask(binding.benefitImage).execute(model.image, null)
+            DownloadImageTask(binding.benefitImage).execute(model.image)
         }
     }
 }

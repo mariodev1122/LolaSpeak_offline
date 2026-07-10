@@ -40,7 +40,7 @@ class MoreAboutCourseActivity : LocalizedActivity(), MoreAboutCourseActivityInpu
         binding.closeButton.setOnClickListener {
             interactor.close()
         }
-        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this)
         binding.continueButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.close()
@@ -52,7 +52,7 @@ class MoreAboutCourseActivity : LocalizedActivity(), MoreAboutCourseActivityInpu
     }
 
     override fun setTitleImage(courseTitleImageUrl: String) {
-        DownloadImageTask(binding.courseTitleImage).execute(courseTitleImageUrl) { }
+        DownloadImageTask(binding.courseTitleImage).execute(courseTitleImageUrl)
     }
 
     override fun setCourseDescription(description: String) {
