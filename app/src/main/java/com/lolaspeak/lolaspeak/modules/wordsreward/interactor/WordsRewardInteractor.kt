@@ -4,7 +4,6 @@ import com.lolaspeak.lolaspeak.modules.languages.helpers.UserLanguageHelper
 import com.lolaspeak.lolaspeak.modules.wordsreward.networking.WordsRewardNetworkingInput
 import com.lolaspeak.lolaspeak.modules.wordsreward.presenter.WordsRewardPresenterInput
 import com.lolaspeak.lolaspeak.networking.model.words.practice.WordsPracticeStatisticsRequest
-import com.lolaspeak.lolaspeak.networking.model.words.practice.WordsPracticeStatisticsResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import kotlin.math.roundToInt
@@ -31,13 +30,12 @@ class WordsRewardInteractor(
         presenter.presentScore(((correctAmount.toDouble() / exercisesAmount) * 100).roundToInt())
         launch(Dispatchers.IO) {
             val statisticsData = networking.retrieveWordsPracticeStatistics(
-                WordsPracticeStatisticsRequest(words.map { Integer.valueOf(it) }),
-            ) as? WordsPracticeStatisticsResponse ?: return@launch
+                WordsPracticeStatisticsRequest(words),
+            ) ?: return@launch
             val newLearned = statisticsData.wordsLearnedTotal - wordsLearnedBeforePractice
             val newInProgress = statisticsData.wordsInProgressTotal - wordsInProgressBeforePractice
             withContext(Dispatchers.Main) {
-                val completedIds = statisticsData.completed.map { it.id }
-                presenter.presentActivityResult(completedIds.map { Integer.valueOf(it) })
+                presenter.presentActivityResult(statisticsData.completed.map { Integer.valueOf(it.id) })
                 presenter.presentCompletedWords(newLearned, statisticsData.completed)
                 presenter.presentInProgressWords(newInProgress, statisticsData.inProgress)
             }
