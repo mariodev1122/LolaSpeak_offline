@@ -1,5 +1,6 @@
 package com.lolaspeak.lolaspeak.modules.episodeinfo.interactor
 
+import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementItem
 import com.lolaspeak.lolaspeak.modules.episodeinfo.networking.EpisodeInfoNetworkingInput
 import com.lolaspeak.lolaspeak.modules.episodeinfo.presenter.EpisodeInfoPresenterInput
 import com.lolaspeak.lolaspeak.modules.feedback.model.FeedbackDialogKind
@@ -47,9 +48,7 @@ class EpisodeInfoInteractor(
         initializationJob = launch(Dispatchers.IO) {
             val episodeData = episodeInfoNetworking.getEpisodeInfo(episodeId) as? EpisodeInfoData
             if (episodeData == null) {
-                withContext(Dispatchers.Main) {
-                    requestCloseActivity()
-                }
+                requestCloseActivity()
                 return@launch
             }
             episode = episodeData
@@ -69,7 +68,7 @@ class EpisodeInfoInteractor(
     }
 
     override fun onPracticeRequested() {
-        val episodeData = episode ?: return
+        val episodeData = episode!!
         val practiceSource = if (source == Source.FEED_NEXT_EPISODE_BUTTON) {
             Source.FEED_NEXT_EPISODE_BUTTON
         } else {
@@ -104,8 +103,17 @@ class EpisodeInfoInteractor(
         launch(Dispatchers.IO) {
             val achievementsProgress =
                 profileNetworking.getAchievementsProgress() as? AchievementsProgressData ?: return@launch
+            val earnedAwards = achievementsProgress.completed.map { AchievementItem(it) }
             withContext(Dispatchers.Main) {
                 achievementsProgress.currentStreak?.let { presenter.presentStreakDayCompleted(it) }
+                earnedAwards.forEach { award ->
+                    presenter.presentAchievement(award)
+                    mixpanelAnalytics.ACHIEVEMENTS_VIEW_ACHIEVEMENT(
+                        Source.EPISODE_INFO,
+                        award.kind,
+                        award.level,
+                    )
+                }
             }
         }
     }
@@ -129,5 +137,9 @@ class EpisodeInfoInteractor(
                 }
             }
         }
+    }
+
+    companion object {
+        const val TAG = "EpisodeInfoInteractor"
     }
 }
