@@ -285,7 +285,7 @@ class CustomPracticeActivity : LocalizedActivity(), CustomPracticeActivityInput 
                 height = chatLogoSize
                 width = chatLogoSize
             }
-            DownloadImageTask(binding.generatedAiContentLogo).execute(data.image) { }
+            DownloadImageTask(binding.generatedAiContentLogo).execute(data.image)
         } else {
             binding.generatedAiContentLogo.layoutParams = binding.generatedAiContentLogo.layoutParams.apply {
                 height = logoSize

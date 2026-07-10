@@ -291,14 +291,7 @@ class CustomPracticeInteractor(
             val title = lastGeneratedAiContent?.title.orEmpty()
             listOf(
                 SearchPromptItem(
-                    contentDisplayData = AiContentDisplayData(
-                        completed = 0,
-                        image = image,
-                        started = false,
-                        title = title,
-                        total = 0,
-                        type = lastGeneratedAiContentType,
-                    ),
+                    contentDisplayData = AiContentDisplayData(image, title, lastGeneratedAiContentType),
                     isContentItem = true,
                     promptText = "",
                 ),
@@ -308,14 +301,7 @@ class CustomPracticeInteractor(
         }
         val promptItems = searchPromptsData.map { prompt ->
             SearchPromptItem(
-                contentDisplayData = AiContentDisplayData(
-                    completed = 0,
-                    image = "",
-                    started = false,
-                    title = "",
-                    total = 0,
-                    type = AiContentType.UNKNOWN,
-                ),
+                contentDisplayData = null,
                 isContentItem = false,
                 promptText = prompt,
             )
@@ -532,14 +518,5 @@ class CustomPracticeInteractor(
         private const val MINIMAL_SEARCH_TERM_LENGTH = 3
         private const val NOT_FOUND_ANALYTICS_RESULT = "Not Found"
         private const val PAGINATION_THRESHOLD = 5
-
-        private val EMPTY_CONTENT_DISPLAY = AiContentDisplayData(
-            completed = 0,
-            image = "",
-            started = false,
-            title = "",
-            total = 0,
-            type = AiContentType.UNKNOWN,
-        )
     }
 }
