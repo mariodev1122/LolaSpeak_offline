@@ -19,20 +19,18 @@ class StudyBuddyRewardRouter(
     }
 
     override fun openPaywall() {
-        val studyBuddyRewardActivity = activity.get() ?: return
-        val intent = Intent(studyBuddyRewardActivity, PaywallActivity::class.java).apply {
+        val intent = Intent(activity.get(), PaywallActivity::class.java).apply {
             putExtra("ACTIVITY_SOURCE_EXTRA", Source.BUDDY)
         }
-        studyBuddyRewardActivity.startActivity(intent)
+        activity.get()?.startActivity(intent)
     }
 
     override fun openWinbackOffer() {
-        val studyBuddyRewardActivity = activity.get() ?: return
-        val intent = Intent(studyBuddyRewardActivity, WinbackOfferActivity::class.java).apply {
+        val intent = Intent(activity.get(), WinbackOfferActivity::class.java).apply {
             putExtra("ACTIVITY_SOURCE_EXTRA", Source.BUDDY)
             putExtra(WinbackOfferActivity.IS_FIRST_OFFER_EXTRA, false)
         }
-        studyBuddyRewardActivity.startActivity(intent)
+        activity.get()?.startActivity(intent)
     }
 
     override fun openIssueReportModal() {

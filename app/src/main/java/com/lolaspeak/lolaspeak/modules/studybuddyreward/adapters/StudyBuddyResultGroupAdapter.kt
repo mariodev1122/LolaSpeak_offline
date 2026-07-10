@@ -70,7 +70,7 @@ class StudyBuddyResultGroupAdapter(
                     notifyItemChanged(position)
                     expandedPosition = position
                 }
-                val parent = itemView.parent as? ViewGroup ?: return@setOnClickListener
+                val parent = itemView.parent as ViewGroup
                 TransitionManager.beginDelayedTransition(parent, ChangeBounds())
             }
         }
