@@ -7,7 +7,7 @@ data class ChatPhraseProgressResponse(
     val chatQuality: Float?,
     val completed: Boolean,
     @SerializedName("next_answer")
-    val nextAnswer: ChatPhrase,
+    val nextAnswer: ChatPhrase?,
     @SerializedName("next_phrases")
     val nextPhrases: List<ChatPhrase>?
 )

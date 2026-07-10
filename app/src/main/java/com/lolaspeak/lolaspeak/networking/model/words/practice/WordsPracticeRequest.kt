@@ -8,5 +8,5 @@ data class WordsPracticeRequest(
     val wordsType: WordsCollectionKind? = null,
     @SerializedName("pack_id")
     val packId: Int? = null,
-    val words: List<Integer>? = null,
+    val words: List<Int>? = null,
 )

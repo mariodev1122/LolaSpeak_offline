@@ -32,7 +32,6 @@ import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
 import com.lolaspeak.lolaspeak.services.remoteconfig.model.PronunciationSettings
 import com.lolaspeak.lolaspeak.services.user.User
 import com.lolaspeak.lolaspeak.services.user.UserInput
-import java.lang.Integer
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.ceil
@@ -57,7 +56,7 @@ class WordsPracticeInteractor(
     remoteConfigService: RemoteConfigServiceInput,
     private val wordsCollectionKind: WordsCollectionKind,
     private val packId: Int,
-    private val words: List<Integer>,
+    private val words: List<Int>,
     private val difficulty: String,
     private val wordsCount: Int,
     private val journeyItemId: Int,
@@ -143,7 +142,7 @@ class WordsPracticeInteractor(
                             wordsType = wordsCollectionKind,
                         ),
                     )
-            } as? WordsPracticeDataResponse
+            }
 
             nextPracticeJob?.await()
 
@@ -152,7 +151,7 @@ class WordsPracticeInteractor(
                 return@launch
             }
 
-            theoryId = wordsPracticeData.theoryId?.toInt()
+            theoryId = wordsPracticeData.theoryId
             if (grammarTopicId == 0) {
                 nextPractice = wordsPracticeData.nextPractice
             }
@@ -199,7 +198,6 @@ class WordsPracticeInteractor(
             } else {
                 mixpanelAnalytics.WORDS_START_DAILY_PRACTICE(difficulty, wordsCount, source, journeyType)
             }
-            val packIdForAnalytics = packId.takeIf { it != 0 }?.let { Integer(it) }
             val wordsStartSource = when {
                 source == Source.JOURNEY -> WordsStartSource.JOURNEY
                 grammarTopicId != 0 -> WordsStartSource.GRAMMAR
@@ -211,7 +209,7 @@ class WordsPracticeInteractor(
             internalAnalyticsV2.wordsStart(
                 wordsStartSource,
                 practiceSessionId,
-                packIdForAnalytics ?: Integer(0),
+                packId,
             )
         }
     }
@@ -494,9 +492,9 @@ class WordsPracticeInteractor(
     override fun closeAfterReward(completedIds: List<Int>) {
         launch(Dispatchers.IO) {
             val quality = correctAnswerIds.size.toFloat() / practiceItems.size
-            internalAnalyticsV2.wordsFinish(practiceSessionId, quality, completedIds.map { java.lang.Integer(it) })
+            internalAnalyticsV2.wordsFinish(practiceSessionId, quality, completedIds)
         }
-        presenter.presentActivityPackIdAndWordsResult(packId, words.map { it.toInt() })
+        presenter.presentActivityPackIdAndWordsResult(packId, words)
         close()
     }
 

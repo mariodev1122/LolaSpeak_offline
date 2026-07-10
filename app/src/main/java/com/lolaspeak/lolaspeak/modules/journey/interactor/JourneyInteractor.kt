@@ -280,9 +280,9 @@ class JourneyInteractor(
         val journeyData = when {
             newJourney -> {
                 val response = if (selectedSectionId != -1 && selectedSectionId != inProgressSectionId) {
-                    journeyNetworking.getJourneysNewFlow(selectedSectionId) as? JourneyResponseV4
+                    journeyNetworking.getJourneysNewFlow(selectedSectionId)
                 } else {
-                    val defaultResponse = journeyNetworking.getJourneysNewFlow() as? JourneyResponseV4
+                    val defaultResponse = journeyNetworking.getJourneysNewFlow()
                     if (defaultResponse != null) {
                         val currentSectionId = defaultResponse.journeySections.currentSection.id
                         inProgressSectionId = currentSectionId
@@ -293,7 +293,7 @@ class JourneyInteractor(
                 response?.let { JourneyData(it) }
             }
             else -> {
-                val response = journeyNetworking.getJourneysOldFlow() as? JourneyResponse
+                val response = journeyNetworking.getJourneysOldFlow()
                 response?.let { JourneyData(it) }
             }
         }
@@ -387,24 +387,11 @@ class JourneyInteractor(
                     ?: JourneyItemState.UNDEFINED
                 items.add(
                     JourneyItem(
-                        courseId = 0,
-                        coverImage = "",
-                        coverVideo = "",
-                        englishLevel = "",
-                        id = 0,
-                        improveEpisodesPronunciation = false,
-                        isGuidedSpeaking = false,
-                        isLoscarMode = false,
-                        itemId = 0,
-                        largePreviewImage = "",
-                        largePreviewVideo = "",
-                        sectionName = section.name.orEmpty(),
+                        sectionName = section.name,
                         sectionNumber = sectionNumber,
                         type = if (newJourney) JourneyItemType.UNIT_NEW else JourneyItemType.UNIT,
-                        unitId = 0,
                         unitName = unit.name.orEmpty(),
                         unitNumber = unitNumber,
-                        useReadAndSpeakMode = false,
                         state = firstItemState,
                         showChangeFilter = unit.items.isEmpty(),
                     ),
@@ -486,7 +473,7 @@ class JourneyInteractor(
             itemId = itemId,
             largePreviewImage = largePreviewImage.orEmpty(),
             largePreviewVideo = largePreviewVideo.orEmpty(),
-            sectionName = section.name.orEmpty(),
+            sectionName = section.name,
             sectionNumber = sectionNumber,
             type = JourneyItemType.parseFromJourney(type, guidedSpeaking, newJourney),
             unitId = unitId,
@@ -804,7 +791,7 @@ class JourneyInteractor(
             }
             val resultData = leaderboardResult?.data ?: return@launch
             withContext(Dispatchers.Main) {
-                presenter.presentLeaderboardResult(resultData.toPresentationModel())
+                presenter.presentLeaderboardResult(LeaderboardResultData(resultData))
             }
         }
     }
@@ -944,15 +931,4 @@ class JourneyInteractor(
             journeyItem.type == JourneyItemType.FREE_SPEAKING,
         )
     }
-}
-
-private fun NetworkLeaderboardResultData.toPresentationModel(): LeaderboardResultData {
-    return LeaderboardResultData(
-        lowerLeague = LeaderboardResultLeague(lowerLeague.image.orEmpty(), lowerLeague.name.orEmpty()),
-        newLeague = LeaderboardResultLeague(newLeague.image.orEmpty(), newLeague.name.orEmpty()),
-        position = position,
-        upperLeague = LeaderboardResultLeague(upperLeague.image.orEmpty(), upperLeague.name.orEmpty()),
-        user = LeaderboardResultUser(user.avatar.orEmpty(), user.username.orEmpty()),
-        zone = LeaderboardZone.parse(zone),
-    )
 }

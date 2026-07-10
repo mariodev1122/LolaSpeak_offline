@@ -12,7 +12,7 @@ data class EpisodeInfoData(
     val courseTitle: String,
     val id: Int,
     val name: String,
-    val progress: EpisodeInfoProgress,
+    val progress: EpisodeInfoProgress?,
     @SerializedName("tips_count")
     val tipsCount: Int
 ) : Parcelable

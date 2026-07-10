@@ -7,5 +7,5 @@ data class WordsStartProperties(
     val practiceSessionId: String,
     val source: WordsStartSource,
     @SerializedName("topic_id")
-    val topicId: Integer
+    val topicId: Int
 )

@@ -173,14 +173,14 @@ class ProfileActivity : LocalizedActivity(), ProfileActivityInput {
         streaksCount: Int,
         freezeCount: Int,
         streaks: List<StreakData>,
-        challengeStreaksDays: List<java.lang.Integer>,
+        challengeStreaksDays: List<Int>,
         challengeStreaksProgress: Int,
     ) {
         binding.usersStreak.setData(
             streaksCount,
             freezeCount,
             streaks,
-            challengeStreaksDays.map { it.toInt() },
+            challengeStreaksDays,
             challengeStreaksProgress,
         )
     }

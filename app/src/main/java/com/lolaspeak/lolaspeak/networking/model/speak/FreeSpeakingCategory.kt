@@ -7,7 +7,7 @@ data class FreeSpeakingCategory(
     val image: String?,
     val name: String,
     val position: Int,
-    val progress: FreeSpeakingCategoryProgress,
+    val progress: FreeSpeakingCategoryProgress?,
     @SerializedName("small_image")
     val smallImage: String?,
     val topics: List<FreeSpeakingTopicItem>

@@ -73,9 +73,6 @@ class GiftForYouModal : EdgeToEdgeBottomSheetDialogFragment() {
         const val CONTINUE_RESULT_KEY = "CONTINUE_RESULT_KEY"
         const val ACTIVITY_SOURCE_PARAM = "ACTIVITY_SOURCE_PARAM"
 
-        @JvmField
-        val INSTANCE = Companion
-
         fun newInstance(source: Source): GiftForYouModal {
             return GiftForYouModal().apply {
                 arguments = bundleOf(ACTIVITY_SOURCE_PARAM to source)

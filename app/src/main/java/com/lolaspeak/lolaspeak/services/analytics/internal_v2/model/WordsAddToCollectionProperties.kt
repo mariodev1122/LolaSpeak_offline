@@ -4,7 +4,7 @@ import com.google.gson.annotations.SerializedName
 
 data class WordsAddToCollectionProperties(
     @SerializedName("collection_id")
-    val collectionId: Integer,
+    val collectionId: Int,
     @SerializedName("word_id")
     val wordId: Int
 )

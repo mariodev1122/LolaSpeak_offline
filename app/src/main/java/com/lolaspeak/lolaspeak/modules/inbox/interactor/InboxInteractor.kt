@@ -25,7 +25,7 @@ class InboxInteractor(
     override fun initialize() {
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val inboxResponseData = inboxNetworking.fetchInboxData() as? InboxResponseData
+            val inboxResponseData = inboxNetworking.fetchInboxData()
             if (inboxResponseData != null) {
                 val inboxItems = inboxResponseData.data.map { preview ->
                     InboxItem(

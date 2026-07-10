@@ -109,8 +109,8 @@ class PronunciationInteractor(
                 return@launch
             }
             internalAnalyticsV2.pronunciationStart(
-                if (packId != 0) Integer(packId) else null as Integer,
-                if (episodeId != 0) Integer(episodeId) else null as Integer,
+                packId,
+                packId,
                 practiceSessionId,
                 source == Source.JOURNEY,
             )

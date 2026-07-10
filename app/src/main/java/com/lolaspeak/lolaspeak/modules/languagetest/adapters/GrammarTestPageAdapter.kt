@@ -87,7 +87,7 @@ class GrammarTestPageAdapter(
                 GrammarTestItemType.MULTIPLE_CHOICE -> LanguageTestOptionType.IMAGE_BUTTON
                 GrammarTestItemType.FILL_IN_BLANK -> LanguageTestOptionType.NARROW_TEXT_BUTTON
             }
-            grammarOption.toLanguageTestOption(item, optionType, grammarOption.id == selectedOption?.id)
+            LanguageTestOption(grammarOption, optionType, grammarOption.id == selectedOption?.id)
         }
 
         private fun getFillInBlankItems(
@@ -117,20 +117,6 @@ class GrammarTestPageAdapter(
             }
         }
     }
-
-    private fun GrammarTestItemOption.toLanguageTestOption(
-        item: GrammarTestItem,
-        type: LanguageTestOptionType,
-        selected: Boolean,
-    ): LanguageTestOption = LanguageTestOption(
-        correctPosition = 0,
-        id = id,
-        image = emoji.orEmpty(),
-        isCorrect = id == item.correctAnswer,
-        selected = selected,
-        text = text,
-        type = type,
-    )
 
     private class ItemDiffCallBack : DiffUtil.ItemCallback<GrammarTestItem>() {
         override fun areItemsTheSame(oldItem: GrammarTestItem, newItem: GrammarTestItem): Boolean =

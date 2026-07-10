@@ -4,7 +4,7 @@ import com.lolaspeak.lolaspeak.networking.model.speak.PhrasePack
 
 data class PhrasePackListItem(
     val available: Boolean,
-    val categories: List<Integer>,
+    val categories: List<Int>,
     val completed: Boolean,
     val completedPhrasesCount: Int,
     val cover: String,

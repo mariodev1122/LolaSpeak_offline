@@ -182,9 +182,9 @@ class InternalAnalyticsV2(
         sendEvent(
             EventKind.TIPS_OPEN,
             TipsOpenProperties(
-                episodeId = episodeId?.let { Integer(it) } ?: Integer(0),
+                episodeId = episodeId,
                 fromJourney = fromJourney,
-                ids = ids.map { Integer(it) },
+                ids = ids,
                 practiceSessionId = practiceSessionId,
             ),
         )
@@ -230,8 +230,8 @@ class InternalAnalyticsV2(
     }
 
     override suspend fun pronunciationStart(
-        phrasePackId: Integer,
-        episodeId: Integer,
+        phrasePackId: Int?,
+        episodeId: Int?,
         practiceSessionId: String,
         fromJourney: Boolean,
     ) {
@@ -266,10 +266,10 @@ class InternalAnalyticsV2(
     }
 
     override suspend fun wordsAddToPractice(ids: List<Int>) {
-        sendEvent(EventKind.WORDS_ADD_TO_PRACTICE, WordsAddToPracticeProperties(ids = ids.map { Integer(it) }))
+        sendEvent(EventKind.WORDS_ADD_TO_PRACTICE, WordsAddToPracticeProperties(ids))
     }
 
-    override suspend fun wordsStart(source: WordsStartSource, practiceSessionId: String, topicId: Integer) {
+    override suspend fun wordsStart(source: WordsStartSource, practiceSessionId: String, topicId: Int) {
         sendEvent(
             EventKind.WORDS_START,
             WordsStartProperties(
@@ -290,7 +290,7 @@ class InternalAnalyticsV2(
         )
     }
 
-    override suspend fun wordsFinish(practiceSessionId: String, quality: Float, wordsLearnedIds: List<Integer>) {
+    override suspend fun wordsFinish(practiceSessionId: String, quality: Float, wordsLearnedIds: List<Int>) {
         sendEvent(EventKind.WORDS_FINISH, WordsFinishProperties(practiceSessionId, quality, wordsLearnedIds))
     }
 
@@ -310,8 +310,8 @@ class InternalAnalyticsV2(
             FirstLaunchEventProblemProperties(
                 error = error,
                 errorMessage = errorMessage,
-                eventVersion = Integer(eventVersion),
-                totalCores = Integer(totalCores),
+                eventVersion = eventVersion,
+                totalCores = totalCores,
                 screenDiagInch = screenDiagInch,
             ),
         )
@@ -332,7 +332,7 @@ class InternalAnalyticsV2(
             OnboardingFinishedProperties(
                 age = age,
                 engagementRate = engagementRate,
-                how = Integer(how),
+                how = how,
                 language = language,
                 notificationEnabled = notificationEnabled,
                 preferredPracticeTimeMinutes = preferredPracticeTimeMinutes,
@@ -379,9 +379,9 @@ class InternalAnalyticsV2(
         sendEvent(
             EventKind.PRACTICE_RATE,
             PracticeRateProperties(
-                journeyItemId = Integer(journeyItemId),
+                journeyItemId = journeyItemId,
                 journeyPracticeType = journeyPracticeType,
-                rate = rate?.let { Integer(it) } ?: Integer(0),
+                rate = rate ?: 0,
                 source = source,
             ),
         )
@@ -415,7 +415,7 @@ class InternalAnalyticsV2(
         sendEvent(EventKind.WORDS_CREATE_COLLECTION, WordsCreateCollectionProperties(collectionId))
     }
 
-    override suspend fun wordsAddToCollection(wordId: Int, collectionId: Integer) {
+    override suspend fun wordsAddToCollection(wordId: Int, collectionId: Int) {
         sendEvent(
             EventKind.WORDS_ADD_TO_COLLECTION,
             WordsAddToCollectionProperties(

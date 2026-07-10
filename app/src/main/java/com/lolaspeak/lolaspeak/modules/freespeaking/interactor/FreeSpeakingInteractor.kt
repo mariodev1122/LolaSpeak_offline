@@ -169,16 +169,7 @@ class FreeSpeakingInteractor(
                 flatItems.add(uiItem)
                 uiItem
             }
-            FreeSpeakingProgramSection(
-                id = section.id,
-                name = section.name,
-                image = section.image.orEmpty(),
-                available = section.available,
-                completed = section.completed,
-                locked = section.locked,
-                expanded = false,
-                items = items,
-            )
+            FreeSpeakingProgramSection(section, false, items)
         }
 
         if (isFirstLoad.getAndSet(false) || expandedSectionIndex == -1) {

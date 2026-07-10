@@ -199,7 +199,7 @@ class PaywallService(
                 subscriptionSource = SubscriptionSource.parse(data.subscriptionSource),
             )
         } catch (_: Exception) {
-            SubscriptionData(isSubscribed = false, subscriptionSource = SubscriptionSource.UNDEFINED)
+            SubscriptionData()
         }
     }
 

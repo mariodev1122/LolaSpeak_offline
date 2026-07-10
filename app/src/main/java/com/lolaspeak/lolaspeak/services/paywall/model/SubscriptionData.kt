@@ -2,8 +2,6 @@ package com.lolaspeak.lolaspeak.services.paywall.model
 
 
 data class SubscriptionData(
-    val isSubscribed: Boolean,
-    val subscriptionSource: SubscriptionSource
-) {
-    constructor() : this(isSubscribed = false, subscriptionSource = SubscriptionSource.UNDEFINED)
-}
+    val isSubscribed: Boolean = false,
+    val subscriptionSource: SubscriptionSource = SubscriptionSource.UNDEFINED
+)

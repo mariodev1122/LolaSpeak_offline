@@ -32,7 +32,7 @@ object WordsPracticeConfigurator {
                 RemoteConfigService(),
                 getWordsCollectionKind(activity),
                 getPackId(activity),
-                getWords(activity).map { java.lang.Integer(it) },
+                getWords(activity),
                 getDifficulty(activity),
                 getWordsCount(activity),
                 getJourneyItemId(activity),

@@ -6,7 +6,7 @@ data class SentenceToWordsResponseItem(
     val id: Int,
     val favorites: Boolean,
     val word: String,
-    val lemma: Lemma,
+    val lemma: Lemma?,
     val transcription: String?,
     val translation: String?,
     @SerializedName("voice_over")

@@ -23,5 +23,5 @@ data class FreeSpeakingChatMessage(
     @SerializedName("improved_sentence_list")
     val improvedSentenceList: List<String>?,
     val quality: Float?,
-    val nativeness: GrammarResult.Nativeness
+    val nativeness: GrammarResult.Nativeness?
 )

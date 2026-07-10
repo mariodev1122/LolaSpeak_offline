@@ -17,7 +17,7 @@ data class AchievementItem(
     var inProgressAmount: Int = 0,
     val totalAmount: Int = 0,
     val level: Int = 0,
-    val courseId: Int = 0,
+    val courseId: Int = -1,
     var isSeeMoreItem: Boolean = false,
 ) : Parcelable {
 

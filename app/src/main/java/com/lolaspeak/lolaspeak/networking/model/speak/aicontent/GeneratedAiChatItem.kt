@@ -13,7 +13,7 @@ data class GeneratedAiChatItem(
     val isAiTask: Boolean,
     @SerializedName("max_users_phrase_count")
     val maxUsersPhraseCount: Int?,
-    val progress: FreeSpeakingItemProgress,
+    val progress: FreeSpeakingItemProgress?,
     @SerializedName("show_first")
     val showFirst: Boolean,
     @SerializedName("small_image")

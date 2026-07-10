@@ -6,7 +6,7 @@ data class OnboardingFinishedProperties(
     val age: String,
     @SerializedName("engagement_rate")
     val engagementRate: Float,
-    val how: Integer,
+    val how: Int,
     val language: String,
     @SerializedName("notification_enabled")
     val notificationEnabled: Boolean,

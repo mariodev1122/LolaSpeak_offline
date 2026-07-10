@@ -23,7 +23,7 @@ class ProfilePresenter(
         activity.get()?.displayLoginButtons(isAnonymousUser)
     }
 
-    override fun presentUserStreak(streaksCount: Int, freezeCount: Int, streaks: List<StreakData>, challengeStreaksDays: List<Integer>, challengeStreaksProgress: Int) {
+    override fun presentUserStreak(streaksCount: Int, freezeCount: Int, streaks: List<StreakData>, challengeStreaksDays: List<Int>, challengeStreaksProgress: Int) {
         activity.get()?.displayUserStreak(streaksCount, freezeCount, streaks, challengeStreaksDays, challengeStreaksProgress)
     }
 

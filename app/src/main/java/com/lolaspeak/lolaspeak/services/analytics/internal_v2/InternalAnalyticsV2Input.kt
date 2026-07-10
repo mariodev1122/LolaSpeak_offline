@@ -33,7 +33,7 @@ interface InternalAnalyticsV2Input {
     suspend fun pressInvite(): Any
     suspend fun pronunciationClose(str: String, f: Float, f2: Float): Any
     suspend fun pronunciationFinish(str: String, f: Float): Any
-    suspend fun pronunciationStart(num: Integer, num2: Integer, str: String, z: Boolean): Any
+    suspend fun pronunciationStart(num: Int?, num2: Int?, str: String, z: Boolean): Any
     suspend fun signIn(str: String): Any
     suspend fun signInTry(str: String): Any
     suspend fun studyBuddyNewWordsTest(z: Boolean, list: List<StudyBuddyWord>, list2: List<StudyBuddyWordResult>): Any
@@ -44,10 +44,10 @@ interface InternalAnalyticsV2Input {
     suspend fun watchVideoFinish(str: String): Any
     suspend fun watchVideoStart(i: Int, str: String, z: Boolean): Any
     suspend fun wordAlgoTest(newOldTestVariant: NewOldTestVariant, f: Float): Any
-    suspend fun wordsAddToCollection(i: Int, num: Integer): Any
+    suspend fun wordsAddToCollection(i: Int, num: Int): Any
     suspend fun wordsAddToPractice(list: List<Int>): Any
     suspend fun wordsClose(str: String, f: Float): Any
     suspend fun wordsCreateCollection(i: Int): Any
-    suspend fun wordsFinish(str: String, f: Float, list: List<Integer>): Any
-    suspend fun wordsStart(wordsStartSource: WordsStartSource, str: String, num: Integer): Any
+    suspend fun wordsFinish(str: String, f: Float, list: List<Int>): Any
+    suspend fun wordsStart(wordsStartSource: WordsStartSource, str: String, num: Int): Any
 }

@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.modules.wordspractice.model
 
-import androidx.media3.common.MimeTypes
 import com.lolaspeak.lolaspeak.networking.model.words.practice.WordsPracticeItemOption
 
 data class WordAudioItem(

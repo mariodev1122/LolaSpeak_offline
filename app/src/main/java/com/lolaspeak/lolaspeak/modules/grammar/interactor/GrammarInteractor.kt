@@ -189,7 +189,7 @@ class GrammarInteractor(
             }
             val resultData = leaderboardResult?.data ?: return@launch
             withContext(Dispatchers.Main) {
-                presenter.presentLeaderboardResult(resultData.toPresentationModel())
+                presenter.presentLeaderboardResult(LeaderboardResultData(resultData))
             }
         }
     }
@@ -375,15 +375,4 @@ class GrammarInteractor(
     override fun requestPaywallFromBadge() = presenter.presentPaywall(Source.PAYWALL_BADGE)
 
     override fun requestGiftPurchaseScreen() = presenter.presentGiftPurchaseScreen()
-}
-
-private fun NetworkLeaderboardResultData.toPresentationModel(): LeaderboardResultData {
-    return LeaderboardResultData(
-        lowerLeague = LeaderboardResultLeague(lowerLeague.image.orEmpty(), lowerLeague.name.orEmpty()),
-        newLeague = LeaderboardResultLeague(newLeague.image.orEmpty(), newLeague.name.orEmpty()),
-        position = position,
-        upperLeague = LeaderboardResultLeague(upperLeague.image.orEmpty(), upperLeague.name.orEmpty()),
-        user = LeaderboardResultUser(user.avatar.orEmpty(), user.username.orEmpty()),
-        zone = LeaderboardZone.parse(zone),
-    )
 }

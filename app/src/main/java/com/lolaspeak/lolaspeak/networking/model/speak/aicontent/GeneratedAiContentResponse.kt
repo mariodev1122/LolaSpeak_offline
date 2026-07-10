@@ -1,11 +1,10 @@
 package com.lolaspeak.lolaspeak.networking.model.speak.aicontent
 
-import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.annotations.SerializedName
 
 data class GeneratedAiContentResponse(
     val available: Boolean,
-    val content: GeneratedAiContent,
+    val content: GeneratedAiContent?,
     @SerializedName("content_type")
     val contentType: String?,
     @SerializedName("exceeded_limit")

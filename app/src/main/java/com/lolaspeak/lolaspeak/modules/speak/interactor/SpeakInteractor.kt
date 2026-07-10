@@ -239,7 +239,7 @@ class SpeakInteractor(
             }
             val resultData = leaderboardResult?.data ?: return@launch
             withContext(Dispatchers.Main) {
-                presenter.presentLeaderboardResult(resultData.toPresentationModel())
+                presenter.presentLeaderboardResult(LeaderboardResultData(resultData))
             }
         }
     }
@@ -328,7 +328,7 @@ class SpeakInteractor(
             AiContentType.WORDS -> {
                 val item = lastGeneratedAiContent?.aiWordsItem ?: return
                 if (item.started && item.ids != null) {
-                    presenter.presentWordsPractice(item.ids.map { it.toInt() })
+                    presenter.presentWordsPractice(item.ids)
                 } else {
                     presenter.presentWordsToLearn(item.id)
                 }
@@ -469,15 +469,4 @@ class SpeakInteractor(
         }
     }
 
-}
-
-private fun NetworkLeaderboardResultData.toPresentationModel(): LeaderboardResultData {
-    return LeaderboardResultData(
-        lowerLeague = LeaderboardResultLeague(lowerLeague.image.orEmpty(), lowerLeague.name.orEmpty()),
-        newLeague = LeaderboardResultLeague(newLeague.image.orEmpty(), newLeague.name.orEmpty()),
-        position = position,
-        upperLeague = LeaderboardResultLeague(upperLeague.image.orEmpty(), upperLeague.name.orEmpty()),
-        user = LeaderboardResultUser(user.avatar.orEmpty(), user.username.orEmpty()),
-        zone = LeaderboardZone.parse(zone),
-    )
 }

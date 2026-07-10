@@ -116,10 +116,10 @@ class WordsInteractor(
         }
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val wordsData = wordsNetworking.getWordsData() as? WordsDataResponse ?: return@launch
+            val wordsData = wordsNetworking.getWordsData() ?: return@launch
             isInitialized = true
-            val subscriptionData = paywallService.getSubscriptionData() as? com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionData
-            val isSubscribed = subscriptionData?.isSubscribed == true
+            val subscriptionData = paywallService.getSubscriptionData()
+            val isSubscribed = subscriptionData.isSubscribed
 
             wordsOffsets = wordsData.offsets
             unspeakableWordsCount = wordsData.unspeakableWordsCount
@@ -131,21 +131,10 @@ class WordsInteractor(
             secondsNextPractice = wordsData.secondsNextPractice
             isVocabularyTestCompleted = wordsData.isVocabularyTestCompleted
 
-            val achievements = wordsData.achievements.map { it.toAchievementItem() }
-            val categories = wordsData.categories.map { it.toWordsCategory(isSubscribed) }
-            val favoritesPack = WordsPack(
-                cover = "",
-                emoji = "",
-                englishLevel = "",
-                id = 0,
-                isAvailable = true,
-                title = "",
-                wordsCollectionKind = WordsCollectionKind.FAVORITES,
-                wordsCompleted = wordsData.favoritesPack.progress.completed,
-                wordsInProgress = wordsData.favoritesPack.progress.inProgress,
-                wordsTotal = wordsData.wordsFavCount,
-            )
-            val userPacks = listOf(favoritesPack) + wordsData.userPacks.map { it.toWordsPack() }
+            val achievements = wordsData.achievements.mapIndexed { i, it ->  it.toAchievementItem(i+1) }
+            val categories = wordsData.categories.map { WordsCategory(it, isSubscribed) }
+            val favoritesPack = WordsPack(wordsData.favoritesPack)
+            val userPacks = listOf(favoritesPack) + wordsData.userPacks.map { WordsPack(it) }
 
             withContext(Dispatchers.Main) {
                 presenter.presentAchievements(achievements)
@@ -221,7 +210,7 @@ class WordsInteractor(
             }
             val resultData = leaderboardResult?.data ?: return@launch
             withContext(Dispatchers.Main) {
-                presenter.presentLeaderboardResult(resultData.toPresentationModel())
+                presenter.presentLeaderboardResult(LeaderboardResultData(resultData))
             }
         }
     }
@@ -458,7 +447,7 @@ class WordsInteractor(
         presenter.presentGiftPurchaseScreen()
     }
 
-    private fun WordsAchievement.toAchievementItem(): AchievementItem {
+    private fun WordsAchievement.toAchievementItem(level: Int): AchievementItem {
         return AchievementItem(
             kind = AchievementKind.UNSPEAKABLE,
             state = AchievementState.parse(state),
@@ -468,56 +457,7 @@ class WordsInteractor(
             completedAmount = completedAmount,
             inProgressAmount = inProgressAmount,
             totalAmount = totalAmount,
-            level = id,
+            level = level,
         )
     }
-
-    private fun NetworkWordsCategory.toWordsCategory(isSubscribed: Boolean): WordsCategory {
-        return WordsCategory(
-            id = id,
-            title = title.orEmpty(),
-            packs = packs.map { it.toWordsPack(isSubscribed || availableForFree) },
-        )
-    }
-
-    private fun WordsBuildInPack.toWordsPack(isAvailable: Boolean): WordsPack {
-        return WordsPack(
-            cover = cover.orEmpty(),
-            emoji = "",
-            englishLevel = englishLevel.orEmpty(),
-            id = id,
-            isAvailable = isAvailable || availableForFree,
-            title = title.orEmpty(),
-            wordsCollectionKind = WordsCollectionKind.PACKS,
-            wordsCompleted = progress.completed,
-            wordsInProgress = progress.inProgress,
-            wordsTotal = wordsCount,
-        )
-    }
-
-    private fun WordsUserPack.toWordsPack(): WordsPack {
-        return WordsPack(
-            cover = "",
-            emoji = emoji.orEmpty(),
-            englishLevel = "",
-            id = id,
-            isAvailable = true,
-            title = title.orEmpty(),
-            wordsCollectionKind = WordsCollectionKind.USER_PACKS,
-            wordsCompleted = progress.completed,
-            wordsInProgress = progress.inProgress,
-            wordsTotal = progress.total,
-        )
-    }
-}
-
-private fun NetworkLeaderboardResultData.toPresentationModel(): LeaderboardResultData {
-    return LeaderboardResultData(
-        lowerLeague = LeaderboardResultLeague(lowerLeague.image.orEmpty(), lowerLeague.name.orEmpty()),
-        newLeague = LeaderboardResultLeague(newLeague.image.orEmpty(), newLeague.name.orEmpty()),
-        position = position,
-        upperLeague = LeaderboardResultLeague(upperLeague.image.orEmpty(), upperLeague.name.orEmpty()),
-        user = LeaderboardResultUser(user.avatar.orEmpty(), user.username.orEmpty()),
-        zone = LeaderboardZone.parse(zone),
-    )
 }

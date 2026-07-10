@@ -6,7 +6,7 @@ import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarNextPractice
 data class WordsPracticeDataResponse(
     val data: List<WordsPracticeItem>,
     @SerializedName("next_practice")
-    val nextPractice: GrammarNextPractice,
+    val nextPractice: GrammarNextPractice?,
     @SerializedName("repeat_data")
     val repeatData: List<WordsPracticeItem>?,
     @SerializedName("theory_id")

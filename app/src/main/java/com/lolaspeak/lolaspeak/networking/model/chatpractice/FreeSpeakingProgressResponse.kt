@@ -9,7 +9,7 @@ data class FreeSpeakingProgressResponse(
     @SerializedName("avg_cefr")
     val averageLevel: String?,
     val completed: Boolean,
-    val message: FreeSpeakingChatMessage,
+    val message: FreeSpeakingChatMessage?,
     @SerializedName("nativeness_percent")
     val nativeness: Float?,
     @SerializedName("quality_avg")

@@ -80,7 +80,7 @@ class ProfileInteractor(
             val leaderboardMyXp = leaderboardDeferred.await()
             if (progressData != null && leaderboardMyXp != null) {
                 currentStreakCount = progressData.currentStreaksCount
-                lastAvailableIconNumber = progressData.lastAvailableIconNumber?.toInt() ?: -1
+                lastAvailableIconNumber = progressData.lastAvailableIconNumber ?: -1
                 leaderboardButtonsData = LeaderboardButtonsData(leaderboardMyXp)
                 withContext(Dispatchers.Main) {
                     updateProfileUI(progressData, isSubscribed)
@@ -171,12 +171,8 @@ class ProfileInteractor(
                 bigImage = achievement.bigImage.orEmpty(),
                 shareImage = achievement.shareImage.orEmpty(),
                 currentAmount = achievement.amount,
-                completedAmount = 0,
-                inProgressAmount = 0,
                 totalAmount = achievement.totalAmount,
-                level = index + 1,
-                courseId = 0,
-                isSeeMoreItem = false,
+                level = index + 1
             )
         }
     }

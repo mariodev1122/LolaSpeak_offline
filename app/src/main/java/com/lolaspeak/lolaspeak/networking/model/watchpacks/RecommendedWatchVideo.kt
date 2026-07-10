@@ -10,6 +10,6 @@ data class RecommendedWatchVideo(
     var coverVideo: String?,
     val id: Int,
     val name: String,
-    val pack: RecommendedWatchPack,
+    val pack: RecommendedWatchPack?,
     val viewed: Boolean
 )

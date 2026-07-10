@@ -17,7 +17,7 @@ data class FullEpisodeInfoData(
     val originalSoundTrack: String?,
     @SerializedName("original_sound_track_without_native")
     val originalSoundTrackWithoutNative: String?,
-    val progress: EpisodeInfoProgress,
+    val progress: EpisodeInfoProgress?,
     @SerializedName("read_and_speak_only")
     val readAndSpeakOnly: Boolean,
     val timeline: List<SegmentData>,

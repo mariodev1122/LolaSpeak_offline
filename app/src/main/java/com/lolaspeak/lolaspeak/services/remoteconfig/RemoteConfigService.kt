@@ -107,11 +107,7 @@ class RemoteConfigService : RemoteConfigServiceInput {
             } catch (_: Exception) {
             }
         }
-        return PronunciationModelSettings(
-            downloadUrl = "",
-            key = "",
-            version = 0,
-        )
+        return PronunciationModelSettings()
     }
 
     override fun getVideoPracticeWizardSpeedSettings(): VideoPracticeWizardSpeedSettings {

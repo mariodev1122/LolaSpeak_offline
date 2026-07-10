@@ -188,7 +188,7 @@ class MainInteractor(
     }
 
     private suspend fun updateSelectedLanguages() {
-        val response = languagesNetworking.getSelectedLanguages() as? SelectedLanguagesResponse ?: return
+        val response = languagesNetworking.getSelectedLanguages() ?: return
         response.language?.let { language ->
             localStorage.currentLanguage = language.iso
             localStorage.currentLanguageName = language.name.orEmpty()

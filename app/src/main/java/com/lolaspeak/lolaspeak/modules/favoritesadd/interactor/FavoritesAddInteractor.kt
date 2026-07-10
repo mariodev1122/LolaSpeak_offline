@@ -196,11 +196,11 @@ class FavoritesAddInteractor(
             if (result != null) {
                 when (wordsCollectionKind) {
                     WordsCollectionKind.FAVORITES -> {
-                        internalAnalyticsV2.wordsAddToCollection(itemToAdd.id, null as Integer)
+                        internalAnalyticsV2.wordsAddToCollection(itemToAdd.id, 0)
                         mixpanelAnalytics.WORDS_COLLECTIONS_ADD_WORD(AddWordsCollectionKind.FAVORITES)
                     }
                     WordsCollectionKind.USER_PACKS -> {
-                        internalAnalyticsV2.wordsAddToCollection(itemToAdd.id, Integer(wordsUserPackId))
+                        internalAnalyticsV2.wordsAddToCollection(itemToAdd.id, wordsUserPackId)
                         mixpanelAnalytics.WORDS_COLLECTIONS_ADD_WORD(AddWordsCollectionKind.USER_COLLECTION)
                     }
                     else -> Unit

@@ -55,8 +55,7 @@ class SettingsInteractor(
 ) : SettingsInteractorInput, CoroutineScope by MainScope() {
 
     private var newJourneyFlow: Boolean = false
-    private var subscriptionData: SubscriptionData =
-        SubscriptionData(isSubscribed = false, subscriptionSource = SubscriptionSource.UNDEFINED)
+    private var subscriptionData: SubscriptionData = SubscriptionData()
     private var hasGiftPurchases: Boolean = false
     private var hasFamilyPlan: Boolean = false
     private var notificationsPermissionGranted: Boolean = false
@@ -68,23 +67,12 @@ class SettingsInteractor(
         this.notificationsPermissionGranted = notificationsPermissionGranted
         launch(Dispatchers.IO) {
             coroutineScope {
-                val subscriptionDeferred = async {
-                    paywallService.getSubscriptionData() as? SubscriptionData
-                }
-                val usersLevelDeferred = async {
-                    englishLevelNetworking.getUsersLevel()
-                }
-                val giftPurchaseListDeferred = async {
-                    giftPurchaseListNetworking.getGiftPurchaseList() as? GiftPurchaseListResponse
-                }
-                val journeyFlowDeferred = async {
-                    journeyNetworking.getJourneyFlowVersion() as? JourneyFlowData
-                }
-                val familyPlanDeferred = async {
-                    familyPlanListNetworking.getFamilyplanData() as? FamilyPlanDataResponse
-                }
-                subscriptionData = subscriptionDeferred.await()
-                    ?: SubscriptionData(isSubscribed = false, subscriptionSource = SubscriptionSource.UNDEFINED)
+                val subscriptionDeferred = async { paywallService.getSubscriptionData() }
+                val usersLevelDeferred = async { englishLevelNetworking.getUsersLevel() }
+                val giftPurchaseListDeferred = async { giftPurchaseListNetworking.getGiftPurchaseList() }
+                val journeyFlowDeferred = async { journeyNetworking.getJourneyFlowVersion() }
+                val familyPlanDeferred = async { familyPlanListNetworking.getFamilyplanData() }
+                subscriptionData = subscriptionDeferred.await() ?: SubscriptionData()
                 currentEnglishLevel = EnglishLevel.parse(usersLevelDeferred.await()?.level)
                 val giftPurchases = giftPurchaseListDeferred.await()?.purchases
                 hasGiftPurchases = !giftPurchases.isNullOrEmpty()
@@ -282,8 +270,7 @@ class SettingsInteractor(
 
     override fun updateSubscriptionData() {
         launch(Dispatchers.IO) {
-            subscriptionData = paywallService.getSubscriptionData() as? SubscriptionData
-                ?: SubscriptionData(isSubscribed = false, subscriptionSource = SubscriptionSource.UNDEFINED)
+            subscriptionData = paywallService.getSubscriptionData() ?: SubscriptionData()
             withContext(Dispatchers.Main) {
                 presentMenu()
             }

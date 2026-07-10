@@ -73,7 +73,7 @@ class MainRouter(
 
     override fun openGiftForYouModal(source: Source) {
         activity.get()?.let { mainActivity ->
-            GiftForYouModal.INSTANCE.newInstance(source)
+            GiftForYouModal.newInstance(source)
                 .show(mainActivity.supportFragmentManager, GiftForYouModal.TAG)
         }
     }

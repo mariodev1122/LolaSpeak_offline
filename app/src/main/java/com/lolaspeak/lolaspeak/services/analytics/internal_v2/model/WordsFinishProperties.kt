@@ -7,5 +7,5 @@ data class WordsFinishProperties(
     val practiceSessionId: String,
     val quality: Float,
     @SerializedName("words_learned_ids")
-    val wordsLearnedIds: List<Integer>
+    val wordsLearnedIds: List<Int>
 )

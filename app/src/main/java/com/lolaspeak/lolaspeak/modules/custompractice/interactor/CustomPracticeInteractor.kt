@@ -139,7 +139,7 @@ class CustomPracticeInteractor(
                 AiContentType.GRAMMAR_EXERCISE -> presenter.presentGrammarExercise(item.id)
                 AiContentType.GRAMMAR_SPEAKING -> presenter.presentGrammarSpeaking(item.id)
                 AiContentType.WORDS -> {
-                    if (item.started && item.ids.isNotEmpty()) {
+                    if (item.started && !item.ids.isNullOrEmpty()) {
                         presenter.presentWordsPractice(item.ids)
                     } else {
                         presenter.presentWordsToLearn(item.id)
@@ -419,8 +419,8 @@ class CustomPracticeInteractor(
                 }
                 AiContentType.WORDS -> {
                     val item = lastGeneratedAiContent?.aiWordsItem ?: return
-                    if (item.started && item.ids.isNotEmpty()) {
-                        presenter.presentWordsPractice(item.ids.map { it.toInt() })
+                    if (item.started && !item.ids.isNullOrEmpty()) {
+                        presenter.presentWordsPractice(item.ids)
                     } else {
                         presenter.presentWordsToLearn(item.id)
                     }

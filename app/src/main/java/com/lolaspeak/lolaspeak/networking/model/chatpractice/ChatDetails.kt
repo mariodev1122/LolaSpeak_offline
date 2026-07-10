@@ -6,7 +6,7 @@ data class ChatDetails(
     val id: Int,
     @SerializedName("is_user_phrase_map")
     val isUserPhraseMap: List<Boolean?>?,
-    val next: ChatPhrase,
+    val next: ChatPhrase?,
     val partner: ChatDetailsPartner,
     val phrases: List<ChatPhrase>,
     val started: Boolean,

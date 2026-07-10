@@ -4,7 +4,7 @@ import com.google.gson.annotations.SerializedName
 
 data class PhrasePack(
     val available: Boolean,
-    val categories: List<Integer>,
+    val categories: List<Int>,
     val completed: Boolean,
     @SerializedName("completed_phrases_count")
     val completedPhrasesCount: Int,

@@ -7,9 +7,9 @@ data class FirstLaunchEventProblemProperties(
     @SerializedName("error_message")
     val errorMessage: String,
     @SerializedName("event_version")
-    val eventVersion: Integer,
+    val eventVersion: Int,
     @SerializedName("screen_diag_inch")
     val screenDiagInch: Float,
     @SerializedName("total_cores")
-    val totalCores: Integer
+    val totalCores: Int
 )

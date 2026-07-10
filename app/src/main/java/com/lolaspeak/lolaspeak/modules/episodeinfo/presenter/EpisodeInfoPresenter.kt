@@ -18,8 +18,8 @@ class EpisodeInfoPresenter(
         val progress = episode.progress
         val trainingQuality = progress?.trainingQuality
         val tipsCount = episode.tipsCount
-        val tipsPassed = progress?.tipsPassed?.toInt() ?: 0
-        val oscarQuality = progress?.oscarQuality?.toFloat() ?: -1f
+        val tipsPassed = progress?.tipsPassed ?: 0
+        val oscarQuality = progress?.oscarQuality ?: -1f
 
         val trainingState = when {
             trainingQuality == null || trainingQuality == 0f -> EpisodeInfoItem.ButtonState.ACTIVE

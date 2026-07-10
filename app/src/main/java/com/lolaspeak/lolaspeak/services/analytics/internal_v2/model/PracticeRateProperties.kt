@@ -4,9 +4,9 @@ import com.google.gson.annotations.SerializedName
 
 data class PracticeRateProperties(
     @SerializedName("journey_item_id")
-    val journeyItemId: Integer,
+    val journeyItemId: Int,
     @SerializedName("journey_practice_type")
     val journeyPracticeType: String,
-    val rate: Integer,
+    val rate: Int,
     val source: PracticeRateSource
 )

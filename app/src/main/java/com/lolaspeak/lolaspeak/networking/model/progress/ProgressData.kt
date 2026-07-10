@@ -8,7 +8,7 @@ data class ProgressData(
     @SerializedName("activity_time")
     val activityTime: Int,
     @SerializedName("challenge_streaks_days")
-    val challengeStreaksDays: List<Integer>,
+    val challengeStreaksDays: List<Int>,
     @SerializedName("challenge_streaks_progress")
     val challengeStreaksProgress: Int,
     @SerializedName("current_streaks_count")

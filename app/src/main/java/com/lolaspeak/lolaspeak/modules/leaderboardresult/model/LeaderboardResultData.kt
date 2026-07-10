@@ -7,17 +7,17 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class LeaderboardResultData(
-    val lowerLeague: LeaderboardResultLeague,
+    val lowerLeague: LeaderboardResultLeague?,
     val newLeague: LeaderboardResultLeague,
     val position: Int,
-    val upperLeague: LeaderboardResultLeague,
+    val upperLeague: LeaderboardResultLeague?,
     val user: LeaderboardResultUser,
     val zone: LeaderboardZone,
 ) : Parcelable {
     constructor(model: NetworkLeaderboardResultData) : this(
         newLeague = LeaderboardResultLeague(model.newLeague),
-        upperLeague = LeaderboardResultLeague(model.upperLeague),
-        lowerLeague = LeaderboardResultLeague(model.lowerLeague),
+        upperLeague = model.upperLeague?.let { LeaderboardResultLeague(it) },
+        lowerLeague = model.lowerLeague?.let { LeaderboardResultLeague(it) },
         user = LeaderboardResultUser(model.user),
         position = model.position,
         zone = LeaderboardZone.parse(model.zone),
