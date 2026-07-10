@@ -55,7 +55,7 @@ class ReadingChatsInteractor(
         launch(Dispatchers.IO) {
             val chatsResponse = networking.getReadingChats() as? ReadingChatsResponse
             if (chatsResponse == null) {
-                withContext(Dispatchers.Main) { close() }
+                close()
                 return@launch
             }
             readingChatPartners = chatsResponse.data
@@ -163,7 +163,7 @@ class ReadingChatsInteractor(
     private fun getCompletedChatsCount(isGuidedSpeaking: Boolean): Int {
         val allChats = readingChatPartners.flatMap { it.chats }
         return allChats.count { chat ->
-            chat.progress.any { it.isGuidedSpeaking == isGuidedSpeaking && it.completed }
+            chat.progress.firstOrNull { it.isGuidedSpeaking == isGuidedSpeaking }?.completed == true
         }
     }
 

@@ -1,5 +1,6 @@
 package com.lolaspeak.lolaspeak.modules.readingchats.activity
 
+import android.content.res.Resources
 import android.os.Bundle
 import android.view.View
 import android.view.animation.DecelerateInterpolator
@@ -160,14 +161,14 @@ class ReadingChatsActivity : LocalizedActivity(), ReadingChatsActivityInput {
     }
 
     private fun positionChatDifficultyButton() {
+        val density = Resources.getSystem().displayMetrics.density
         val topMargin = (
             (
                 (binding.chatPreviewPagerContainer.height - binding.chatPreviewPager.width) -
-                    (90 * resources.displayMetrics.density).roundToInt()
+                    (90 * density).roundToInt()
                 ) / 2
-            ) + binding.chatPreviewPager.width + (32 * resources.displayMetrics.density).roundToInt()
-        val maxTop = binding.chatPreviewPagerContainer.height -
-            (88 * resources.displayMetrics.density).roundToInt()
+            ) + binding.chatPreviewPager.width + (32 * density).roundToInt()
+        val maxTop = binding.chatPreviewPagerContainer.height - (88 * density).roundToInt()
         val layoutParams = binding.chatDifficultyButtonContainer.layoutParams as ConstraintLayout.LayoutParams
         layoutParams.topMargin = min(topMargin, maxTop)
         binding.chatDifficultyButtonContainer.layoutParams = layoutParams
