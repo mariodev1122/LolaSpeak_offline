@@ -61,7 +61,7 @@ class FamilyPlanAddActivity : LocalizedActivity(), FamilyPlanAddActivityInput {
         binding.backButton.setOnClickListener {
             interactor.close()
         }
-        binding.textEdit.background = BackgroundFactory.textInput(this, 24f, 1f)
+        binding.textEdit.background = BackgroundFactory.textInput(this)
         binding.textEdit.setOnEditorActionListener { textView, actionId, _ ->
             if (actionId != EditorInfo.IME_ACTION_SEND) {
                 return@setOnEditorActionListener false
@@ -70,7 +70,7 @@ class FamilyPlanAddActivity : LocalizedActivity(), FamilyPlanAddActivityInput {
             interactor.requestAddAccount(textView.text.toString())
             true
         }
-        binding.sendButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        binding.sendButton.background = BackgroundFactory.primaryButton(this)
         binding.sendButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.requestAddAccount(binding.textEdit.text?.toString().orEmpty())
