@@ -2,10 +2,7 @@ package com.lolaspeak.lolaspeak.modules.cancelsubscription.activity
 
 import android.os.Bundle
 import android.view.View
-import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
-import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
@@ -57,16 +54,10 @@ class CancelSubscriptionActivity : LocalizedActivity(), CancelSubscriptionActivi
             val systemInsets = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout(),
             )
-            binding.reasonsContainer.setPadding(
-                binding.reasonsContainer.paddingLeft,
-                systemInsets.top,
-                binding.reasonsContainer.paddingRight,
-                binding.reasonsContainer.paddingBottom,
-            )
             if (imeVisible) {
                 binding.root.setPadding(
                     binding.root.paddingLeft,
-                    binding.root.paddingTop,
+                    systemInsets.top,
                     binding.root.paddingRight,
                     imeBottom,
                 )
@@ -76,7 +67,7 @@ class CancelSubscriptionActivity : LocalizedActivity(), CancelSubscriptionActivi
             } else {
                 binding.root.setPadding(
                     binding.root.paddingLeft,
-                    binding.root.paddingTop,
+                    systemInsets.top,
                     binding.root.paddingRight,
                     systemInsets.bottom,
                 )
