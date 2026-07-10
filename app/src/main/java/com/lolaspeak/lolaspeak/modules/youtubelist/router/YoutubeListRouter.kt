@@ -15,11 +15,10 @@ class YoutubeListRouter(
     }
 
     override fun openYoutubeVideo(youtubeVideo: YoutubeVideo) {
-        val youtubeListActivity = activity.get() ?: return
-        val intent = Intent(youtubeListActivity, YoutubeVideoActivity::class.java).apply {
+        val intent = Intent(activity.get(), YoutubeVideoActivity::class.java).apply {
             putExtra(YoutubeVideoActivity.VIDEO_ID_EXTRA, youtubeVideo.videoId)
             putExtra(YoutubeVideoActivity.VIDEO_COVER_EXTRA, youtubeVideo.image)
         }
-        youtubeListActivity.startActivity(intent)
+        activity.get()?.startActivity(intent)
     }
 }

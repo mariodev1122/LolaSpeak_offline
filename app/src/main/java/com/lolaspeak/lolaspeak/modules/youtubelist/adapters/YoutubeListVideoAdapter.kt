@@ -32,7 +32,7 @@ class YoutubeListVideoAdapter(
 
         fun bind(item: YoutubeVideo) {
             binding.videoCoverImage.setOnClickListener { onItemClicked(item) }
-            DownloadImageTask(binding.videoCoverImage).execute(item.image, null)
+            DownloadImageTask(binding.videoCoverImage).execute(item.image)
         }
     }
 

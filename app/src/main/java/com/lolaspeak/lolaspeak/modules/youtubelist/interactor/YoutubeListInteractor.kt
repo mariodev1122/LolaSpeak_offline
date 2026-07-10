@@ -3,7 +3,6 @@ package com.lolaspeak.lolaspeak.modules.youtubelist.interactor
 import com.lolaspeak.lolaspeak.modules.youtubelist.networking.YoutubeListNetworkingInput
 import com.lolaspeak.lolaspeak.modules.youtubelist.presenter.YoutubeListPresenterInput
 import com.lolaspeak.lolaspeak.networking.model.youtubevideo.YoutubeVideo
-import com.lolaspeak.lolaspeak.networking.model.youtubevideo.YoutubeVideoData
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -19,7 +18,7 @@ class YoutubeListInteractor(
 
     override fun initialize() {
         launch(Dispatchers.IO) {
-            val youtubeVideoData = networking.getYoutubeVideos() as? YoutubeVideoData
+            val youtubeVideoData = networking.getYoutubeVideos()
             if (youtubeVideoData != null) {
                 withContext(Dispatchers.Main) {
                     presenter.presentVideoList(youtubeVideoData.data)
