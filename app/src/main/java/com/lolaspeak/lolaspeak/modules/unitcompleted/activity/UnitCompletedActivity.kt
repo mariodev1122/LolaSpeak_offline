@@ -62,7 +62,7 @@ class UnitCompletedActivity : LocalizedActivity(), UnitCompletedActivityInput {
                 interactor.onPageSelected(position)
             }
         })
-        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this)
         binding.continueButton.setOnClickListener {
             val pageCount = binding.viewPager.adapter?.count ?: 0
             val currentIndex = if (resources.isRtl) {

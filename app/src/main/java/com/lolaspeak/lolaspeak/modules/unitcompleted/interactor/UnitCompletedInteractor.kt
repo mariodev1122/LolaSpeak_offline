@@ -11,7 +11,6 @@ import com.lolaspeak.lolaspeak.modules.unitcompleted.model.UnitCompletedPage
 import com.lolaspeak.lolaspeak.modules.unitcompleted.model.UnitCompletedPageType
 import com.lolaspeak.lolaspeak.modules.unitcompleted.model.UnitData
 import com.lolaspeak.lolaspeak.modules.unitcompleted.presenter.UnitCompletedPresenterInput
-import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.LeaderboardSource
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
@@ -41,12 +40,12 @@ class UnitCompletedInteractor(
     override fun initialize() {
         launch(Dispatchers.IO) {
             val achievementsProgressDeferred = async { profileNetworking.getAchievementsProgress() }
-            val leaderboardDeferred = async { leaderboardNetworking.getLeaderboard() as? LeaderboardResponse }
+            val leaderboardDeferred = async { leaderboardNetworking.getLeaderboard() }
             val achievementsProgressData = achievementsProgressDeferred.await()
             val leaderboardData = leaderboardDeferred.await()
 
             if (achievementsProgressData == null) {
-                withContext(Dispatchers.Main) { close() }
+                close()
                 return@launch
             }
 
@@ -67,13 +66,7 @@ class UnitCompletedInteractor(
             if (leaderboardData?.data != null) {
                 showLeaderboard = leaderboardData.assigned
                 leaderboardEndTimestamp = leaderboardData.endTimestamp * 1000L
-                leaderboardLeagues = leaderboardData.data.leagues.map { league ->
-                    LeaderboardLeagueItem(
-                        current = league.current,
-                        image = league.image.orEmpty(),
-                        name = league.name.orEmpty(),
-                    )
-                }
+                leaderboardLeagues = leaderboardData.data.leagues.map { LeaderboardLeagueItem(it) }
                 leaderboardUsers = leaderboardData.data.users.map { LeaderboardUserItem(it) }
             }
 
