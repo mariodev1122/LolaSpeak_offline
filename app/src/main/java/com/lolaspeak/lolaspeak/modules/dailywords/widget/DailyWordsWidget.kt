@@ -9,7 +9,6 @@ import android.content.Intent
 import android.widget.RemoteViews
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.ListenableWorker
 import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequest
 import androidx.work.WorkManager
@@ -17,15 +16,14 @@ import com.lolaspeak.lolaspeak.R
 import com.lolaspeak.lolaspeak.modules.languages.helpers.UserLanguageHelper
 import com.lolaspeak.lolaspeak.modules.main.activity.MainActivity
 import com.lolaspeak.lolaspeak.modules.wordstolearn.networking.WordsToLearnNetworking
+import com.lolaspeak.lolaspeak.modules.wordstolearn.networking.WordsToLearnNetworkingInput
 import com.lolaspeak.lolaspeak.networking.NetworkApi
-import com.lolaspeak.lolaspeak.networking.model.words.wordstolearn.DailyWordsWidgetDataResponse
 import com.lolaspeak.lolaspeak.networking.model.words.wordstolearn.WordSelectionAnswer
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalytics
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorage
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
@@ -109,7 +107,7 @@ class DailyWordsWidget : AppWidgetProvider() {
     }
 
     private fun skipWordAndUpdateAllWidgets(context: Context) {
-        widgetScope.launch {
+        CoroutineScope(Dispatchers.IO).launch {
             val localStorage = getLocalStorage(context)
             getNetworking().saveSelectedWords(
                 listOf(WordSelectionAnswer(localStorage.dailyWordsWidgetWordId, true)),
@@ -130,9 +128,8 @@ class DailyWordsWidget : AppWidgetProvider() {
         private const val REQUEST_CODE_WORDS_TO_LEARN = 2
         private const val PENDING_INTENT_FLAGS = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
 
-        private val widgetScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-
-        private fun getNetworking() = WordsToLearnNetworking(NetworkApi.INSTANCE.service)
+        private fun getNetworking(): WordsToLearnNetworkingInput =
+            WordsToLearnNetworking(NetworkApi.INSTANCE.service)
 
         private fun getLocalStorage(context: Context): LocalStorageInput =
             LocalStorage.createInstance(context)
@@ -167,7 +164,7 @@ class DailyWordsWidget : AppWidgetProvider() {
         }
 
         suspend fun updateWidgetsData(localStorage: LocalStorageInput) {
-            val data = getNetworking().getDailyWordsWidgetData() as? DailyWordsWidgetDataResponse ?: return
+            val data = getNetworking().getDailyWordsWidgetData() ?: return
             localStorage.dailyWordsWidgetWordId = data.word.id
             localStorage.dailyWordsWidgetWordText = data.word.word
             localStorage.dailyWordsWidgetWordTranslation = data.word.translation
