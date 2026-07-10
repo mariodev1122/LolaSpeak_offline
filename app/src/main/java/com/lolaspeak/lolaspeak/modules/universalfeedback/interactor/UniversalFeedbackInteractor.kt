@@ -60,12 +60,12 @@ class UniversalFeedbackInteractor(
             val deviceInfo = "${Build.MANUFACTURER} ${Build.MODEL}"
             val feedbackData = UniversalFeedbackRequestData(
                 appVersion = BuildConfig.VERSION_NAME,
-                containerId = containerId ?: 0,
+                containerId = containerId,
                 deviceModel = deviceInfo,
                 itemId = itemId,
                 kind = feedbackKind.toString(),
                 osVersion = Build.VERSION.RELEASE,
-                platform = "android",
+                platform = "ANDROID",
                 rate = rate,
                 reasons = selectedReasons,
                 text = reasonText,

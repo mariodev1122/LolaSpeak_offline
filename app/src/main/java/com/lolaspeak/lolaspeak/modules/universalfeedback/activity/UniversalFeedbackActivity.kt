@@ -1,13 +1,10 @@
 package com.lolaspeak.lolaspeak.modules.universalfeedback.activity
 
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
 import android.view.View
-import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.widget.NestedScrollView
+import androidx.core.widget.doOnTextChanged
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.lolaspeak.lolaspeak.components.LocalizedActivity
 import com.lolaspeak.lolaspeak.databinding.ActivityUniversalFeedbackBinding
@@ -87,15 +84,11 @@ class UniversalFeedbackActivity : LocalizedActivity(), UniversalFeedbackActivity
             interactor.reasonSelected(item)
         }
         binding.reasonsRecyclerView.adapter = reasonAdapter
-        binding.reasonTextInput.background = BackgroundFactory.textInput(this, 24f, 1f)
-        binding.reasonTextInput.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                interactor.reasonTextChanged(s?.toString().orEmpty())
-            }
-            override fun afterTextChanged(s: Editable?) = Unit
-        })
-        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        binding.reasonTextInput.background = BackgroundFactory.textInput(this)
+        binding.reasonTextInput.doOnTextChanged { text, _, _, _ ->
+            interactor.reasonTextChanged(text?.toString().orEmpty())
+        }
+        binding.continueButton.background = BackgroundFactory.primaryButton(this)
         binding.continueButton.setOnClickListener {
             binding.reasonTextInput.hideKeyboard()
             it.performHapticFeedback()
