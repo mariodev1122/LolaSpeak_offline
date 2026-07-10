@@ -2,11 +2,8 @@ package com.lolaspeak.lolaspeak.modules.watch.interactor
 
 import com.danikula.videocache.HttpProxyCacheServer
 import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementItem
-import com.lolaspeak.lolaspeak.modules.leaderboard.model.LeaderboardZone
 import com.lolaspeak.lolaspeak.modules.leaderboard.networking.LeaderboardNetworkingInput
 import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultData
-import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultLeague
-import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultUser
 import com.lolaspeak.lolaspeak.modules.profile.networking.ProfileNetworkingInput
 import com.lolaspeak.lolaspeak.modules.watch.model.WatchPackItem
 import com.lolaspeak.lolaspeak.modules.watch.model.WatchPackItemCoverShape
@@ -14,7 +11,7 @@ import com.lolaspeak.lolaspeak.modules.watch.model.WatchPackItemType
 import com.lolaspeak.lolaspeak.modules.watch.model.WatchPackItemVideo
 import com.lolaspeak.lolaspeak.modules.watch.networking.WatchNetworkingInput
 import com.lolaspeak.lolaspeak.modules.watch.presenter.WatchPresenterInput
-import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResultData as NetworkLeaderboardResultData
+import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResultResponse
 import com.lolaspeak.lolaspeak.networking.model.watchpacks.RecommendedWatchVideo
 import com.lolaspeak.lolaspeak.networking.model.watchpacks.WatchPacksData
 import com.lolaspeak.lolaspeak.networking.model.youtubevideo.YoutubeVideo
@@ -61,23 +58,25 @@ class WatchInteractor(
         launch(Dispatchers.IO) {
             val achievementsProgressDeferred = async { profileNetworking.getAchievementsProgress() }
             val leaderboardResultDeferred = async { leaderboardNetworking.checkLeaderboardResult() }
-            val achievementsProgress = achievementsProgressDeferred.await() ?: return@launch
-            val leaderboardResult = leaderboardResultDeferred.await() as? com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResultResponse
-            val earnedAwards = achievementsProgress.completed.map { AchievementItem(it) }
-            withContext(Dispatchers.Main) {
-                achievementsProgress.currentStreak?.let { presenter.presentStreakDayCompleted(it) }
-                for (achievementItem in earnedAwards) {
-                    presenter.presentAchievement(achievementItem)
-                    mixpanelAnalytics.ACHIEVEMENTS_VIEW_ACHIEVEMENT(
-                        Source.WATCH,
-                        achievementItem.kind,
-                        achievementItem.level,
-                    )
+            val achievementsProgress = achievementsProgressDeferred.await()
+            val leaderboardResult = leaderboardResultDeferred.await() as? LeaderboardResultResponse
+            if (achievementsProgress != null) {
+                val earnedAwards = achievementsProgress.completed.map { AchievementItem(it) }
+                withContext(Dispatchers.Main) {
+                    achievementsProgress.currentStreak?.let { presenter.presentStreakDayCompleted(it) }
+                    for (achievementItem in earnedAwards) {
+                        presenter.presentAchievement(achievementItem)
+                        mixpanelAnalytics.ACHIEVEMENTS_VIEW_ACHIEVEMENT(
+                            Source.WATCH,
+                            achievementItem.kind,
+                            achievementItem.level,
+                        )
+                    }
                 }
             }
-            val resultData = leaderboardResult?.data ?: return@launch
-            withContext(Dispatchers.Main) {
-                presenter.presentLeaderboardResult(resultData.toPresentationModel())
+            val resultData = leaderboardResult?.data
+            if (resultData != null) {
+                presenter.presentLeaderboardResult(LeaderboardResultData(resultData))
             }
         }
     }
@@ -89,11 +88,17 @@ class WatchInteractor(
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
             val watchPacksData = watchNetworking.getWatchPacks() as? WatchPacksData ?: return@launch
+            isInitialized = true
             val watchPackItems = buildWatchPackItems(watchPacksData)
+            watchPacksData.recommendedVideos.forEach { video ->
+                val coverVideo = video.coverVideo
+                if (!coverVideo.isNullOrEmpty()) {
+                    video.coverVideo = proxy.getProxyUrl(coverVideo)
+                }
+            }
             withContext(Dispatchers.Main) {
                 presenter.presentWatchList(watchPackItems, watchPacksData.recommendedVideos)
                 presenter.presentLoaderState(false)
-                isInitialized = true
             }
         }
     }
@@ -153,31 +158,23 @@ class WatchInteractor(
         val items = watchPacksData.watchPacks.map { WatchPackItem(it) }.toMutableList()
         val youtubeVideo = watchPacksData.youtubeVideos.firstOrNull()
         if (youtubeVideo != null) {
-            items.add(
-                WatchPackItem(
-                    completedCount = 0,
-                    coverShape = WatchPackItemCoverShape.SQUARE,
-                    id = -1,
-                    isWholeCollection = false,
-                    name = "",
-                    totalCount = watchPacksData.youtubeVideosCount,
-                    type = WatchPackItemType.YOUTUBE,
-                    videos = emptyList(),
-                    youtubeVideo = youtubeVideo,
-                ),
+            val youtubeItem = WatchPackItem(
+                completedCount = 0,
+                coverShape = WatchPackItemCoverShape.ROUND,
+                id = 0,
+                isWholeCollection = true,
+                name = "",
+                totalCount = watchPacksData.youtubeVideosCount,
+                type = WatchPackItemType.YOUTUBE,
+                videos = emptyList(),
+                youtubeVideo = youtubeVideo,
             )
+            if (items.size > 1) {
+                items.add(1, youtubeItem)
+            } else {
+                items.add(youtubeItem)
+            }
         }
         return items
     }
-}
-
-private fun NetworkLeaderboardResultData.toPresentationModel(): LeaderboardResultData {
-    return LeaderboardResultData(
-        lowerLeague = LeaderboardResultLeague(lowerLeague.image.orEmpty(), lowerLeague.name.orEmpty()),
-        newLeague = LeaderboardResultLeague(newLeague.image.orEmpty(), newLeague.name.orEmpty()),
-        position = position,
-        upperLeague = LeaderboardResultLeague(upperLeague.image.orEmpty(), upperLeague.name.orEmpty()),
-        user = LeaderboardResultUser(user.avatar.orEmpty(), user.username.orEmpty()),
-        zone = LeaderboardZone.parse(zone),
-    )
 }
