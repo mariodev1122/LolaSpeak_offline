@@ -19,7 +19,7 @@ class StreakAwardInteractor(
             close()
             return
         }
-        streaksReachedGoalType = parseStreaksReachedGoalType(goal.type)
+        streaksReachedGoalType = StreaksReachedGoalType.parse(goal.type)
         presenter.presentStreakDay(goal.goal)
         presenter.presentStarImage(goal.type != StreaksReachedGoalType.VIDEOS.toString())
         presenter.presentGiftText(streaksReachedGoalType, goal.count)
@@ -45,9 +45,5 @@ class StreakAwardInteractor(
 
     override fun close() {
         presenter.close()
-    }
-
-    private fun parseStreaksReachedGoalType(type: String): StreaksReachedGoalType {
-        return StreaksReachedGoalType.entries.find { it.name == type } ?: StreaksReachedGoalType.FREEZES
     }
 }

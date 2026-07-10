@@ -41,7 +41,7 @@ class StreakAwardActivity : LocalizedActivity(), StreakAwardActivityInput {
 
     private fun configureView() {
         binding.closeButton.setOnClickListener { interactor.close() }
-        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this)
         binding.continueButton.setOnClickListener { interactor.requestContinue() }
     }
 
