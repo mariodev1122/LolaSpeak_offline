@@ -20,7 +20,7 @@ class LeaderboardMyXpService(
         }
 
     override suspend fun checkXpChange() {
-        val response = leaderboardNetworking.getLeaderboardMyXp() as? LeaderboardMyXpResponse ?: return
+        val response = leaderboardNetworking.getLeaderboardMyXp() ?: return
         val localizedActivity = activity.get() ?: return
         if (!response.assigned) return
         val newData = response.data ?: return

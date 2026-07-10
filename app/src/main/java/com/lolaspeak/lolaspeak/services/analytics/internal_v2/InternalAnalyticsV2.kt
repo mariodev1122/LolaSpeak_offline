@@ -441,7 +441,7 @@ class InternalAnalyticsV2(
     }
 
     private suspend fun sendEvent(event: EventKind, properties: Any) {
-        sendEvent(context, event.name.lowercase(Locale.ROOT), properties)
+        //sendEvent(context, event.name.lowercase(Locale.ROOT), properties)
     }
 
     companion object {

@@ -133,226 +133,226 @@ class LocalStorage private constructor(context: Context) : LocalStorageInput {
             sharedPref.edit().putString("com.lolaspeak.lolaspeak.CURRENT_WORDS_SORT_KIND", value.toString()).apply()
         }
     override fun getSecondLanguageWordsShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_WORDS_SHOWN_FLAG" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_WORDS_SHOWN_FLAG$str", false)
 
     override fun setSecondLanguageWordsShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_WORDS_SHOWN_FLAG" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_WORDS_SHOWN_FLAG$str", z).apply()
     }
     override fun getSecondLanguageGuidedSpeakingShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_GUIDED_SPEAKING_SHOWN_FLAG" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_GUIDED_SPEAKING_SHOWN_FLAG$str", false)
 
     override fun setSecondLanguageGuidedSpeakingShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_GUIDED_SPEAKING_SHOWN_FLAG" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_GUIDED_SPEAKING_SHOWN_FLAG$str", z).apply()
     }
     override fun getSecondLanguageStudyBuddyShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_STUDY_BUDDY_SHOWN_FLAG" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_STUDY_BUDDY_SHOWN_FLAG$str", false)
 
     override fun setSecondLanguageStudyBuddyShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_STUDY_BUDDY_SHOWN_FLAG" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_STUDY_BUDDY_SHOWN_FLAG$str", z).apply()
     }
     override fun getSecondLanguageGrammarShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_GRAMMAR_SHOWN_FLAG" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_GRAMMAR_SHOWN_FLAG$str", false)
 
     override fun setSecondLanguageGrammarShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_GRAMMAR_SHOWN_FLAG" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.SECOND_LANGUAGE_GRAMMAR_SHOWN_FLAG$str", z).apply()
     }
     override fun getGiftNotificationShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.GIFT_NOTIFICATION_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.GIFT_NOTIFICATION_SHOWN$str", false)
 
     override fun setGiftNotificationShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.GIFT_NOTIFICATION_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.GIFT_NOTIFICATION_SHOWN$str", z).apply()
     }
     override fun getOscarUnlockedShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.OSCAR_UNLOCKED_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.OSCAR_UNLOCKED_SHOWN$str", false)
 
     override fun setOscarUnlockedShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.OSCAR_UNLOCKED_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.OSCAR_UNLOCKED_SHOWN$str", z).apply()
     }
     override fun getOscarProgressShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.OSCAR_PROGRESS_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.OSCAR_PROGRESS_SHOWN$str", false)
 
     override fun setOscarProgressShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.OSCAR_PROGRESS_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.OSCAR_PROGRESS_SHOWN$str", z).apply()
     }
     override fun getOneOffUserFeedbackShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.ONE_OFF_USER_FEEDBACK_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.ONE_OFF_USER_FEEDBACK_SHOWN$str", false)
 
     override fun setOneOffUserFeedbackShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.ONE_OFF_USER_FEEDBACK_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.ONE_OFF_USER_FEEDBACK_SHOWN$str", z).apply()
     }
     override fun getFirstWordsFeedbackShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.FIRST_WORDS_FEEDBACK_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.FIRST_WORDS_FEEDBACK_SHOWN$str", false)
 
     override fun setFirstWordsFeedbackShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.FIRST_WORDS_FEEDBACK_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.FIRST_WORDS_FEEDBACK_SHOWN$str", z).apply()
     }
     override fun getFreeSpeakingFeedbackShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.FREE_SPEAKING_FEEDBACK_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.FREE_SPEAKING_FEEDBACK_SHOWN$str", false)
 
     override fun setFreeSpeakingFeedbackShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.FREE_SPEAKING_FEEDBACK_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.FREE_SPEAKING_FEEDBACK_SHOWN$str", z).apply()
     }
     override fun getPronunciationDifficultyWizardShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.PRONUNCIATION_DIFFICULTY_WIZARD_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.PRONUNCIATION_DIFFICULTY_WIZARD_SHOWN$str", false)
 
     override fun setPronunciationDifficultyWizardShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.PRONUNCIATION_DIFFICULTY_WIZARD_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.PRONUNCIATION_DIFFICULTY_WIZARD_SHOWN$str", z).apply()
     }
     override fun getChatsShowAudioOnly(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.CHATS_SHOW_AUDIO_ONLY" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.CHATS_SHOW_AUDIO_ONLY$str", false)
 
     override fun setChatsShowAudioOnly(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.CHATS_SHOW_AUDIO_ONLY" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.CHATS_SHOW_AUDIO_ONLY$str", z).apply()
     }
     override fun getPhrasesTapAndSpeakTooltipShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.PHRASES_TAP_AND_SPEAK_TOOLTIP_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.PHRASES_TAP_AND_SPEAK_TOOLTIP_SHOWN$str", false)
 
     override fun setPhrasesTapAndSpeakTooltipShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.PHRASES_TAP_AND_SPEAK_TOOLTIP_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.PHRASES_TAP_AND_SPEAK_TOOLTIP_SHOWN$str", z).apply()
     }
     override fun getPhrasesSecondPhraseTooltipsShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.PHRASES_SECOND_PHRASE_TOOLTIPS_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.PHRASES_SECOND_PHRASE_TOOLTIPS_SHOWN$str", false)
 
     override fun setPhrasesSecondPhraseTooltipsShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.PHRASES_SECOND_PHRASE_TOOLTIPS_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.PHRASES_SECOND_PHRASE_TOOLTIPS_SHOWN$str", z).apply()
     }
     override fun getPhrasesFirstResultTooltipsShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.PHRASES_FIRST_RESULT_TOOLTIPS_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.PHRASES_FIRST_RESULT_TOOLTIPS_SHOWN$str", false)
 
     override fun setPhrasesFirstResultTooltipsShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.PHRASES_FIRST_RESULT_TOOLTIPS_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.PHRASES_FIRST_RESULT_TOOLTIPS_SHOWN$str", z).apply()
     }
     override fun getPhrasesReplayButtonTooltipShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.PHRASES_REPLAY_BUTTON_TOOLTIP_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.PHRASES_REPLAY_BUTTON_TOOLTIP_SHOWN$str", false)
 
     override fun setPhrasesReplayButtonTooltipShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.PHRASES_REPLAY_BUTTON_TOOLTIP_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.PHRASES_REPLAY_BUTTON_TOOLTIP_SHOWN$str", z).apply()
     }
     override fun getWordsStartButtonTooltipShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.WORDS_START_BUTTON_TOOLTIP_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.WORDS_START_BUTTON_TOOLTIP_SHOWN$str", false)
 
     override fun setWordsStartButtonTooltipShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.WORDS_START_BUTTON_TOOLTIP_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.WORDS_START_BUTTON_TOOLTIP_SHOWN$str", z).apply()
     }
     override fun getWordsInProgressTooltipsShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.WORDS_IN_PROGRESS_TOOLTIPS_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.WORDS_IN_PROGRESS_TOOLTIPS_SHOWN$str", false)
 
     override fun setWordsInProgressTooltipsShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.WORDS_IN_PROGRESS_TOOLTIPS_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.WORDS_IN_PROGRESS_TOOLTIPS_SHOWN$str", z).apply()
     }
     override fun getWordsLearnedTooltipsShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.WORDS_LEARNED_TOOLTIPS_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.WORDS_LEARNED_TOOLTIPS_SHOWN$str", false)
 
     override fun setWordsLearnedTooltipsShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.WORDS_LEARNED_TOOLTIPS_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.WORDS_LEARNED_TOOLTIPS_SHOWN$str", z).apply()
     }
     override fun getWordsToLearnTooltipsShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.WORDS_TO_LEARN_TOOLTIPS_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.WORDS_TO_LEARN_TOOLTIPS_SHOWN$str", false)
 
     override fun setWordsToLearnTooltipsShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.WORDS_TO_LEARN_TOOLTIPS_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.WORDS_TO_LEARN_TOOLTIPS_SHOWN$str", z).apply()
     }
     override fun getWordsListReviewButtonTooltipShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.WORDS_LIST_REVIEW_BUTTON_TOOLTIP_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.WORDS_LIST_REVIEW_BUTTON_TOOLTIP_SHOWN$str", false)
 
     override fun setWordsListReviewButtonTooltipShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.WORDS_LIST_REVIEW_BUTTON_TOOLTIP_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.WORDS_LIST_REVIEW_BUTTON_TOOLTIP_SHOWN$str", z).apply()
     }
     override fun getIsVocabularyTestStarted(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.IS_VOCABULARY_TEST_STARTED" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.IS_VOCABULARY_TEST_STARTED$str", false)
 
     override fun setIsVocabularyTestStarted(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.IS_VOCABULARY_TEST_STARTED" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.IS_VOCABULARY_TEST_STARTED$str", z).apply()
     }
     override fun getTipsSlowDownTooltipShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.TIPS_SLOW_DOWN_TOOLTIP_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.TIPS_SLOW_DOWN_TOOLTIP_SHOWN$str", false)
 
     override fun setTipsSlowDownTooltipShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.TIPS_SLOW_DOWN_TOOLTIP_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.TIPS_SLOW_DOWN_TOOLTIP_SHOWN$str", z).apply()
     }
     override fun getPracticeModeTooltipShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.PRACTICE_MODE_TOOLTIP_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.PRACTICE_MODE_TOOLTIP_SHOWN$str", false)
 
     override fun setPracticeModeTooltipShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.PRACTICE_MODE_TOOLTIP_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.PRACTICE_MODE_TOOLTIP_SHOWN$str", z).apply()
     }
     override fun getOnboardingMicTooltipShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.ONBOARDING_MIC_TOOLTIP_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.ONBOARDING_MIC_TOOLTIP_SHOWN$str", false)
 
     override fun setOnboardingMicTooltipShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.ONBOARDING_MIC_TOOLTIP_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.ONBOARDING_MIC_TOOLTIP_SHOWN$str", z).apply()
     }
     override fun getFreeSpeakingTooltipsShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.FREE_SPEAKING_TOOLTIPS_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.FREE_SPEAKING_TOOLTIPS_SHOWN$str", false)
 
     override fun setFreeSpeakingTooltipsShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.FREE_SPEAKING_TOOLTIPS_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.FREE_SPEAKING_TOOLTIPS_SHOWN$str", z).apply()
     }
     override fun getChatDifficultyTooltipShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.CHAT_DIFFICULTY_TOOLTIP_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.CHAT_DIFFICULTY_TOOLTIP_SHOWN$str", false)
 
     override fun setChatDifficultyTooltipShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.CHAT_DIFFICULTY_TOOLTIP_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.CHAT_DIFFICULTY_TOOLTIP_SHOWN$str", z).apply()
     }
     override fun getStudyBuddyFeedbackShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.STUDY_BUDDY_FEEDBACK_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.STUDY_BUDDY_FEEDBACK_SHOWN$str", false)
 
     override fun setStudyBuddyFeedbackShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.STUDY_BUDDY_FEEDBACK_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.STUDY_BUDDY_FEEDBACK_SHOWN$str", z).apply()
     }
     override fun getGrammarFeedbackShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.GRAMMAR_FEEDBACK_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.GRAMMAR_FEEDBACK_SHOWN$str", false)
 
     override fun setGrammarFeedbackShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.GRAMMAR_FEEDBACK_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.GRAMMAR_FEEDBACK_SHOWN$str", z).apply()
     }
     override fun getGrammarFirstLoadTooltipShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.GRAMMAR_FIRST_LOAD_TOOLTIP_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.GRAMMAR_FIRST_LOAD_TOOLTIP_SHOWN$str", false)
 
     override fun setGrammarFirstLoadTooltipShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.GRAMMAR_FIRST_LOAD_TOOLTIP_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.GRAMMAR_FIRST_LOAD_TOOLTIP_SHOWN$str", z).apply()
     }
     override fun getWebOrFamilyCongratulationShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.WEB_OR_FAMILY_CONGRATULATION_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.WEB_OR_FAMILY_CONGRATULATION_SHOWN$str", false)
 
     override fun setWebOrFamilyCongratulationShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.WEB_OR_FAMILY_CONGRATULATION_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.WEB_OR_FAMILY_CONGRATULATION_SHOWN$str", z).apply()
     }
     override fun getSpeakGenerateCustomPracticeTooltipShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.SPEAK_GENERATE_CUSTOM_PRACTICE_TOOLTIP_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.SPEAK_GENERATE_CUSTOM_PRACTICE_TOOLTIP_SHOWN$str", false)
 
     override fun setSpeakGenerateCustomPracticeTooltipShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.SPEAK_GENERATE_CUSTOM_PRACTICE_TOOLTIP_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.SPEAK_GENERATE_CUSTOM_PRACTICE_TOOLTIP_SHOWN$str", z).apply()
     }
     override fun getSpeakSearchModalGeneratePracticeTooltipShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.SPEAK_SEARCH_MODAL_GENERATE_PRACTICE_TOOLTIP_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.SPEAK_SEARCH_MODAL_GENERATE_PRACTICE_TOOLTIP_SHOWN$str", false)
 
     override fun setSpeakSearchModalGeneratePracticeTooltipShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.SPEAK_SEARCH_MODAL_GENERATE_PRACTICE_TOOLTIP_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.SPEAK_SEARCH_MODAL_GENERATE_PRACTICE_TOOLTIP_SHOWN$str", z).apply()
     }
     override fun getSpeakSearchModalSelectPracticeTypeTooltipShown(str: String): Boolean =
-        sharedPref.getBoolean("com.lolaspeak.lolaspeak.SPEAK_SEARCH_MODAL_SELECT_PRACTICE_TYPE_TOOLTIP_SHOWN" + str, false)
+        sharedPref.getBoolean("com.lolaspeak.lolaspeak.SPEAK_SEARCH_MODAL_SELECT_PRACTICE_TYPE_TOOLTIP_SHOWN$str", false)
 
     override fun setSpeakSearchModalSelectPracticeTypeTooltipShown(str: String, z: Boolean) {
-        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.SPEAK_SEARCH_MODAL_SELECT_PRACTICE_TYPE_TOOLTIP_SHOWN" + str, z).apply()
+        sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.SPEAK_SEARCH_MODAL_SELECT_PRACTICE_TYPE_TOOLTIP_SHOWN$str", z).apply()
     }
     override fun getTooFastWizardShowsCount(str: String): Int =
-        sharedPref.getInt("com.lolaspeak.lolaspeak.TOO_FAST_WIZARD_SHOWS_COUNT" + str, 0)
+        sharedPref.getInt("com.lolaspeak.lolaspeak.TOO_FAST_WIZARD_SHOWS_COUNT$str", 0)
 
     override fun setTooFastWizardShowsCount(str: String, i: Int) {
-        sharedPref.edit().putInt("com.lolaspeak.lolaspeak.TOO_FAST_WIZARD_SHOWS_COUNT" + str, i).apply()
+        sharedPref.edit().putInt("com.lolaspeak.lolaspeak.TOO_FAST_WIZARD_SHOWS_COUNT$str", i).apply()
     }
     override fun getUnrecognizedPhrasesCount(str: String): Int =
-        sharedPref.getInt("com.lolaspeak.lolaspeak.TOO_FAST_WIZARD_PHRASES_COUNT" + str, 0)
+        sharedPref.getInt("com.lolaspeak.lolaspeak.TOO_FAST_WIZARD_PHRASES_COUNT$str", 0)
 
     override fun setUnrecognizedPhrasesCount(str: String, i: Int) {
-        sharedPref.edit().putInt("com.lolaspeak.lolaspeak.TOO_FAST_WIZARD_PHRASES_COUNT" + str, i).apply()
+        sharedPref.edit().putInt("com.lolaspeak.lolaspeak.TOO_FAST_WIZARD_PHRASES_COUNT$str", i).apply()
     }
     override fun getWordsPracticeCount(str: String): Int =
-        sharedPref.getInt("com.lolaspeak.lolaspeak.WORDS_PRACTICE_COUNT" + str, 0)
+        sharedPref.getInt("com.lolaspeak.lolaspeak.WORDS_PRACTICE_COUNT$str", 0)
 
     override fun setWordsPracticeCount(str: String, i: Int) {
-        sharedPref.edit().putInt("com.lolaspeak.lolaspeak.WORDS_PRACTICE_COUNT" + str, i).apply()
+        sharedPref.edit().putInt("com.lolaspeak.lolaspeak.WORDS_PRACTICE_COUNT$str", i).apply()
     }
     override fun setMoreAboutCourseShown(str: String, str2: String, z: Boolean) {
         sharedPref.edit().putBoolean("com.lolaspeak.lolaspeak.MORE_ABOUT_COURSE_SHOWN$str$str2", z).apply()

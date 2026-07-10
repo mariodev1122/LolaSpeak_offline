@@ -54,6 +54,7 @@ class FlashFundAnalytics(context: Context) : CoroutineScope by MainScope() {
     }
 
     private fun sendEvent(payload: JSONObject) {
+        /*
         try {
             val body = JSONObject()
                 .put("events", JSONArray().put(payload))
@@ -67,6 +68,7 @@ class FlashFundAnalytics(context: Context) : CoroutineScope by MainScope() {
             ).execute().close()
         } catch (_: Exception) {
         }
+        */
     }
 
     private fun currentUserId(): String {
