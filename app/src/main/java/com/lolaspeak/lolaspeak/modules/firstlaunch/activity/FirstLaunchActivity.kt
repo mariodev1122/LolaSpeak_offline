@@ -300,7 +300,7 @@ class FirstLaunchActivity : LocalizedActivity(), FirstLaunchActivityInput {
         practiceGoal: PracticeGoal,
         engagementRate: Float,
         ageTitle: String?,
-        howId: Integer?,
+        howId: Int?,
         userLevel: String,
     ) {
         router.openEstimatedResults(practiceGoal, engagementRate, ageTitle, howId, userLevel)

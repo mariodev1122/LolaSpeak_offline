@@ -9,26 +9,26 @@ import com.lolaspeak.lolaspeak.networking.model.tips.TipData
 
 interface FirstLaunchActivityInput {
 
-    fun displayBackButtonVisible(visible: Boolean): Unit
-    fun displayContinueButtonAsStart(showStartText: Boolean): Unit
-    fun displayContinueButtonEnabled(enabled: Boolean): Unit
-    fun displayEnglishLevelChangedBroadcast(englishLevel: EnglishLevel): Unit
-    fun displayEstimatedResults(practiceGoal: PracticeGoal, engagementRate: Float, ageTitle: String?, howId: Integer?, userLevel: String): Unit
-    fun displayGoodCompanyStep(position: Int): Unit
-    fun displayGoodHandsStep(position: Int): Unit
-    fun displayGoodHandsVideoPause(position: Int): Unit
-    fun displayHowDidYouFindStep(): Unit
-    fun displayKeyboardStateChanged(position: Int, visible: Boolean): Unit
-    fun displayLanguageTest(showExtendedTest: Boolean): Unit
-    fun displayNameStep(position: Int): Unit
-    fun displayPager(pages: List<FirstLaunchPageItem>): Unit
-    fun displayPersonalizingStep(position: Int, topics: List<Topic>): Unit
-    fun displayScreen(step: Int): Unit
-    fun displaySkipButtonVisible(visible: Boolean): Unit
-    fun displaySummaryStep(position: Int, username: String, englishLevel: EnglishLevel, practiceGoal: PracticeGoal, currentLanguage: String, currentLanguageName: String, struggleItems: List<FirstLaunchSummaryListItem>, whysItems: List<FirstLaunchSummaryListItem>, topicItems: List<FirstLaunchSummaryListItem>, howsItems: List<FirstLaunchSummaryListItem>): Unit
-    fun displayTips(tips: List<TipData>): Unit
-    fun displayWelcomeAboardHeader(position: Int, name: String): Unit
-    fun displayWelcomeVideoPause(position: Int): Unit
-    fun displayWelcomeVideoPlay(position: Int): Unit
-    fun requestNotification(): Unit
+    fun displayBackButtonVisible(visible: Boolean)
+    fun displayContinueButtonAsStart(showStartText: Boolean)
+    fun displayContinueButtonEnabled(enabled: Boolean)
+    fun displayEnglishLevelChangedBroadcast(englishLevel: EnglishLevel)
+    fun displayEstimatedResults(practiceGoal: PracticeGoal, engagementRate: Float, ageTitle: String?, howId: Int?, userLevel: String)
+    fun displayGoodCompanyStep(position: Int)
+    fun displayGoodHandsStep(position: Int)
+    fun displayGoodHandsVideoPause(position: Int)
+    fun displayHowDidYouFindStep()
+    fun displayKeyboardStateChanged(position: Int, visible: Boolean)
+    fun displayLanguageTest(showExtendedTest: Boolean)
+    fun displayNameStep(position: Int)
+    fun displayPager(pages: List<FirstLaunchPageItem>)
+    fun displayPersonalizingStep(position: Int, topics: List<Topic>)
+    fun displayScreen(step: Int)
+    fun displaySkipButtonVisible(visible: Boolean)
+    fun displaySummaryStep(position: Int, username: String, englishLevel: EnglishLevel, practiceGoal: PracticeGoal, currentLanguage: String, currentLanguageName: String, struggleItems: List<FirstLaunchSummaryListItem>, whysItems: List<FirstLaunchSummaryListItem>, topicItems: List<FirstLaunchSummaryListItem>, howsItems: List<FirstLaunchSummaryListItem>)
+    fun displayTips(tips: List<TipData>)
+    fun displayWelcomeAboardHeader(position: Int, name: String)
+    fun displayWelcomeVideoPause(position: Int)
+    fun displayWelcomeVideoPlay(position: Int)
+    fun requestNotification()
 }

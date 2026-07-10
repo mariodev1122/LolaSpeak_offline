@@ -9,26 +9,26 @@ import com.lolaspeak.lolaspeak.networking.model.tips.TipData
 
 interface FirstLaunchPresenterInput {
 
-    fun presentBackButtonVisible(visible: Boolean): Unit
-    fun presentContinueButtonAsStart(showStartText: Boolean): Unit
-    fun presentContinueButtonEnabled(enabled: Boolean): Unit
-    fun presentEnglishLevelChangedBroadcast(englishLevel: EnglishLevel): Unit
-    fun presentEstimatedResults(practiceGoal: PracticeGoal, engagementRate: Float, ageTitle: String?, howId: Integer?, userLevel: String): Unit
-    fun presentGoodCompanyStep(position: Int): Unit
-    fun presentGoodHandsStep(position: Int): Unit
-    fun presentGoodHandsVideoPause(position: Int): Unit
-    fun presentHowDidYouFindStep(): Unit
-    fun presentKeyboardStateChanged(position: Int, visible: Boolean): Unit
-    fun presentLanguageTest(showExtendedTest: Boolean): Unit
-    fun presentNameStep(position: Int): Unit
-    fun presentPager(pages: List<FirstLaunchPageItem>): Unit
-    fun presentPersonalizingStep(position: Int, topics: List<Topic>): Unit
-    fun presentScreen(index: Int): Unit
-    fun presentSkipButtonVisible(visible: Boolean): Unit
-    fun presentSummaryStep(position: Int, username: String, englishLevel: EnglishLevel, practiceGoal: PracticeGoal, currentLanguage: String, currentLanguageName: String, struggleItems: List<FirstLaunchSummaryListItem>, whysItems: List<FirstLaunchSummaryListItem>, topicItems: List<FirstLaunchSummaryListItem>, howsItems: List<FirstLaunchSummaryListItem>): Unit
-    fun presentTips(tips: List<TipData>): Unit
-    fun presentWelcomeAboardHeader(position: Int, username: String): Unit
-    fun presentWelcomeVideoPause(position: Int): Unit
-    fun presentWelcomeVideoPlay(position: Int): Unit
-    fun requestNotificationPermission(): Unit
+    fun presentBackButtonVisible(visible: Boolean)
+    fun presentContinueButtonAsStart(showStartText: Boolean)
+    fun presentContinueButtonEnabled(enabled: Boolean)
+    fun presentEnglishLevelChangedBroadcast(englishLevel: EnglishLevel)
+    fun presentEstimatedResults(practiceGoal: PracticeGoal, engagementRate: Float, ageTitle: String?, howId: Int?, userLevel: String)
+    fun presentGoodCompanyStep(position: Int)
+    fun presentGoodHandsStep(position: Int)
+    fun presentGoodHandsVideoPause(position: Int)
+    fun presentHowDidYouFindStep()
+    fun presentKeyboardStateChanged(position: Int, visible: Boolean)
+    fun presentLanguageTest(showExtendedTest: Boolean)
+    fun presentNameStep(position: Int)
+    fun presentPager(pages: List<FirstLaunchPageItem>)
+    fun presentPersonalizingStep(position: Int, topics: List<Topic>)
+    fun presentScreen(index: Int)
+    fun presentSkipButtonVisible(visible: Boolean)
+    fun presentSummaryStep(position: Int, username: String, englishLevel: EnglishLevel, practiceGoal: PracticeGoal, currentLanguage: String, currentLanguageName: String, struggleItems: List<FirstLaunchSummaryListItem>, whysItems: List<FirstLaunchSummaryListItem>, topicItems: List<FirstLaunchSummaryListItem>, howsItems: List<FirstLaunchSummaryListItem>)
+    fun presentTips(tips: List<TipData>)
+    fun presentWelcomeAboardHeader(position: Int, username: String)
+    fun presentWelcomeVideoPause(position: Int)
+    fun presentWelcomeVideoPlay(position: Int)
+    fun requestNotificationPermission()
 }

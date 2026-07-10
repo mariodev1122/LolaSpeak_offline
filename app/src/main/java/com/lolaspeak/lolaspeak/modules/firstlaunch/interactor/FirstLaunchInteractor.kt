@@ -177,7 +177,7 @@ class FirstLaunchInteractor(
             }
             val progress = answered.toFloat() / size
             val ageTitle = ageItems.firstOrNull { it.id == ageId }?.title
-            val howId = howDidYouFindId.takeIf { it != -1 }?.let { Integer(it) }
+            val howId = howDidYouFindId.takeIf { it != -1 }
             presenter.presentEstimatedResults(
                 practiceGoal,
                 progress,

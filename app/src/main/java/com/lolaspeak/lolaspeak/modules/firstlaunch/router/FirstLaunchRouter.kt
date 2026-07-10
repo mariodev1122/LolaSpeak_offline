@@ -42,7 +42,7 @@ class FirstLaunchRouter(
         practiceGoal: PracticeGoal,
         engagementRate: Float,
         ageTitle: String?,
-        howId: Integer?,
+        howId: Int?,
         userLevel: String,
     ) {
         val intent = Intent(activity.get(), EstimatedResultsActivity::class.java)

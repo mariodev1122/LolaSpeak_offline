@@ -93,7 +93,7 @@ class FirstLaunchPresenter(
         practiceGoal: PracticeGoal,
         engagementRate: Float,
         ageTitle: String?,
-        howId: Integer?,
+        howId: Int?,
         userLevel: String,
     ) {
         activity.get()?.displayEstimatedResults(practiceGoal, engagementRate, ageTitle, howId, userLevel)
