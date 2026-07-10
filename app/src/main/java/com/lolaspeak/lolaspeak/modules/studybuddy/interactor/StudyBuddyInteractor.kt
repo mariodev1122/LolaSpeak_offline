@@ -218,7 +218,7 @@ class StudyBuddyInteractor(
                 }
             }
 
-            //mixpanelAnalytics.BUDDY_START_PRACTICE()
+            mixpanelAnalytics.BUDDY_START_PRACTICE()
             withContext(Dispatchers.Main) {
                 presenter.presentInitialUIState(practiceStepsProgress - 1)
                 presenter.presentLoaderState(false)
@@ -616,11 +616,11 @@ class StudyBuddyInteractor(
         val step = currentStep ?: return
         val text = when (step) {
             is StudyBuddyWordStep -> {
-                //mixpanelAnalytics.BUDDY_HINT(StudyBuddyTaskKind.WORDS)
+                mixpanelAnalytics.BUDDY_HINT(StudyBuddyTaskKind.WORDS)
                 step.word.word
             }
             is StudyBuddyPhraseStep -> {
-                //mixpanelAnalytics.BUDDY_HINT(StudyBuddyTaskKind.PHRASES)
+                mixpanelAnalytics.BUDDY_HINT(StudyBuddyTaskKind.PHRASES)
                 step.phrase.text
             }
             else -> null
