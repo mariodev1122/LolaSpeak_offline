@@ -1,7 +1,6 @@
 package com.lolaspeak.lolaspeak.components
 
 import android.content.Context
-import android.content.res.TypedArray
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
@@ -10,6 +9,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.annotation.LayoutRes
 import com.lolaspeak.lolaspeak.R
 
 class CustomTabLayout @JvmOverloads constructor(
@@ -46,34 +46,44 @@ class CustomTabLayout @JvmOverloads constructor(
         }
         addView(tabContainer)
 
-        context.obtainStyledAttributes(attrs, R.styleable.CustomTabLayout).apply {
-            tabItemLayoutRes = getResourceId(
+        val typedArray = context.obtainStyledAttributes(attrs, R.styleable.CustomTabLayout)
+        try {
+            tabItemLayoutRes = typedArray.getResourceId(
                 R.styleable.CustomTabLayout_tabItemLayout,
                 R.layout.ai_tab_layout_item,
             )
-            tabIndicatorLayoutRes = getResourceId(
+            tabIndicatorLayoutRes = typedArray.getResourceId(
                 R.styleable.CustomTabLayout_tabIndicatorLayout,
                 R.layout.ai_tab_layout_indicator,
             )
-            recycle()
+        } finally {
+            typedArray.recycle()
         }
     }
 
     override fun onFinishInflate() {
         super.onFinishInflate()
-        val tabItems = (0 until childCount)
-            .map { getChildAt(it) }
-            .filterIsInstance<CustomTabItem>()
-        tabItems.forEach { removeView(it) }
-        tabItems.forEach { addTab(it.toTabItemData()) }
+        val tabItems = ArrayList<View>()
+        for (i in 0 until childCount) {
+            val child = getChildAt(i)
+            if (child is CustomTabItem) {
+                tabItems.add(child)
+            }
+        }
+        for (tabItem in tabItems) {
+            removeView(tabItem)
+        }
+        for (tabItem in tabItems) {
+            addTab((tabItem as CustomTabItem).toTabItemData())
+        }
     }
 
-    fun setTabItemLayout(@androidx.annotation.LayoutRes layoutRes: Int) {
+    fun setTabItemLayout(@LayoutRes layoutRes: Int) {
         tabItemLayoutRes = layoutRes
         refreshTabs()
     }
 
-    fun setTabIndicatorLayout(@androidx.annotation.LayoutRes layoutRes: Int) {
+    fun setTabIndicatorLayout(@LayoutRes layoutRes: Int) {
         tabIndicatorLayoutRes = layoutRes
         refreshIndicator()
     }
@@ -135,7 +145,7 @@ class CustomTabLayout @JvmOverloads constructor(
             if (position == selectedTab) {
                 onSelectedTabClickListener?.invoke(position, tabs[position])
             } else {
-                selectTab(position, animate = false, withListener = false)
+                selectTab(position)
             }
         }
         tabViews.add(tabView)
@@ -147,15 +157,18 @@ class CustomTabLayout @JvmOverloads constructor(
         if (indicatorView == null && tabs.isNotEmpty() && tabViews.isNotEmpty()) {
             indicatorView = LayoutInflater.from(context)
                 .inflate(tabIndicatorLayoutRes, this, false)
-                .also { indicator ->
+                ?.also { indicator ->
                     indicator.visibility = INVISIBLE
                     addView(indicator, 0)
                 }
         }
 
         val indicator = indicatorView ?: return
+        if (tabViews.isEmpty() || tabViews[0].width <= 0) {
+            return
+        }
         val selectedTabView = tabViews.getOrNull(selectedTab) ?: return
-        if (tabViews[0].width <= 0 || selectedTabView.width <= 0 || selectedTabView.height <= 0) {
+        if (selectedTabView.width <= 0 || selectedTabView.height <= 0) {
             return
         }
 
