@@ -27,7 +27,6 @@ import com.lolaspeak.lolaspeak.services.localstorage.model.DailyNotificationTime
 import com.lolaspeak.lolaspeak.services.paywall.PaywallServiceInput
 import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionData
 import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionSource
-import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigService
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
 import com.lolaspeak.lolaspeak.services.user.User
 import com.lolaspeak.lolaspeak.services.user.UserInput
@@ -91,7 +90,8 @@ class SettingsInteractor(
                 hasGiftPurchases = !giftPurchases.isNullOrEmpty()
                 val journeyFlow = journeyFlowDeferred.await()
                 newJourneyFlow = journeyFlow?.currentFlow == JourneyFlowType.V3
-                hasFamilyPlan = familyPlanDeferred.await()?.available == true
+                hasFamilyPlan = remoteConfigService.featureFamilyPlanIsEnabled() &&
+                    familyPlanDeferred.await()?.available == true
             }
             withContext(Dispatchers.Main) {
                 presentMenu()
@@ -114,7 +114,7 @@ class SettingsInteractor(
             notificationEnabled,
             localStorage.dailyNotificationTime,
             BuildConfig.VERSION_NAME,
-            607,
+            BuildConfig.VERSION_CODE,
             user.id,
             subscriptionData.isSubscribed,
             hasGiftPurchases,
@@ -127,8 +127,7 @@ class SettingsInteractor(
         if (!ValidationHelper.isValidEmail(email)) return
         presenter.presentButtonLoader(true)
         val trimmedEmail = email.trim()
-        val reviewAccount = (remoteConfigService as RemoteConfigService)
-            .getReviewAccounts()
+        val reviewAccount = remoteConfigService.getReviewAccounts()
             .firstOrNull { account ->
                 account.email.equals(trimmedEmail, ignoreCase = true)
             }
