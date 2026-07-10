@@ -7,7 +7,6 @@ import com.lolaspeak.lolaspeak.modules.faqlist.presenter.FaqListPresenterInput
 import com.lolaspeak.lolaspeak.modules.feedback.model.IssueReportSource
 import com.lolaspeak.lolaspeak.modules.feedback.networking.FeedbackNetworkingInput
 import com.lolaspeak.lolaspeak.networking.model.faq.FaqItem
-import com.lolaspeak.lolaspeak.networking.model.faq.FaqResponse
 import com.lolaspeak.lolaspeak.networking.model.issues.IssueRequestData
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.InternalAnalyticsV2Input
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
@@ -28,16 +27,15 @@ class FaqListInteractor(
     override fun initialize() {
         mixpanelAnalytics.FAQ_VIEW()
         launch(Dispatchers.IO) {
-            val faqResponse = faqListNetworking.getFaq() as? FaqResponse
+            val faqResponse = faqListNetworking.getFaq()
             if (faqResponse != null) {
                 withContext(Dispatchers.Main) {
                     presenter.presentFaqItems(faqResponse.data)
                     presenter.presentLoaderState(false)
                 }
+                internalAnalyticsV2.faqListOpen()
             } else {
-                withContext(Dispatchers.Main) {
-                    close()
-                }
+                close()
             }
         }
     }
@@ -62,15 +60,15 @@ class FaqListInteractor(
             appVersion = BuildConfig.VERSION_NAME,
             contentId = -1,
             deviceModel = deviceModel,
-            englishLevel = "",
-            extendedContent = "",
-            extendedType = "",
+            englishLevel = null,
+            extendedContent = null,
+            extendedType = null,
             kindOfIssue = IssueReportSource.FAQ.toString(),
             message = text,
             osVersion = Build.VERSION.RELEASE,
-            phraseId = 0,
+            phraseId = null,
             platform = "ANDROID",
-            wordId = 0,
+            wordId = null,
         )
         launch(Dispatchers.IO) {
             feedbackNetworking.sendIssue(issueRequestData)

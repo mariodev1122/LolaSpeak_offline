@@ -84,7 +84,7 @@ class FaqListActivity : LocalizedActivity(), FaqListActivityInput {
             }
             insets
         }
-        binding.questionTextInput.background = BackgroundFactory.textInput(this, 24f, 1f)
+        binding.questionTextInput.background = BackgroundFactory.textInput(this)
         binding.questionTextInput.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -92,7 +92,7 @@ class FaqListActivity : LocalizedActivity(), FaqListActivityInput {
             }
             override fun afterTextChanged(s: Editable?) = Unit
         })
-        binding.sendButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        binding.sendButton.background = BackgroundFactory.primaryButton(this)
         binding.sendButton.setOnClickListener {
             textInputClearFocus()
             binding.sendButton.performHapticFeedback()
