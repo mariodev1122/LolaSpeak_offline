@@ -42,7 +42,7 @@ class LeaderboardResultActivity : LocalizedActivity(), LeaderboardResultActivity
     }
 
     private fun configureView() {
-        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this)
         binding.continueButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.requestClose()
@@ -80,8 +80,12 @@ class LeaderboardResultActivity : LocalizedActivity(), LeaderboardResultActivity
             }
             else -> Unit
         }
-        DownloadImageTask(contentBinding.lowerLeagueImage).execute(data.lowerLeague.image) { }
-        DownloadImageTask(contentBinding.upperLeagueImage).execute(data.upperLeague.image) { }
+        data.lowerLeague?.let { league ->
+            DownloadImageTask(contentBinding.lowerLeagueImage).execute(league.image) { }
+        }
+        data.upperLeague?.let { league ->
+            DownloadImageTask(contentBinding.upperLeagueImage).execute(league.image) { }
+        }
         DownloadImageTask(contentBinding.newLeagueImage).execute(data.newLeague.image) { }
         contentBinding.leagueNameTextView.text = data.newLeague.name
     }
