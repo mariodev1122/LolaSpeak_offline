@@ -5,7 +5,6 @@ import com.lolaspeak.lolaspeak.modules.familyplanlist.networking.FamilyPlanListN
 import com.lolaspeak.lolaspeak.modules.familyplanlist.presenter.FamilyPlanListPresenterInput
 import com.lolaspeak.lolaspeak.networking.model.common.OkResponse
 import com.lolaspeak.lolaspeak.networking.model.familyplan.FamilyPlanAccount
-import com.lolaspeak.lolaspeak.networking.model.familyplan.FamilyPlanAccountState
 import com.lolaspeak.lolaspeak.networking.model.familyplan.FamilyPlanDataResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import kotlinx.coroutines.CoroutineScope
@@ -41,7 +40,7 @@ class FamilyPlanListInteractor(
     private fun showFamilyPlansData(response: FamilyPlanDataResponse) {
         val accountIcons = (0 until response.totalAmount).map { index ->
             val account = response.accounts.getOrNull(index)
-            FamilyPlanAccountIcon(account?.state ?: FamilyPlanAccountState.INVITED)
+            FamilyPlanAccountIcon(account?.state)
         }
         presenter.presentAccountIcons(accountIcons)
         presenter.presentUsageText(response.usedAmount, response.totalAmount)

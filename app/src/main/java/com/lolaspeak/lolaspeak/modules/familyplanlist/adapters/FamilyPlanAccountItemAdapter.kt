@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.lolaspeak.lolaspeak.R
 import com.lolaspeak.lolaspeak.databinding.FamilyPlanAccountItemBinding
 import com.lolaspeak.lolaspeak.networking.model.familyplan.FamilyPlanAccount
-import com.aitsuki.swipe.SwipeLayout
 import com.lolaspeak.lolaspeak.networking.model.familyplan.FamilyPlanAccountState
 
 class FamilyPlanAccountItemAdapter(
@@ -36,7 +35,7 @@ class FamilyPlanAccountItemAdapter(
         fun bind(item: FamilyPlanAccount) {
             val context = itemView.context ?: return
             binding.buttonDelete.setOnClickListener { onDeleteClicked(item) }
-            binding.itemContainer.setOnClickListener { (binding.root as SwipeLayout).openEndMenu(true) }
+            binding.itemContainer.setOnClickListener { binding.root.openEndMenu(true) }
             binding.topLineView.visibility = if (bindingAdapterPosition == 0) View.VISIBLE else View.GONE
             binding.accountEmail.text = item.email
             when (item.state) {
