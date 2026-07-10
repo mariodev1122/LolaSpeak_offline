@@ -33,7 +33,7 @@ import com.lolaspeak.lolaspeak.modules.grammarspeaking.adapters.GrammarSpeakingT
 import com.lolaspeak.lolaspeak.modules.grammarspeaking.interactor.GrammarSpeakingInteractorInput
 import com.lolaspeak.lolaspeak.modules.grammarspeaking.model.GrammarSpeakingTaskItem
 import com.lolaspeak.lolaspeak.modules.grammarspeaking.router.GrammarSpeakingRouterInput
-import com.lolaspeak.lolaspeak.modules.studybuddyreward.activity.StudyBuddyRewardActivity
+import com.lolaspeak.lolaspeak.modules.grammarreward.activity.GrammarRewardActivity
 import com.lolaspeak.lolaspeak.modules.wordscollectionlist.activity.WordsCollectionListActivity
 import com.lolaspeak.lolaspeak.modules.words.model.WordsCollectionKind
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarNextPractice
@@ -62,8 +62,8 @@ class GrammarSpeakingActivity : LocalizedActivity(), GrammarSpeakingActivityInpu
     private val grammarRewardResultLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             if (result.resultCode == RESULT_OK && result.data != null) {
-                val tryAgain = result.data!!.getBooleanExtra(StudyBuddyRewardActivity.TRY_AGAIN_EXTRA, false)
-                val nextPractice = result.data!!.getBooleanExtra(StudyBuddyRewardActivity.NEXT_PRACTICE_EXTRA, false)
+                val tryAgain = result.data!!.getBooleanExtra(GrammarRewardActivity.TRY_AGAIN_EXTRA, false)
+                val nextPractice = result.data!!.getBooleanExtra(GrammarRewardActivity.NEXT_PRACTICE_EXTRA, false)
                 when {
                     tryAgain -> interactor.startOverFromReward()
                     nextPractice -> interactor.requestNextPractice()

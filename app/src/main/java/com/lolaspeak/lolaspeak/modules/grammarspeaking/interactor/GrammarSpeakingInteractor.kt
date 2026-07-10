@@ -145,14 +145,20 @@ class GrammarSpeakingInteractor(
     private fun startPractice() {
         practiceSessionId = UUID.randomUUID().toString()
         launch(Dispatchers.IO) {
-            if (!isAiContent) {
+            mixpanelAnalytics.GRAMMAR_START_SPEAKING()
+            val response = if (isAiContent) {
+                networking.getGrammarSpeaking(grammarSpeakingId) as? GrammarSpeakingResponse
+            } else {
                 networking.postGrammarHistory(
                     GrammarHistoryRequest(grammarProgramId, grammarSpeakingId, GrammarExerciseType.SPEAKING),
                 )
+                networking.getGrammarSpeaking(grammarSpeakingId, grammarProgramId) as? GrammarSpeakingResponse
             }
-            val response = networking.getGrammarSpeaking(grammarSpeakingId, grammarProgramId) as? GrammarSpeakingResponse
-                ?: return@launch
-            theoryId = response.theoryId?.toInt()
+            if (response == null) {
+                withContext(Dispatchers.Main) { close() }
+                return@launch
+            }
+            theoryId = if (isAiContent) grammarSpeakingId else response.theoryId
             nextPractice = response.nextPractice
             currentTask = response.next
             withContext(Dispatchers.Main) {
@@ -245,11 +251,24 @@ class GrammarSpeakingInteractor(
         val task = currentTask ?: return
         launch(Dispatchers.Main) {
             delay(100)
+            if (taskItems.isNotEmpty()) {
+                taskItems = taskItems.map { it.copy() }.toMutableList()
+                taskItems.add(
+                    GrammarSpeakingTaskItem(task).copy(
+                        correct = currentQualityFromService == 100,
+                        recognizedText = recognizedText,
+                    ),
+                )
+                presenter.presentTaskItems(taskItems.asReversed())
+            }
             withContext(Dispatchers.IO) {
                 val progressDeferred = async {
                     networking.postGrammarSpeakingProgress(
-                        grammarSpeakingId,
-                        GrammarSpeakingProgressRequest(currentQualityFromService, recognizedText),
+                        task.id,
+                        GrammarSpeakingProgressRequest(
+                            recognizedString = recognizedText,
+                            quality = currentQualityFromService,
+                        ),
                     ) as? GrammarSpeakingProgressResponse
                 }
                 val delayDeferred = async { delay(400) }
