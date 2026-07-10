@@ -251,9 +251,9 @@ class OnboardingInteractor(
                                 .getRecognizedWordsIndices(hypothesis)
                                 .size
                             val expectedWordCount = segment.subtitlesSource.orEmpty()
-                                .trim()
-                                .split(Regex("\\s+"))
-                                .count { it.isNotEmpty() }
+                                .split(Regex(" "))
+                                .dropLastWhile { it.isEmpty() }
+                                .size
                             if (recognizedCount == expectedWordCount) {
                                 congratulate()
                             }

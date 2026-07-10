@@ -95,7 +95,7 @@ class OnboardingActivity :
         progressUpdateHandler = Handler(Looper.getMainLooper())
         binding.rewindForward.setOnClickListener { interactor.requestRewindForward() }
         binding.pressToSpeakWizardText.text =
-            getString(R.string.wizard_practice_press_and_speak, "Let's go!")
+            getString(R.string.wizard_practice_press_and_speak, "Let\u2019s go!")
         binding.videoView.setOnErrorListener(this)
         binding.videoView.setOnPreparedListener(this)
         binding.videoView.setOnCompletionListener(this)
@@ -126,6 +126,10 @@ class OnboardingActivity :
         })
         binding.micAnimation.playAnimation()
         Glide.with(this).asGif().load(R.drawable.fire_animation).into(binding.fire)
+        setupBackPressedHandler()
+    }
+
+    private fun setupBackPressedHandler() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = Unit
         })
