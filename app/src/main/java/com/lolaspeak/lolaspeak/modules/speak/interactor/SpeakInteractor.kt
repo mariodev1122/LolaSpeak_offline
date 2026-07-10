@@ -102,49 +102,56 @@ class SpeakInteractor(
         }
         val lastGeneratedAiContentData = lastGeneratedAiContentDeferred.await()
         searchPromptsData = searchPromptsDeferred.await()?.data ?: emptyList()
-        if (lastGeneratedAiContentData != null) {
-            lastGeneratedAiContentType = AiContentType.parse(lastGeneratedAiContentData.contentType)
-            lastGeneratedAiContent = lastGeneratedAiContentData.content
-            lastGeneratedAiContentAvailable = lastGeneratedAiContentData.available
-            generationLimitExceeded = lastGeneratedAiContentData.exceededLimit
-        }
+        lastGeneratedAiContentType = AiContentType.parse(lastGeneratedAiContentData?.contentType)
+        selectedTabItem = AiTabLayoutItemType.fromAiContentType(lastGeneratedAiContentType)
+        lastGeneratedAiContent = lastGeneratedAiContentData?.content
+        lastGeneratedAiContentAvailable = lastGeneratedAiContentData?.available ?: false
+        generationLimitExceeded = lastGeneratedAiContentData?.exceededLimit ?: false
         withContext(Dispatchers.Main) {
             presenter.presentSkeletonVisibility(false)
-            presenter.presentHeaderPromptItems(getSearchPromptItems(withContentItem = true))
-            presenter.presentHeaderPromptsVisibility(
-                searchPromptsData.isNotEmpty() || lastGeneratedAiContent != null,
-            )
+            presenter.presentAiContentTypeIcon(selectedTabItem)
             val displayData = buildAiContentDisplayData()
             if (displayData != null) {
+                if (trackSearchResult && displayData.completed > 0) {
+                    mixpanelAnalytics.SPEAK_SEARCH_RETURN_RESULT(
+                        displayData.title,
+                        lastGeneratedAiContentType.typeForAnalytics,
+                    )
+                }
                 presenter.presentGeneratedAiContentData(displayData, lastGeneratedAiContentAvailable)
-                presenter.presentGeneratedAiContentVisibility(true, !isInitialized)
-                selectedTabItem = AiTabLayoutItemType.fromAiContentType(lastGeneratedAiContentType)
-                presenter.presentAiContentTypeIcon(selectedTabItem)
-            } else {
-                presenter.presentGeneratedAiContentVisibility(false, false)
-            }
-            lastGeneratedAiContent?.title?.let { presenter.presentHeaderSearchText(it) }
-            presenter.presentSearchHistoryButton(true)
-            if (trackSearchResult && displayData != null && displayData.completed > 0) {
-                mixpanelAnalytics.SPEAK_SEARCH_RETURN_RESULT(
-                    displayData.title,
-                    lastGeneratedAiContentType.typeForAnalytics,
+                presenter.presentHeaderPromptItems(getSearchPromptItems(withContentItem = true))
+                presenter.presentGeneratedAiContentVisibility(
+                    displayData.completed == 0,
+                    true,
                 )
+            } else {
+                presenter.presentHeaderPromptItems(getSearchPromptItems(withContentItem = false))
+                presenter.presentGeneratedAiContentVisibility(false, true)
             }
+            presenter.presentSearchHistoryButton(displayData != null)
+            presenter.presentHeaderPromptsVisibility(true)
         }
     }
 
     private fun getSearchPromptItems(withContentItem: Boolean): List<SearchPromptItem> {
         if (lastGeneratedAiContent != null && withContentItem) {
-            val displayData = buildAiContentDisplayData() ?: EMPTY_CONTENT_DISPLAY
+            val image = if (lastGeneratedAiContentType == AiContentType.AI_CHAT) {
+                lastGeneratedAiContent?.aiChatItem?.image.orEmpty()
+            } else {
+                ""
+            }
             val contentItem = SearchPromptItem(
-                contentDisplayData = displayData,
+                contentDisplayData = AiContentDisplayData(
+                    image = image,
+                    title = lastGeneratedAiContent?.title.orEmpty(),
+                    type = lastGeneratedAiContentType,
+                ),
                 isContentItem = true,
                 promptText = "",
             )
             val promptItems = searchPromptsData.map { prompt ->
                 SearchPromptItem(
-                    contentDisplayData = EMPTY_CONTENT_DISPLAY,
+                    contentDisplayData = null,
                     isContentItem = false,
                     promptText = prompt,
                 )
@@ -153,7 +160,7 @@ class SpeakInteractor(
         }
         return searchPromptsData.map { prompt ->
             SearchPromptItem(
-                contentDisplayData = EMPTY_CONTENT_DISPLAY,
+                contentDisplayData = null,
                 isContentItem = false,
                 promptText = prompt,
             )
@@ -462,16 +469,6 @@ class SpeakInteractor(
         }
     }
 
-    private companion object {
-        val EMPTY_CONTENT_DISPLAY = AiContentDisplayData(
-            completed = 0,
-            image = "",
-            started = false,
-            title = "",
-            total = 0,
-            type = AiContentType.UNKNOWN,
-        )
-    }
 }
 
 private fun NetworkLeaderboardResultData.toPresentationModel(): LeaderboardResultData {
