@@ -77,7 +77,7 @@ class YoutubeVideoActivity : LocalizedActivity(), YoutubeVideoActivityInput {
     }
 
     override fun displayVideo(videoId: String, videoCover: String) {
-        DownloadImageTask(binding.videoCoverImage).execute(videoCover) { }
+        DownloadImageTask(binding.videoCoverImage).execute(videoCover, animate = false)
         youTubePlayerView?.addYouTubePlayerListener(object : AbstractYouTubePlayerListener() {
             override fun onReady(youTubePlayer: YouTubePlayer) {
                 youTubePlayer.loadVideo(videoId, 0f)
