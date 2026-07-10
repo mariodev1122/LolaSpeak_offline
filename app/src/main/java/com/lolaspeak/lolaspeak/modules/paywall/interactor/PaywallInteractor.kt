@@ -12,7 +12,6 @@ import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import com.lolaspeak.lolaspeak.services.paywall.PaywallServiceInput
 import com.lolaspeak.lolaspeak.services.paywall.model.PaywallInfo
 import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionPurchaseResult
-import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigService
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
 import com.revenuecat.purchases.Package
 import java.text.NumberFormat
@@ -40,8 +39,7 @@ class PaywallInteractor(
     private var paywallActivitiesCount: Int = 0
     private var scrollEventTracked: Boolean = false
     private val isDualOptionPaywall: Boolean = true
-    private val isWeeklyThreeMonthTest: Boolean =
-        (remoteConfigService as RemoteConfigService).getAbTest19()
+    private val isWeeklyThreeMonthTest: Boolean by lazy { remoteConfigService.getAbTest19() }
     private var offerDuration: OfferDuration = OfferDuration.ANNUAL
 
     override fun initialize() {
@@ -178,7 +176,17 @@ class PaywallInteractor(
     override fun requestPayment(activity: Activity) {
         paywallActivitiesCount++
         val currentPaywallInfo = paywallService.getCurrentPaywallInfo()
-        val productPackage = resolveProductPackage(currentPaywallInfo) ?: return
+        val productPackage = when (offerDuration) {
+            OfferDuration.WEEKLY -> currentPaywallInfo?.products?.baseWeeklyPackage
+            OfferDuration.MONTHLY -> currentPaywallInfo?.products?.baseMonthlyPackage
+            OfferDuration.THREE_MONTH -> currentPaywallInfo?.products?.baseThreeMonthPackage
+            OfferDuration.ANNUAL -> when (currentPaywallInfo?.paywallType) {
+                PaywallType.FREE_TRIAL -> currentPaywallInfo.products.baseAnnualPackage
+                PaywallType.SPECIAL_OFFER -> currentPaywallInfo.products.specialOfferPackage
+                PaywallType.BEST_OFFER -> currentPaywallInfo.products.bestOfferPackage
+                else -> null
+            }
+        } ?: return
         val paywallType = currentPaywallInfo?.paywallType ?: PaywallType.NONE
         mixpanelAnalytics.PAYWALL_PRESS_PURCHASE(
             activitySource,
@@ -217,21 +225,6 @@ class PaywallInteractor(
                         presenter.presentSuccessScreen(remoteConfigService.paywallCongratulationUrl)
                     }
                 }
-            }
-        }
-    }
-
-    private fun resolveProductPackage(currentPaywallInfo: PaywallInfo?): Package? {
-        if (currentPaywallInfo == null) return null
-        return when (offerDuration) {
-            OfferDuration.WEEKLY -> currentPaywallInfo.products.baseWeeklyPackage
-            OfferDuration.MONTHLY -> currentPaywallInfo.products.baseMonthlyPackage
-            OfferDuration.THREE_MONTH -> currentPaywallInfo.products.baseThreeMonthPackage
-            OfferDuration.ANNUAL -> when (currentPaywallInfo.paywallType) {
-                PaywallType.FREE_TRIAL -> currentPaywallInfo.products.baseAnnualPackage
-                PaywallType.SPECIAL_OFFER -> currentPaywallInfo.products.specialOfferPackage
-                PaywallType.BEST_OFFER -> currentPaywallInfo.products.bestOfferPackage
-                else -> null
             }
         }
     }
