@@ -68,16 +68,16 @@ class FeedbackInteractor(
         }
     }
 
-    override fun sendFeedback(selectedReaction: FeedbackEmoji, message: String, closeOnComplete: Boolean) {
+    override fun sendFeedback(selectedReaction: FeedbackEmoji?, message: String, closeOnComplete: Boolean) {
         when (dialogKind) {
             FeedbackDialogKind.FEEDBACK_EPISODE -> {
                 val id = episodeId ?: return
-                if (message.isEmpty()) return
+                if (selectedReaction == null && message.isEmpty()) return
                 launch(Dispatchers.IO) {
                     feedbackNetworking.sendEpisodeFeedback(
                         EpisodeFeedbackRequestData(
                             episodeId = id,
-                            rate = selectedReaction.value,
+                            rate = selectedReaction?.value,
                             text = message,
                         ),
                     )
@@ -85,28 +85,28 @@ class FeedbackInteractor(
                 onFeedbackSent(selectedReaction, closeOnComplete)
             }
             FeedbackDialogKind.FEEDBACK_WORDS -> {
-                if (message.isEmpty()) return
+                if (selectedReaction == null && message.isEmpty()) return
                 launch(Dispatchers.IO) { sendUniversalFeedback(selectedReaction, message, FeedbackKind.UNSPEAKABLE, contentId ?: 0) }
                 onFeedbackSent(selectedReaction, closeOnComplete)
             }
             FeedbackDialogKind.FEEDBACK_STUDY_BUDDY -> {
-                if (message.isEmpty()) return
+                if (selectedReaction == null && message.isEmpty()) return
                 launch(Dispatchers.IO) { sendUniversalFeedback(selectedReaction, message, FeedbackKind.STUDY_BUDDY, 0) }
                 onFeedbackSent(selectedReaction, closeOnComplete)
             }
             FeedbackDialogKind.FEEDBACK_GRAMMAR -> {
-                if (message.isEmpty()) return
+                if (selectedReaction == null && message.isEmpty()) return
                 launch(Dispatchers.IO) { sendUniversalFeedback(selectedReaction, message, FeedbackKind.GRAMMAR, 0) }
                 onFeedbackSent(selectedReaction, closeOnComplete)
             }
             FeedbackDialogKind.FEEDBACK_COURSE -> {
                 val id = courseId ?: return
-                if (message.isEmpty()) return
+                if (selectedReaction == null && message.isEmpty()) return
                 launch(Dispatchers.IO) {
                     feedbackNetworking.sendCourseFeedback(
                         CourseFeedbackRequestData(
                             courseId = id,
-                            rate = selectedReaction.value,
+                            rate = selectedReaction?.value,
                             text = message,
                         ),
                     )
@@ -116,7 +116,7 @@ class FeedbackInteractor(
             FeedbackDialogKind.FEEDBACK_CHAT -> {
                 val id = chatId ?: return
                 val level = englishLevel ?: return
-                if (message.isEmpty()) return
+                if (selectedReaction == null && message.isEmpty()) return
                 launch(Dispatchers.IO) {
                     feedbackNetworking.sendChatFeedback(
                         ChatFeedbackRequestData(
@@ -125,7 +125,7 @@ class FeedbackInteractor(
                             chatId = id,
                             englishLevel = level,
                             platform = "ANDROID",
-                            rate = selectedReaction.value,
+                            rate = selectedReaction?.value,
                             text = message,
                         ),
                     )
@@ -134,7 +134,7 @@ class FeedbackInteractor(
             }
             FeedbackDialogKind.FEEDBACK_FREE_SPEAKING -> {
                 val id = chatId ?: return
-                if (message.isEmpty()) return
+                if (selectedReaction == null && message.isEmpty()) return
                 launch(Dispatchers.IO) { sendUniversalFeedback(selectedReaction, message, FeedbackKind.FREE_SPEAKING, id) }
                 onFeedbackSent(selectedReaction, closeOnComplete)
             }
@@ -168,12 +168,12 @@ class FeedbackInteractor(
     }
 
     private suspend fun sendUniversalFeedback(
-        selectedReaction: FeedbackEmoji,
+        selectedReaction: FeedbackEmoji?,
         message: String,
         kind: FeedbackKind,
         itemId: Int,
     ) {
-        val rate = (selectedReaction.value * 2) + 1
+        val rate = if (selectedReaction != null) (selectedReaction.value * 2) + 1 else 0
         val deviceModel = "${Build.MANUFACTURER} ${Build.MODEL}"
         universalFeedbackNetworking.sendFeedback(
             UniversalFeedbackRequestData(
@@ -219,21 +219,21 @@ class FeedbackInteractor(
         return IssueRequestData(
             appName = "Lola Speak",
             appVersion = BuildConfig.VERSION_NAME,
-            contentId = contentId ?: 0,
+            contentId = contentId,
             deviceModel = deviceModel,
-            englishLevel = englishLevel.orEmpty(),
-            extendedContent = extendedContent.orEmpty(),
-            extendedType = extendedType.orEmpty(),
+            englishLevel = englishLevel,
+            extendedContent = extendedContent,
+            extendedType = extendedType,
             kindOfIssue = contentType?.toString().orEmpty(),
             message = message,
             osVersion = Build.VERSION.RELEASE,
-            phraseId = phraseId ?: 0,
+            phraseId = phraseId,
             platform = "ANDROID",
-            wordId = wordId ?: 0,
+            wordId = wordId,
         )
     }
 
-    private fun onFeedbackSent(selectedReaction: FeedbackEmoji, closeOnComplete: Boolean) {
+    private fun onFeedbackSent(selectedReaction: FeedbackEmoji?, closeOnComplete: Boolean) {
         presenter.setSkipOnDismiss(true)
         if (selectedReaction == FeedbackEmoji.SUPER) {
             presenter.presentInAppReview()
@@ -243,7 +243,7 @@ class FeedbackInteractor(
         }
     }
 
-    override fun skipFeedback(selectedReaction: FeedbackEmoji, message: String) {
+    override fun skipFeedback(selectedReaction: FeedbackEmoji?, message: String) {
         if (dialogKind != FeedbackDialogKind.FEEDBACK_NEW_JOURNEY) {
             presenter.setSkipOnDismiss(true)
         }

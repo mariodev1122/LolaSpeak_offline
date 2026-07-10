@@ -6,6 +6,6 @@ interface FeedbackInteractorInput {
 
     fun close(): Unit
     fun initialize(): Unit
-    fun sendFeedback(selectedReaction: FeedbackEmoji, message: String, closeOnComplete: Boolean): Unit
-    fun skipFeedback(selectedReaction: FeedbackEmoji, message: String): Unit
+    fun sendFeedback(selectedReaction: FeedbackEmoji?, message: String, closeOnComplete: Boolean): Unit
+    fun skipFeedback(selectedReaction: FeedbackEmoji?, message: String): Unit
 }
