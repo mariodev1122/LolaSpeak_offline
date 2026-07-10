@@ -4,7 +4,6 @@ import com.lolaspeak.lolaspeak.modules.leaderboard.model.LeaderboardLeagueItem
 import com.lolaspeak.lolaspeak.modules.leaderboard.model.LeaderboardUserItem
 import com.lolaspeak.lolaspeak.modules.leaderboard.networking.LeaderboardNetworkingInput
 import com.lolaspeak.lolaspeak.modules.leaderboard.presenter.LeaderboardPresenterInput
-import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
 import kotlinx.coroutines.CoroutineScope
@@ -26,20 +25,21 @@ class LeaderboardInteractor(
     override fun initialize() {
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val response = networking.getLeaderboard() as? LeaderboardResponse
-            if (response?.assigned == true) {
-                val endTimestamp = response.endTimestamp * 1000
-                val leagues = response.data.leagues.map { LeaderboardLeagueItem(it) }
-                val users = response.data.users.map { LeaderboardUserItem(it) }
-                withContext(Dispatchers.Main) {
-                    presenter.presentLeaderboard(endTimestamp, leagues, users)
-                    presenter.presentLoaderState(false)
-                }
-            } else {
-                withContext(Dispatchers.Main) {
-                    presenter.close()
+            val response = networking.getLeaderboard()
+            if (response != null && response.assigned) {
+                val data = response.data
+                if (data != null) {
+                    val endTimestamp = response.endTimestamp * 1000
+                    val leagues = data.leagues.map { LeaderboardLeagueItem(it) }
+                    val users = data.users.map { LeaderboardUserItem(it) }
+                    withContext(Dispatchers.Main) {
+                        presenter.presentLeaderboard(endTimestamp, leagues, users)
+                        presenter.presentLoaderState(false)
+                    }
+                    return@launch
                 }
             }
+            presenter.close()
         }
     }
 

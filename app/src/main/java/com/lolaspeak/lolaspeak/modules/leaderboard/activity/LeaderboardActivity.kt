@@ -51,7 +51,7 @@ class LeaderboardActivity : LocalizedActivity(), LeaderboardActivityInput {
         binding.closeButton.setOnClickListener {
             interactor.requestClose()
         }
-        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this)
         binding.continueButton.setOnClickListener { view ->
             view.performHapticFeedback()
             interactor.requestClose()
