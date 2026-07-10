@@ -2,7 +2,6 @@ package com.lolaspeak.lolaspeak.modules.giftactivation.interactor
 
 import com.lolaspeak.lolaspeak.modules.giftactivation.networking.GiftActivationNetworkingInput
 import com.lolaspeak.lolaspeak.modules.giftactivation.presenter.GiftActivationPresenterInput
-import com.lolaspeak.lolaspeak.networking.model.gift.GiftCodeActivationResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
 import kotlinx.coroutines.CoroutineScope
@@ -30,7 +29,7 @@ class GiftActivationInteractor(
         isLoading.set(true)
         presenter.presentApplyButtonState(true)
         launch(Dispatchers.IO) {
-            val response = networking.activateGiftCode(code) as? GiftCodeActivationResponse
+            val response = networking.activateGiftCode(code)
             withContext(Dispatchers.Main) {
                 when {
                     response == null -> presenter.presentFailedDialog()
