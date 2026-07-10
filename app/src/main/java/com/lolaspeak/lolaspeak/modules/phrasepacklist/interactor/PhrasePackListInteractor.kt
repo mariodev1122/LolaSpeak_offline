@@ -10,11 +10,10 @@ import com.lolaspeak.lolaspeak.modules.phrasepacklist.model.PhrasePackListItem
 import com.lolaspeak.lolaspeak.modules.phrasepacklist.networking.PhrasePackListNetworkingInput
 import com.lolaspeak.lolaspeak.modules.phrasepacklist.presenter.PhrasePackListPresenterInput
 import com.lolaspeak.lolaspeak.modules.profile.networking.ProfileNetworkingInput
-import com.lolaspeak.lolaspeak.networking.model.achievements.AchievementsProgressData
 import com.lolaspeak.lolaspeak.networking.model.speak.PhrasePack
-import com.lolaspeak.lolaspeak.networking.model.speak.PhrasePacksResponse
 import com.lolaspeak.lolaspeak.networking.model.speak.SpeakPhrasesPacksCategory
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
+import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
 import com.lolaspeak.lolaspeak.services.leaderboard.LeaderboardMyXpServiceInput
 import com.lolaspeak.lolaspeak.services.paywall.PaywallServiceInput
 import kotlinx.coroutines.CoroutineScope
@@ -42,7 +41,7 @@ class PhrasePackListInteractor(
     private fun initialize() {
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val response = phrasePackListNetworking.getPhrasePacks() as? PhrasePacksResponse
+            val response = phrasePackListNetworking.getPhrasePacks()
             if (response != null) {
                 categories = response.phrasesPacksCategories
                 phrasePacks = response.phrasePacks
@@ -70,12 +69,17 @@ class PhrasePackListInteractor(
 
     private fun checkNewAchievements() {
         launch(Dispatchers.IO) {
-            val data = profileNetworking.getAchievementsProgress() as? AchievementsProgressData ?: return@launch
+            val data = profileNetworking.getAchievementsProgress() ?: return@launch
             val earnedAwards = data.completed.map { AchievementItem(it) }
             withContext(Dispatchers.Main) {
                 data.currentStreak?.let { presenter.presentStreakDayCompleted(it) }
                 for (achievement in earnedAwards) {
                     presenter.presentAchievement(achievement)
+                    mixpanelAnalytics.ACHIEVEMENTS_VIEW_ACHIEVEMENT(
+                        Source.PHRASE_PACK_LIST,
+                        achievement.kind,
+                        achievement.level,
+                    )
                 }
             }
         }
@@ -89,20 +93,7 @@ class PhrasePackListInteractor(
             } ?: true
             levelMatches && categoryMatches
         }
-        val items = filtered.mapIndexed { index, pack ->
-            PhrasePackListItem(
-                available = pack.available,
-                categories = pack.categories,
-                completed = pack.completed,
-                completedPhrasesCount = pack.completedPhrasesCount,
-                cover = pack.cover.orEmpty(),
-                id = pack.id,
-                level = pack.level,
-                phrasesCount = pack.phrasesCount,
-                position = index,
-                title = pack.title,
-            )
-        }
+        val items = filtered.mapIndexed { index, pack -> PhrasePackListItem(pack, index) }
         presenter.presentPhrasePacks(items)
     }
 
