@@ -66,7 +66,7 @@ class ModalTextTooltip(
         val cornerRadius = UIHelper.dip2px(context, 16f)
         val overlayShape = when (anchorHighlightShape) {
             HighlightShape.OVAL -> BalloonOverlayOval
-            HighlightShape.ROUND_RECT -> BalloonOverlayRoundRect(cornerRadius, cornerRadius)
+            HighlightShape.ROUND_RECT -> BalloonOverlayRoundRect(cornerRadius.toFloat(), cornerRadius.toFloat())
         }
 
         val builder = Balloon.Builder(context)
