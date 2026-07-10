@@ -5,17 +5,12 @@ import com.lolaspeak.lolaspeak.modules.giftpurchase.networking.GiftPurchaseNetwo
 import com.lolaspeak.lolaspeak.modules.giftpurchase.presenter.GiftPurchasePresenterInput
 import com.lolaspeak.lolaspeak.modules.paywall.model.OfferDuration
 import com.lolaspeak.lolaspeak.networking.model.gift.GiftCodeGenerationParams
-import com.lolaspeak.lolaspeak.networking.model.gift.GiftCodeGenerationResponse
-import com.lolaspeak.lolaspeak.networking.model.gift.GiftPromo
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import com.lolaspeak.lolaspeak.services.paywall.PaywallServiceInput
-import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionPurchaseResult
 import com.lolaspeak.lolaspeak.services.user.User
 import com.lolaspeak.lolaspeak.services.user.UserInput
-import com.revenuecat.purchases.Package
-import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -95,24 +90,27 @@ class GiftPurchaseInteractor(
 
         isPurchasing.set(true)
         presenter.presentContinueButtonState(true)
-        val promoId = paywallService.getCurrentPaywallInfo()?.giftPromoList?.firstOrNull()?.id
         launch(Dispatchers.IO) {
-            val purchaseResult = paywallService.purchaseSubscription(
-                activity,
-                productPackage,
-                false,
-                UUID.randomUUID().toString(),
-            ) as? SubscriptionPurchaseResult
-            if (purchaseResult?.success == true && promoId != null) {
-                purchasedDuration = totalMonths
+            val purchaseResult = paywallService.purchaseConsumable(activity, productPackage)
+            if (purchaseResult.success && purchaseResult.orderId.isNotEmpty()) {
+                val promoId = paywallService.getCurrentPaywallInfo()?.giftPromoList?.firstOrNull()?.id
                 val giftCodeResponse = networking.generateGiftCode(
-                    user.id,
-                    GiftCodeGenerationParams(promoId, totalMonths),
-                ) as? GiftCodeGenerationResponse
-                generatedGiftCode = giftCodeResponse?.code.orEmpty()
-                withContext(Dispatchers.Main) {
-                    presenter.presentPurchaseCompleted(purchasedDuration, generatedGiftCode)
+                    purchaseResult.orderId,
+                    GiftCodeGenerationParams(promoId = promoId, totalMonths = totalMonths),
+                )
+                val code = giftCodeResponse?.code
+                if (!code.isNullOrEmpty()) {
+                    purchasedDuration = totalMonths
+                    generatedGiftCode = code
+                    withContext(Dispatchers.Main) {
+                        presenter.presentPurchaseCompleted(purchasedDuration, generatedGiftCode)
+                    }
                 }
+                mixpanelAnalytics.PAYWALL_PURCHASE_COMPLETED(
+                    source,
+                    analyticsName,
+                    offerDuration.name,
+                )
             }
             withContext(Dispatchers.Main) {
                 presenter.presentContinueButtonState(false)
