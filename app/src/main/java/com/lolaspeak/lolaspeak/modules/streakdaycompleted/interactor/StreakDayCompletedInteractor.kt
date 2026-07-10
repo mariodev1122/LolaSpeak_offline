@@ -15,7 +15,7 @@ class StreakDayCompletedInteractor(
         presenter.presentUserStreak(
             progress.currentStreaksCount,
             progress.lastWeek,
-            progress.challengeStreaksDays.map { Integer.valueOf(it) },
+            progress.challengeStreaksDays,
             progress.challengeStreaksProgress,
         )
     }
