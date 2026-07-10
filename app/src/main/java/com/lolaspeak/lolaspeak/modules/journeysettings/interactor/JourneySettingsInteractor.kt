@@ -4,8 +4,6 @@ import com.lolaspeak.lolaspeak.modules.journey.model.JourneyItemType
 import com.lolaspeak.lolaspeak.modules.journeysettings.model.JourneySettingsItem
 import com.lolaspeak.lolaspeak.modules.journeysettings.networking.JourneySettingsNetworkingInput
 import com.lolaspeak.lolaspeak.modules.journeysettings.presenter.JourneySettingsPresenterInput
-import com.lolaspeak.lolaspeak.networking.model.common.OkResponse
-import com.lolaspeak.lolaspeak.networking.model.journey_v4.JourneyItemTypesResponse
 import com.lolaspeak.lolaspeak.networking.model.journey_v4.JourneySaveItemTypesRequest
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.InternalAnalyticsV2Input
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
@@ -30,13 +28,18 @@ class JourneySettingsInteractor(
 
     private fun getJourneySettingsItems(): List<JourneySettingsItem> {
         return allItemTypes.map { itemType ->
-            JourneySettingsItem(disabledItemTypes.contains(itemType), itemType)
+            JourneySettingsItem(itemType = itemType, disabled = disabledItemTypes.contains(itemType))
         }
     }
 
     override fun initialize() {
         launch(Dispatchers.IO) {
-            val response = networking.getJourneyItemTypes() as? JourneyItemTypesResponse ?: return@launch
+            val response = networking.getJourneyItemTypes()
+            if (response == null) {
+                close(withAnalyticsEvent = false)
+                return@launch
+            }
+            mixpanelAnalytics.JOURNEY_SETTINGS_OPEN_FULL_SCREEN(source)
             minAvailableItemTypes = response.minAvailableItemTypes
             allItemTypes = response.data.mapNotNull { JourneyItemType.parseFromSettings(it.itemType) }
             disabledItemTypes = response.data
@@ -61,8 +64,8 @@ class JourneySettingsInteractor(
     override fun saveJourneyItemTypes() {
         launch(Dispatchers.IO) {
             val itemTypes = disabledItemTypes.map { it.settingsValue }
-            val result = networking.saveJourneyItemTypes(JourneySaveItemTypesRequest(itemTypes)) as? OkResponse
-            if (result?.ok == true) {
+            val result = networking.saveJourneyItemTypes(JourneySaveItemTypesRequest(itemTypes))
+            if (result != null && result.ok) {
                 launch(Dispatchers.IO) {
                     mixpanelAnalytics.JOURNEY_SETTINGS_SAVE_DISABLED_KINDS(itemTypes)
                     internalAnalyticsV2.journeySettingsSaveDisabledKinds(itemTypes)
