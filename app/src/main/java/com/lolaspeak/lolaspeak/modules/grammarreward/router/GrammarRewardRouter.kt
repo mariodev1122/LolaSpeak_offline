@@ -15,17 +15,13 @@ class GrammarRewardRouter(
 
     override fun closeAndTryAgain() {
         val intent = Intent().putExtra("TRY_AGAIN_EXTRA", true)
-        activity.get()?.let { grammarRewardActivity ->
-            grammarRewardActivity.setResult(Activity.RESULT_OK, intent)
-            grammarRewardActivity.finish()
-        }
+        activity.get()?.setResult(Activity.RESULT_OK, intent)
+        activity.get()?.finish()
     }
 
     override fun closeAndNextPractice() {
         val intent = Intent().putExtra("NEXT_PRACTICE_EXTRA", true)
-        activity.get()?.let { grammarRewardActivity ->
-            grammarRewardActivity.setResult(Activity.RESULT_OK, intent)
-            grammarRewardActivity.finish()
-        }
+        activity.get()?.setResult(Activity.RESULT_OK, intent)
+        activity.get()?.finish()
     }
 }

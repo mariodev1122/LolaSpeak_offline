@@ -48,7 +48,7 @@ class GrammarRewardActivity : LocalizedActivity(), GrammarRewardActivityInput {
         binding.tryAgain.setOnClickListener {
             interactor.requestToRepeat()
         }
-        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this)
         binding.continueButton.setOnClickListener {
             interactor.requestToContinue()
         }
@@ -105,7 +105,7 @@ class GrammarRewardActivity : LocalizedActivity(), GrammarRewardActivityInput {
 
     override fun playProgressCompletedAudio() {
         fillingProgressCompletedAudioPlayer = MediaPlayer.create(this, R.raw.success)
-        fillingProgressCompletedAudioPlayer?.start()
+        fillingProgressCompletedAudioPlayer!!.start()
     }
 
     override fun onDestroy() {
