@@ -3,7 +3,6 @@ package com.lolaspeak.lolaspeak.modules.guidedspeakingreward.activity
 import android.animation.ValueAnimator
 import android.media.MediaPlayer
 import android.os.Bundle
-import android.view.View
 import android.view.animation.LinearInterpolator
 import com.lolaspeak.lolaspeak.R
 import com.lolaspeak.lolaspeak.components.LocalizedActivity
@@ -42,7 +41,7 @@ class GuidedSpeakingRewardActivity : LocalizedActivity(), GuidedSpeakingRewardAc
 
     private fun configureView() {
         binding.closeButton.setOnClickListener { interactor.requestToClose() }
-        binding.continueButton.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        binding.continueButton.background = BackgroundFactory.primaryButton(this)
         binding.continueButton.setOnClickListener { interactor.requestToClose() }
         binding.tryAgain.setOnClickListener { interactor.requestToRepeat() }
         fillingProgressAudioPlayer = MediaPlayer.create(this, R.raw.filling_progress)

@@ -15,9 +15,7 @@ class GuidedSpeakingRewardRouter(
 
     override fun closeAndTryAgain() {
         val intent = Intent().putExtra("TRY_AGAIN_EXTRA", true)
-        activity.get()?.let { guidedSpeakingRewardActivity ->
-            guidedSpeakingRewardActivity.setResult(Activity.RESULT_OK, intent)
-            guidedSpeakingRewardActivity.finish()
-        }
+        activity.get()?.setResult(Activity.RESULT_OK, intent)
+        activity.get()?.finish()
     }
 }
