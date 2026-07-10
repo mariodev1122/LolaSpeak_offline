@@ -36,14 +36,13 @@ import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import com.lolaspeak.lolaspeak.services.pronunciation.PronunciationServiceType
 import com.lolaspeak.lolaspeak.services.pronunciation.model.PronunciationResponse
 import com.lolaspeak.lolaspeak.services.recognizer.RecognizerInput
-import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigService
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
+import com.lolaspeak.lolaspeak.services.remoteconfig.model.VideoPracticeWizardSpeedSettings
 import com.lolaspeak.lolaspeak.services.user.User
 import com.lolaspeak.lolaspeak.services.user.UserInput
 import java.util.UUID
 import kotlin.math.ceil
 import kotlin.math.roundToInt
-import kotlin.random.Random
 import kotlin.text.Regex
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -95,8 +94,7 @@ class PracticeInteractor(
     private var lastRecognitionSegmentIndex = -1
     private var lastWordWasNotRecognized = false
     private val pronunciationSettings = remoteConfigService.getPronunciationSettings()
-    private var videoPracticeWizardSpeedSettings =
-        (remoteConfigService as RemoteConfigService).getVideoPracticeWizardSpeedSettings()
+    private var videoPracticeWizardSpeedSettings: VideoPracticeWizardSpeedSettings? = null
     private var episode: EpisodeData? = null
     private val segmentProgressList = ArrayList<SegmentProgress>()
     private var progress = 0
@@ -106,13 +104,12 @@ class PracticeInteractor(
 
     override fun initialize() {
         setRecognizerListener()
-        val servers = (remoteConfigService as RemoteConfigService).getAndroidPronunciationServers()
-        pronunciationService.setServerUrl(servers.randomOrNull() ?: "")
+        pronunciationService.setServerUrl(
+            remoteConfigService.getAndroidPronunciationServers().randomOrNull() ?: "",
+        )
         if (nonePauseMode) {
             presenter.presentModesSetting(false)
         }
-        videoPracticeWizardSpeedSettings =
-            (remoteConfigService as RemoteConfigService).getVideoPracticeWizardSpeedSettings()
         launch(Dispatchers.IO) {
             val episodeData = if (activitySource == Source.JOURNEY && unitId != null) {
                 networking.getData(episodeId, unitId) as? EpisodeData
@@ -142,6 +139,7 @@ class PracticeInteractor(
                 presentEpisodeLoaded(loadedEpisode)
             }
         }
+        videoPracticeWizardSpeedSettings = remoteConfigService.getVideoPracticeWizardSpeedSettings()
     }
 
     private fun presentEpisodeLoaded(episodeData: EpisodeData) {
