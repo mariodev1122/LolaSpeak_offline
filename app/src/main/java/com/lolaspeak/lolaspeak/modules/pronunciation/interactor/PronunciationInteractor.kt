@@ -28,7 +28,6 @@ import com.lolaspeak.lolaspeak.services.pronunciation.PronunciationServiceType
 import com.lolaspeak.lolaspeak.services.pronunciation.model.ProcessedPronunciationResult
 import com.lolaspeak.lolaspeak.services.pronunciation.model.PronunciationResponse
 import com.lolaspeak.lolaspeak.services.recognizer.RecognizerInput
-import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigService
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
 import com.lolaspeak.lolaspeak.services.remoteconfig.model.PronunciationSettings
 import com.lolaspeak.lolaspeak.services.user.User
@@ -92,30 +91,26 @@ class PronunciationInteractor(
 
     override fun initialize() {
         presenter.presentDifficulty(localStorage.isBeginnerModel)
-        val serverUrl = (remoteConfigService as? RemoteConfigService)
-            ?.getAndroidPronunciationServers()
-            ?.randomOrNull(Random)
-            .orEmpty()
+        val servers = remoteConfigService.getAndroidPronunciationServers()
+        val serverUrl = if (servers.isEmpty()) "" else servers.random(Random)
         pronunciationService.setServerUrl(serverUrl)
         launch(Dispatchers.IO) {
             val pronunciationData = when {
-                isAiContent ->
+                isAiContent && packId != 0 ->
                     pronunciationNetworking.getAiPronunciationList(packId) as? PronunciationPhrasesData
+                packId != 0 ->
+                    pronunciationNetworking.getPhrasesByPack(packId) as? PronunciationPhrasesData
                 episodeId != 0 ->
                     pronunciationNetworking.getPhrasesByEpisode(episodeId) as? PronunciationPhrasesData
-                else ->
-                    pronunciationNetworking.getPhrasesByPack(packId) as? PronunciationPhrasesData
-            }
-            if (pronunciationData == null || pronunciationData.data.isEmpty()) {
-                withContext(Dispatchers.Main) {
-                    close()
-                }
-                return@launch
+                else -> null
             }
             processPronunciationData(pronunciationData)
+            if (phrases.isEmpty()) {
+                return@launch
+            }
             internalAnalyticsV2.pronunciationStart(
-                Integer(episodeId),
-                Integer(packId),
+                if (packId != 0) Integer(packId) else null as Integer,
+                if (episodeId != 0) Integer(episodeId) else null as Integer,
                 practiceSessionId,
                 source == Source.JOURNEY,
             )
@@ -128,37 +123,39 @@ class PronunciationInteractor(
         }
     }
 
-    private fun processPronunciationData(pronunciationData: PronunciationPhrasesData) {
-        globalTranscriptionElements = pronunciationData.transcriptionElements
-        phrases = pronunciationData.data.map { phrase ->
-            PronunciationPhraseItem(phrase).also { item ->
-                val progress = phrase.progress
-                if (progress.pronunciationQuality > 0f) {
-                    val sensitivity = if (progress.englishLevel == EnglishLevel.INTERMEDIATE.toString()) {
-                        pronunciationSettings.beginnerSensitivity
-                    } else {
-                        pronunciationSettings.sensitivity
-                    }
-                    item.processedResult = PronunciationServiceType.processRecognitionResult(
-                        phrase.transcription.cleaned,
-                        sensitivity,
-                        progress.phonemesProbabilities,
-                    )
-                    results[phrase.id] = PronunciationProgressRequestData(
-                        audioFile = progress.audioFile.orEmpty(),
-                        phraseID = phrase.id,
-                        quality = progress.pronunciationQuality,
-                        journeyUnitId = unitId,
-                        results = progress.results,
-                        phonemesProbabilities = progress.phonemesProbabilities,
-                        englishLevel = progress.englishLevel,
-                    )
-                    analyticsResults[phrase.text] = progress.pronunciationQuality.roundToInt()
-                }
+    private fun processPronunciationData(pronunciationData: PronunciationPhrasesData?) {
+        globalTranscriptionElements = pronunciationData?.transcriptionElements
+            ?.sortedByDescending { it.symb.length }
+            .orEmpty()
+        phrases = pronunciationData?.data?.map { PronunciationPhraseItem(it) }.orEmpty()
+        if (phrases.isEmpty()) {
+            return
+        }
+        phrases.forEach { item ->
+            val phrase = item.model
+            val progress = phrase.progress
+            results[phrase.id] = PronunciationProgressRequestData(
+                audioFile = progress.audioFile.orEmpty(),
+                phraseID = phrase.id,
+                quality = progress.pronunciationQuality,
+                journeyUnitId = unitId,
+                results = progress.results,
+                phonemesProbabilities = progress.phonemesProbabilities,
+                englishLevel = progress.englishLevel,
+            )
+            val sensitivity = if (progress.englishLevel == EnglishLevel.INTERMEDIATE.toString()) {
+                pronunciationSettings.beginnerSensitivity
+            } else {
+                pronunciationSettings.sensitivity
             }
+            item.processedResult = PronunciationServiceType.processRecognitionResult(
+                phrase.transcription.cleaned,
+                sensitivity,
+                progress.phonemesProbabilities,
+            )
         }
         mixpanelAnalytics.PRONUNCIATION_OPENED(
-            pronunciationData.data.map { it.text },
+            phrases.map { it.model.text },
             source,
         )
     }
