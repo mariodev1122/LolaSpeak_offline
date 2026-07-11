@@ -88,6 +88,7 @@ class FirstLaunchHelper(context: Context) {
                 selected = selectedTopics.contains(topic.id),
                 iconUrl = topic.icon ?: "",
                 iconResource = 0,
+                showCheckBox = false
             )
         }
     }

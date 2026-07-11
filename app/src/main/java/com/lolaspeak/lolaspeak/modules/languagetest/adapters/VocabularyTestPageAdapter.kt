@@ -52,7 +52,7 @@ class VocabularyTestPageAdapter(
                         if (current == listItem) {
                             current.copy(selected = !current.selected)
                         } else {
-                            current.copy(selected = false)
+                            current.copy()
                         }
                     }
                     item.items = updatedItems
