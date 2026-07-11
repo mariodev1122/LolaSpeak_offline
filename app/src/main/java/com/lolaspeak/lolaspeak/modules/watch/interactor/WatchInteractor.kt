@@ -156,6 +156,7 @@ class WatchInteractor(
 
     private fun buildWatchPackItems(watchPacksData: WatchPacksData): List<WatchPackItem> {
         val items = watchPacksData.watchPacks.map { WatchPackItem(it) }.toMutableList()
+        /* // TODO: removed youtube items from Watch screen
         val youtubeVideo = watchPacksData.youtubeVideos.firstOrNull()
         if (youtubeVideo != null) {
             val youtubeItem = WatchPackItem(
@@ -175,6 +176,7 @@ class WatchInteractor(
                 items.add(youtubeItem)
             }
         }
+        */
         return items
     }
 }
