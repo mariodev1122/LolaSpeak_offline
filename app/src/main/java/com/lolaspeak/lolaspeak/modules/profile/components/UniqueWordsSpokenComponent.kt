@@ -18,7 +18,7 @@ class UniqueWordsSpokenComponent @JvmOverloads constructor(
         UniqueWordsSpokenComponentBinding.inflate(LayoutInflater.from(context), this, true)
 
     init {
-        background = BackgroundFactory.cardViewNormal(context, 24f, 1f)
+        background = BackgroundFactory.cardViewNormal(context)
     }
 
     fun setData(data: WordStatisticData) {

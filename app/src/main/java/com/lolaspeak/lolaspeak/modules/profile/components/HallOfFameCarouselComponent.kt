@@ -1,8 +1,6 @@
 package com.lolaspeak.lolaspeak.modules.profile.components
 
-import android.content.Context
 import android.util.DisplayMetrics
-import android.view.View
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.recyclerview.widget.LinearSnapHelper
@@ -30,7 +28,7 @@ class HallOfFameCarouselComponent(
 
     private fun setupRecyclerView() {
         val context = recyclerView.context
-        recyclerView.layoutManager = object : LinearLayoutManager(context) {
+        recyclerView.layoutManager = object : LinearLayoutManager(context, HORIZONTAL, false) {
             override fun calculateExtraLayoutSpace(state: RecyclerView.State, extraLayoutSpace: IntArray) {
                 super.calculateExtraLayoutSpace(state, extraLayoutSpace)
                 extraLayoutSpace[0] = extraLayoutSpace[0] / 3

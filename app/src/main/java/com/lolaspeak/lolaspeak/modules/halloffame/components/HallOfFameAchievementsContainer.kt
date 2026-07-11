@@ -10,19 +10,23 @@ import com.lolaspeak.lolaspeak.R
 import com.lolaspeak.lolaspeak.databinding.HallOfFameAchievementsContainerBinding
 import com.lolaspeak.lolaspeak.helpers.BackgroundFactory
 
-class HallOfFameAchievementsContainer @JvmOverloads constructor(
-    context: Context,
-    attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0,
-) : FrameLayout(context, attrs, defStyleAttr) {
+class HallOfFameAchievementsContainer: FrameLayout {
 
-    private val binding: HallOfFameAchievementsContainerBinding =
-        HallOfFameAchievementsContainerBinding.inflate(LayoutInflater.from(context), this, true)
+    @JvmOverloads constructor(
+        context: Context,
+        attrs: AttributeSet? = null,
+        defStyleAttr: Int = 0,
+    ) : super(context, attrs, defStyleAttr) {
+        initView(context, attrs, defStyleAttr)
+    }
+
+    private lateinit var binding: HallOfFameAchievementsContainerBinding
 
     private var headerClickListener: (() -> Unit)? = null
 
-    init {
-        background = BackgroundFactory.cardViewNormal(context, 24f, 1f)
+    private fun initView(context: Context, attrs: AttributeSet?, defStyleAttr: Int) {
+        binding = HallOfFameAchievementsContainerBinding.inflate(LayoutInflater.from(context), this, true)
+        background = BackgroundFactory.cardViewNormal(context)
         binding.headerContainer.setOnClickListener {
             headerClickListener?.invoke()
         }
@@ -50,6 +54,10 @@ class HallOfFameAchievementsContainer @JvmOverloads constructor(
     }
 
     override fun addView(child: View?, index: Int, params: ViewGroup.LayoutParams?) {
-        binding.contentContainer.addView(child, index, params)
+        if (!::binding.isInitialized) {
+            super.addView(child, index, params)
+        } else {
+            binding.contentContainer.addView(child, index, params)
+        }
     }
 }
