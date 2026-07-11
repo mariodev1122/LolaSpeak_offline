@@ -69,6 +69,8 @@ import rm.com.audiowave.OnProgressListener
 import java.util.Locale
 import java.util.UUID
 import kotlin.math.max
+import androidx.core.net.toUri
+import com.airbnb.lottie.LottieDrawable
 
 class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
     MediaPlayer.OnPreparedListener, MediaPlayer.OnErrorListener,
@@ -88,7 +90,7 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
     private var congratulateSound: MediaPlayer? = null
     private var textToSpeech: TextToSpeech? = null
 
-    private val progressUpdateHandler = Handler(Looper.getMainLooper())
+    private var progressUpdateHandler = Handler()
     private var lastText = ""
     private var rate = 1f
     private var speakAnimate = false
@@ -164,11 +166,10 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
             insets
         }
 
-        progressUpdateHandler
+        progressUpdateHandler = Handler(Looper.getMainLooper())
         textToSpeech = TextToSpeech(this) { status ->
-            if (status == TextToSpeech.SUCCESS) {
-                textToSpeech?.language = Locale.US
-            }
+            if (status == TextToSpeech.ERROR || textToSpeech == null) return@TextToSpeech
+            textToSpeech?.language = Locale.US
         }
 
         binding.favoritesButton.setOnClickListener { interactor?.requestWordsCollectionSelector() }
@@ -180,8 +181,8 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
         }
 
         binding.audioWavePlayAnimation.setAnimation("playbutton.json")
-        binding.audioWavePlayAnimation.repeatMode = ValueAnimator.RESTART
-        binding.audioWavePlayAnimation.repeatCount = ValueAnimator.INFINITE
+        binding.audioWavePlayAnimation.repeatMode = LottieDrawable.RESTART
+        binding.audioWavePlayAnimation.repeatCount = LottieDrawable.INFINITE
         binding.audioWavePlayAnimation.playAnimation()
 
         uiService = UIService(binding)
@@ -191,8 +192,8 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
         animationScaleUp()
 
         binding.micAnimation.setAnimation("DancingDots.json")
-        binding.micAnimation.repeatMode = ValueAnimator.RESTART
-        binding.micAnimation.repeatCount = ValueAnimator.INFINITE
+        binding.micAnimation.repeatMode = LottieDrawable.RESTART
+        binding.micAnimation.repeatCount = LottieDrawable.INFINITE
         binding.micAnimation.addAnimatorListener(object : Animator.AnimatorListener {
             override fun onAnimationStart(animation: Animator) = Unit
             override fun onAnimationEnd(animation: Animator) = Unit
@@ -224,8 +225,18 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
             if (audioService?.isPlaying() == true) return@setOnClickListener
             interactor?.requestPlayAudio()
         }
-        binding.audioWavePlayAnimation.setOnClickListener { toggleAudioPlayback() }
-        binding.audioWaveButton.setOnClickListener { toggleAudioPlayback() }
+        binding.audioWavePlayAnimation.setOnClickListener {
+            val service = audioService
+            if (service != null) {
+                if (service.isPlaying()) interactor?.requestPauseAudio() else interactor?.requestPlayAudio()
+            }
+        }
+        binding.audioWaveButton.setOnClickListener {
+            val service = audioService
+            if (service != null) {
+                if (service.isPlaying()) interactor?.requestPauseAudio() else interactor?.requestPlayAudio()
+            }
+        }
         binding.videoView.setOnClickListener {
             if (binding.videoView.isPlaying) interactor?.requestPause() else interactor?.requestPlay()
         }
@@ -243,11 +254,6 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
         binding.wizardClose.setOnClickListener { interactor?.requestWizardClose() }
         binding.wizardSpeed.setOnClickListener { interactor?.requestWizardSlowSpeed() }
         Glide.with(this).asGif().load(R.drawable.fire_animation).into(binding.fire)
-    }
-
-    private fun toggleAudioPlayback() {
-        val service = audioService ?: return
-        if (service.isPlaying()) interactor?.requestPauseAudio() else interactor?.requestPlayAudio()
     }
 
     private fun updateTopMargin(view: View, margin: Int) {
@@ -433,14 +439,14 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
         dialogBinding.dismissCloseMenuButton.setOnClickListener { interactor?.requestToggleCloseMenu() }
         dialogBinding.buttonDismiss.setOnClickListener { interactor?.requestToggleCloseMenu() }
         dialogBinding.leavingEpisode.setOnClickListener { interactor?.requestLeavingEpisode() }
-        dialogBinding.leavingEpisode.background = BackgroundFactory.primaryButton(this, 24f, 1f)
+        dialogBinding.leavingEpisode.background = BackgroundFactory.primaryButton(this)
 
         val dialog = AlertDialog.Builder(this, R.style.FullscreenDialogBlack)
             .setView(dialogBinding.root)
             .create()
         closeAlertDialog = dialog
         dialog.window?.let { window ->
-            WindowCompat.setDecorFitsSystemWindows(window, false)
+            WindowCompat.enableEdgeToEdge(window)
             val controller = WindowCompat.getInsetsController(window, window.decorView)
             controller.isAppearanceLightStatusBars = false
             controller.isAppearanceLightNavigationBars = false
@@ -477,7 +483,7 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
             .create()
         settingAlertDialog = dialog
         dialog.window?.let { window ->
-            WindowCompat.setDecorFitsSystemWindows(window, false)
+            WindowCompat.enableEdgeToEdge(window)
             val controller = WindowCompat.getInsetsController(window, window.decorView)
             controller.isAppearanceLightStatusBars = false
             controller.isAppearanceLightNavigationBars = false
@@ -521,10 +527,19 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
 
     override fun onPrepared(mp: MediaPlayer?) {
         val player = mp ?: return
-        val videoRatio = player.videoWidth.toFloat() / player.videoHeight
-        val viewRatio = binding.videoView.width.toFloat() / binding.videoView.height
-        val scale = videoRatio / viewRatio
-        if (scale >= 1f) binding.videoView.scaleX = scale else binding.videoView.scaleY = 1f / scale
+
+        binding.videoView.post {
+            val videoWidth = player.videoWidth
+            val videoHeight = player.videoHeight
+            val viewWidth = binding.videoView.width
+            val viewHeight = binding.videoView.height
+            if (videoWidth <= 0 || videoHeight <= 0 || viewWidth <= 0 || viewHeight <= 0) return@post
+            val videoRatio = videoWidth.toFloat() / videoHeight
+            val viewRatio = viewWidth.toFloat() / viewHeight
+            val scale = videoRatio / viewRatio
+            if (!scale.isFinite()) return@post
+            if (scale >= 1f) binding.videoView.scaleX = scale else binding.videoView.scaleY = 1f / scale
+        }
         mediaPlayer = player
         player.setOnSeekCompleteListener { interactor?.notifySeekingCompleted() }
         if (!binding.counter.isVisible && !favoritesOpen) {
@@ -540,14 +555,14 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
 
     override fun displayVideo(url: String) {
         try {
-            binding.videoView.setVideoURI(Uri.parse(url))
+            binding.videoView.setVideoURI(url.toUri())
         } catch (_: Exception) {
         }
     }
 
     override fun displayFirstEpisodeLocalVideo() {
         try {
-            binding.videoView.setVideoURI(Uri.parse("android.resource://$packageName/${R.raw.remember_yesterday_16mb}"))
+            binding.videoView.setVideoURI("android.resource://$packageName/${R.raw.remember_yesterday_16mb}".toUri())
         } catch (_: Exception) {
         }
     }
@@ -559,7 +574,15 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
     override fun displayMode(mode: PracticeMode) {
         uiService.setMode(mode)
         binding.modeChooser.setMode(mode.modeIndex)
-        binding.modeChooserButton.setImageResource(modeIcon(mode))
+        when (mode) {
+            PracticeMode.READ_SPEAK ->
+                binding.modeChooserButton.setImageResource(R.drawable.ic_read_speak)
+            PracticeMode.LISTEN_SPEAK ->
+                binding.modeChooserButton.setImageResource(R.drawable.ic_listen_speak)
+            PracticeMode.HIDDEN_WORDS ->
+                binding.modeChooserButton.setImageResource(R.drawable.ic_hidden_words)
+            else -> Unit
+        }
     }
 
     override fun displayModeLabel(mode: PracticeMode) {
@@ -758,7 +781,8 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
                     mediaPlayer?.setVolume(0.01f, 0.01f)
                 binding.videoView.isEnabled -> mediaPlayer?.setVolume(1f, 1f)
             }
-        } catch (_: Exception) {
+        } catch (_: IllegalStateException) {
+        } catch (_: NullPointerException) {
         }
         val paused = state == PracticeState.PAUSED || state == PracticeState.WAITING_FOR_RECOGNITION
         if (binding.videoView.isPlaying && paused) pause()
@@ -838,7 +862,10 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
     }
 
     override fun displayAudioProgress(progress: Int) {
-        binding.audioWaveIndicator.progress = progress.coerceIn(0, 100).toFloat()
+        var clamped = progress
+        if (clamped > 100) clamped = 100
+        if (clamped < 0) clamped = 0
+        binding.audioWaveIndicator.progress = clamped.toFloat()
     }
 
     override fun displayHiddenWords(indices: List<WordIndex>) = setHiddenWords(indices)
@@ -873,8 +900,13 @@ class PracticeActivity : LocalizedActivity(), PracticeActivityInput,
     }
 
     override fun displayModesSetting(visible: Boolean) {
-        binding.modeChooserButton.isVisible = visible
-        binding.modeLabel.isVisible = visible
+        if (visible) {
+            binding.modeChooserButton.visible()
+            binding.modeLabel.visible()
+        } else {
+            binding.modeChooserButton.gone()
+            binding.modeLabel.gone()
+        }
     }
 
     override fun destroy() {
