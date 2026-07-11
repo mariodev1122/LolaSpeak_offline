@@ -12,9 +12,9 @@ class CustomPracticeNetworking(
     private val apiService: NetworkApiService,
 ) : CustomPracticeNetworkingInput {
 
-    override suspend fun generateAiContent(str: String, aiTabLayoutItemType: AiTabLayoutItemType): AiContentGenerateResponse? {
+    override suspend fun generateAiContent(topic: String, aiTabLayoutItemType: AiTabLayoutItemType): AiContentGenerateResponse? {
         return (try {
-            val request = AiContentGenerateRequest(0, "", str)
+            val request = AiContentGenerateRequest(0, "", topic)
             when (aiTabLayoutItemType) {
                 AiTabLayoutItemType.AI_CHAT -> apiService.generateAiChat(request)
                 AiTabLayoutItemType.ACCENT -> apiService.generateAiPronunciation(request)
@@ -34,9 +34,9 @@ class CustomPracticeNetworking(
         })
     }
 
-    override suspend fun getAiSearchHistory(i: Int): AiSearchHistoryResponse? {
+    override suspend fun getAiSearchHistory(p: Int): AiSearchHistoryResponse? {
         return (try {
-            apiService.getAiSearchHistory(i)
+            apiService.getAiSearchHistory(p)
         } catch (e: Exception) {
             null
         })

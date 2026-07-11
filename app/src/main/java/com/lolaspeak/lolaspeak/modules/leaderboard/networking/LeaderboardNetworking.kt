@@ -17,7 +17,7 @@ class LeaderboardNetworking(
     override suspend fun checkLeaderboardResult(): LeaderboardResultResponse? {
         return (try {
             apiService.checkLeaderboardResult()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         })
     }
@@ -25,7 +25,7 @@ class LeaderboardNetworking(
     override suspend fun generateLeaderboardAvatar(): LeaderboardAvatarResponse? {
         return (try {
             apiService.generateLeaderboardAvatar()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         })
     }
@@ -33,7 +33,7 @@ class LeaderboardNetworking(
     override suspend fun generateLeaderboardUsername(): LeaderboardUsernameResponse? {
         return (try {
             apiService.generateLeaderboardUsername()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         })
     }
@@ -41,7 +41,7 @@ class LeaderboardNetworking(
     override suspend fun getLeaderboard(): LeaderboardResponse? {
         return (try {
             apiService.getLeaderboard()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         })
     }
@@ -49,7 +49,7 @@ class LeaderboardNetworking(
     override suspend fun getLeaderboardMyXp(): LeaderboardMyXpResponse? {
         return (try {
             apiService.getLeaderboardMyXp()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         })
     }
@@ -57,23 +57,23 @@ class LeaderboardNetworking(
     override suspend fun notifyLeaderboardResultSeen(): OkResponse? {
         return (try {
             apiService.notifyLeaderboardResultSeen()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         })
     }
 
-    override suspend fun saveLeaderboardAvatar(str: String): OkResponse? {
+    override suspend fun saveLeaderboardAvatar(avatarUrl: String): OkResponse? {
         return (try {
-            apiService.saveLeaderboardAvatar(LeaderboardAvatarRequest(str))
-        } catch (e: Exception) {
+            apiService.saveLeaderboardAvatar(LeaderboardAvatarRequest(avatarUrl))
+        } catch (_: Exception) {
             null
         })
     }
 
-    override suspend fun saveLeaderboardUsername(str: String): OkResponse? {
+    override suspend fun saveLeaderboardUsername(userName: String): OkResponse? {
         return (try {
-            apiService.saveLeaderboardUsername(LeaderboardUsernameRequest(str))
-        } catch (e: Exception) {
+            apiService.saveLeaderboardUsername(LeaderboardUsernameRequest(userName))
+        } catch (_: Exception) {
             null
         })
     }
@@ -81,7 +81,7 @@ class LeaderboardNetworking(
     override suspend fun startLeaderboardCompetition(): OkResponse? {
         return (try {
             apiService.startLeaderboardCompetition()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         })
     }

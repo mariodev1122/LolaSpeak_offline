@@ -29,6 +29,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.VideoSize
 import androidx.media3.exoplayer.ExoPlayer
+import com.airbnb.lottie.LottieDrawable
 import com.bumptech.glide.Glide
 import com.lolaspeak.lolaspeak.R
 import com.lolaspeak.lolaspeak.components.LocalizedActivity
@@ -199,8 +200,8 @@ class TipsActivity : LocalizedActivity(), TipsActivityInput, FeedbackFragment.Di
             }
 
             micAnimation.setAnimation("DancingDots.json")
-            micAnimation.repeatMode = ValueAnimator.RESTART
-            micAnimation.repeatCount = ValueAnimator.INFINITE
+            micAnimation.repeatMode = LottieDrawable.RESTART
+            micAnimation.repeatCount = LottieDrawable.INFINITE
             micAnimation.addAnimatorListener(object : Animator.AnimatorListener {
                 override fun onAnimationStart(animation: Animator) = Unit
                 override fun onAnimationEnd(animation: Animator) = Unit

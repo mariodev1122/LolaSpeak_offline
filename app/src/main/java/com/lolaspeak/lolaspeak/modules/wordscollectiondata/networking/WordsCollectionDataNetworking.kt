@@ -8,17 +8,17 @@ class WordsCollectionDataNetworking(
     private val apiService: NetworkApiService,
 ) : WordsCollectionDataNetworkingInput {
 
-    override suspend fun createWordsUserPack(wordsUserPackDataRequest: WordsUserPackDataRequest): WordsUserPackDataResponse? {
+    override suspend fun createWordsUserPack(request: WordsUserPackDataRequest): WordsUserPackDataResponse? {
         return (try {
-            apiService.createWordsUserPack(wordsUserPackDataRequest)
+            apiService.createWordsUserPack(request)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun updateWordsUserPack(i: Int, wordsUserPackDataRequest: WordsUserPackDataRequest): WordsUserPackDataResponse? {
+    override suspend fun updateWordsUserPack(packId: Int, request: WordsUserPackDataRequest): WordsUserPackDataResponse? {
         return (try {
-            apiService.updateWordsUserPack(i, wordsUserPackDataRequest)
+            apiService.updateWordsUserPack(packId, request)
         } catch (e: Exception) {
             null
         })

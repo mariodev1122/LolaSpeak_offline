@@ -8,9 +8,9 @@ class FamilyPlanListNetworking(
     private val apiService: NetworkApiService,
 ) : FamilyPlanListNetworkingInput {
 
-    override suspend fun deleteFamilyPlanAccount(i: Int): OkResponse? {
+    override suspend fun deleteFamilyPlanAccount(id: Int): OkResponse? {
         return (try {
-            apiService.deleteFamilyPlanAccount(i)
+            apiService.deleteFamilyPlanAccount(id)
         } catch (e: Exception) {
             null
         })

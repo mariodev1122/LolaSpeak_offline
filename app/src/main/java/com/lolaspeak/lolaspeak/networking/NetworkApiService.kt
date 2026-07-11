@@ -157,21 +157,17 @@ import retrofit2.http.PartMap
 import retrofit2.http.Path
 import retrofit2.http.Query
 
-/* JADX INFO: compiled from: NetworkApiService.kt */
-/* JADX INFO: loaded from: classes5.dex */
 interface NetworkApiService {
     @PUT("/api/v1/promo/activate/{code}")
-    suspend fun activateGiftCode(@Path("code") str: String): GiftCodeActivationResponse
+    suspend fun activateGiftCode(@Path("code") code: String): GiftCodeActivationResponse
 
     @POST("api/v1/familyplan")
-    suspend fun addFamilyPlanAccount(
-        @Body familyPlanAccountRequest: FamilyPlanAccountRequest
-    ): OkResponse
+    suspend fun addFamilyPlanAccount(@Body request: FamilyPlanAccountRequest): OkResponse
 
     @POST("/api/v1/users_unspeakable_category_word/{packId}")
     suspend fun addWordToCollection(
         @Path("packId") packId: Int,
-        @Body addWordToCollectionRequest: AddWordToCollectionRequest
+        @Body request: AddWordToCollectionRequest
     ): OkResponse
 
     @POST("/api/v1/favorites/{id}")
@@ -181,7 +177,7 @@ interface NetworkApiService {
     suspend fun cancelPersonalOffer(): PersonalOffersData
 
     @GET("/api/v1/course_completed/{courseId}")
-    suspend fun checkCourseIsCompleted(@Path("courseId") i: Int): CourseCompletedInfo
+    suspend fun checkCourseIsCompleted(@Path("courseId") courseId: Int): CourseCompletedInfo
 
     @GET("/api/v1/journeys/updates/{unitId}/{currentItemType}/{currentItemState}")
     suspend fun checkJourneyUpdates(
@@ -195,7 +191,7 @@ interface NetworkApiService {
 
     @POST("/api/v1/create_users_unspeakable_category")
     suspend fun createWordsUserPack(
-        @Body wordsUserPackDataRequest: WordsUserPackDataRequest
+        @Body request: WordsUserPackDataRequest
     ): WordsUserPackDataResponse
 
     @DELETE("api/v1/users")
@@ -204,11 +200,11 @@ interface NetworkApiService {
     @DELETE("/api/v1/chats/{chatId}/{chatDifficulty}")
     suspend fun deleteChat(
         @Path("chatId") chatId: Int,
-        @Path("chatDifficulty") str: String
+        @Path("chatDifficulty") chatDifficulty: String
     ): OkResponse
 
     @DELETE("/api/v1/delete_users_unspeakable_category/{packId}")
-    suspend fun deleteCollection(@Path("packId") i: Int): OkResponse
+    suspend fun deleteCollection(@Path("packId") packId: Int): OkResponse
 
     @DELETE("api/v1/familyplan/{id}")
     suspend fun deleteFamilyPlanAccount(
@@ -229,46 +225,46 @@ interface NetworkApiService {
 
     @DELETE("/api/v1/users_unspeakable_category_word/{packId}/{wordId}")
     suspend fun deleteWordFromCollection(
-        @Path("packId") i: Int,
-        @Path("wordId") i2: Int): OkResponse
+        @Path("packId") packId: Int,
+        @Path("wordId") wordId: Int): OkResponse
 
     @DELETE("/api/v1/users_unspeakable_fav_word/{wordId}")
     suspend fun deleteWordFromFavorites(
-        @Path("wordId") i: Int): OkResponse
+        @Path("wordId") wordId: Int): OkResponse
 
     @POST("/api/v1/free_speaking_hint")
     suspend fun freeSpeakingHint(
-        @Body freeSpeakingHintRequest: FreeSpeakingHintRequest?,
+        @Body request: FreeSpeakingHintRequest?,
         @Query("is_user") isUser: Int): StringResponse
 
     @POST("/api/v1/free_speaking_translate")
     suspend fun freeSpeakingTranslate(
-        @Body freeSpeakingTranslateRequest: FreeSpeakingTranslateRequest?): StringResponse
+        @Body request: FreeSpeakingTranslateRequest?): StringResponse
 
     @POST("/api/v3/ai_content/chat/generate")
     suspend fun generateAiChat(
-        @Body aiContentGenerateRequest: AiContentGenerateRequest?): AiContentGenerateResponse
+        @Body request: AiContentGenerateRequest?): AiContentGenerateResponse
 
     @POST("/api/v1/ai_content/grammar/exercises/generate")
     suspend fun generateAiGrammarExercise(
-        @Body aiContentGenerateRequest: AiContentGenerateRequest?): AiContentGenerateResponse
+        @Body request: AiContentGenerateRequest?): AiContentGenerateResponse
 
     @GET("/api/v1/ai_content/grammar_speaking/generate/{id}")
     suspend fun generateAiGrammarSpeaking(
-        @Path("id") i: Int): AiGenerateGrammarSpeakingResponse
+        @Path("id") id: Int): AiGenerateGrammarSpeakingResponse
 
     @POST("/api/v1/ai_content/phrase/generate")
     suspend fun generateAiPronunciation(
-        @Body aiContentGenerateRequest: AiContentGenerateRequest?): AiContentGenerateResponse
+        @Body request: AiContentGenerateRequest?): AiContentGenerateResponse
 
     @POST("/api/v1/ai_content/words/generate")
     suspend fun generateAiWords(
-        @Body aiContentGenerateRequest: AiContentGenerateRequest?): AiContentGenerateResponse
+        @Body request: AiContentGenerateRequest?): AiContentGenerateResponse
 
     @POST("/api/v1/promo/generate/{purchase_id}")
     suspend fun generateGiftCode(
-        @Path("purchase_id") str: String?,
-        @Body giftCodeGenerationParams: GiftCodeGenerationParams?): GiftCodeGenerationResponse
+        @Path("purchase_id") purchaseId: String?,
+        @Body params: GiftCodeGenerationParams?): GiftCodeGenerationResponse
 
     @GET("/api/v1/leaderboard/avatar_generate")
     suspend fun generateLeaderboardAvatar(): LeaderboardAvatarResponse
@@ -284,43 +280,43 @@ interface NetworkApiService {
 
     @GET("/api/v1/ai_content/grammar/exercises/{id}")
     suspend fun getAiGrammarExercise(
-        @Path("id") i: Int): WordsPracticeDataResponse
+        @Path("id") id: Int): WordsPracticeDataResponse
 
     @GET("/api/v1/ai_content/phrase/list/{packId}")
     suspend fun getAiPronunciationList(
-        @Path("packId") i: Int): PronunciationPhrasesData
+        @Path("packId") packId: Int): PronunciationPhrasesData
 
     @GET("/api/v1/ai_content/history")
     suspend fun getAiSearchHistory(
-        @Query("p") i: Int): AiSearchHistoryResponse
+        @Query("p") p: Int): AiSearchHistoryResponse
 
     @GET("/api/v1/ai_content/words/list/{packId}")
     suspend fun getAiWordsList(
-        @Path("packId") i: Int): WordsToLearnDataResponse
+        @Path("packId") packId: Int): WordsToLearnDataResponse
 
     @GET("/api/v1/get_unspeakable_pack_words/{packId}")
     suspend fun getBuiltInWordsPack(
-        @Path("packId") i: Int,
-        @Query("sort_by") str: String?): WordsBuiltInPackResponse
+        @Path("packId") packId: Int,
+        @Query("sort_by") sortBy: String?): WordsBuiltInPackResponse
 
     @GET("api/v1/challenges/{challengeId}")
     suspend fun getChallenge(
-        @Path("challengeId") i: Int): ChallengeDetailsResponse
+        @Path("challengeId") challengeId: Int): ChallengeDetailsResponse
 
     @GET("api/v1/challenges")
     suspend fun getChallenges(): ChallengeListResponse
 
     @GET("/api/v1/chats/{chatId}/{chatDifficulty}")
     suspend fun getChatDetails(
-        @Path("chatId") i: Int,
-        @Path("chatDifficulty") str: String?): ChatDetails
+        @Path("chatId") chatId: Int,
+        @Path("chatDifficulty") chatDifficulty: String?): ChatDetails
 
     @GET("/api/v1/get_unspeakable_progress/completed")
     suspend fun getCompletedWords(
-        @Query("sort_by") str: String?): WordsCompletedPackResponse
+        @Query("sort_by") sortBy: String?): WordsCompletedPackResponse
 
     @GET("/api/v1/courses/{id}")
-    suspend fun getCourse(@Path("id") i: Int): CourseData
+    suspend fun getCourse(@Path("id") id: Int): CourseData
 
     @GET("/api/v1/speaks/experiences")
     suspend fun getCourses(): CoursesResponse
@@ -329,24 +325,24 @@ interface NetworkApiService {
     suspend fun getDailyWordsWidgetData(): DailyWordsWidgetDataResponse
 
     @GET("/api/v1/episodes/{id}")
-    suspend fun getEpisode(@Path("id") i: Int): EpisodeData
+    suspend fun getEpisode(@Path("id") id: Int): EpisodeData
 
     @GET("/api/v1/episodes/{id}/journey/{unitId}")
     suspend fun getEpisodeFromJourney(
-        @Path("id") i: Int,
-        @Path("unitId") i2: Int): EpisodeData
+        @Path("id") id: Int,
+        @Path("unitId") unitId: Int): EpisodeData
 
     @GET("/api/v1/episodes_info/{episodeId}")
     suspend fun getEpisodeInfo(
-        @Path("episodeId") i: Int): EpisodeInfoData
+        @Path("episodeId") episodeId: Int): EpisodeInfoData
 
     @GET("/api/v1/episode_tips/{episodeId}")
-    suspend fun getEpisodeTips(@Path("episodeId") i: Int): TipsData
+    suspend fun getEpisodeTips(@Path("episodeId") episodeId: Int): TipsData
 
     @GET("/api/v1/episode_tips/{episodeId}/journey/{unitId}")
     suspend fun getEpisodeTipsFromJourney(
-        @Path("episodeId") i: Int,
-        @Path("unitId") i2: Int): TipsData
+        @Path("episodeId") episodeId: Int,
+        @Path("unitId") unitId: Int): TipsData
 
     @GET("/api/v1/episodes_completed_count")
     suspend fun getEpisodesCompletedCount(): EpisodesCompletedCountData
@@ -359,7 +355,7 @@ interface NetworkApiService {
 
     @GET("/api/v2/get_users_unspeakable_fav_words")
     suspend fun getFavoriteWordsPack(
-        @Query("sort_by") str: String?): WordsUserPackResponse
+        @Query("sort_by") sortBy: String?): WordsUserPackResponse
 
     @GET("/api/v1/users_preferences/first_launch")
     suspend fun getFirstLaunchData(): FirstLaunchResponse
@@ -375,7 +371,7 @@ interface NetworkApiService {
 
     @GET("/api/v4/free_speaking_category_topics/{category_id}")
     suspend fun getFreeSpeakingCategoryTopics(
-        @Path("category_id") i: Int): FreeSpeakingCategoryTopicsResponse
+        @Path("category_id") categoryId: Int): FreeSpeakingCategoryTopicsResponse
 
     @GET("/api/v6/free_speaking/{topic_id}")
     suspend fun getFreeSpeakingChatDetails(
@@ -387,7 +383,7 @@ interface NetworkApiService {
 
     @GET("/api/v1/full_episodes_info/{episodeId}")
     suspend fun getFullEpisodeInfo(
-        @Path("episodeId") i: Int): FullEpisodeInfoData
+        @Path("episodeId") episodeId: Int): FullEpisodeInfoData
 
     @GET("/api/v1/ai_content/chat/list")
     suspend fun getGeneratedAiChatList(): GeneratedAiChatListResponse
@@ -403,40 +399,40 @@ interface NetworkApiService {
 
     @GET("api/v1/grammar/speaking/{id}")
     suspend fun getGrammarSpeaking(
-        @Path("id") i: Int,
-        @Query("program_id") i2: Int): GrammarSpeakingResponse
+        @Path("id") id: Int,
+        @Query("program_id") programId: Int): GrammarSpeakingResponse
 
     @GET("api/v1/grammar/speaking/{id}")
     suspend fun getGrammarSpeaking(
-        @Path("id") i: Int): GrammarSpeakingResponse
+        @Path("id") id: Int): GrammarSpeakingResponse
 
     @GET("/api/v1/grammar-test")
     suspend fun getGrammarTestData(): GrammarTestDataResponse
 
     @GET("api/v1/grammar/theory_by_speaking/{id}")
     suspend fun getGrammarTheoryByAiContentId(
-        @Path("id") i: Int): GrammarTheoryResponse
+        @Path("id") id: Int): GrammarTheoryResponse
 
     @GET("api/v1/grammar/theory/{id}")
     suspend fun getGrammarTheoryById(
-        @Path("id") i: Int): GrammarTheoryResponse
+        @Path("id") id: Int): GrammarTheoryResponse
 
     @GET("api/v1/grammar/theory/{id}")
     suspend fun getGrammarTheoryByIdAndProgramId(
-        @Path("id") i: Int,
-        @Query("program_id") i2: Int): GrammarTheoryResponse
+        @Path("id") id: Int,
+        @Query("program_id") programId: Int): GrammarTheoryResponse
 
     @GET("api/v1/grammar/exercises/{id}")
     suspend fun getGrammarTopic(
-        @Path("id") i: Int,
-        @Query("program_id") i2: Int): WordsPracticeDataResponse
+        @Path("id") id: Int,
+        @Query("program_id") programId: Int): WordsPracticeDataResponse
 
     @GET("/api/v1/how_you_find_us")
     suspend fun getHowDidYouFindAndAge(): HowDidYouFindAndAgeResponse
 
     @GET("/api/v1/get_unspeakable_progress/in_progress")
     suspend fun getInProgressWords(
-        @Query("sort_by") str: String?): WordsInProgressPackResponse
+        @Query("sort_by") sortBy: String?): WordsInProgressPackResponse
 
     @GET("/api/v1/inbox")
     suspend fun getInbox(): InboxResponseData
@@ -449,11 +445,11 @@ interface NetworkApiService {
 
     @GET("/api/v3/journeys/words/{item_id}")
     suspend fun getJourneyWordsPracticeData(
-        @Path("item_id") i: Int): WordsPracticeDataResponse
+        @Path("item_id") itemId: Int): WordsPracticeDataResponse
 
     @GET("/api/v3/journeys/words/{item_id}")
     suspend fun getJourneyWordsToLearn(
-        @Path("item_id") i: Int): WordsToLearnDataResponse
+        @Path("item_id") itemId: Int): WordsToLearnDataResponse
 
     @GET("/api/v4/journeys/sections")
     suspend fun getJourneysSections(): JourneySectionsResponse
@@ -463,7 +459,7 @@ interface NetworkApiService {
 
     @GET("/api/v4/journeys/{sectionId}")
     suspend fun getJourneysV4(
-        @Path("sectionId") i: Int): JourneyResponseV4
+        @Path("sectionId") sectionId: Int): JourneyResponseV4
 
     @GET("/api/v4/journeys")
     suspend fun getJourneysV4(): JourneyResponseV4
@@ -491,12 +487,12 @@ interface NetworkApiService {
 
     @GET("/api/v1/episodes_phrases/{episodeId}")
     suspend fun getPhrasesByEpisode(
-        @Path("episodeId") i: Int): PronunciationPhrasesData
+        @Path("episodeId") episodeId: Int): PronunciationPhrasesData
 
     @GET("/api/v1/phrases_packs/{packId}/{source}")
     suspend fun getPhrasesByPack(
-        @Path("packId") i: Int,
-        @Path("source") phrasesPackSource: PhrasesPackSource?): PronunciationPhrasesData
+        @Path("packId") packId: Int,
+        @Path("source") source: PhrasesPackSource?): PronunciationPhrasesData
 
     @GET("/api/v1/shared_progresses")
     suspend fun getProgressData(): ProgressData
@@ -518,7 +514,7 @@ interface NetworkApiService {
 
     @GET("/api/v1/study_buddy")
     suspend fun getStudyBuddyData(
-        @Query("collaborative") i: Int): StudyBuddyDataResponse
+        @Query("collaborative") collaborative: Int): StudyBuddyDataResponse
 
     @GET("/api/v1/study_buddy/is_available")
     suspend fun getStudyBuddyIsAvailable(): StudyBuddyIsAvailableResponse
@@ -536,12 +532,12 @@ interface NetworkApiService {
     suspend fun getSupportedLanguages(): SupportedLanguagesResponse
 
     @GET("/api/v1/tips/{tipId}")
-    suspend fun getTip(@Path("tipId") i: Int): TipsData
+    suspend fun getTip(@Path("tipId") tipId: Int): TipsData
 
     @GET("/api/v2/get_users_unspeakable_category_words/{packId}")
     suspend fun getUserWordsPack(
-        @Path("packId") i: Int,
-        @Query("sort_by") str: String?): WordsUserPackResponse
+        @Path("packId") packId: Int,
+        @Query("sort_by") sortBy: String?): WordsUserPackResponse
 
     @GET("/api/v1/users_preferences/levels")
     suspend fun getUsersLevel(): UsersLevelResponse
@@ -551,13 +547,13 @@ interface NetworkApiService {
 
     @GET("/api/v1/watch_packs/{packId}")
     suspend fun getWatchPackById(
-        @Path("packId") i: Int): WatchPackData
+        @Path("packId") packId: Int): WatchPackData
 
     @GET("/api/v2/watch_packs")
     suspend fun getWatchPacks(): WatchPacksData
 
     @GET("/api/v1/watch_videos/{videoId}")
-    suspend fun getWatchVideo(@Path("videoId") i: Int): TipsData
+    suspend fun getWatchVideo(@Path("videoId") videoId: Int): TipsData
 
     @GET("/api/v2/get_unspeakable_categories")
     suspend fun getWordsCollectionsData(): WordsCollectionsDataResponse
@@ -567,8 +563,8 @@ interface NetworkApiService {
 
     @GET("/api/v2/unspeakable")
     suspend fun getWordsToLearn(
-        @Query("use_word_from_widget") i: Int,
-        @Query("ab_test_state") str: String?): WordsToLearnDataResponse
+        @Query("use_word_from_widget") userWordFromWidget: Int,
+        @Query("ab_test_state") abTestState: String?): WordsToLearnDataResponse
 
     @GET("/api/v1/get_unspeakable_count")
     suspend fun getWordsUpdateData(): WordsUpdateDataResponse
@@ -578,11 +574,10 @@ interface NetworkApiService {
 
     @GET("/api/v1/health_check")
     suspend fun healthCheck(
-        @Query("secs_from_gmt") i: Int): HealthCheckResponse
+        @Query("secs_from_gmt") secsFromGmt: Int): HealthCheckResponse
 
     @POST("/api/v1/activity_time")
-    suspend fun increaseActivityTime(
-        @Body activityTimeResponseData: ActivityTimeResponseData)
+    suspend fun increaseActivityTime(@Body data: ActivityTimeResponseData)
 
     @GET("/api/v1/is_subscribed")
     suspend fun isSubscribed(): SubscriptionInfoData
@@ -597,37 +592,33 @@ interface NetworkApiService {
     suspend fun notifyWasSubscribed(): SubscriptionInfoData
 
     @POST("api/v1/grammar/history/set")
-    suspend fun postGrammarHistory(
-        @Body grammarHistoryRequest: GrammarHistoryRequest): OkResponse
+    suspend fun postGrammarHistory(@Body request: GrammarHistoryRequest): OkResponse
 
     @POST("api/v1/grammar/speaking/task/{task_id}")
     suspend fun postGrammarSpeakingProgress(
-        @Path("task_id") i: Int,
-        @Body grammarSpeakingProgressRequest: GrammarSpeakingProgressRequest): GrammarSpeakingProgressResponse
+        @Path("task_id") taskId: Int,
+        @Body request: GrammarSpeakingProgressRequest): GrammarSpeakingProgressResponse
 
     @POST("api/v1/grammar/theory/{id}")
-    suspend fun postGrammarTheoryProgress(
-        @Path("id") i: Int): OkResponse
+    suspend fun postGrammarTheoryProgress(@Path("id") id: Int): OkResponse
 
     @POST("api/v1/grammar/exercise/set")
-    suspend fun postGrammarTopicProgress(
-        @Body grammarTopicResultRequest: GrammarTopicResultRequest)
+    suspend fun postGrammarTopicProgress(@Body request: GrammarTopicResultRequest)
 
     @GET("/api/v1/prepare_unspeakable")
     suspend fun prepareUnspeakable(): OkResponse
 
     @PUT("api/v1/grammar/speaking/task/compare/{task_id}")
     suspend fun putGrammarSpeakingCompare(
-        @Path("task_id") i: Int,
+        @Path("task_id") taskid: Int,
         @Body request: GrammarSpeakingCompareRequest): GrammarSpeakingCompareResponse
 
     @POST("/api/v1/push_notifications")
-    suspend fun registerFcmToken(
-        @Body fcmTokenData: FcmTokenData?): OkResponse
+    suspend fun registerFcmToken(@Body data: FcmTokenData?): OkResponse
 
     @POST("/api/v1/unspeakable_stat_retrieve")
     suspend fun retrieveWordsPracticeStatistics(
-        @Body wordsPracticeStatisticsRequest: WordsPracticeStatisticsRequest): WordsPracticeStatisticsResponse
+        @Body request: WordsPracticeStatisticsRequest): WordsPracticeStatisticsResponse
 
     @POST("/api/v1/users_preferences/how_you_find_us/age")
     suspend fun saveAge(@Body ageRequest: AgeRequest)
@@ -635,174 +626,138 @@ interface NetworkApiService {
     @POST("/api/v2/chats/{phraseId}/{chatDifficulty}")
     @Multipart
     suspend fun saveChatPhraseProgress(
-        @Path("phraseId") i: Int,
-        @Path("chatDifficulty") str: String?,
-        @Part part: MultipartBody.Part?,
-        @Part part2: MultipartBody.Part?,
-        @Part part3: MultipartBody.Part?,
-        @Part part4: MultipartBody.Part?,
-        @PartMap map: MutableMap<String?, RequestBody?>?): ChatPhraseProgressResponse
+        @Path("phraseId") phraseId: Int,
+        @Path("chatDifficulty") chatDifficulty: String?,
+        @Part audioPart: MultipartBody.Part?,
+        @Part videoPart: MultipartBody.Part?,
+        @Part previewPart: MultipartBody.Part?,
+        @Part intonationPart: MultipartBody.Part?,
+        @PartMap paramsMap: MutableMap<String?, RequestBody?>?): ChatPhraseProgressResponse
 
     @POST("/api/v1/users_preferences/unspeakable")
-    suspend fun saveDailyWordsCount(
-        @Body dailyWordsCountRequest: DailyWordsCountRequest)
+    suspend fun saveDailyWordsCount(@Body request: DailyWordsCountRequest)
 
     @POST("/api/v1/episode_progresses")
-    suspend fun saveEpisodesProgress(
-        @Body episodeProgressRequest: EpisodeProgressRequest)
+    suspend fun saveEpisodesProgress(@Body request: EpisodeProgressRequest)
 
     @POST("/api/v1/users_preferences/topics")
-    suspend fun saveFavoriteTopics(
-        @Body topicsRequest: TopicsRequest)
+    suspend fun saveFavoriteTopics(@Body request: TopicsRequest)
 
     @POST("/api/v1/users_preferences/hows")
-    suspend fun saveFirstLaunchHows(
-        @Body howsRequest: HowsRequest)
+    suspend fun saveFirstLaunchHows(@Body request: HowsRequest)
 
     @POST("/api/v1/users_preferences/whys")
-    suspend fun saveFirstLaunchWhys(
-        @Body whysRequest: WhysRequest)
+    suspend fun saveFirstLaunchWhys(@Body request: WhysRequest)
 
     @PUT("/api/v6/free_speaking/{chat_id}")
     @Multipart
     suspend fun saveFreeSpeakingProgress(
-        @Path("chat_id") i: Int,
-        @Part part: MultipartBody.Part?,
-        @Part part2: MultipartBody.Part?,
-        @Part part3: MultipartBody.Part?,
-        @PartMap map: MutableMap<String?, RequestBody?>?): FreeSpeakingProgressResponse
+        @Path("chat_id") chatId: Int,
+        @Part audioPart: MultipartBody.Part?,
+        @Part videoPart: MultipartBody.Part?,
+        @Part previewPart: MultipartBody.Part?,
+        @PartMap paramsMap: MutableMap<String?, RequestBody?>?): FreeSpeakingProgressResponse
 
     @POST("/api/v1/users_preferences/how_you_find_us")
-    suspend fun saveHowDidYouFind(
-        @Body howDidYouFindRequest: HowDidYouFindRequest)
+    suspend fun saveHowDidYouFind(@Body request: HowDidYouFindRequest)
 
     @PUT("/api/v4/journeys/disabled")
-    suspend fun saveJourneyItemType(
-        @Body journeyItemTypeData: JourneyItemTypeData?): OkResponse
+    suspend fun saveJourneyItemType(@Body data: JourneyItemTypeData?): OkResponse
 
     @POST("/api/v4/journeys/disabled")
-    suspend fun saveJourneyItemTypes(
-        @Body journeySaveItemTypesRequest: JourneySaveItemTypesRequest?): OkResponse
+    suspend fun saveJourneyItemTypes(@Body request: JourneySaveItemTypesRequest?): OkResponse
 
     @POST("/api/v3/journeys")
-    suspend fun saveJourneyV3ItemProgress(
-        @Body journeyItemProgressRequest: JourneyItemProgressRequest?): OkResponse
+    suspend fun saveJourneyV3ItemProgress(@Body request: JourneyItemProgressRequest?): OkResponse
 
     @POST("/api/v3/journeys/words/{item_id}")
     suspend fun saveJourneyWordsState(
-        @Path("item_id") i: Int,
+        @Path("item_id") itemId: Int,
         @Body request: JourneyWordsProgressRequest?): OkResponse
 
     @POST("/api/v1/users_preferences/languages")
-    suspend fun saveLanguage(
-        @Body languageRequest: LanguageRequest)
+    suspend fun saveLanguage(@Body request: LanguageRequest)
 
     @POST("/api/v1/users_preferences/avatar")
-    suspend fun saveLeaderboardAvatar(
-        @Body leaderboardAvatarRequest: LeaderboardAvatarRequest?): OkResponse
+    suspend fun saveLeaderboardAvatar(@Body request: LeaderboardAvatarRequest?): OkResponse
 
     @POST("/api/v1/users_preferences/leaderboard_username")
-    suspend fun saveLeaderboardUsername(
-        @Body leaderboardUsernameRequest: LeaderboardUsernameRequest?): OkResponse
+    suspend fun saveLeaderboardUsername(@Body request: LeaderboardUsernameRequest?): OkResponse
 
     @POST("/api/v1/users_preferences/notifications")
-    suspend fun saveNotifications(
-        @Body notificationRequest: NotificationRequest)
+    suspend fun saveNotifications(@Body request: NotificationRequest)
 
     @POST("/api/v1/users_preferences/onboarding")
     suspend fun saveOnboardingFinished(): OkResponse
 
     @POST("/api/v1/phrase_progresses")
-    suspend fun savePhraseProgress(
-        @Body pronunciationProgressRequestData: PronunciationProgressRequestData)
+    suspend fun savePhraseProgress(@Body data: PronunciationProgressRequestData)
 
     @POST("/api/v1/users_preferences/practice_goals")
-    suspend fun savePracticeGoal(
-        @Body practiceGoalRequest: PracticeGoalRequest)
+    suspend fun savePracticeGoal(@Body request: PracticeGoalRequest)
 
     @POST("/api/v1/users_preferences/second_languages")
-    suspend fun saveSecondLanguage(
-        @Body secondLanguageRequest: SecondLanguageRequest)
+    suspend fun saveSecondLanguage(@Body request: SecondLanguageRequest)
 
     @POST("/api/v2/unspeakable")
-    suspend fun saveSelectedWords(
-        @Body selectWordsRequest: SelectWordsRequest)
+    suspend fun saveSelectedWords(@Body request: SelectWordsRequest)
 
     @POST("/api/v1/study_buddy/update_statistics")
-    suspend fun saveStudyBuddyPhraseStatistics(
-        @Body studyBuddyPhraseStatisticsRequest: StudyBuddyPhraseStatisticsRequest)
+    suspend fun saveStudyBuddyPhraseStatistics(@Body request: StudyBuddyPhraseStatisticsRequest)
 
     @POST("/api/v1/tips_progresses")
-    suspend fun saveTipProgress(
-        @Body tipsProgressRequestData: TipsProgressRequestData)
+    suspend fun saveTipProgress(@Body data: TipsProgressRequestData)
 
     @POST("/api/v1/users_preferences/struggles")
-    suspend fun saveUserStruggles(
-        @Body strugglesRequest: StrugglesRequest)
+    suspend fun saveUserStruggles(@Body request: StrugglesRequest)
 
     @POST("/api/v1/users_preferences/username")
-    suspend fun saveUsername(
-        @Body usernameRequest: UsernameRequest)
+    suspend fun saveUsername(@Body request: UsernameRequest)
 
     @POST("/api/v1/users_preferences/levels")
-    suspend fun saveUsersLevel(
-        @Body usersLevelRequest: UsersLevelRequest)
+    suspend fun saveUsersLevel(@Body request: UsersLevelRequest)
 
     @POST("/api/v1/vocab_test")
-    suspend fun saveVocabularyTestResult(
-        @Body vocabularyTestResult: VocabularyTestResult)
+    suspend fun saveVocabularyTestResult(@Body result: VocabularyTestResult)
 
     @POST("/api/v1/watch_videos_progresses")
-    suspend fun saveWatchVideoProgress(
-        @Body watchVideoProgressRequestData: WatchVideoProgressRequestData)
+    suspend fun saveWatchVideoProgress(@Body data: WatchVideoProgressRequestData)
 
     @POST("/api/v1/set_unspeakable_word")
-    suspend fun saveWordsPracticeResult(
-        @Body wordsPracticeResultRequest: WordsPracticeResultRequest)
+    suspend fun saveWordsPracticeResult(@Body request: WordsPracticeResultRequest)
 
     @POST("/api/v1/chat_feedback")
-    suspend fun sendChatFeedback(
-        @Body chatFeedbackRequestData: ChatFeedbackRequestData)
+    suspend fun sendChatFeedback(@Body data: ChatFeedbackRequestData)
 
     @POST("/api/v1/course_feedback")
-    suspend fun sendCourseFeedback(
-        @Body courseFeedbackRequestData: CourseFeedbackRequestData)
+    suspend fun sendCourseFeedback(@Body data: CourseFeedbackRequestData)
 
     @POST("/api/v1/users/email")
-    suspend fun sendEmail(
-        @Body usersEmailRequestData: UsersEmailRequestData)
+    suspend fun sendEmail(@Body data: UsersEmailRequestData)
 
     @POST("/api/v1/episode_feedback")
-    suspend fun sendEpisodeFeedback(
-        @Body episodeFeedbackRequestData: EpisodeFeedbackRequestData)
+    suspend fun sendEpisodeFeedback(@Body data: EpisodeFeedbackRequestData)
 
     @POST("/api/v1/issues")
-    suspend fun sendIssue(
-        @Body issueRequestData: IssueRequestData)
+    suspend fun sendIssue(@Body data: IssueRequestData)
 
     @POST("/api/v1/journey_item_feedback")
-    suspend fun sendJourneyItemFeedback(
-        @Body journeyItemFeedbackRequestData: JourneyItemFeedbackRequestData)
+    suspend fun sendJourneyItemFeedback(@Body data: JourneyItemFeedbackRequestData)
 
     @POST("/api/v2/journey_item_feedback")
-    suspend fun sendNewJourneyItemFeedback(
-        @Body newJourneyItemFeedbackRequestData: NewJourneyItemFeedbackRequestData)
+    suspend fun sendNewJourneyItemFeedback(@Body data: NewJourneyItemFeedbackRequestData)
 
     @POST("/api/v1/subscription_cancellation_feedback")
-    suspend fun sendSubscriptionCancellationFeedback(
-        @Body cancelSubscriptionFeedbackData: CancelSubscriptionFeedbackData)
+    suspend fun sendSubscriptionCancellationFeedback(@Body data: CancelSubscriptionFeedbackData)
 
     @POST("/api/v1/universal_feedback")
-    suspend fun sendUniversalFeedback(
-        @Body universalFeedbackRequestData: UniversalFeedbackRequestData)
+    suspend fun sendUniversalFeedback(@Body data: UniversalFeedbackRequestData)
 
     @POST("/api/v1/unspeakable_item_feedback")
-    suspend fun sendUnspeakableItemFeedback(
-        @Body unspeakableItemFeedbackRequestData: UnspeakableItemFeedbackRequestData)
+    suspend fun sendUnspeakableItemFeedback(@Body data: UnspeakableItemFeedbackRequestData)
 
     @POST("/api/v1/sentence_to_words")
-    suspend fun sentenceToWords(
-        @Body sentenceToWordsRequest: SentenceToWordsRequest?): SentenceToWordsResponse
+    suspend fun sentenceToWords(@Body request: SentenceToWordsRequest?): SentenceToWordsResponse
 
     @POST("/api/v1/leaderboard/assign")
     suspend fun startLeaderboardCompetition(): OkResponse
@@ -814,11 +769,10 @@ interface NetworkApiService {
     suspend fun startWinbackTimer(): OkResponse
 
     @POST("/api/v3/unspeakable_practice_retrieve")
-    suspend fun startWordsPractice(
-        @Body wordsPracticeRequest: WordsPracticeRequest?): WordsPracticeDataResponse
+    suspend fun startWordsPractice(@Body request: WordsPracticeRequest?): WordsPracticeDataResponse
 
     @PUT("/api/v1/update_users_unspeakable_category/{packId}")
     suspend fun updateWordsUserPack(
-        @Path("packId") i: Int,
-        @Body wordsUserPackDataRequest: WordsUserPackDataRequest?): WordsUserPackDataResponse
+        @Path("packId") packId: Int,
+        @Body request: WordsUserPackDataRequest?): WordsUserPackDataResponse
 }

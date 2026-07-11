@@ -2,10 +2,9 @@ package com.lolaspeak.lolaspeak.modules.wordscollectiondata.networking
 
 import com.lolaspeak.lolaspeak.networking.model.words.main.WordsUserPackDataRequest
 import com.lolaspeak.lolaspeak.networking.model.words.main.WordsUserPackDataResponse
-import kotlin.coroutines.Continuation
 
 interface WordsCollectionDataNetworkingInput {
 
-    suspend fun createWordsUserPack(wordsUserPackDataRequest: WordsUserPackDataRequest): WordsUserPackDataResponse?
-    suspend fun updateWordsUserPack(i: Int, wordsUserPackDataRequest: WordsUserPackDataRequest): WordsUserPackDataResponse?
+    suspend fun createWordsUserPack(request: WordsUserPackDataRequest): WordsUserPackDataResponse?
+    suspend fun updateWordsUserPack(packId: Int, request: WordsUserPackDataRequest): WordsUserPackDataResponse?
 }

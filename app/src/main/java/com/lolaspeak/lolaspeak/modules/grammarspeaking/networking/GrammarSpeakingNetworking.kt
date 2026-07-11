@@ -13,25 +13,25 @@ class GrammarSpeakingNetworking(
     private val apiService: NetworkApiService,
 ) : GrammarSpeakingNetworkingInput {
 
-    override suspend fun deleteGrammarSpeaking(i: Int): OkResponse? {
+    override suspend fun deleteGrammarSpeaking(id: Int): OkResponse? {
         return (try {
-            apiService.deleteGrammarSpeaking(i)
+            apiService.deleteGrammarSpeaking(id)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun getGrammarSpeaking(i: Int, i2: Int): GrammarSpeakingResponse? {
+    override suspend fun getGrammarSpeaking(id: Int, programId: Int): GrammarSpeakingResponse? {
         return (try {
-            apiService.getGrammarSpeaking(i)
+            apiService.getGrammarSpeaking(id, programId)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun getGrammarSpeaking(i: Int): GrammarSpeakingResponse? {
+    override suspend fun getGrammarSpeaking(id: Int): GrammarSpeakingResponse? {
         return (try {
-            apiService.getGrammarSpeaking(i)
+            apiService.getGrammarSpeaking(id)
         } catch (e: Exception) {
             null
         })
@@ -45,17 +45,17 @@ class GrammarSpeakingNetworking(
         })
     }
 
-    override suspend fun postGrammarSpeakingProgress(i: Int, request: GrammarSpeakingProgressRequest): GrammarSpeakingProgressResponse? {
+    override suspend fun postGrammarSpeakingProgress(taskId: Int, request: GrammarSpeakingProgressRequest): GrammarSpeakingProgressResponse? {
         return (try {
-            apiService.postGrammarSpeakingProgress(i, request)
+            apiService.postGrammarSpeakingProgress(taskId, request)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun putGrammarSpeakingCompare(i: Int, request: GrammarSpeakingCompareRequest): GrammarSpeakingCompareResponse? {
+    override suspend fun putGrammarSpeakingCompare(taskId: Int, request: GrammarSpeakingCompareRequest): GrammarSpeakingCompareResponse? {
         return (try {
-            apiService.putGrammarSpeakingCompare(i, request)
+            apiService.putGrammarSpeakingCompare(taskId, request)
         } catch (e: Exception) {
             null
         })

@@ -9,17 +9,17 @@ class PracticeNetworking(
     private val apiService: NetworkApiService,
 ) : PracticeNetworkingInput {
 
-    override suspend fun getData(i: Int, i2: Int): EpisodeData? {
+    override suspend fun getData(id: Int, unitId: Int): EpisodeData? {
         return (try {
-            apiService.getEpisodeFromJourney(i, i2)
+            apiService.getEpisodeFromJourney(id, unitId)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun getData(i: Int): EpisodeData? {
+    override suspend fun getData(id: Int): EpisodeData? {
         return (try {
-            apiService.getEpisode(i)
+            apiService.getEpisode(id)
         } catch (e: Exception) {
             null
         })

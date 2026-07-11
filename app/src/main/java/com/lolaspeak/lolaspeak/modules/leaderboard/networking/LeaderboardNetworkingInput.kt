@@ -15,7 +15,7 @@ interface LeaderboardNetworkingInput {
     suspend fun getLeaderboard(): LeaderboardResponse?
     suspend fun getLeaderboardMyXp(): LeaderboardMyXpResponse?
     suspend fun notifyLeaderboardResultSeen(): OkResponse?
-    suspend fun saveLeaderboardAvatar(str: String): OkResponse?
-    suspend fun saveLeaderboardUsername(str: String): OkResponse?
+    suspend fun saveLeaderboardAvatar(avatarUrl: String): OkResponse?
+    suspend fun saveLeaderboardUsername(userName: String): OkResponse?
     suspend fun startLeaderboardCompetition(): OkResponse?
 }

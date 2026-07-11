@@ -18,9 +18,9 @@ class JourneyNetworking(
     private val apiService: NetworkApiService,
 ) : JourneyNetworkingInput {
 
-    override suspend fun checkCourseIsCompleted(i: Int): CourseCompletedInfo? {
+    override suspend fun checkCourseIsCompleted(courseId: Int): CourseCompletedInfo? {
         return (try {
-            apiService.checkCourseIsCompleted(i)
+            apiService.checkCourseIsCompleted(courseId)
         } catch (e: Exception) {
             null
         })
@@ -43,9 +43,9 @@ class JourneyNetworking(
         }
     }
 
-    override suspend fun getJourneysNewFlow(i: Int): JourneyResponseV4? {
+    override suspend fun getJourneysNewFlow(sectionId: Int): JourneyResponseV4? {
         return (try {
-            apiService.getJourneysV4(i)
+            apiService.getJourneysV4(sectionId)
         } catch (e: Exception) {
             null
         })
@@ -75,17 +75,17 @@ class JourneyNetworking(
         })
     }
 
-    override suspend fun saveJourneyV3ItemProgress(i: Int, z: Boolean): OkResponse? {
+    override suspend fun saveJourneyV3ItemProgress(itemId: Int, includeTips: Boolean): OkResponse? {
         return (try {
-            apiService.saveJourneyV3ItemProgress(JourneyItemProgressRequest(includeTips = z, itemId = i))
+            apiService.saveJourneyV3ItemProgress(JourneyItemProgressRequest(includeTips = includeTips, itemId = itemId))
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun saveJourneyWordsState(i: Int, request: JourneyWordsProgressRequest): OkResponse? {
+    override suspend fun saveJourneyWordsState(itemId: Int, request: JourneyWordsProgressRequest): OkResponse? {
         return (try {
-            apiService.saveJourneyWordsState(i, request)
+            apiService.saveJourneyWordsState(itemId, request)
         } catch (e: Exception) {
             null
         })

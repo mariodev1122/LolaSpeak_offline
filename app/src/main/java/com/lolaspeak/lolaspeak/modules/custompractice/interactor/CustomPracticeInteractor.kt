@@ -91,7 +91,7 @@ class CustomPracticeInteractor(
         isLoadingHistory.set(true)
         fetchHistoryItemsJob?.cancel()
         fetchHistoryItemsJob = launch(Dispatchers.IO) {
-            val response = searchHistoryNetworking.getAiSearchHistory(pageToLoad) as? AiSearchHistoryResponse
+            val response = searchHistoryNetworking.getAiSearchHistory(pageToLoad)
             if (response != null) {
                 totalHistoryItemCount = response.totalItems
                 val pageIndex = pageToLoad - 1
@@ -163,8 +163,8 @@ class CustomPracticeInteractor(
 
     override fun updateAfterPaywall() {
         launch(Dispatchers.IO) {
-            val subscriptionData = paywallService.getSubscriptionData() as? SubscriptionData
-            if (subscriptionData?.isSubscribed == true) {
+            val subscriptionData = paywallService.getSubscriptionData()
+            if (subscriptionData.isSubscribed) {
                 historyPages.clear()
                 fetchAiHistoryPage(1)
                 loadHeaderData()
@@ -185,12 +185,8 @@ class CustomPracticeInteractor(
     private fun loadHeaderData() {
         loadHeaderDataJob?.cancel()
         loadHeaderDataJob = launch(Dispatchers.IO) {
-            val lastGeneratedDeferred = async {
-                searchHistoryNetworking.getLastGeneratedAiContent() as? GeneratedAiContentResponse
-            }
-            val searchPromptsDeferred = async {
-                searchHistoryNetworking.getAiContentSearchPrompts() as? AiContentSearchPromptsResponse
-            }
+            val lastGeneratedDeferred = async { searchHistoryNetworking.getLastGeneratedAiContent() }
+            val searchPromptsDeferred = async { searchHistoryNetworking.getAiContentSearchPrompts() }
             val lastGeneratedResponse = lastGeneratedDeferred.await()
             val searchPromptsResponse = searchPromptsDeferred.await()
             if (lastGeneratedResponse != null) {
@@ -226,7 +222,7 @@ class CustomPracticeInteractor(
                     completed = chatItem.progress?.goalsPassed ?: 0,
                     image = chatItem.image.orEmpty(),
                     started = chatItem.progress != null,
-                    title = content.title.orEmpty(),
+                    title = content.title,
                     total = chatItem.goalsCount,
                     type = lastGeneratedAiContentType,
                 )
@@ -234,22 +230,22 @@ class CustomPracticeInteractor(
             AiContentType.PHRASES -> {
                 val item = content.aiPronunciationItem ?: return null
                 AiContentDisplayData(
-                    completed = item.progress?.completed ?: 0,
+                    completed = item.progress.completed,
                     image = "",
                     started = item.started,
-                    title = content.title.orEmpty(),
-                    total = item.progress?.total ?: 0,
+                    title = content.title,
+                    total = item.progress.total,
                     type = lastGeneratedAiContentType,
                 )
             }
             AiContentType.GRAMMAR_EXERCISE -> {
                 val item = content.aiGrammarExerciseItem ?: return null
-                val completed = if (item.started) item.progress?.completed ?: 0 else 0
+                val completed = if (item.started) item.progress.completed else 0
                 AiContentDisplayData(
                     completed = completed,
                     image = "",
                     started = item.started,
-                    title = content.title.orEmpty(),
+                    title = content.title,
                     total = 1,
                     type = lastGeneratedAiContentType,
                 )
@@ -257,22 +253,22 @@ class CustomPracticeInteractor(
             AiContentType.GRAMMAR_SPEAKING -> {
                 val item = content.aiGrammarSpeakingItem ?: return null
                 AiContentDisplayData(
-                    completed = item.progress?.completed ?: 0,
+                    completed = item.progress.completed,
                     image = "",
                     started = item.started,
-                    title = content.title.orEmpty(),
-                    total = item.progress?.total ?: 0,
+                    title = content.title,
+                    total = item.progress.total,
                     type = lastGeneratedAiContentType,
                 )
             }
             AiContentType.WORDS -> {
                 val item = content.aiWordsItem ?: return null
-                val completed = if (item.started) item.progress?.completed ?: 0 else 0
+                val completed = if (item.started) item.progress.completed else 0
                 AiContentDisplayData(
                     completed = completed,
                     image = "",
                     started = item.started,
-                    title = content.title.orEmpty(),
+                    title = content.title,
                     total = 1,
                     type = lastGeneratedAiContentType,
                 )
@@ -333,7 +329,6 @@ class CustomPracticeInteractor(
         generationJob?.cancel()
         generationJob = launch(Dispatchers.IO) {
             val response = searchHistoryNetworking.generateAiContent(searchTerm, selectedTabItem)
-                as? AiContentGenerateResponse
             if (response?.ok == true) {
                 loadHeaderData()
                 historyPages.clear()
@@ -377,8 +372,7 @@ class CustomPracticeInteractor(
     }
 
     private suspend fun updatePromptItems() {
-        val response = searchHistoryNetworking.getAiContentSearchPrompts() as? AiContentSearchPromptsResponse
-            ?: return
+        val response = searchHistoryNetworking.getAiContentSearchPrompts() ?: return
         searchPromptsData = response.data
         withContext(Dispatchers.Main) {
             presenter.presentBottomPromptItems(getSearchPromptItems(lastGeneratedAiContent != null))

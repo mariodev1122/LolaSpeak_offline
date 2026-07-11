@@ -9,33 +9,33 @@ class PronunciationNetworking(
     private val apiService: NetworkApiService,
 ) : PronunciationNetworkingInput {
 
-    override suspend fun getAiPronunciationList(i: Int): PronunciationPhrasesData? {
+    override suspend fun getAiPronunciationList(packId: Int): PronunciationPhrasesData? {
         return (try {
-            apiService.getAiPronunciationList(i)
+            apiService.getAiPronunciationList(packId)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun getPhrasesByEpisode(i: Int): PronunciationPhrasesData? {
+    override suspend fun getPhrasesByEpisode(episodeId: Int): PronunciationPhrasesData? {
         return (try {
-            apiService.getPhrasesByEpisode(i)
+            apiService.getPhrasesByEpisode(episodeId)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun getPhrasesByPack(i: Int): PronunciationPhrasesData? {
+    override suspend fun getPhrasesByPack(packId: Int): PronunciationPhrasesData? {
         return (try {
-            apiService.getPhrasesByPack(i, PhrasesPackSource.SPEAK)
+            apiService.getPhrasesByPack(packId, PhrasesPackSource.SPEAK)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun savePhraseProgress(pronunciationProgressRequestData: PronunciationProgressRequestData): Any {
+    override suspend fun savePhraseProgress(data: PronunciationProgressRequestData): Any {
         return (try {
-            apiService.savePhraseProgress(pronunciationProgressRequestData)
+            apiService.savePhraseProgress(data)
             Unit
         } catch (e: Exception) {
             Unit

@@ -8,9 +8,9 @@ class FamilyPlanAddNetworking(
     private val apiService: NetworkApiService,
 ) : FamilyPlanAddNetworkingInput {
 
-    override suspend fun addFamilyPlanAccount(familyPlanAccountRequest: FamilyPlanAccountRequest): OkResponse? {
+    override suspend fun addFamilyPlanAccount(request: FamilyPlanAccountRequest): OkResponse? {
         return (try {
-            apiService.addFamilyPlanAccount(familyPlanAccountRequest)
+            apiService.addFamilyPlanAccount(request)
         } catch (e: Exception) {
             null
         })

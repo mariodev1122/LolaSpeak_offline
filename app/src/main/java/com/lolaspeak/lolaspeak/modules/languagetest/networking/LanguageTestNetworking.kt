@@ -34,9 +34,9 @@ class LanguageTestNetworking(
         })
     }
 
-    override suspend fun saveVocabularyTestResult(vocabularyTestResult: VocabularyTestResult) {
+    override suspend fun saveVocabularyTestResult(result: VocabularyTestResult) {
         try {
-            apiService.saveVocabularyTestResult(vocabularyTestResult)
+            apiService.saveVocabularyTestResult(result)
         } catch (e: Exception) {
         }
     }

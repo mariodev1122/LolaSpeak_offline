@@ -10,33 +10,33 @@ class FavoritesAddNetworking(
     private val apiService: NetworkApiService,
 ) : FavoritesAddNetworkingInput {
 
-    override suspend fun addWordToCollection(i: Int, i2: Int): OkResponse? {
+    override suspend fun addWordToCollection(packId: Int, wordId: Int): OkResponse? {
         return try {
-            apiService.addWordToCollection(i, AddWordToCollectionRequest(i2))
+            apiService.addWordToCollection(packId, AddWordToCollectionRequest(wordId))
         } catch (e: Exception) {
             null
         }
     }
 
-    override suspend fun addWordToFavorites(i: Int): OkResponse? {
+    override suspend fun addWordToFavorites(id: Int): OkResponse? {
         return try {
-            apiService.addWordToFavorites(i)
+            apiService.addWordToFavorites(id)
         } catch (e: Exception) {
             null
         }
     }
 
-    override suspend fun deleteWordFromCollection(i: Int, i2: Int): OkResponse? {
+    override suspend fun deleteWordFromCollection(packId: Int, wordId: Int): OkResponse? {
         return (try {
-            apiService.deleteWordFromCollection(i, i2)
+            apiService.deleteWordFromCollection(packId, wordId)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun deleteWordFromFavorites(i: Int): OkResponse? {
+    override suspend fun deleteWordFromFavorites(wordId: Int): OkResponse? {
         return (try {
-            apiService.deleteWordFromFavorites(i)
+            apiService.deleteWordFromFavorites(wordId)
         } catch (e: Exception) {
             null
         })

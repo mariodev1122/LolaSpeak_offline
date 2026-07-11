@@ -6,8 +6,6 @@ import com.lolaspeak.lolaspeak.networking.model.firstlaunch.HowDidYouFindAndAgeR
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.HowsResponse
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.StruggleResponse
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.WhysResponse
-import kotlin.Unit
-import kotlin.coroutines.Continuation
 
 interface FirstLaunchNetworkingInput {
 
@@ -16,15 +14,15 @@ interface FirstLaunchNetworkingInput {
     suspend fun getFirstLaunchWhys(): WhysResponse?
     suspend fun getHowDidYouFindAndAge(): HowDidYouFindAndAgeResponse?
     suspend fun getStruggles(): StruggleResponse?
-    suspend fun saveAge(i: Int)
-    suspend fun saveFavoriteTopics(list: List<Int>)
-    suspend fun saveFirstLaunchHows(list: List<Int>)
-    suspend fun saveFirstLaunchWhys(list: List<Int>)
-    suspend fun saveHowYouFind(i: Int)
-    suspend fun saveNotifications(z: Boolean, str: String)
-    suspend fun saveOnboardingFinished(str: String): OkResponse?
-    suspend fun savePracticeGoal(str: String)
-    suspend fun saveUserStruggles(list: List<Int>)
-    suspend fun saveUsername(str: String)
-    suspend fun saveUsersLevel(str: String)
+    suspend fun saveAge(age: Int)
+    suspend fun saveFavoriteTopics(topics: List<Int>)
+    suspend fun saveFirstLaunchHows(hows: List<Int>)
+    suspend fun saveFirstLaunchWhys(whys: List<Int>)
+    suspend fun saveHowYouFind(howFind: Int)
+    suspend fun saveNotifications(enable: Boolean, time: String)
+    suspend fun saveOnboardingFinished(id: String): OkResponse?
+    suspend fun savePracticeGoal(goal: String)
+    suspend fun saveUserStruggles(struggles: List<Int>)
+    suspend fun saveUsername(name: String)
+    suspend fun saveUsersLevel(level: String)
 }

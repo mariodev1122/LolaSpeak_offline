@@ -14,33 +14,33 @@ class WordsPracticeNetworking(
     private val apiService: NetworkApiService,
 ) : WordsPracticeNetworkingInput {
 
-    override suspend fun generateAiGrammarSpeaking(i: Int): AiGenerateGrammarSpeakingResponse? {
+    override suspend fun generateAiGrammarSpeaking(id: Int): AiGenerateGrammarSpeakingResponse? {
         return (try {
-            apiService.generateAiGrammarSpeaking(i)
+            apiService.generateAiGrammarSpeaking(id)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun getAiGrammarExercise(i: Int): WordsPracticeDataResponse? {
+    override suspend fun getAiGrammarExercise(id: Int): WordsPracticeDataResponse? {
         return (try {
-            apiService.getAiGrammarExercise(i)
+            apiService.getAiGrammarExercise(id)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun getGrammarTopicPracticeData(i: Int, i2: Int): WordsPracticeDataResponse? {
+    override suspend fun getGrammarTopicPracticeData(id: Int, programid: Int): WordsPracticeDataResponse? {
         return (try {
-            apiService.getGrammarTopic(i, i2)
+            apiService.getGrammarTopic(id, programid)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun getJourneyWordsPracticeData(i: Int): WordsPracticeDataResponse? {
+    override suspend fun getJourneyWordsPracticeData(itemId: Int): WordsPracticeDataResponse? {
         return (try {
-            apiService.getJourneyWordsPracticeData(i)
+            apiService.getJourneyWordsPracticeData(itemId)
         } catch (e: Exception) {
             null
         })
@@ -69,9 +69,9 @@ class WordsPracticeNetworking(
         }
     }
 
-    override suspend fun saveJourneyWordsState(i: Int, request: JourneyWordsProgressRequest): OkResponse? {
+    override suspend fun saveJourneyWordsState(itemId: Int, request: JourneyWordsProgressRequest): OkResponse? {
         return (try {
-            apiService.saveJourneyWordsState(i, request)
+            apiService.saveJourneyWordsState(itemId, request)
         } catch (e: Exception) {
             null
         })

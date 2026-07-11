@@ -24,9 +24,9 @@ class ChatPracticeNetworking(
     private val apiService: NetworkApiService,
 ) : ChatPracticeNetworkingInput {
 
-    override suspend fun deleteChat(i: Int, str: String): OkResponse? {
+    override suspend fun deleteChat(chatId: Int, difficulty: String): OkResponse? {
         return (try {
-            apiService.deleteChat(i, str)
+            apiService.deleteChat(chatId, difficulty)
         } catch (e: Exception) {
             null
         })
@@ -56,9 +56,9 @@ class ChatPracticeNetworking(
         })
     }
 
-    override suspend fun getChatDetails(i: Int, str: String): ChatDetails? {
+    override suspend fun getChatDetails(chatId: Int, difficulty: String): ChatDetails? {
         return (try {
-            apiService.getChatDetails(i, str)
+            apiService.getChatDetails(chatId, difficulty)
         } catch (e: Exception) {
             null
         })

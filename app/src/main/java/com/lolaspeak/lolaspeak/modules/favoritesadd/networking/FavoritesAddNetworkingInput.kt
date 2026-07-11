@@ -5,9 +5,9 @@ import com.lolaspeak.lolaspeak.networking.model.favorites.SentenceToWordsRespons
 
 interface FavoritesAddNetworkingInput {
 
-    suspend fun addWordToCollection(i: Int, i2: Int): OkResponse?
-    suspend fun addWordToFavorites(i: Int): OkResponse?
-    suspend fun deleteWordFromCollection(i: Int, i2: Int): OkResponse?
-    suspend fun deleteWordFromFavorites(i: Int): OkResponse?
+    suspend fun addWordToCollection(packId: Int, wordId: Int): OkResponse?
+    suspend fun addWordToFavorites(id: Int): OkResponse?
+    suspend fun deleteWordFromCollection(packId: Int, wordId: Int): OkResponse?
+    suspend fun deleteWordFromFavorites(wordId: Int): OkResponse?
     suspend fun sentenceToWords(sentence: String, phraseId: Int?, engLevel: String?): SentenceToWordsResponse?
 }

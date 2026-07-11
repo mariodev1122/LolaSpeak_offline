@@ -8,17 +8,17 @@ class EpisodeInfoNetworking(
     private val apiService: NetworkApiService,
 ) : EpisodeInfoNetworkingInput {
 
-    override suspend fun checkCourseIsCompleted(i: Int): CourseCompletedInfo? {
+    override suspend fun checkCourseIsCompleted(courseId: Int): CourseCompletedInfo? {
         return try {
-            apiService.checkCourseIsCompleted(i)
+            apiService.checkCourseIsCompleted(courseId)
         } catch (e: Exception) {
             null
         }
     }
 
-    override suspend fun getEpisodeInfo(i: Int): EpisodeInfoData? {
+    override suspend fun getEpisodeInfo(episodeId: Int): EpisodeInfoData? {
         return try {
-            apiService.getEpisodeInfo(i)
+            apiService.getEpisodeInfo(episodeId)
         } catch (e: Exception) {
             null
         }

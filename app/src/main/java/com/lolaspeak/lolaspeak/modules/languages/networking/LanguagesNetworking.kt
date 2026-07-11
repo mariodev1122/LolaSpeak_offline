@@ -13,14 +13,14 @@ class LanguagesNetworking(
     override suspend fun deleteSecondLanguage() =
         try {
             apiService.deleteSecondLanguage()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         }
 
     override suspend fun getSelectedLanguages(): SelectedLanguagesResponse? {
         return (try {
             apiService.getSelectedLanguages()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         })
     }
@@ -28,7 +28,7 @@ class LanguagesNetworking(
     override suspend fun getSupportedLanguages(): SupportedLanguagesResponse? {
         return (try {
             apiService.getSupportedLanguages()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         })
     }
@@ -41,14 +41,14 @@ class LanguagesNetworking(
                     setOnboardingFinished = isFirstStart,
                 ),
             )
-        } catch (e: Exception) {
+        } catch (_: Exception) {
         }
     }
 
     override suspend fun saveSecondLanguage(currentLanguageId: Int) {
         try {
             apiService.saveSecondLanguage(SecondLanguageRequest(secondLanguage = currentLanguageId))
-        } catch (e: Exception) {
+        } catch (_: Exception) {
         }
     }
 }

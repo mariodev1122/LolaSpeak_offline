@@ -41,16 +41,16 @@ class TipsNetworking(
         })
     }
 
-    override suspend fun saveTipProgress(tipsProgressRequestData: TipsProgressRequestData) {
+    override suspend fun saveTipProgress(data: TipsProgressRequestData) {
         try {
-            apiService.saveTipProgress(tipsProgressRequestData)
+            apiService.saveTipProgress(data)
         } catch (e: Exception) {
         }
     }
 
-    override suspend fun saveWatchProgress(watchVideoProgressRequestData: WatchVideoProgressRequestData) {
+    override suspend fun saveWatchProgress(data: WatchVideoProgressRequestData) {
         try {
-            apiService.saveWatchVideoProgress(watchVideoProgressRequestData)
+            apiService.saveWatchVideoProgress(data)
         } catch (e: Exception) {
         }
     }

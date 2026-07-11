@@ -26,7 +26,7 @@ class FirstLaunchNetworking(
     override suspend fun getData(): FirstLaunchResponse? {
         return (try {
             apiService.getFirstLaunchData()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         })
     }
@@ -34,7 +34,7 @@ class FirstLaunchNetworking(
     override suspend fun getFirstLaunchHows(): HowsResponse? {
         return (try {
             apiService.getFirstLaunchHows()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         })
     }
@@ -42,7 +42,7 @@ class FirstLaunchNetworking(
     override suspend fun getFirstLaunchWhys(): WhysResponse? {
         return (try {
             apiService.getFirstLaunchWhys()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         })
     }
@@ -50,7 +50,7 @@ class FirstLaunchNetworking(
     override suspend fun getHowDidYouFindAndAge(): HowDidYouFindAndAgeResponse? {
         return (try {
             apiService.getHowDidYouFindAndAge()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         })
     }
@@ -58,97 +58,97 @@ class FirstLaunchNetworking(
     override suspend fun getStruggles(): StruggleResponse? {
         return (try {
             apiService.getStruggles()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         })
     }
 
-    override suspend fun saveAge(i: Int) {
+    override suspend fun saveAge(age: Int) {
         try {
-            apiService.saveAge(AgeRequest(i))
+            apiService.saveAge(AgeRequest(age))
         } catch (_: Exception) {
         }
         return
     }
 
-    override suspend fun saveFavoriteTopics(list: List<Int>) {
+    override suspend fun saveFavoriteTopics(topics: List<Int>) {
         try {
-            apiService.saveFavoriteTopics(TopicsRequest(list))
+            apiService.saveFavoriteTopics(TopicsRequest(topics))
         } catch (_: Exception) {
         }
         return
     }
 
-    override suspend fun saveFirstLaunchHows(list: List<Int>) {
+    override suspend fun saveFirstLaunchHows(hows: List<Int>) {
         try {
-            apiService.saveFirstLaunchHows(HowsRequest(list))
+            apiService.saveFirstLaunchHows(HowsRequest(hows))
         } catch (_: Exception) {
         }
         return
     }
 
-    override suspend fun saveFirstLaunchWhys(list: List<Int>) {
+    override suspend fun saveFirstLaunchWhys(whys: List<Int>) {
         try {
-            apiService.saveFirstLaunchWhys(WhysRequest(list))
+            apiService.saveFirstLaunchWhys(WhysRequest(whys))
         } catch (_: Exception) {
         }
         return
     }
 
-    override suspend fun saveHowYouFind(i: Int) {
+    override suspend fun saveHowYouFind(howFind: Int) {
         try {
-            apiService.saveHowDidYouFind(HowDidYouFindRequest(i))
+            apiService.saveHowDidYouFind(HowDidYouFindRequest(howFind))
         } catch (_: Exception) {
         }
         return
     }
 
-    override suspend fun saveNotifications(z: Boolean, str: String) {
+    override suspend fun saveNotifications(enable: Boolean, time: String) {
         try {
-            apiService.saveNotifications(NotificationRequest(z, str))
+            apiService.saveNotifications(NotificationRequest(enable, time))
         } catch (_: Exception) {
         }
         return
     }
 
-    override suspend fun saveOnboardingFinished(str: String): OkResponse? {
+    override suspend fun saveOnboardingFinished(id: String): OkResponse? {
         return try {
             val response = apiService.saveOnboardingFinished()
-            Log.d(">>>>>", "saveOnboardingFinished sent, id: $str, ok: ${response.ok}")
+            Log.d(">>>>>", "saveOnboardingFinished sent, id: $id, ok: ${response.ok}")
             response
         } catch (e: Exception) {
-            Log.d(">>>>>", "saveOnboardingFinished failed, id: $str, error: ${e.message}")
+            Log.d(">>>>>", "saveOnboardingFinished failed, id: $id, error: ${e.message}")
             null
         }
     }
 
-    override suspend fun savePracticeGoal(str: String) {
+    override suspend fun savePracticeGoal(goal: String) {
         try {
-            apiService.savePracticeGoal(PracticeGoalRequest(str))
+            apiService.savePracticeGoal(PracticeGoalRequest(goal))
         } catch (_: Exception) {
         }
         return
     }
 
-    override suspend fun saveUserStruggles(list: List<Int>) {
+    override suspend fun saveUserStruggles(struggles: List<Int>) {
         try {
-            apiService.saveUserStruggles(StrugglesRequest(list))
+            apiService.saveUserStruggles(StrugglesRequest(struggles))
         } catch (_: Exception) {
         }
         return
     }
 
-    override suspend fun saveUsername(str: String) {
+    override suspend fun saveUsername(name: String) {
         try {
-            apiService.saveUsername(UsernameRequest(str))
+            apiService.saveUsername(UsernameRequest(name))
         } catch (_: Exception) {
         }
         return
     }
 
-    override suspend fun saveUsersLevel(str: String) {
+    override suspend fun saveUsersLevel(level: String) {
         try {
-            apiService.saveUsersLevel(UsersLevelRequest(str))
+            apiService.saveUsersLevel(UsersLevelRequest(level))
         } catch (_: Exception) {
         }
     }

@@ -69,7 +69,7 @@ class ChatDataService(
     }
 
     suspend fun getRegularChatStartData(): RegularChatStartData? {
-        val chatDetails = chatPracticeNetworking.getChatDetails(chatId, chatDifficulty.toString()) as? ChatDetails
+        val chatDetails = chatPracticeNetworking.getChatDetails(chatId, chatDifficulty.toString())
             ?: return null
         partnerMessageTheme = PartnerMessageTheme.parse(chatDetails.theme)
 
@@ -183,7 +183,7 @@ class ChatDataService(
 
     suspend fun getFreeSpeakingChatStartData(): FreeSpeakingChatStartData? {
         val chatDetails = chatPracticeNetworking.getFreeSpeakingChatDetails(chatId, isUserGenerated)
-            as? FreeSpeakingChatDetails ?: return null
+            ?: return null
 
         freeSpeakingPartnerImage = chatDetails.smallestImage ?: ""
         freeSpeakingPartnerVoice = chatDetails.voiceType ?: ""
@@ -285,7 +285,7 @@ class ChatDataService(
             nextPhrase = NextPhraseItem.createFreeSpeakingNextPhrase(freeSpeakingConfig.maxRecordingDurationMs),
             localTTSVoiceType = ChatVoiceType.parse(freeSpeakingPartnerVoice),
             description = chatDetails.description ?: "",
-            maxUsersPhraseCount = chatDetails.maxUsersPhraseCount?.toInt() ?: 0,
+            maxUsersPhraseCount = chatDetails.maxUsersPhraseCount ?: 0,
             task = freeSpeakingTask,
             totalTasks = chatDetails.totalTasks,
             completedTasks = chatDetails.totalTasksCompleted,
@@ -342,8 +342,7 @@ class ChatDataService(
     suspend fun sendRegularChatProgress(
         progressParams: RegularChatProgressRequestParams,
     ): ChatProgressResponse? {
-        val response = chatPracticeNetworking.saveChatPhraseProgress(progressParams)
-            as? ChatPhraseProgressResponse ?: return null
+        val response = chatPracticeNetworking.saveChatPhraseProgress(progressParams) ?: return null
 
         val nextPhrase = response.nextAnswer?.let { nextAnswer ->
             NextPhraseItem(
@@ -389,8 +388,7 @@ class ChatDataService(
     suspend fun sendFreeSpeakingProgress(
         progressParams: FreeSpeakingChatProgressRequestParams,
     ): ChatProgressResponse? {
-        val response = chatPracticeNetworking.saveFreeSpeakingProgress(progressParams)
-            as? FreeSpeakingProgressResponse ?: return null
+        val response = chatPracticeNetworking.saveFreeSpeakingProgress(progressParams) ?: return null
 
         val messages = mutableListOf<ChatMessageItem>()
 
@@ -467,7 +465,7 @@ class ChatDataService(
         freeSpeakingHints[request]
 
     suspend fun cacheFreeSpeakingHint(request: FreeSpeakingHintRequest) {
-        val response = chatPracticeNetworking.freeSpeakingHint(request, isUserGenerated) as? StringResponse
+        val response = chatPracticeNetworking.freeSpeakingHint(request, isUserGenerated)
         val result = response?.result
         if (!result.isNullOrEmpty()) {
             freeSpeakingHints[request] = result
@@ -480,7 +478,7 @@ class ChatDataService(
     suspend fun cacheFreeSpeakingTranslation(text: String) {
         val response = chatPracticeNetworking.freeSpeakingTranslate(
             FreeSpeakingTranslateRequest(text),
-        ) as? StringResponse
+        )
         val result = response?.result
         if (!result.isNullOrEmpty()) {
             freeSpeakingTranslations[text] = result

@@ -7,9 +7,9 @@ class EpisodesNetworking(
     private val apiService: NetworkApiService,
 ) : EpisodesNetworkingInput {
 
-    override suspend fun getCourse(i: Int): CourseData? {
+    override suspend fun getCourse(id: Int): CourseData? {
         return try {
-            apiService.getCourse(i)
+            apiService.getCourse(id)
         } catch (e: Exception) {
             null
         }

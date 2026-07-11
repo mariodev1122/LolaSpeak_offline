@@ -9,25 +9,25 @@ class GrammarTheoryNetworking(
     private val apiService: NetworkApiService,
 ) : GrammarTheoryNetworkingInput {
 
-    override suspend fun getGrammarTheoryByAiContentId(i: Int): GrammarTheoryResponse? {
+    override suspend fun getGrammarTheoryByAiContentId(id: Int): GrammarTheoryResponse? {
         return (try {
-            apiService.getGrammarTheoryByAiContentId(i)
+            apiService.getGrammarTheoryByAiContentId(id)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun getGrammarTheoryById(i: Int): GrammarTheoryResponse? {
+    override suspend fun getGrammarTheoryById(id: Int): GrammarTheoryResponse? {
         return (try {
-            apiService.getGrammarTheoryById(i)
+            apiService.getGrammarTheoryById(id)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun getGrammarTheoryByIdAndProgramId(i: Int, i2: Int): GrammarTheoryResponse? {
+    override suspend fun getGrammarTheoryByIdAndProgramId(id: Int, programId: Int): GrammarTheoryResponse? {
         return (try {
-            apiService.getGrammarTheoryByIdAndProgramId(i, i2)
+            apiService.getGrammarTheoryByIdAndProgramId(id, programId)
         } catch (e: Exception) {
             null
         })
@@ -41,9 +41,9 @@ class GrammarTheoryNetworking(
         })
     }
 
-    override suspend fun postGrammarTheoryProgress(i: Int): OkResponse? {
+    override suspend fun postGrammarTheoryProgress(id: Int): OkResponse? {
         return (try {
-            apiService.postGrammarTheoryProgress(i)
+            apiService.postGrammarTheoryProgress(id)
         } catch (e: Exception) {
             null
         })

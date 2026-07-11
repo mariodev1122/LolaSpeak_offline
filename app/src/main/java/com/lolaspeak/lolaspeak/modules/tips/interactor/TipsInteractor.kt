@@ -94,14 +94,14 @@ class TipsInteractor(
         return when (tipsSource) {
             TipsSource.EPISODE_TIPS -> {
                 if (unitId != null) {
-                    tipsNetworking.getEpisodeTipsFromJourney(episodeId, unitId) as? TipsData
+                    tipsNetworking.getEpisodeTipsFromJourney(episodeId, unitId)
                 } else {
-                    tipsNetworking.getEpisodeTips(episodeId) as? TipsData
+                    tipsNetworking.getEpisodeTips(episodeId)
                 }
             }
-            TipsSource.TIP -> tipsNetworking.getTip(tipId) as? TipsData
+            TipsSource.TIP -> tipsNetworking.getTip(tipId)
             TipsSource.JOURNEY_VIDEO, TipsSource.INBOX_VIDEO, TipsSource.WATCH_VIDEO -> {
-                tipsNetworking.getWatchVideo(tipId) as? TipsData
+                tipsNetworking.getWatchVideo(tipId)
             }
         }
     }
@@ -127,7 +127,7 @@ class TipsInteractor(
         currentTipIndex = 0
         state = PracticeState.PAUSED
         val needsPermissions = data.tips.any { tip ->
-            tip?.timeline?.any { it.recognition } == true
+            tip.timeline.any { it.recognition }
         }
         if (needsPermissions) {
             presenter.presentPermissionsRequest()
@@ -160,7 +160,7 @@ class TipsInteractor(
         presenter.presentLoaderState(true)
         val nextVideoId = tipsData?.nextVideo?.id ?: return
         launch(Dispatchers.IO) {
-            tipsData = tipsNetworking.getWatchVideo(nextVideoId) as? TipsData
+            tipsData = tipsNetworking.getWatchVideo(nextVideoId)
             withContext(Dispatchers.Main) {
                 startPlayingTips()
             }
@@ -179,18 +179,22 @@ class TipsInteractor(
 
     override fun requestAddToFavorites(wordsCollectionKind: WordsCollectionKind, wordsUserPackId: Int) {
         val segment = segmentData ?: return
-        if (segment.pronunciation == null) return
-        val favoritesSource = when {
-            source == Source.JOURNEY && tipsSource == TipsSource.EPISODE_TIPS ->
+        val favoritesSource = when (source) {
+            Source.JOURNEY if tipsSource == TipsSource.EPISODE_TIPS ->
                 FavoritesWordsAddedSource.JOURNEY_TIP
-            source == Source.JOURNEY && tipsSource == TipsSource.JOURNEY_VIDEO ->
+
+            Source.JOURNEY if tipsSource == TipsSource.JOURNEY_VIDEO ->
                 FavoritesWordsAddedSource.JOURNEY_VIDEO
-            source == Source.INBOX && tipsSource == TipsSource.INBOX_VIDEO ->
+
+            Source.INBOX if tipsSource == TipsSource.INBOX_VIDEO ->
                 FavoritesWordsAddedSource.INBOX_TIP
-            source == Source.PRONUNCIATION_DETAILS && tipsSource == TipsSource.WATCH_VIDEO ->
+
+            Source.PRONUNCIATION_DETAILS if tipsSource == TipsSource.WATCH_VIDEO ->
                 FavoritesWordsAddedSource.PRONUNCIATION_DETAILS_TIP
-            source == Source.EPISODE_INFO && tipsSource == TipsSource.EPISODE_TIPS ->
+
+            Source.EPISODE_INFO if tipsSource == TipsSource.EPISODE_TIPS ->
                 FavoritesWordsAddedSource.SPEAK_EPISODE_TIP
+
             else -> FavoritesWordsAddedSource.WATCH_TIP
         }
         presenter.presentFavoritesScreen(
@@ -246,7 +250,7 @@ class TipsInteractor(
             tipsNetworking.saveTipProgress(
                 TipsProgressRequestData(
                     completed = completed,
-                    journeyUnitId = unitId?.let { Integer.valueOf(it) } ?: Integer.valueOf(0),
+                    journeyUnitId = unitId ?: 0,
                     tipId = currentTip.id,
                 ),
             )
@@ -254,7 +258,7 @@ class TipsInteractor(
             tipsNetworking.saveWatchProgress(
                 WatchVideoProgressRequestData(
                     completed = completed,
-                    journeyUnitId = unitId?.let { Integer.valueOf(it) } ?: Integer.valueOf(0),
+                    journeyUnitId = unitId ?: 0,
                     source = tipsSource.name,
                     videoId = currentTip.id,
                 ),

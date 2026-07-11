@@ -9,10 +9,10 @@ import com.lolaspeak.lolaspeak.services.analytics.internal_v2.model.NewOldTestVa
 
 interface WordsToLearnNetworkingInput {
 
-    suspend fun getAiWordsToLearn(i: Int): WordsToLearnDataResponse?
+    suspend fun getAiWordsToLearn(packId: Int): WordsToLearnDataResponse?
     suspend fun getDailyWordsWidgetData(): DailyWordsWidgetDataResponse?
-    suspend fun getJourneyWordsToLearn(i: Int): WordsToLearnDataResponse?
-    suspend fun getWordsToLearn(z: Boolean, newOldTestVariant: NewOldTestVariant): WordsToLearnDataResponse?
-    suspend fun saveJourneyWordsState(i: Int, request: JourneyWordsProgressRequest): OkResponse?
-    suspend fun saveSelectedWords(list: List<WordSelectionAnswer>, z: Boolean)
+    suspend fun getJourneyWordsToLearn(itemId: Int): WordsToLearnDataResponse?
+    suspend fun getWordsToLearn(fromWidget: Boolean, state: NewOldTestVariant): WordsToLearnDataResponse?
+    suspend fun saveJourneyWordsState(itemId: Int, request: JourneyWordsProgressRequest): OkResponse?
+    suspend fun saveSelectedWords(words: List<WordSelectionAnswer>, batch: Boolean)
 }

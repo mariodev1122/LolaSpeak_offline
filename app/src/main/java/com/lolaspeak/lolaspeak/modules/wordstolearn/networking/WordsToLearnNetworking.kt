@@ -13,9 +13,9 @@ class WordsToLearnNetworking(
     private val apiService: NetworkApiService,
 ) : WordsToLearnNetworkingInput {
 
-    override suspend fun getAiWordsToLearn(i: Int): WordsToLearnDataResponse? {
+    override suspend fun getAiWordsToLearn(packId: Int): WordsToLearnDataResponse? {
         return (try {
-            apiService.getAiWordsList(i)
+            apiService.getAiWordsList(packId)
         } catch (e: Exception) {
             null
         })
@@ -29,33 +29,33 @@ class WordsToLearnNetworking(
         })
     }
 
-    override suspend fun getJourneyWordsToLearn(i: Int): WordsToLearnDataResponse? {
+    override suspend fun getJourneyWordsToLearn(itemId: Int): WordsToLearnDataResponse? {
         return (try {
-            apiService.getJourneyWordsToLearn(i)
+            apiService.getJourneyWordsToLearn(itemId)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun getWordsToLearn(z: Boolean, newOldTestVariant: NewOldTestVariant): WordsToLearnDataResponse? {
+    override suspend fun getWordsToLearn(fromWidget: Boolean, state: NewOldTestVariant): WordsToLearnDataResponse? {
         return (try {
-            apiService.getWordsToLearn(if (z) 1 else 0, newOldTestVariant.toString())
+            apiService.getWordsToLearn(if (fromWidget) 1 else 0, state.toString())
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun saveJourneyWordsState(i: Int, request: JourneyWordsProgressRequest): OkResponse? {
+    override suspend fun saveJourneyWordsState(itemId: Int, request: JourneyWordsProgressRequest): OkResponse? {
         return (try {
-            apiService.saveJourneyWordsState(i, request)
+            apiService.saveJourneyWordsState(itemId, request)
         } catch (e: Exception) {
             null
         })
     }
 
-    override suspend fun saveSelectedWords(list: List<WordSelectionAnswer>, z: Boolean) {
+    override suspend fun saveSelectedWords(words: List<WordSelectionAnswer>, batch: Boolean) {
         try {
-            apiService.saveSelectedWords(SelectWordsRequest(prepareBatch = z, words = list))
+            apiService.saveSelectedWords(SelectWordsRequest(prepareBatch = batch, words = words))
         } catch (_: Exception) {
         }
     }

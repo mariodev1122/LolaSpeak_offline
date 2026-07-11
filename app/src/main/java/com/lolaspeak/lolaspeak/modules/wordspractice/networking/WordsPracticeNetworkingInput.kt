@@ -11,13 +11,13 @@ import com.lolaspeak.lolaspeak.networking.model.words.practice.WordsPracticeResu
 
 interface WordsPracticeNetworkingInput {
 
-    suspend fun generateAiGrammarSpeaking(i: Int): AiGenerateGrammarSpeakingResponse?
-    suspend fun getAiGrammarExercise(i: Int): WordsPracticeDataResponse?
-    suspend fun getGrammarTopicPracticeData(i: Int, i2: Int): WordsPracticeDataResponse?
-    suspend fun getJourneyWordsPracticeData(i: Int): WordsPracticeDataResponse?
+    suspend fun generateAiGrammarSpeaking(id: Int): AiGenerateGrammarSpeakingResponse?
+    suspend fun getAiGrammarExercise(id: Int): WordsPracticeDataResponse?
+    suspend fun getGrammarTopicPracticeData(id: Int, programid: Int): WordsPracticeDataResponse?
+    suspend fun getJourneyWordsPracticeData(itemId: Int): WordsPracticeDataResponse?
     suspend fun getWordsPracticeData(request: WordsPracticeRequest): WordsPracticeDataResponse?
     suspend fun postGrammarHistory(request: GrammarHistoryRequest): OkResponse?
     suspend fun postGrammarTopicProgress(request: GrammarTopicResultRequest)
-    suspend fun saveJourneyWordsState(i: Int, request: JourneyWordsProgressRequest): OkResponse?
+    suspend fun saveJourneyWordsState(itemId: Int, request: JourneyWordsProgressRequest): OkResponse?
     suspend fun saveWordsPracticeResult(request: WordsPracticeResultRequest)
 }

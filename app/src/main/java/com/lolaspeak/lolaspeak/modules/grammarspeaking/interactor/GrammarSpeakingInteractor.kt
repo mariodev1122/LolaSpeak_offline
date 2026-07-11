@@ -147,12 +147,12 @@ class GrammarSpeakingInteractor(
         launch(Dispatchers.IO) {
             mixpanelAnalytics.GRAMMAR_START_SPEAKING()
             val response = if (isAiContent) {
-                networking.getGrammarSpeaking(grammarSpeakingId) as? GrammarSpeakingResponse
+                networking.getGrammarSpeaking(grammarSpeakingId)
             } else {
                 networking.postGrammarHistory(
                     GrammarHistoryRequest(grammarProgramId, grammarSpeakingId, GrammarExerciseType.SPEAKING),
                 )
-                networking.getGrammarSpeaking(grammarSpeakingId, grammarProgramId) as? GrammarSpeakingResponse
+                networking.getGrammarSpeaking(grammarSpeakingId, grammarProgramId)
             }
             if (response == null) {
                 withContext(Dispatchers.Main) { close() }
@@ -269,7 +269,7 @@ class GrammarSpeakingInteractor(
                             recognizedString = recognizedText,
                             quality = currentQualityFromService,
                         ),
-                    ) as? GrammarSpeakingProgressResponse
+                    )
                 }
                 val delayDeferred = async { delay(400) }
                 delayDeferred.await()
