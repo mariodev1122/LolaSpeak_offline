@@ -1,0 +1,3564 @@
+{
+  "info": {
+    "_postman_id": "f371f341-db75-411f-9bbf-9ae8a68dc6af",
+    "name": "LolaSpeak API",
+    "description": "Auto-generated from NetworkApiService.kt.\n\nAuth: Bearer Firebase ID token (see TokenInterceptor).\nSet authToken in the environment before calling protected endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://lolametaverse.com:88",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Achievements",
+      "item": [
+        {
+          "name": "getAchievementsProgress",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v2/achievements"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getAchievementsProgress"
+        }
+      ]
+    },
+    {
+      "name": "Activity Time",
+      "item": [
+        {
+          "name": "increaseActivityTime",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/activity_time",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"time_in_seconds\": 120\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.increaseActivityTime\nBody model: `ActivityTimeResponseData`"
+        }
+      ]
+    },
+    {
+      "name": "Ai Content",
+      "item": [
+        {
+          "name": "getGeneratedAiChatList",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/ai_content/chat/list"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getGeneratedAiChatList"
+        },
+        {
+          "name": "getAiContentSearchPrompts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/ai_content/chat/search/prompt"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getAiContentSearchPrompts"
+        },
+        {
+          "name": "generateAiGrammarExercise",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/ai_content/grammar/exercises/generate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"example prompt\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.generateAiGrammarExercise\nBody model: `AiContentGenerateRequest`"
+        },
+        {
+          "name": "getAiGrammarExercise",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/ai_content/grammar/exercises/{{id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getAiGrammarExercise"
+        },
+        {
+          "name": "generateAiGrammarSpeaking",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/ai_content/grammar_speaking/generate/{{id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.generateAiGrammarSpeaking"
+        },
+        {
+          "name": "getAiSearchHistory",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/ai_content/history"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getAiSearchHistory"
+        },
+        {
+          "name": "generateAiPronunciation",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/ai_content/phrase/generate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"example prompt\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.generateAiPronunciation\nBody model: `AiContentGenerateRequest`"
+        },
+        {
+          "name": "getAiPronunciationList",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/ai_content/phrase/list/{{packId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getAiPronunciationList"
+        },
+        {
+          "name": "generateAiWords",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/ai_content/words/generate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"example prompt\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.generateAiWords\nBody model: `AiContentGenerateRequest`"
+        },
+        {
+          "name": "getAiWordsList",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/ai_content/words/list/{{packId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getAiWordsList"
+        },
+        {
+          "name": "generateAiChat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v3/ai_content/chat/generate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"example prompt\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.generateAiChat\nBody model: `AiContentGenerateRequest`"
+        },
+        {
+          "name": "getLastGeneratedAiContent",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v3/ai_content/last"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getLastGeneratedAiContent"
+        }
+      ]
+    },
+    {
+      "name": "Challenges",
+      "item": [
+        {
+          "name": "getChallenges",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/challenges"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getChallenges"
+        },
+        {
+          "name": "getChallenge",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/challenges/{{challengeId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getChallenge"
+        }
+      ]
+    },
+    {
+      "name": "Chat Feedback",
+      "item": [
+        {
+          "name": "sendChatFeedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/chat_feedback",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.sendChatFeedback\nBody model: `ChatFeedbackRequestData`"
+        }
+      ]
+    },
+    {
+      "name": "Chats",
+      "item": [
+        {
+          "name": "getReadingChats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/chats"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getReadingChats"
+        },
+        {
+          "name": "deleteChat",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/chats/{{chatId}}/{{chatDifficulty}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.deleteChat"
+        },
+        {
+          "name": "getChatDetails",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/chats/{{chatId}}/{{chatDifficulty}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getChatDetails"
+        },
+        {
+          "name": "saveChatPhraseProgress",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/v2/chats/{{phraseId}}/{{chatDifficulty}}",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "audio",
+                  "type": "file",
+                  "src": [],
+                  "description": "Optional audio file"
+                },
+                {
+                  "key": "video",
+                  "type": "file",
+                  "src": [],
+                  "description": "Optional video file"
+                },
+                {
+                  "key": "preview",
+                  "type": "file",
+                  "src": [],
+                  "description": "Optional preview file"
+                },
+                {
+                  "key": "params",
+                  "value": "{}",
+                  "type": "text",
+                  "description": "Additional form fields"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveChatPhraseProgress"
+        }
+      ]
+    },
+    {
+      "name": "Course Completed",
+      "item": [
+        {
+          "name": "checkCourseIsCompleted",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/course_completed/{{courseId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.checkCourseIsCompleted"
+        }
+      ]
+    },
+    {
+      "name": "Course Feedback",
+      "item": [
+        {
+          "name": "sendCourseFeedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/course_feedback",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.sendCourseFeedback\nBody model: `CourseFeedbackRequestData`"
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "getCourse",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/courses/{{id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getCourse"
+        }
+      ]
+    },
+    {
+      "name": "Create Users Unspeakable Category",
+      "item": [
+        {
+          "name": "createWordsUserPack",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/create_users_unspeakable_category",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.createWordsUserPack\nBody model: `WordsUserPackDataRequest`"
+        }
+      ]
+    },
+    {
+      "name": "Delete Users Unspeakable Category",
+      "item": [
+        {
+          "name": "deleteCollection",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/delete_users_unspeakable_category/{{packId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.deleteCollection"
+        }
+      ]
+    },
+    {
+      "name": "Episode Feedback",
+      "item": [
+        {
+          "name": "sendEpisodeFeedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/episode_feedback",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.sendEpisodeFeedback\nBody model: `EpisodeFeedbackRequestData`"
+        }
+      ]
+    },
+    {
+      "name": "Episode Progresses",
+      "item": [
+        {
+          "name": "saveEpisodesProgress",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/episode_progresses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"episode_id\": 1,\n  \"quality\": 80\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveEpisodesProgress\nBody model: `EpisodeProgressRequest`"
+        }
+      ]
+    },
+    {
+      "name": "Episode Tips",
+      "item": [
+        {
+          "name": "getEpisodeTips",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/episode_tips/{{episodeId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getEpisodeTips"
+        },
+        {
+          "name": "getEpisodeTipsFromJourney",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/episode_tips/{{episodeId}}/journey/{{unitId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getEpisodeTipsFromJourney"
+        }
+      ]
+    },
+    {
+      "name": "Episodes",
+      "item": [
+        {
+          "name": "getEpisode",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/episodes/{{id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getEpisode"
+        },
+        {
+          "name": "getEpisodeFromJourney",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/episodes/{{id}}/journey/{{unitId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getEpisodeFromJourney"
+        }
+      ]
+    },
+    {
+      "name": "Episodes Completed Count",
+      "item": [
+        {
+          "name": "getEpisodesCompletedCount",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/episodes_completed_count"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getEpisodesCompletedCount"
+        }
+      ]
+    },
+    {
+      "name": "Episodes Info",
+      "item": [
+        {
+          "name": "getEpisodeInfo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/episodes_info/{{episodeId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getEpisodeInfo"
+        }
+      ]
+    },
+    {
+      "name": "Episodes Phrases",
+      "item": [
+        {
+          "name": "getPhrasesByEpisode",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/episodes_phrases/{{episodeId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getPhrasesByEpisode"
+        }
+      ]
+    },
+    {
+      "name": "Familyplan",
+      "item": [
+        {
+          "name": "addFamilyPlanAccount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/familyplan",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.addFamilyPlanAccount\nBody model: `FamilyPlanAccountRequest`"
+        },
+        {
+          "name": "getFamilyplanData",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/familyplan"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getFamilyplanData"
+        },
+        {
+          "name": "deleteFamilyPlanAccount",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/familyplan/{{id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.deleteFamilyPlanAccount"
+        }
+      ]
+    },
+    {
+      "name": "Faq",
+      "item": [
+        {
+          "name": "getFaq",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/faq"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getFaq"
+        }
+      ]
+    },
+    {
+      "name": "Favorites",
+      "item": [
+        {
+          "name": "addWordToFavorites",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/favorites/{{id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.addWordToFavorites"
+        }
+      ]
+    },
+    {
+      "name": "Free Speaking",
+      "item": [
+        {
+          "name": "getFreeSpeakingProgram",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/free_speaking/program"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getFreeSpeakingProgram"
+        },
+        {
+          "name": "saveFreeSpeakingProgress",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{baseUrl}}/api/v6/free_speaking/{{chat_id}}",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "audio",
+                  "type": "file",
+                  "src": [],
+                  "description": "Optional audio file"
+                },
+                {
+                  "key": "video",
+                  "type": "file",
+                  "src": [],
+                  "description": "Optional video file"
+                },
+                {
+                  "key": "preview",
+                  "type": "file",
+                  "src": [],
+                  "description": "Optional preview file"
+                },
+                {
+                  "key": "params",
+                  "value": "{}",
+                  "type": "text",
+                  "description": "Additional form fields"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveFreeSpeakingProgress"
+        },
+        {
+          "name": "deleteFreeSpeakingChat",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v6/free_speaking/{{topic_id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.deleteFreeSpeakingChat"
+        },
+        {
+          "name": "getFreeSpeakingChatDetails",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v6/free_speaking/{{topic_id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getFreeSpeakingChatDetails"
+        }
+      ]
+    },
+    {
+      "name": "Free Speaking Category Topics",
+      "item": [
+        {
+          "name": "getFreeSpeakingCategoryTopics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v4/free_speaking_category_topics/{{category_id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getFreeSpeakingCategoryTopics"
+        }
+      ]
+    },
+    {
+      "name": "Free Speaking Hint",
+      "item": [
+        {
+          "name": "freeSpeakingHint",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/free_speaking_hint",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.freeSpeakingHint\nBody model: `FreeSpeakingHintRequest`"
+        }
+      ]
+    },
+    {
+      "name": "Free Speaking Translate",
+      "item": [
+        {
+          "name": "freeSpeakingTranslate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/free_speaking_translate",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.freeSpeakingTranslate\nBody model: `FreeSpeakingTranslateRequest`"
+        }
+      ]
+    },
+    {
+      "name": "Full Episodes Info",
+      "item": [
+        {
+          "name": "getFullEpisodeInfo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/full_episodes_info/{{episodeId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getFullEpisodeInfo"
+        }
+      ]
+    },
+    {
+      "name": "Get Unspeakable Categories",
+      "item": [
+        {
+          "name": "getWordsCollectionsData",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v2/get_unspeakable_categories"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getWordsCollectionsData"
+        }
+      ]
+    },
+    {
+      "name": "Get Unspeakable Count",
+      "item": [
+        {
+          "name": "getWordsUpdateData",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/get_unspeakable_count"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getWordsUpdateData"
+        }
+      ]
+    },
+    {
+      "name": "Get Unspeakable Data",
+      "item": [
+        {
+          "name": "getWordsData",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v3/get_unspeakable_data"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getWordsData"
+        }
+      ]
+    },
+    {
+      "name": "Get Unspeakable Pack Words",
+      "item": [
+        {
+          "name": "getBuiltInWordsPack",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/get_unspeakable_pack_words/{{packId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getBuiltInWordsPack"
+        }
+      ]
+    },
+    {
+      "name": "Get Unspeakable Progress",
+      "item": [
+        {
+          "name": "getCompletedWords",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/get_unspeakable_progress/completed"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getCompletedWords"
+        },
+        {
+          "name": "getInProgressWords",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/get_unspeakable_progress/in_progress"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getInProgressWords"
+        }
+      ]
+    },
+    {
+      "name": "Get Users Unspeakable Category Words",
+      "item": [
+        {
+          "name": "getUserWordsPack",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v2/get_users_unspeakable_category_words/{{packId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getUserWordsPack"
+        }
+      ]
+    },
+    {
+      "name": "Get Users Unspeakable Fav Words",
+      "item": [
+        {
+          "name": "getFavoriteWordsPack",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v2/get_users_unspeakable_fav_words"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getFavoriteWordsPack"
+        }
+      ]
+    },
+    {
+      "name": "Grammar",
+      "item": [
+        {
+          "name": "postGrammarTopicProgress",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/grammar/exercise/set",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.postGrammarTopicProgress\nBody model: `GrammarTopicResultRequest`"
+        },
+        {
+          "name": "getGrammarTopic",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/grammar/exercises/{{id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getGrammarTopic"
+        },
+        {
+          "name": "postGrammarHistory",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/grammar/history/set",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.postGrammarHistory\nBody model: `GrammarHistoryRequest`"
+        },
+        {
+          "name": "getGrammarProgram",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/grammar/program"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getGrammarProgram"
+        },
+        {
+          "name": "putGrammarSpeakingCompare",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/grammar/speaking/task/compare/{{task_id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.putGrammarSpeakingCompare"
+        },
+        {
+          "name": "postGrammarSpeakingProgress",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/grammar/speaking/task/{{task_id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.postGrammarSpeakingProgress"
+        },
+        {
+          "name": "deleteGrammarSpeaking",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/grammar/speaking/{{id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.deleteGrammarSpeaking"
+        },
+        {
+          "name": "getGrammarSpeaking",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/grammar/speaking/{{id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getGrammarSpeaking"
+        },
+        {
+          "name": "getGrammarSpeaking (GET /api/v1/grammar/speaking/{id})",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/grammar/speaking/{{id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getGrammarSpeaking"
+        },
+        {
+          "name": "getGrammarTheoryById",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/grammar/theory/{{id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getGrammarTheoryById"
+        },
+        {
+          "name": "getGrammarTheoryByIdAndProgramId",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/grammar/theory/{{id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getGrammarTheoryByIdAndProgramId"
+        },
+        {
+          "name": "postGrammarTheoryProgress",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/grammar/theory/{{id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.postGrammarTheoryProgress"
+        },
+        {
+          "name": "getGrammarTheoryByAiContentId",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/grammar/theory_by_speaking/{{id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getGrammarTheoryByAiContentId"
+        }
+      ]
+    },
+    {
+      "name": "Grammar-Test",
+      "item": [
+        {
+          "name": "getGrammarTestData",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/grammar-test"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getGrammarTestData"
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "healthCheck",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/health_check"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.healthCheck"
+        }
+      ]
+    },
+    {
+      "name": "How You Find Us",
+      "item": [
+        {
+          "name": "getHowDidYouFindAndAge",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/how_you_find_us"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getHowDidYouFindAndAge"
+        }
+      ]
+    },
+    {
+      "name": "Hows",
+      "item": [
+        {
+          "name": "getFirstLaunchHows",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/hows"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getFirstLaunchHows"
+        }
+      ]
+    },
+    {
+      "name": "Inbox",
+      "item": [
+        {
+          "name": "getInbox",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/inbox"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getInbox"
+        }
+      ]
+    },
+    {
+      "name": "Is Subscribed",
+      "item": [
+        {
+          "name": "isSubscribed",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/is_subscribed"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.isSubscribed"
+        }
+      ]
+    },
+    {
+      "name": "Issues",
+      "item": [
+        {
+          "name": "sendIssue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/issues",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.sendIssue\nBody model: `IssueRequestData`"
+        }
+      ]
+    },
+    {
+      "name": "Journey Item Feedback",
+      "item": [
+        {
+          "name": "sendJourneyItemFeedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/journey_item_feedback",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.sendJourneyItemFeedback\nBody model: `JourneyItemFeedbackRequestData`"
+        },
+        {
+          "name": "sendNewJourneyItemFeedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v2/journey_item_feedback",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.sendNewJourneyItemFeedback\nBody model: `NewJourneyItemFeedbackRequestData`"
+        }
+      ]
+    },
+    {
+      "name": "Journeys",
+      "item": [
+        {
+          "name": "checkJourneyUpdates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/journeys/updates/{{unitId}}/{{currentItemType}}/{{currentItemState}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.checkJourneyUpdates"
+        },
+        {
+          "name": "getJourneysV2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v2/journeys"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getJourneysV2"
+        },
+        {
+          "name": "saveJourneyV3ItemProgress",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v3/journeys",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveJourneyV3ItemProgress\nBody model: `JourneyItemProgressRequest`"
+        },
+        {
+          "name": "getJourneyFlowVersion",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v3/journeys/flow_version"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getJourneyFlowVersion"
+        },
+        {
+          "name": "getJourneyWordsPracticeData",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v3/journeys/words/{{item_id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getJourneyWordsPracticeData"
+        },
+        {
+          "name": "getJourneyWordsToLearn",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v3/journeys/words/{{item_id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getJourneyWordsToLearn"
+        },
+        {
+          "name": "saveJourneyWordsState",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v3/journeys/words/{{item_id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveJourneyWordsState"
+        },
+        {
+          "name": "getJourneysV4",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v4/journeys"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getJourneysV4"
+        },
+        {
+          "name": "getJourneyItemTypes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v4/journeys/disabled"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getJourneyItemTypes"
+        },
+        {
+          "name": "saveJourneyItemType",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v4/journeys/disabled",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveJourneyItemType\nBody model: `JourneyItemTypeData`"
+        },
+        {
+          "name": "saveJourneyItemTypes",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v4/journeys/disabled",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveJourneyItemTypes\nBody model: `JourneySaveItemTypesRequest`"
+        },
+        {
+          "name": "getJourneysSections",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v4/journeys/sections"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getJourneysSections"
+        },
+        {
+          "name": "getJourneysV4 (GET /api/v4/journeys/{sectionId})",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v4/journeys/{{sectionId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getJourneysV4"
+        }
+      ]
+    },
+    {
+      "name": "Languages",
+      "item": [
+        {
+          "name": "getSupportedLanguages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/languages"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getSupportedLanguages"
+        },
+        {
+          "name": "getStudyBuddyLanguages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/languages/buddy"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getStudyBuddyLanguages"
+        }
+      ]
+    },
+    {
+      "name": "Leaderboard",
+      "item": [
+        {
+          "name": "getLeaderboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/leaderboard"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getLeaderboard"
+        },
+        {
+          "name": "startLeaderboardCompetition",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/leaderboard/assign"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.startLeaderboardCompetition"
+        },
+        {
+          "name": "generateLeaderboardAvatar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/leaderboard/avatar_generate"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.generateLeaderboardAvatar"
+        },
+        {
+          "name": "getLeaderboardMyXp",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/leaderboard/my_xp"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getLeaderboardMyXp"
+        },
+        {
+          "name": "checkLeaderboardResult",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/leaderboard/my_xp/notified"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.checkLeaderboardResult"
+        },
+        {
+          "name": "notifyLeaderboardResultSeen",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/leaderboard/my_xp/notified"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.notifyLeaderboardResultSeen"
+        },
+        {
+          "name": "generateLeaderboardUsername",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/leaderboard/username_generate"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.generateLeaderboardUsername"
+        }
+      ]
+    },
+    {
+      "name": "Lex-Test",
+      "item": [
+        {
+          "name": "getLexicalTestData",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/lex-test"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getLexicalTestData"
+        }
+      ]
+    },
+    {
+      "name": "Notifications Info",
+      "item": [
+        {
+          "name": "getNotificationInfo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/notifications_info"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getNotificationInfo"
+        }
+      ]
+    },
+    {
+      "name": "Personal Offers",
+      "item": [
+        {
+          "name": "cancelPersonalOffer",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/personal_offers"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.cancelPersonalOffer"
+        },
+        {
+          "name": "getPersonalOffers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/personal_offers"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getPersonalOffers"
+        }
+      ]
+    },
+    {
+      "name": "Phrase Progresses",
+      "item": [
+        {
+          "name": "savePhraseProgress",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/phrase_progresses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.savePhraseProgress\nBody model: `PronunciationProgressRequestData`"
+        }
+      ]
+    },
+    {
+      "name": "Phrases Packs",
+      "item": [
+        {
+          "name": "getPhrasesByPack",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/phrases_packs/{{packId}}/{{source}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getPhrasesByPack"
+        }
+      ]
+    },
+    {
+      "name": "Prepare Unspeakable",
+      "item": [
+        {
+          "name": "prepareUnspeakable",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/prepare_unspeakable"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.prepareUnspeakable"
+        }
+      ]
+    },
+    {
+      "name": "Promo",
+      "item": [
+        {
+          "name": "activateGiftCode",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/promo/activate/{{code}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.activateGiftCode"
+        },
+        {
+          "name": "generateGiftCode",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/promo/generate/{{purchase_id}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.generateGiftCode"
+        },
+        {
+          "name": "getGiftPromoList",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/promo/list"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getGiftPromoList"
+        },
+        {
+          "name": "getGiftPurchaseList",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/promo/purchase/list"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getGiftPurchaseList"
+        }
+      ]
+    },
+    {
+      "name": "Purchases",
+      "item": [
+        {
+          "name": "notifyWasSubscribed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/purchases/notify"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.notifyWasSubscribed"
+        }
+      ]
+    },
+    {
+      "name": "Push Notifications",
+      "item": [
+        {
+          "name": "registerFcmToken",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/push_notifications",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"your-fcm-token\",\n  \"device\": \"ANDROID\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.registerFcmToken\nBody model: `FcmTokenData`"
+        }
+      ]
+    },
+    {
+      "name": "Recents",
+      "item": [
+        {
+          "name": "getRecent",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/recents"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getRecent"
+        }
+      ]
+    },
+    {
+      "name": "Sentence To Words",
+      "item": [
+        {
+          "name": "sentenceToWords",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/sentence_to_words",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.sentenceToWords\nBody model: `SentenceToWordsRequest`"
+        }
+      ]
+    },
+    {
+      "name": "Set Unspeakable Word",
+      "item": [
+        {
+          "name": "saveWordsPracticeResult",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/set_unspeakable_word",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveWordsPracticeResult\nBody model: `WordsPracticeResultRequest`"
+        }
+      ]
+    },
+    {
+      "name": "Shared Progresses",
+      "item": [
+        {
+          "name": "getProgressData",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/shared_progresses"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getProgressData"
+        }
+      ]
+    },
+    {
+      "name": "Speaks",
+      "item": [
+        {
+          "name": "getCourses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/speaks/experiences"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getCourses"
+        },
+        {
+          "name": "getPhrasePacks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/speaks/pronunciation"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getPhrasePacks"
+        },
+        {
+          "name": "getFreeSpeakingByTopics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v2/speaks/ai_chats"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getFreeSpeakingByTopics"
+        },
+        {
+          "name": "getSpeakData",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v3/speaks"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getSpeakData"
+        }
+      ]
+    },
+    {
+      "name": "Streaks Challenges",
+      "item": [
+        {
+          "name": "startStreakChallenge",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/streaks_challenges"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.startStreakChallenge"
+        }
+      ]
+    },
+    {
+      "name": "Struggles",
+      "item": [
+        {
+          "name": "getStruggles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/struggles"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getStruggles"
+        }
+      ]
+    },
+    {
+      "name": "Study Buddy",
+      "item": [
+        {
+          "name": "getStudyBuddyData",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/study_buddy"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getStudyBuddyData"
+        },
+        {
+          "name": "notifyStudyBuddyFinished",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/study_buddy/finished"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.notifyStudyBuddyFinished"
+        },
+        {
+          "name": "getStudyBuddyIsAvailable",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/study_buddy/is_available"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getStudyBuddyIsAvailable"
+        },
+        {
+          "name": "saveStudyBuddyPhraseStatistics",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/study_buddy/update_statistics",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveStudyBuddyPhraseStatistics\nBody model: `StudyBuddyPhraseStatisticsRequest`"
+        },
+        {
+          "name": "getStudyBuddyVoiceOvers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/study_buddy/voice_overs"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getStudyBuddyVoiceOvers"
+        }
+      ]
+    },
+    {
+      "name": "Subscription Cancellation Feedback",
+      "item": [
+        {
+          "name": "sendSubscriptionCancellationFeedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/subscription_cancellation_feedback",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.sendSubscriptionCancellationFeedback\nBody model: `CancelSubscriptionFeedbackData`"
+        }
+      ]
+    },
+    {
+      "name": "Subscription Cancellation State",
+      "item": [
+        {
+          "name": "getSubscriptionCancellationState",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/subscription_cancellation_state"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getSubscriptionCancellationState"
+        },
+        {
+          "name": "startWinbackTimer",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/subscription_cancellation_state"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.startWinbackTimer"
+        }
+      ]
+    },
+    {
+      "name": "Tips",
+      "item": [
+        {
+          "name": "getTip",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/tips/{{tipId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getTip"
+        }
+      ]
+    },
+    {
+      "name": "Tips Progresses",
+      "item": [
+        {
+          "name": "saveTipProgress",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/tips_progresses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveTipProgress\nBody model: `TipsProgressRequestData`"
+        }
+      ]
+    },
+    {
+      "name": "Universal Feedback",
+      "item": [
+        {
+          "name": "sendUniversalFeedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/universal_feedback",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.sendUniversalFeedback\nBody model: `UniversalFeedbackRequestData`"
+        }
+      ]
+    },
+    {
+      "name": "Unspeakable",
+      "item": [
+        {
+          "name": "getWordsToLearn",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v2/unspeakable"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getWordsToLearn"
+        },
+        {
+          "name": "saveSelectedWords",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v2/unspeakable",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"word_ids\": [\n    1,\n    2,\n    3\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveSelectedWords\nBody model: `SelectWordsRequest`"
+        }
+      ]
+    },
+    {
+      "name": "Unspeakable Item Feedback",
+      "item": [
+        {
+          "name": "sendUnspeakableItemFeedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/unspeakable_item_feedback",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.sendUnspeakableItemFeedback\nBody model: `UnspeakableItemFeedbackRequestData`"
+        }
+      ]
+    },
+    {
+      "name": "Unspeakable Practice Retrieve",
+      "item": [
+        {
+          "name": "startWordsPractice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v3/unspeakable_practice_retrieve",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pack_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.startWordsPractice\nBody model: `WordsPracticeRequest`"
+        }
+      ]
+    },
+    {
+      "name": "Unspeakable Stat Retrieve",
+      "item": [
+        {
+          "name": "retrieveWordsPracticeStatistics",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/unspeakable_stat_retrieve",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.retrieveWordsPracticeStatistics\nBody model: `WordsPracticeStatisticsRequest`"
+        }
+      ]
+    },
+    {
+      "name": "Update Users Unspeakable Category",
+      "item": [
+        {
+          "name": "updateWordsUserPack",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/update_users_unspeakable_category/{{packId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.updateWordsUserPack"
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "deleteAccount",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.deleteAccount"
+        },
+        {
+          "name": "sendEmail",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users/email",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.sendEmail\nBody model: `UsersEmailRequestData`"
+        }
+      ]
+    },
+    {
+      "name": "Users Preferences",
+      "item": [
+        {
+          "name": "saveLeaderboardAvatar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/avatar",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveLeaderboardAvatar\nBody model: `LeaderboardAvatarRequest`"
+        },
+        {
+          "name": "getFirstLaunchData",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/first_launch"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getFirstLaunchData"
+        },
+        {
+          "name": "getSelectedLanguages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/get_selected_languages"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getSelectedLanguages"
+        },
+        {
+          "name": "saveHowDidYouFind",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/how_you_find_us",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveHowDidYouFind\nBody model: `HowDidYouFindRequest`"
+        },
+        {
+          "name": "saveAge",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/how_you_find_us/age",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveAge\nBody model: `AgeRequest`"
+        },
+        {
+          "name": "saveFirstLaunchHows",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/hows",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveFirstLaunchHows\nBody model: `HowsRequest`"
+        },
+        {
+          "name": "saveLanguage",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/languages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"language\": \"en\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveLanguage\nBody model: `LanguageRequest`"
+        },
+        {
+          "name": "saveLeaderboardUsername",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/leaderboard_username",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveLeaderboardUsername\nBody model: `LeaderboardUsernameRequest`"
+        },
+        {
+          "name": "getUsersLevel",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/levels"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getUsersLevel"
+        },
+        {
+          "name": "saveUsersLevel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/levels",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveUsersLevel\nBody model: `UsersLevelRequest`"
+        },
+        {
+          "name": "saveNotifications",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/notifications",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveNotifications\nBody model: `NotificationRequest`"
+        },
+        {
+          "name": "saveOnboardingFinished",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/onboarding"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveOnboardingFinished"
+        },
+        {
+          "name": "savePracticeGoal",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/practice_goals",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.savePracticeGoal\nBody model: `PracticeGoalRequest`"
+        },
+        {
+          "name": "deleteSecondLanguage",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/second_languages"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.deleteSecondLanguage"
+        },
+        {
+          "name": "saveSecondLanguage",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/second_languages",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveSecondLanguage\nBody model: `SecondLanguageRequest`"
+        },
+        {
+          "name": "saveUserStruggles",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/struggles",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveUserStruggles\nBody model: `StrugglesRequest`"
+        },
+        {
+          "name": "saveFavoriteTopics",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/topics",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveFavoriteTopics\nBody model: `TopicsRequest`"
+        },
+        {
+          "name": "saveDailyWordsCount",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/unspeakable",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveDailyWordsCount\nBody model: `DailyWordsCountRequest`"
+        },
+        {
+          "name": "saveUsername",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/username",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"test_user\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveUsername\nBody model: `UsernameRequest`"
+        },
+        {
+          "name": "saveFirstLaunchWhys",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_preferences/whys",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveFirstLaunchWhys\nBody model: `WhysRequest`"
+        }
+      ]
+    },
+    {
+      "name": "Users Unspeakable Category Word",
+      "item": [
+        {
+          "name": "addWordToCollection",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_unspeakable_category_word/{{packId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.addWordToCollection"
+        },
+        {
+          "name": "deleteWordFromCollection",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_unspeakable_category_word/{{packId}}/{{wordId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.deleteWordFromCollection"
+        }
+      ]
+    },
+    {
+      "name": "Users Unspeakable Fav Word",
+      "item": [
+        {
+          "name": "deleteWordFromFavorites",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/users_unspeakable_fav_word/{{wordId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.deleteWordFromFavorites"
+        }
+      ]
+    },
+    {
+      "name": "Vocab Test",
+      "item": [
+        {
+          "name": "getVocabularyTestData",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vocab_test"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getVocabularyTestData"
+        },
+        {
+          "name": "saveVocabularyTestResult",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/vocab_test",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveVocabularyTestResult\nBody model: `VocabularyTestResult`"
+        }
+      ]
+    },
+    {
+      "name": "Watch Packs",
+      "item": [
+        {
+          "name": "getWatchPackById",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/watch_packs/{{packId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getWatchPackById"
+        },
+        {
+          "name": "getWatchPacks",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v2/watch_packs"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getWatchPacks"
+        }
+      ]
+    },
+    {
+      "name": "Watch Videos",
+      "item": [
+        {
+          "name": "getWatchVideo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/watch_videos/{{videoId}}"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getWatchVideo"
+        }
+      ]
+    },
+    {
+      "name": "Watch Videos Progresses",
+      "item": [
+        {
+          "name": "saveWatchVideoProgress",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/watch_videos_progresses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"example\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.saveWatchVideoProgress\nBody model: `WatchVideoProgressRequestData`"
+        }
+      ]
+    },
+    {
+      "name": "Whys",
+      "item": [
+        {
+          "name": "getFirstLaunchWhys",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/whys"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getFirstLaunchWhys"
+        }
+      ]
+    },
+    {
+      "name": "Widgets",
+      "item": [
+        {
+          "name": "getDailyWordsWidgetData",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/widgets/words"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getDailyWordsWidgetData"
+        }
+      ]
+    },
+    {
+      "name": "Youtube Videos",
+      "item": [
+        {
+          "name": "getYoutubeVideos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/v1/youtube_videos"
+          },
+          "response": [],
+          "description": "Generated from NetworkApiService.getYoutubeVideos"
+        }
+      ]
+    }
+  ]
+}
