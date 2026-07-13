@@ -96,12 +96,9 @@ class PronunciationInteractor(
         pronunciationService.setServerUrl(serverUrl)
         launch(Dispatchers.IO) {
             val pronunciationData = when {
-                isAiContent && packId != 0 ->
-                    pronunciationNetworking.getAiPronunciationList(packId) as? PronunciationPhrasesData
-                packId != 0 ->
-                    pronunciationNetworking.getPhrasesByPack(packId) as? PronunciationPhrasesData
-                episodeId != 0 ->
-                    pronunciationNetworking.getPhrasesByEpisode(episodeId) as? PronunciationPhrasesData
+                isAiContent && packId != 0 -> pronunciationNetworking.getAiPronunciationList(packId)
+                packId != 0 -> pronunciationNetworking.getPhrasesByPack(packId)
+                episodeId != 0 -> pronunciationNetworking.getPhrasesByEpisode(episodeId)
                 else -> null
             }
             processPronunciationData(pronunciationData)
@@ -110,7 +107,7 @@ class PronunciationInteractor(
             }
             internalAnalyticsV2.pronunciationStart(
                 packId,
-                packId,
+                episodeId,
                 practiceSessionId,
                 source == Source.JOURNEY,
             )
@@ -133,7 +130,7 @@ class PronunciationInteractor(
         }
         phrases.forEach { item ->
             val phrase = item.model
-            val progress = phrase.progress
+            val progress = phrase.progress ?: return@forEach
             results[phrase.id] = PronunciationProgressRequestData(
                 audioFile = progress.audioFile.orEmpty(),
                 phraseID = phrase.id,

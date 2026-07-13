@@ -1,6 +1,5 @@
 package com.lolaspeak.lolaspeak.networking.model.pronunciation
 
-import androidx.media3.common.MimeTypes
 import com.google.gson.annotations.SerializedName
 
 data class PronunciationPhrase(
@@ -10,7 +9,7 @@ data class PronunciationPhrase(
     @SerializedName("cover_video")
     val coverVideo: String?,
     val id: Int,
-    val progress: PronunciationProgress,
+    val progress: PronunciationProgress?,
     val text: String,
     val transcription: String,
     val translation: String

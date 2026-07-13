@@ -12,9 +12,9 @@ data class GrammarSpeakingTaskItem(
     val textToShow: String,
 ) {
     constructor(phrase: GrammarSpeakingPhrase) : this(
-        correct = phrase.progress.quality == 100,
+        correct = phrase.progress?.quality == 100,
         id = phrase.id,
-        recognizedText = phrase.progress.recognizedText.ifEmpty { phrase.content.englishSentence },
+        recognizedText = phrase.progress?.recognizedText ?: "",
         targetSentence = phrase.content.englishSentence,
         textLocalized = phrase.content.textLocalized,
         textSource = phrase.content.textSource,

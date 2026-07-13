@@ -9,5 +9,5 @@ data class GrammarSpeakingPhrase(
     val id: Int,
     @SerializedName("is_users_phrase")
     val isUsersPhrase: Boolean,
-    val progress: GrammarSpeakingPhraseProgress
+    val progress: GrammarSpeakingPhraseProgress?
 )
