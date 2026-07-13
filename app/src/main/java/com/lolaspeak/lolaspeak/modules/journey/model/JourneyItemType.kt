@@ -40,14 +40,14 @@ enum class JourneyItemType(
 
     val settingsValue: String
         get() = when (this) {
-            WORDS, WORDS_IN_PROGRESS -> "WORDS"
-            EPISODES -> "EPISODE"
-            TIPS -> "TIP"
-            PHRASES -> "PHRASE_PACK"
-            WATCH_VIDEO -> "WATCH_VIDEO"
-            CHATS -> "CHAT"
-            GUIDED_SPEAKING -> "GUIDED_CHAT"
-            FREE_SPEAKING -> "FREE_SPEAKING"
+            WORDS, WORDS_IN_PROGRESS -> SETTINGS_ITEM_TYPE_WORDS
+            EPISODES -> SETTINGS_ITEM_TYPE_EPISODES
+            TIPS -> SETTINGS_ITEM_TYPE_TIPS
+            PHRASES -> SETTINGS_ITEM_TYPE_PHRASES
+            WATCH_VIDEO -> SETTINGS_ITEM_TYPE_WATCH_VIDEO
+            CHATS -> SETTINGS_ITEM_TYPE_CHATS
+            GUIDED_SPEAKING -> SETTINGS_ITEM_TYPE_GUIDED_SPEAKING
+            FREE_SPEAKING -> SETTINGS_ITEM_TYPE_FREE_SPEAKING
             UNIT, UNIT_NEW -> ""
         }
 
@@ -79,19 +79,19 @@ enum class JourneyItemType(
                 JOURNEY_ITEM_TYPE_WORDS -> WORDS
                 JOURNEY_ITEM_TYPE_PHRASES -> PHRASES
                 JOURNEY_ITEM_TYPE_EPISODES -> EPISODES
-                "FREE_SPEAKING" -> FREE_SPEAKING
+                JOURNEY_ITEM_TYPE_FREE_SPEAKING -> FREE_SPEAKING
                 else -> if (newJourney) UNIT_NEW else UNIT
             }
 
         fun parseFromSettings(itemType: String): JourneyItemType? = when (itemType) {
             SETTINGS_ITEM_TYPE_PHRASES -> PHRASES
-            "EPISODE" -> EPISODES
-            "WATCH_VIDEO" -> WATCH_VIDEO
-            "TIP" -> TIPS
-            "CHAT" -> CHATS
+            SETTINGS_ITEM_TYPE_EPISODES -> EPISODES
+            SETTINGS_ITEM_TYPE_WATCH_VIDEO -> WATCH_VIDEO
+            SETTINGS_ITEM_TYPE_TIPS -> TIPS
+            SETTINGS_ITEM_TYPE_CHATS -> CHATS
             SETTINGS_ITEM_TYPE_GUIDED_SPEAKING -> GUIDED_SPEAKING
-            "WORDS" -> WORDS
-            "FREE_SPEAKING" -> FREE_SPEAKING
+            SETTINGS_ITEM_TYPE_WORDS -> WORDS
+            SETTINGS_ITEM_TYPE_FREE_SPEAKING -> FREE_SPEAKING
             else -> null
         }
     }

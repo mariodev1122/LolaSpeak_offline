@@ -135,7 +135,7 @@ class JourneyInteractor(
 
     private suspend fun onResumeContinuation(leaderboardMyXp: LeaderboardMyXpResponse?) {
         if (journeyFlowData == null) {
-            journeyFlowData = journeyNetworking.getJourneyFlowVersion() as? JourneyFlowData
+            journeyFlowData = journeyNetworking.getJourneyFlowVersion()
         }
         withContext(Dispatchers.Main) {
             presenter.presentHeader(journeyFlowData?.currentFlow == JourneyFlowType.V3)

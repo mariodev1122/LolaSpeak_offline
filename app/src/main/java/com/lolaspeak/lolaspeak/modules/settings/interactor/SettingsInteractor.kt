@@ -72,7 +72,7 @@ class SettingsInteractor(
                 val giftPurchaseListDeferred = async { giftPurchaseListNetworking.getGiftPurchaseList() }
                 val journeyFlowDeferred = async { journeyNetworking.getJourneyFlowVersion() }
                 val familyPlanDeferred = async { familyPlanListNetworking.getFamilyplanData() }
-                subscriptionData = subscriptionDeferred.await() ?: SubscriptionData()
+                subscriptionData = subscriptionDeferred.await()
                 currentEnglishLevel = EnglishLevel.parse(usersLevelDeferred.await()?.level)
                 val giftPurchases = giftPurchaseListDeferred.await()?.purchases
                 hasGiftPurchases = !giftPurchases.isNullOrEmpty()

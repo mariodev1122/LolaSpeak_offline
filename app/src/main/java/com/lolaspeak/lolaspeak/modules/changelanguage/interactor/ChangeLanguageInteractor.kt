@@ -36,7 +36,7 @@ class ChangeLanguageInteractor(
 
     override fun deleteNativeLanguage() {
         launch(Dispatchers.IO) {
-            val result = languagesNetworking.deleteSecondLanguage() as? OkResponse
+            val result = languagesNetworking.deleteSecondLanguage()
             if (result?.ok == true) {
                 localStorage.secondLanguage = ""
                 localStorage.secondLanguageName = ""
