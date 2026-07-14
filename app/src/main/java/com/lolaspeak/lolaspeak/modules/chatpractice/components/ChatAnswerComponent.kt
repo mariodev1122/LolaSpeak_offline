@@ -196,9 +196,7 @@ class ChatAnswerComponent @JvmOverloads constructor(
     }
 
     fun recordingIsReadyToSend() {
-        if (currentState == State.RECORDING) {
-            setRecordedState()
-        }
+        setRecordedState()
     }
 
     fun onStart(listener: () -> Unit) {
