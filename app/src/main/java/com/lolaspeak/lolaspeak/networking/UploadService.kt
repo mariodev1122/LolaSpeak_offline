@@ -6,7 +6,6 @@ import kotlinx.coroutines.tasks.await
 import java.io.File
 
 object UploadService {
-    val INSTANCE: UploadService get() = this
 
     suspend fun uploadFile(sourcePath: String, destinationPath: String): String? =
         try {

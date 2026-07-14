@@ -9,7 +9,6 @@ import android.transition.TransitionManager
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
-import android.view.ViewParent
 import android.view.WindowManager
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.constraintlayout.widget.ConstraintLayout
@@ -20,10 +19,8 @@ import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.gif.GifDrawable
-import com.google.android.material.card.MaterialCardView
 import com.lolaspeak.lolaspeak.R
 import com.lolaspeak.lolaspeak.components.LocalizedActivity
-import com.lolaspeak.lolaspeak.components.SegmentedProgressBar
 import com.lolaspeak.lolaspeak.databinding.ActivityGrammarSpeakingBinding
 import com.lolaspeak.lolaspeak.extensions.performHapticFeedback
 import com.lolaspeak.lolaspeak.helpers.BackgroundFactory

@@ -34,7 +34,6 @@ import com.lolaspeak.lolaspeak.services.user.User
 import com.lolaspeak.lolaspeak.services.user.UserInput
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
-import java.lang.Integer
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 import kotlin.random.Random
@@ -421,7 +420,7 @@ class PronunciationInteractor(
         launch(Dispatchers.IO) {
             val uid = FirebaseAuth.getInstance().uid.orEmpty()
             val destinationPath = "audio-files/$uid/pronunciation/${phraseProgress.phraseID}.wav"
-            val uploadedUrl = UploadService.INSTANCE.uploadFile(filePath, destinationPath) as? String
+            val uploadedUrl = UploadService.uploadFile(filePath, destinationPath)
             if (uploadedUrl != null) {
                 phraseProgress.audioFile = uploadedUrl
                 withContext(Dispatchers.Main) {

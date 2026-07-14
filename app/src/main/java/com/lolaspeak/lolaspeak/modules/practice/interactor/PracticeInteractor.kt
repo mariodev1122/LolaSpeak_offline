@@ -770,7 +770,7 @@ class PracticeInteractor(
             val uid = FirebaseAuth.getInstance().uid ?: return@launch
             val destinationPath =
                 "audio-files/$uid/pronunciation/${phraseProgress.phraseID}.wav"
-            val audioUrl = UploadService.INSTANCE.uploadFile(filePath, destinationPath) ?: return@launch
+            val audioUrl = UploadService.uploadFile(filePath, destinationPath) ?: return@launch
             segmentProgressList
                 .firstOrNull { it.segmentId == segmentId }
                 ?.file = audioUrl

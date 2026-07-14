@@ -954,10 +954,10 @@ class ChatPracticeInteractor(
         launch(Dispatchers.IO) {
             val uid = FirebaseAuth.getInstance().uid
             val uploadedAudioPath = if (uid != null && recordedAudioPath.isNotEmpty()) {
-                UploadService.INSTANCE.uploadFile(
+                UploadService.uploadFile(
                     recordedAudioPath,
                     "audio-files/$uid/chats/$chatId/${nextPhrase.phraseId}.wav",
-                ) as? String
+                )
             } else {
                 null
             } ?: recordedAudioPath

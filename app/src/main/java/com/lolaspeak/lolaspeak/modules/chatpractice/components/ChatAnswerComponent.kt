@@ -5,15 +5,9 @@ import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.ProgressBar
 import androidx.constraintlayout.widget.ConstraintLayout
-import android.animation.ValueAnimator
-import com.airbnb.lottie.LottieAnimationView
 import com.airbnb.lottie.LottieDrawable
 import com.lolaspeak.lolaspeak.R
-import com.lolaspeak.lolaspeak.components.ArcProgress
 import com.lolaspeak.lolaspeak.components.ScalingAmplitudeCirclesView
 import com.lolaspeak.lolaspeak.databinding.ChatAnswerComponentBinding
 import com.lolaspeak.lolaspeak.extensions.performHapticFeedback

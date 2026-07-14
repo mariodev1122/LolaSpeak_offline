@@ -142,8 +142,12 @@ class ChatPracticeActivity : LocalizedActivity(), ChatPracticeActivityInput {
         private var readingChatTaskContainerNormal: Drawable? = null
     private var recordingProgressAnimator: ValueAnimator? = null
     private lateinit var router: ChatPracticeRouterInput
-    
-                    private fun processRewardActivityResult(result: ActivityResult, tryAgainExtra: String, tryGuidedExtra: String = "") {
+
+    private fun processRewardActivityResult(
+        result: ActivityResult,
+        tryAgainExtra: String,
+        tryGuidedExtra: String = ""
+    ) {
         if (result.resultCode == RESULT_OK && result.data != null) {
             val data = result.data!!
             val tryAgain = data.getBooleanExtra(tryAgainExtra, false)
