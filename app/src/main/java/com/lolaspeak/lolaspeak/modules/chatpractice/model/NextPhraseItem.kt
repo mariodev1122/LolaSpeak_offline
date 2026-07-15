@@ -8,7 +8,7 @@ import kotlin.random.Random
 
 data class NextPhraseItem(
     val id: Int,
-    val phraseId: Int,
+    val phraseId: Int,  // actual this mean Pronunciation Phrase id
     val text: String,
     val translation: String,
     val transcription: String,
