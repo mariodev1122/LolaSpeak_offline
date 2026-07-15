@@ -1,5 +1,6 @@
 package com.lolaspeak.lolaspeak.modules.chatpractice.networking
 
+import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.lolaspeak.lolaspeak.networking.NetworkApiService
 import com.lolaspeak.lolaspeak.modules.chatpractice.model.FreeSpeakingChatProgressRequestParams
@@ -13,6 +14,7 @@ import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingTransla
 import com.lolaspeak.lolaspeak.networking.model.common.OkResponse
 import com.lolaspeak.lolaspeak.networking.model.common.StringResponse
 import com.lolaspeak.lolaspeak.services.grammar.model.GrammarResult
+import okhttp3.MediaType
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody
@@ -73,33 +75,25 @@ class ChatPracticeNetworking(
         }
     }
 
-    override suspend fun saveChatPhraseProgress(params: RegularChatProgressRequestParams): ChatPhraseProgressResponse? {
+    override suspend fun saveChatPhraseProgress(
+        params: RegularChatProgressRequestParams,
+    ): ChatPhraseProgressResponse? {
         return try {
-            val mediaTypeTextPlain = "text/plain".toMediaType()
+            val textPlain = "text/plain".toMediaType()
             val gson = GsonBuilder().serializeNulls().create()
-            val paramsMap = LinkedHashMap<String?, RequestBody?>()
-
-            paramsMap["recognized_string"] =
-                params.recognizedString.toRequestBody(mediaTypeTextPlain)
-            paramsMap["quality"] =
-                params.quality.toString().toRequestBody(mediaTypeTextPlain)
-            params.challengeId?.let { challengeId ->
-                paramsMap["challenge_id"] =
-                    challengeId.toString().toRequestBody(mediaTypeTextPlain)
+            val paramsMap = linkedMapOf<String, RequestBody>()
+            paramsMap["recognized_string"] = params.recognizedString.toRequestBody(textPlain)
+            paramsMap["quality"] = params.quality.toString().toRequestBody(textPlain)
+            params.challengeId?.let { id ->
+                paramsMap["challenge_id"] = id.toString().toRequestBody(textPlain)
             }
-
             params.phonemesProbabilities
                 ?.takeIf { it.isNotEmpty() }
-                ?.let { phonemes ->
-                    putJsonPart(paramsMap, gson, mediaTypeTextPlain, "phonemes_probabilities", phonemes)
-                }
+                ?.let { putJsonPart(paramsMap, gson, textPlain, "phonemes_probabilities", it) }
             params.pronunciationResult
                 ?.takeIf { it.isNotEmpty() }
-                ?.let { pronunciation ->
-                    putJsonPart(paramsMap, gson, mediaTypeTextPlain, "pronunciation_result", pronunciation)
-                }
-
-            addGuidedSpeakingParts(paramsMap, gson, mediaTypeTextPlain, params.grammarResult)
+                ?.let { putJsonPart(paramsMap, gson, textPlain, "pronunciation_result", it) }
+            addGuidedSpeakingParts(paramsMap, gson, textPlain, params.grammarResult)
 
             val audioPart = createFilePart("audio", params.audioPath, "audio/*")
             val videoPart = createFilePart("video", params.videoPath, "video/*")
@@ -114,23 +108,21 @@ class ChatPracticeNetworking(
                 intonationPart,
                 paramsMap,
             )
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             null
         }
     }
 
     override suspend fun saveFreeSpeakingProgress(params: FreeSpeakingChatProgressRequestParams): FreeSpeakingProgressResponse? {
         return try {
-            val mediaTypeTextPlain = "text/plain".toMediaType()
+            val textPlain = "text/plain".toMediaType()
             val gson = GsonBuilder().serializeNulls().create()
-            val paramsMap = LinkedHashMap<String?, RequestBody?>()
+            val paramsMap = LinkedHashMap<String, RequestBody>()
 
-            paramsMap["message"] =
-                params.recognizedString.toRequestBody(mediaTypeTextPlain)
-            paramsMap["quality"] =
-                params.quality.toString().toRequestBody(mediaTypeTextPlain)
+            paramsMap["message"] = params.recognizedString.toRequestBody(textPlain)
+            paramsMap["quality"] = params.quality.toString().toRequestBody(textPlain)
 
-            addFreeSpeakingGrammarParts(paramsMap, gson, mediaTypeTextPlain, params.grammarResult)
+            addFreeSpeakingGrammarParts(paramsMap, gson, textPlain, params.grammarResult)
 
             val audioPart = createFilePart("audio", params.audioPath, "audio/*")
             val videoPart = createFilePart("video", params.videoPath, "video/*")
@@ -146,22 +138,19 @@ class ChatPracticeNetworking(
             null
         }
     }
-
     private fun createFilePart(fieldName: String, path: String, mimeType: String): MultipartBody.Part? {
-        if (path.isBlank()) return null
+        if (path.isEmpty()) return null
         val file = File(path)
-        if (!file.exists()) return null
         return MultipartBody.Part.createFormData(
             fieldName,
             file.name,
             file.asRequestBody(mimeType.toMediaType()),
         )
     }
-
     private fun putJsonPart(
-        map: MutableMap<String?, RequestBody?>,
-        gson: com.google.gson.Gson,
-        mediaType: okhttp3.MediaType,
+        map: MutableMap<String, RequestBody>,
+        gson: Gson,
+        mediaType: MediaType,
         key: String,
         value: Any?,
     ) {
@@ -170,18 +159,15 @@ class ChatPracticeNetworking(
         } catch (_: Exception) {
         }
     }
-
     private fun addGuidedSpeakingParts(
-        map: MutableMap<String?, RequestBody?>,
-        gson: com.google.gson.Gson,
-        mediaType: okhttp3.MediaType,
+        map: MutableMap<String, RequestBody>,
+        gson: Gson,
+        mediaType: MediaType,
         grammar: GrammarResult?,
     ) {
         if (grammar == null) return
-        map["guided_speaking_corrected_text"] =
-            grammar.correctedSentence.toRequestBody(mediaType)
-        map["guided_speaking_similarity"] =
-            grammar.similarity.toString().toRequestBody(mediaType)
+        map["guided_speaking_corrected_text"] = grammar.correctedSentence.toRequestBody(mediaType)
+        map["guided_speaking_similarity"] = grammar.similarity.toString().toRequestBody(mediaType)
         putJsonPart(map, gson, mediaType, "guided_speaking_inserts", grammar.inserts)
         putJsonPart(map, gson, mediaType, "guided_speaking_deletions", grammar.deletions)
         putJsonPart(map, gson, mediaType, "guided_speaking_replaces", grammar.replaces)
@@ -191,11 +177,12 @@ class ChatPracticeNetworking(
     }
 
     private fun addFreeSpeakingGrammarParts(
-        map: MutableMap<String?, RequestBody?>,
-        gson: com.google.gson.Gson,
-        mediaType: okhttp3.MediaType,
-        grammar: GrammarResult,
+        map: MutableMap<String, RequestBody>,
+        gson: Gson,
+        mediaType: MediaType,
+        grammar: GrammarResult?,
     ) {
+        if (grammar == null) return
         map["corrected_text"] = grammar.correctedSentence.toRequestBody(mediaType)
         map["similarity"] = grammar.similarity.toString().toRequestBody(mediaType)
         grammar.goalCompleted?.let { completed ->

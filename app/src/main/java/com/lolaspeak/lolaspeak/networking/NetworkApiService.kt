@@ -508,7 +508,7 @@ interface NetworkApiService {
         @Part videoPart: MultipartBody.Part?,
         @Part previewPart: MultipartBody.Part?,
         @Part intonationPart: MultipartBody.Part?,
-        @PartMap paramsMap: MutableMap<String?, RequestBody?>?): ChatPhraseProgressResponse
+        @PartMap paramsMap: MutableMap<String, RequestBody>?): ChatPhraseProgressResponse
 
     /*****
      * Free Speaking Module
@@ -537,7 +537,7 @@ interface NetworkApiService {
         @Part audioPart: MultipartBody.Part?,
         @Part videoPart: MultipartBody.Part?,
         @Part previewPart: MultipartBody.Part?,
-        @PartMap paramsMap: MutableMap<String?, RequestBody?>?): FreeSpeakingProgressResponse
+        @PartMap paramsMap: MutableMap<String, RequestBody>?): FreeSpeakingProgressResponse
 
     @DELETE("/api/v6/free_speaking/{topic_id}")
     suspend fun deleteFreeSpeakingChat(

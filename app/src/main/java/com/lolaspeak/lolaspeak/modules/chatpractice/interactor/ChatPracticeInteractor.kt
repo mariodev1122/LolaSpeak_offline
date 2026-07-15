@@ -966,7 +966,7 @@ class ChatPracticeInteractor(
                 val params = FreeSpeakingChatProgressRequestParams(
                     audioPath = uploadedAudioPath,
                     chatId = freeSpeakingChatId,
-                    grammarResult = currentGrammarResult ?: return@launch,
+                    grammarResult = currentGrammarResult,
                     previewPath = "",
                     quality = quality,
                     recognizedString = recognizedText,
@@ -978,7 +978,7 @@ class ChatPracticeInteractor(
                     audioPath = uploadedAudioPath,
                     challengeId = this@ChatPracticeInteractor.challengeId,
                     chatDifficulty = chatDifficulty,
-                    grammarResult = currentGrammarResult ?: return@launch,
+                    grammarResult = currentGrammarResult,
                     intonationImagePath = currentIntonationResult,
                     phonemesProbabilities = currentPhonemesProbabilities.orEmpty(),
                     phraseId = nextPhrase.phraseId,
