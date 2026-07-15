@@ -14,19 +14,18 @@ class WordClickableTextView @JvmOverloads constructor(
 
     private var lastXClickPosition: Float? = null
     private var lastYClickPosition: Float? = null
-    private var wordClickListener: ((word: String, index: Int) -> Unit)? = null
+    private var wordClickListener: ((String, Int) -> Unit)? = null
 
     init {
         setOnTouchListener { view, event ->
-            when (event.action) {
-                MotionEvent.ACTION_DOWN -> {
-                    if (wordClickListener != null) {
-                        lastXClickPosition = event.x
-                        lastYClickPosition = event.y
-                    }
+            val action = event.action
+            if (action != MotionEvent.ACTION_DOWN) {
+                if (action == MotionEvent.ACTION_UP) {
+                    view.performClick()
                 }
-
-                MotionEvent.ACTION_UP -> view.performClick()
+            } else if (wordClickListener != null) {
+                lastXClickPosition = event.x
+                lastYClickPosition = event.y
             }
             true
         }
@@ -42,25 +41,23 @@ class WordClickableTextView @JvmOverloads constructor(
         }
     }
 
-    fun setWordClickListener(listener: (word: String, index: Int) -> Unit) {
+    fun setWordClickListener(listener: (String, Int) -> Unit) {
         wordClickListener = listener
     }
 
-    private data class ClickResult(val word: String, val index: Int)
-
     private fun findWordForRightHanded(originalOffset: Int): ClickResult {
-        var start = originalOffset
+        val text = getText()
         var end = originalOffset
-
-        if (text.length == start) {
-            start--
+        if (text.length == end) {
             end--
         }
-        if (start > 0 && text.getOrNull(start) == ' ') {
-            start--
-            end--
+        if (end > 0) {
+            val charAtOffset = text.getOrNull(end)
+            if (charAtOffset != null && charAtOffset == ' ') {
+                end--
+            }
         }
-
+        var start = end
         try {
             while (text[start] != ' ' && text[start] != '\n') {
                 start--
@@ -68,20 +65,17 @@ class WordClickableTextView @JvmOverloads constructor(
         } catch (_: StringIndexOutOfBoundsException) {
             start = 0
         }
-
-        while (text[end] != ' ' && text[end] != '\n') {
-            try {
+        try {
+            while (text[end] != ' ' && text[end] != '\n') {
                 end++
-            } catch (_: StringIndexOutOfBoundsException) {
-                end = text.length
             }
+        } catch (_: StringIndexOutOfBoundsException) {
+            end = text.length
         }
-
         val trailingChar = text.getOrNull(end - 1)
         if (trailingChar in listOf(',', '.', '!', '?', ':', ';')) {
             end--
         }
-
         return try {
             val word = text.subSequence(start, end).toString().trim()
             val prefix = text.subSequence(0, start).toString().trim()
@@ -91,4 +85,6 @@ class WordClickableTextView @JvmOverloads constructor(
             ClickResult("", -1)
         }
     }
+
+    private data class ClickResult(val word: String, val index: Int)
 }
