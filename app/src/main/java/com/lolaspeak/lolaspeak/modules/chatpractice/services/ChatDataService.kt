@@ -16,15 +16,9 @@ import com.lolaspeak.lolaspeak.modules.chatpractice.model.RegularChatProgressReq
 import com.lolaspeak.lolaspeak.modules.chatpractice.model.RegularChatStartData
 import com.lolaspeak.lolaspeak.modules.chatpractice.networking.ChatPracticeNetworkingInput
 import com.lolaspeak.lolaspeak.modules.readingchats.model.ChatDifficulty
-import com.lolaspeak.lolaspeak.networking.model.chatpractice.ChatDetails
 import com.lolaspeak.lolaspeak.networking.model.chatpractice.ChatPhrase
-import com.lolaspeak.lolaspeak.networking.model.chatpractice.ChatPhraseProgressResponse
-import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingChatDetails
-import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingChatMessage
 import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingHintRequest
-import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingProgressResponse
 import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingTranslateRequest
-import com.lolaspeak.lolaspeak.networking.model.common.StringResponse
 import com.lolaspeak.lolaspeak.networking.model.practice.WordIndex
 import com.lolaspeak.lolaspeak.services.grammar.model.GrammarResult
 import com.lolaspeak.lolaspeak.services.pronunciation.PronunciationServiceType
@@ -167,8 +161,7 @@ class ChatDataService(
             )
         } ?: NextPhraseItem.EMPTY
 
-        @Suppress("UNCHECKED_CAST")
-        val isUserPhraseMap = (chatDetails.isUserPhraseMap ?: emptyList<Boolean>()) as List<Boolean>
+        val isUserPhraseMap = chatDetails.isUserPhraseMap ?: emptyList()
 
         return RegularChatStartData(
             chatTitle = chatDetails.title,

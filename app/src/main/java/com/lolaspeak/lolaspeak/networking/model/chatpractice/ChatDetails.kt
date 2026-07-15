@@ -5,7 +5,7 @@ import com.google.gson.annotations.SerializedName
 data class ChatDetails(
     val id: Int,
     @SerializedName("is_user_phrase_map")
-    val isUserPhraseMap: List<Boolean?>?,
+    val isUserPhraseMap: List<Boolean>?,
     val next: ChatPhrase?,
     val partner: ChatDetailsPartner,
     val phrases: List<ChatPhrase>,

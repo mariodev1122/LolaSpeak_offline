@@ -3,7 +3,6 @@ package com.lolaspeak.lolaspeak.modules.familyplanlist.interactor
 import com.lolaspeak.lolaspeak.modules.familyplanlist.model.FamilyPlanAccountIcon
 import com.lolaspeak.lolaspeak.modules.familyplanlist.networking.FamilyPlanListNetworkingInput
 import com.lolaspeak.lolaspeak.modules.familyplanlist.presenter.FamilyPlanListPresenterInput
-import com.lolaspeak.lolaspeak.networking.model.common.OkResponse
 import com.lolaspeak.lolaspeak.networking.model.familyplan.FamilyPlanAccount
 import com.lolaspeak.lolaspeak.networking.model.familyplan.FamilyPlanDataResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
@@ -25,7 +24,7 @@ class FamilyPlanListInteractor(
     override fun initialize() {
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val response = networking.getFamilyplanData() as? FamilyPlanDataResponse
+            val response = networking.getFamilyplanData()
             if (response != null) {
                 withContext(Dispatchers.Main) {
                     showFamilyPlansData(response)
@@ -50,7 +49,7 @@ class FamilyPlanListInteractor(
 
     override fun requestDeleteAccount(account: FamilyPlanAccount) {
         launch(Dispatchers.IO) {
-            val response = networking.deleteFamilyPlanAccount(account.id) as? OkResponse
+            val response = networking.deleteFamilyPlanAccount(account.id)
             if (response?.ok == true) {
                 initialize()
             }

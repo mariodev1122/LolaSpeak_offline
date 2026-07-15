@@ -9,10 +9,7 @@ import com.lolaspeak.lolaspeak.modules.languagetest.model.VocabularyTestWordsLev
 import com.lolaspeak.lolaspeak.modules.languagetest.networking.LanguageTestNetworkingInput
 import com.lolaspeak.lolaspeak.modules.languagetest.presenter.LanguageTestPresenterInput
 import com.lolaspeak.lolaspeak.modules.wordstolearn.networking.WordsToLearnNetworkingInput
-import com.lolaspeak.lolaspeak.networking.model.firstlaunch.GrammarTestDataResponse
-import com.lolaspeak.lolaspeak.networking.model.firstlaunch.LexicalTestDataResponse
 import com.lolaspeak.lolaspeak.networking.model.words.wordstolearn.VocabularyTestAnswer
-import com.lolaspeak.lolaspeak.networking.model.words.wordstolearn.VocabularyTestDataResponse
 import com.lolaspeak.lolaspeak.networking.model.words.wordstolearn.VocabularyTestResult
 import com.lolaspeak.lolaspeak.networking.model.words.wordstolearn.VocabularyTestWord
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.model.NewOldTestVariant
@@ -51,7 +48,7 @@ class LanguageTestInteractor(
     override fun initialize() {
         launch(Dispatchers.IO) {
             val vocabularyTestData =
-                vocabularyTestNetworking.getVocabularyTestData() as? VocabularyTestDataResponse ?: return@launch
+                vocabularyTestNetworking.getVocabularyTestData() ?: return@launch ?: return@launch
             val vocabularyTestPages = listOf(
                 createVocabularyTestPage(VocabularyTestWordsLevel.A1_A2, vocabularyTestData.beginner),
                 createVocabularyTestPage(VocabularyTestWordsLevel.B1_B2, vocabularyTestData.intermediate),
@@ -64,7 +61,7 @@ class LanguageTestInteractor(
             }
             if (showExtendedTest) {
                 val grammarTestData =
-                    vocabularyTestNetworking.getGrammarTestData() as? GrammarTestDataResponse
+                    vocabularyTestNetworking.getGrammarTestData()
                 if (grammarTestData != null) {
                     totalGrammarPageCount = grammarTestData.grammarTest.size
                     withContext(Dispatchers.Main) {
@@ -72,7 +69,7 @@ class LanguageTestInteractor(
                     }
                 }
                 val lexicalTestData =
-                    vocabularyTestNetworking.getLexicalTestData() as? LexicalTestDataResponse
+                    vocabularyTestNetworking.getLexicalTestData()
                 if (lexicalTestData != null) {
                     totalLexicalPageCount = lexicalTestData.data.size
                     withContext(Dispatchers.Main) {

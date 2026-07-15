@@ -6,7 +6,6 @@ import com.lolaspeak.lolaspeak.modules.englishlevel.networking.EnglishLevelNetwo
 import com.lolaspeak.lolaspeak.modules.familyplanlist.networking.FamilyPlanListNetworkingInput
 import com.lolaspeak.lolaspeak.modules.firstlaunch.model.EnglishLevel
 import com.lolaspeak.lolaspeak.modules.giftpurchaselist.networking.GiftPurchaseListNetworkingInput
-import com.lolaspeak.lolaspeak.modules.journey.model.JourneyFlowData
 import com.lolaspeak.lolaspeak.modules.journey.model.JourneyFlowType
 import com.lolaspeak.lolaspeak.modules.journey.networking.JourneyNetworkingInput
 import com.lolaspeak.lolaspeak.modules.languages.helpers.UserLanguageHelper
@@ -15,8 +14,6 @@ import com.lolaspeak.lolaspeak.modules.paywall.model.PaywallType
 import com.lolaspeak.lolaspeak.modules.settings.model.SettingsMenuType
 import com.lolaspeak.lolaspeak.modules.settings.networking.SettingsNetworkingInput
 import com.lolaspeak.lolaspeak.modules.settings.presenter.SettingsPresenterInput
-import com.lolaspeak.lolaspeak.networking.model.familyplan.FamilyPlanDataResponse
-import com.lolaspeak.lolaspeak.networking.model.gift.GiftPurchaseListResponse
 import com.lolaspeak.lolaspeak.services.analytics.internal.InternalAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.InternalAnalyticsV2Input
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
@@ -26,7 +23,6 @@ import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import com.lolaspeak.lolaspeak.services.localstorage.model.DailyNotificationTime
 import com.lolaspeak.lolaspeak.services.paywall.PaywallServiceInput
 import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionData
-import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionSource
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
 import com.lolaspeak.lolaspeak.services.user.User
 import com.lolaspeak.lolaspeak.services.user.UserInput
@@ -246,7 +242,7 @@ class SettingsInteractor(
 
     override fun updateGiftPurchases() {
         launch(Dispatchers.IO) {
-            val response = giftPurchaseListNetworking.getGiftPurchaseList() as? GiftPurchaseListResponse
+            val response = giftPurchaseListNetworking.getGiftPurchaseList()
             hasGiftPurchases = !response?.purchases.isNullOrEmpty()
             withContext(Dispatchers.Main) {
                 presentMenu()

@@ -18,5 +18,5 @@ interface WordsListNetworkingInput {
     suspend fun getFavoriteWordsPack(sort: SortKind): WordsUserPackResponse?
     suspend fun getInProgressWords(sort: SortKind): WordsInProgressPackResponse?
     suspend fun getUserWordsPack(packId: Int, sort: SortKind): WordsUserPackResponse?
-    suspend fun sendUnspeakableItemFeedback(data: UnspeakableItemFeedbackRequestData): Any
+    suspend fun sendUnspeakableItemFeedback(data: UnspeakableItemFeedbackRequestData)
 }

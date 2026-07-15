@@ -10,7 +10,6 @@ import com.lolaspeak.lolaspeak.modules.main.networking.MainNetworkingInput
 import com.lolaspeak.lolaspeak.modules.main.presenter.MainPresenterInput
 import com.lolaspeak.lolaspeak.modules.paywall.model.PaywallType
 import com.lolaspeak.lolaspeak.networking.model.gift.GiftPromo
-import com.lolaspeak.lolaspeak.networking.model.languages.SelectedLanguagesResponse
 import com.lolaspeak.lolaspeak.networking.model.main.HealthCheckResponse
 import com.lolaspeak.lolaspeak.services.analytics.internal.InternalAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.InternalAnalyticsV2Input
@@ -19,10 +18,7 @@ import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.WidgetAppOpenedSource
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import com.lolaspeak.lolaspeak.services.paywall.PaywallServiceInput
-import com.lolaspeak.lolaspeak.services.paywall.model.PaywallInfo
-import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionData
 import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionSource
-import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigService
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
 import com.lolaspeak.lolaspeak.services.remoteconfig.model.UpdateStatus
 import com.lolaspeak.lolaspeak.services.user.User
@@ -71,7 +67,7 @@ class MainInteractor(
                 }
                 user.authorize()
                 changeUserIdForAnalytics()
-                healthCheckResponse = networking.healthCheck() as? HealthCheckResponse
+                healthCheckResponse = networking.healthCheck()
             } else {
                 if (openedFromLogout) {
                     withContext(Dispatchers.Main) {
@@ -79,7 +75,7 @@ class MainInteractor(
                     }
                 }
                 changeUserIdForAnalytics()
-                healthCheckResponse = networking.healthCheck() as? HealthCheckResponse
+                healthCheckResponse = networking.healthCheck()
                 withContext(Dispatchers.Main) {
                     if (healthCheckResponse?.onboardingFinished == true) {
                         presenter.presentLoaderTitle("Welcome back!", false)
@@ -96,7 +92,7 @@ class MainInteractor(
 
     override fun checkOnboardingOnNewIntent() {
         launch(Dispatchers.IO) {
-            healthCheckResponse = networking.healthCheck() as? HealthCheckResponse
+            healthCheckResponse = networking.healthCheck()
             if (healthCheckResponse?.onboardingFinished == true) {
                 return@launch
             }
@@ -109,11 +105,10 @@ class MainInteractor(
 
     private suspend fun checkSoftAndForceUpdate() {
         remoteConfigService.fetch()
-        val remoteConfig = remoteConfigService as RemoteConfigService
         mixpanelAnalytics.setInactiveEvents(remoteConfigService.getInactiveEvents())
         mixpanelAnalytics.setMixpanelEnabled(remoteConfigService.isMixpanelEnabled())
         withContext(Dispatchers.Main) {
-            val updateStatus = remoteConfig.getUpdateStatus()
+            val updateStatus = remoteConfigService.getUpdateStatus()
             val currentVersion = UpdateStatus.INSTANCE.getAppVersionFromString(BuildConfig.VERSION_NAME)
             when {
                 updateStatus.minimalVersion > currentVersion -> {
@@ -223,7 +218,7 @@ class MainInteractor(
                 localStorage.tokenForUserIdChanging = ""
             }
             user.revenueCatLogIn()
-            healthCheckResponse = networking.healthCheck() as? HealthCheckResponse
+            healthCheckResponse = networking.healthCheck()
             emailLinkAuthorizationComplete(true)
         } else {
             emailLinkAuthorizationComplete(false)
@@ -257,7 +252,7 @@ class MainInteractor(
         withContext(Dispatchers.Main) {
             presenter.presentAuthorizedWithLink(localStorage.emailLinkAuthorization)
         }
-        val subscriptionData = paywallService.getSubscriptionData() as? SubscriptionData
+        val subscriptionData = paywallService.getSubscriptionData()
         val isWebOrFamily = subscriptionData?.subscriptionSource == SubscriptionSource.STRIPE ||
             subscriptionData?.subscriptionSource == SubscriptionSource.FAMILY_ATTACHMENT
         val webOrFamilyCongratulationShown = localStorage.getWebOrFamilyCongratulationShown(user.id)
@@ -281,7 +276,7 @@ class MainInteractor(
     }
 
     private suspend fun checkAndShowPaywall(source: Source) {
-        val showWinbackOffer = networking.getShowWinbackOffer() as? Boolean ?: false
+        val showWinbackOffer = networking.getShowWinbackOffer()?.state ?: false
         val currentPaywallInfo = paywallService.getCurrentPaywallInfo() ?: return
         val paywallType = currentPaywallInfo.paywallType
         if (paywallType == PaywallType.WINBACK_OFFER && showWinbackOffer && paywallType !in lastShownPaywall) {

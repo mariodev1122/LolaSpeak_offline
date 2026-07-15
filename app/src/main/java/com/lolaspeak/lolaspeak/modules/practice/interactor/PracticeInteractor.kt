@@ -19,9 +19,7 @@ import com.lolaspeak.lolaspeak.networking.UploadService
 import com.lolaspeak.lolaspeak.networking.model.common.AlignedTextItem
 import com.lolaspeak.lolaspeak.networking.model.practice.EpisodeData
 import com.lolaspeak.lolaspeak.networking.model.practice.EpisodeProgressRequest
-import com.lolaspeak.lolaspeak.networking.model.practice.SegmentData
 import com.lolaspeak.lolaspeak.networking.model.practice.SegmentProgress
-import com.lolaspeak.lolaspeak.networking.model.practice.WordIndex
 import com.lolaspeak.lolaspeak.networking.model.pronunciation.PronunciationProgressRequestData
 import com.lolaspeak.lolaspeak.notifications.ScheduledNotificationContentHelper
 import com.lolaspeak.lolaspeak.services.analytics.internal.InternalAnalyticsInput
@@ -112,9 +110,9 @@ class PracticeInteractor(
         }
         launch(Dispatchers.IO) {
             val episodeData = if (activitySource == Source.JOURNEY && unitId != null) {
-                networking.getData(episodeId, unitId) as? EpisodeData
+                networking.getData(episodeId, unitId)
             } else {
-                networking.getData(episodeId) as? EpisodeData
+                networking.getData(episodeId)
             }
             if (episodeData == null) {
                 withContext(Dispatchers.Main) { presenter.leaveEpisode() }

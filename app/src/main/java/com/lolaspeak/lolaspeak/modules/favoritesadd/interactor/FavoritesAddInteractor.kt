@@ -10,7 +10,6 @@ import com.lolaspeak.lolaspeak.modules.favoritesadd.presenter.FavoritesAddPresen
 import com.lolaspeak.lolaspeak.modules.languages.helpers.UserLanguageHelper
 import com.lolaspeak.lolaspeak.modules.words.model.WordsCollectionKind
 import com.lolaspeak.lolaspeak.modules.wordslist.networking.WordsListNetworkingInput
-import com.lolaspeak.lolaspeak.networking.model.words.packs.WordsUserPackResponse
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.InternalAnalyticsV2Input
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.AddWordsCollectionKind
@@ -21,7 +20,6 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
-import java.lang.Integer
 import java.util.Locale
 import kotlin.text.Regex
 
@@ -82,9 +80,9 @@ class FavoritesAddInteractor(
             val sortKind = localStorage.currentWordsSortKind
             val wordsData = when (wordsCollectionKind) {
                 WordsCollectionKind.FAVORITES ->
-                    wordsListNetworking.getFavoriteWordsPack(sortKind) as? WordsUserPackResponse
+                    wordsListNetworking.getFavoriteWordsPack(sortKind)
                 WordsCollectionKind.USER_PACKS ->
-                    wordsListNetworking.getUserWordsPack(wordsUserPackId, sortKind) as? WordsUserPackResponse
+                    wordsListNetworking.getUserWordsPack(wordsUserPackId, sortKind)
                 else -> null
             }
             val addedWordsListItems = wordsData?.data?.map { it.word.id } ?: emptyList()

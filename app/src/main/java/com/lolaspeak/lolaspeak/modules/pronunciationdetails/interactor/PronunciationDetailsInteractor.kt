@@ -6,8 +6,6 @@ import com.lolaspeak.lolaspeak.modules.pronunciationdetails.model.PronunciationD
 import com.lolaspeak.lolaspeak.modules.pronunciationdetails.model.TranscriptionElementItem
 import com.lolaspeak.lolaspeak.modules.pronunciationdetails.presenter.PronunciationDetailsPresenterInput
 import com.lolaspeak.lolaspeak.modules.words.model.WordsCollectionKind
-import com.lolaspeak.lolaspeak.networking.model.common.OkResponse
-import com.lolaspeak.lolaspeak.networking.model.favorites.SentenceToWordsResponse
 import com.lolaspeak.lolaspeak.networking.model.pronunciation.TranscriptionElement
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.pronunciation.PronunciationServiceType
@@ -128,7 +126,7 @@ class PronunciationDetailsInteractor(
 
         launch(Dispatchers.IO) {
             val sentenceToWordsResponse =
-                networking.sentenceToWords(phraseText, phraseId, "") as? SentenceToWordsResponse
+                networking.sentenceToWords(phraseText, phraseId, "")
             if (sentenceToWordsResponse != null) {
                 for (item in pronunciationDetailsData) {
                     val wordData = sentenceToWordsResponse.data.find { it.word == item.word }

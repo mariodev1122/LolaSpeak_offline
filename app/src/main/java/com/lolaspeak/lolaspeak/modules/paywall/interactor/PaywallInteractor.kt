@@ -10,11 +10,7 @@ import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInpu
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import com.lolaspeak.lolaspeak.services.paywall.PaywallServiceInput
-import com.lolaspeak.lolaspeak.services.paywall.model.PaywallInfo
-import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionPurchaseResult
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
-import com.revenuecat.purchases.Package
-import java.text.NumberFormat
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -201,7 +197,7 @@ class PaywallInteractor(
                 productPackage,
                 isFreeTrialType && isFreeTrialAvailable,
                 paywallSessionId,
-            ) as? SubscriptionPurchaseResult
+            )
             if (purchaseResult?.success == true) {
                 mixpanelAnalytics.PAYWALL_PURCHASE_COMPLETED(
                     activitySource,

@@ -9,11 +9,7 @@ import com.lolaspeak.lolaspeak.modules.firstlaunch.model.FirstLaunchSummaryListI
 import com.lolaspeak.lolaspeak.modules.firstlaunch.model.PracticeGoal
 import com.lolaspeak.lolaspeak.modules.firstlaunch.networking.FirstLaunchNetworkingInput
 import com.lolaspeak.lolaspeak.modules.firstlaunch.presenter.FirstLaunchPresenterInput
-import com.lolaspeak.lolaspeak.networking.model.firstlaunch.FirstLaunchResponse
 import com.lolaspeak.lolaspeak.networking.model.firstlaunch.HowDidYouFindAndAgeResponse
-import com.lolaspeak.lolaspeak.networking.model.firstlaunch.HowsResponse
-import com.lolaspeak.lolaspeak.networking.model.firstlaunch.StruggleResponse
-import com.lolaspeak.lolaspeak.networking.model.firstlaunch.WhysResponse
 import com.lolaspeak.lolaspeak.services.analytics.internal.InternalAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
@@ -71,11 +67,11 @@ class FirstLaunchInteractor(
     override fun initialize() {
         launch(Dispatchers.IO) {
             coroutineScope {
-                val dataDeferred = async { networking.getData() as? FirstLaunchResponse }
-                val strugglesDeferred = async { networking.getStruggles() as? StruggleResponse }
-                val howsDeferred = async { networking.getFirstLaunchHows() as? HowsResponse }
-                val whysDeferred = async { networking.getFirstLaunchWhys() as? WhysResponse }
-                val howDidYouFindDeferred = async { networking.getHowDidYouFindAndAge() as? HowDidYouFindAndAgeResponse }
+                val dataDeferred = async { networking.getData() }
+                val strugglesDeferred = async { networking.getStruggles() }
+                val howsDeferred = async { networking.getFirstLaunchHows() }
+                val whysDeferred = async { networking.getFirstLaunchWhys() }
+                val howDidYouFindDeferred = async { networking.getHowDidYouFindAndAge() }
                 val subscriptionDeferred = async { paywallService.getSubscriptionData() }
                 val data = dataDeferred.await()
                 val strugglesResponse = strugglesDeferred.await()

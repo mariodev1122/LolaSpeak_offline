@@ -5,8 +5,6 @@ import com.lolaspeak.lolaspeak.modules.firstlaunch.model.EnglishLevel
 import com.lolaspeak.lolaspeak.modules.journeysectionslist.model.JourneySectionsListItem
 import com.lolaspeak.lolaspeak.modules.journeysectionslist.networking.JourneySectionsListNetworkingInput
 import com.lolaspeak.lolaspeak.modules.journeysectionslist.presenter.JourneySectionsListPresenterInput
-import com.lolaspeak.lolaspeak.networking.model.journey_v4.JourneySectionsResponse
-import com.lolaspeak.lolaspeak.networking.model.users.UsersLevelResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.user.User
 import com.lolaspeak.lolaspeak.services.user.UserInput
@@ -34,8 +32,8 @@ class JourneySectionsListInteractor(
         fetchItemsJob = launch(Dispatchers.IO) {
             val journeySectionsDeferred = async { journeySectionsListNetworking.getJourneySections() }
             val usersLevelDeferred = async { englishLevelNetworking.getUsersLevel() }
-            val journeySectionsResponse = journeySectionsDeferred.await() as? JourneySectionsResponse
-            val usersLevelResponse = usersLevelDeferred.await() as? UsersLevelResponse
+            val journeySectionsResponse = journeySectionsDeferred.await()
+            val usersLevelResponse = usersLevelDeferred.await()
             val currentEnglishLevel = EnglishLevel.parse(usersLevelResponse?.level)
             if (journeySectionsResponse == null) {
                 withContext(Dispatchers.Main) {

@@ -15,28 +15,18 @@ import com.lolaspeak.lolaspeak.modules.journey.model.JourneyNextSectionItem
 import com.lolaspeak.lolaspeak.modules.journey.model.NewJourneyItemFeedback
 import com.lolaspeak.lolaspeak.modules.journey.networking.JourneyNetworkingInput
 import com.lolaspeak.lolaspeak.modules.journey.presenter.JourneyPresenterInput
-import com.lolaspeak.lolaspeak.modules.leaderboard.model.LeaderboardZone
 import com.lolaspeak.lolaspeak.modules.leaderboard.networking.LeaderboardNetworkingInput
 import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultData
-import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultLeague
-import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultUser
 import com.lolaspeak.lolaspeak.modules.profile.model.LeaderboardButtonsData
 import com.lolaspeak.lolaspeak.modules.profile.networking.ProfileNetworkingInput
 import com.lolaspeak.lolaspeak.modules.readingchats.model.ChatDifficulty
-import com.lolaspeak.lolaspeak.networking.model.achievements.AchievementsProgressData
 import com.lolaspeak.lolaspeak.networking.model.feedbacks.JourneyItemFeedbackRequestData
 import com.lolaspeak.lolaspeak.networking.model.feedbacks.NewJourneyItemFeedbackRequestData
-import com.lolaspeak.lolaspeak.networking.model.journey.JourneyResponse
 import com.lolaspeak.lolaspeak.networking.model.journey.JourneySection
 import com.lolaspeak.lolaspeak.networking.model.journey.JourneyUnitItem
-import com.lolaspeak.lolaspeak.networking.model.journey.JourneyUpdates
 import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
 import com.lolaspeak.lolaspeak.networking.model.journey_v4.JourneyItemTypeData
-import com.lolaspeak.lolaspeak.networking.model.journey_v4.JourneyResponseV4
-import com.lolaspeak.lolaspeak.networking.model.progress.CourseCompletedInfo
 import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardMyXpResponse
-import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResultData as NetworkLeaderboardResultData
-import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResultResponse
 import com.lolaspeak.lolaspeak.services.analytics.internal.InternalAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.InternalAnalyticsV2Input
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.model.PracticeRateSource
@@ -112,7 +102,7 @@ class JourneyInteractor(
         isJourneyScreenVisible = true
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val leaderboardMyXp = leaderboardNetworking.getLeaderboardMyXp() as? LeaderboardMyXpResponse
+            val leaderboardMyXp = leaderboardNetworking.getLeaderboardMyXp()
             if (leaderboardMyXp != null) {
                 val previousXp = leaderboardMyXpService.myXpData?.userXp
                 val currentXp = leaderboardMyXp.data?.userXp
@@ -370,7 +360,7 @@ class JourneyInteractor(
     }
 
     private suspend fun updateStatusButtonsOldFlow() {
-        val response = journeyNetworking.getJourneysOldFlow() as? JourneyResponse ?: return
+        val response = journeyNetworking.getJourneysOldFlow() ?: return
         withContext(Dispatchers.Main) {
             presenter.presentStreakButton(response.streaksCount, response.streakActivated)
         }
@@ -580,7 +570,6 @@ class JourneyInteractor(
             if (!localStorage.getCourseUserFeedbackShown(user.id, lastCourseId.toString())) {
                 launch(Dispatchers.IO) {
                     val courseCompleted = journeyNetworking.checkCourseIsCompleted(lastCourseId!!)
-                        as? CourseCompletedInfo
                     if (courseCompleted?.coursePassed == true) {
                         localStorage.setCourseUserFeedbackShown(user.id, lastCourseId.toString(), true)
                         withContext(Dispatchers.Main) {
@@ -770,10 +759,10 @@ class JourneyInteractor(
     private fun checkNewAchievements() {
         launch(Dispatchers.IO) {
             val achievementsProgressDeferred = async {
-                profileNetworking.getAchievementsProgress() as? AchievementsProgressData
+                profileNetworking.getAchievementsProgress()
             }
             val leaderboardResultDeferred = async {
-                leaderboardNetworking.checkLeaderboardResult() as? LeaderboardResultResponse
+                leaderboardNetworking.checkLeaderboardResult()
             }
             val achievementsProgress = achievementsProgressDeferred.await() ?: return@launch
             val leaderboardResult = leaderboardResultDeferred.await()

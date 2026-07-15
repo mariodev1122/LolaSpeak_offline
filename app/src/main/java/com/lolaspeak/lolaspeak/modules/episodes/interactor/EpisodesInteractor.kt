@@ -2,13 +2,10 @@ package com.lolaspeak.lolaspeak.modules.episodes.interactor
 
 import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementItem
 import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementKind
-import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementState
 import com.lolaspeak.lolaspeak.modules.episodes.networking.EpisodesNetworkingInput
 import com.lolaspeak.lolaspeak.modules.episodes.presenter.EpisodesPresenterInput
 import com.lolaspeak.lolaspeak.modules.paywall.model.PaywallType
 import com.lolaspeak.lolaspeak.networking.model.episodes.CourseData
-import com.lolaspeak.lolaspeak.networking.model.episodes.EpisodePreview
-import com.lolaspeak.lolaspeak.networking.model.episodes.EpisodePreviewProgress
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
@@ -40,7 +37,7 @@ class EpisodesInteractor(
     override fun initialize() {
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val courseData = networking.getCourse(courseId) as? CourseData
+            val courseData = networking.getCourse(courseId)
             course = courseData
             if (courseData != null) {
                 mixpanelAnalytics.SPEAK_EXPERIENCES_EPISODE_LIST(courseId)

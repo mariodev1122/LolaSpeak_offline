@@ -5,9 +5,7 @@ import com.lolaspeak.lolaspeak.modules.episodeinfo.networking.EpisodeInfoNetwork
 import com.lolaspeak.lolaspeak.modules.episodeinfo.presenter.EpisodeInfoPresenterInput
 import com.lolaspeak.lolaspeak.modules.feedback.model.FeedbackDialogKind
 import com.lolaspeak.lolaspeak.modules.profile.networking.ProfileNetworkingInput
-import com.lolaspeak.lolaspeak.networking.model.achievements.AchievementsProgressData
 import com.lolaspeak.lolaspeak.networking.model.episodeinfo.EpisodeInfoData
-import com.lolaspeak.lolaspeak.networking.model.progress.CourseCompletedInfo
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
 import com.lolaspeak.lolaspeak.services.leaderboard.LeaderboardMyXpServiceInput
@@ -46,7 +44,7 @@ class EpisodeInfoInteractor(
     private fun initialize() {
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val episodeData = episodeInfoNetworking.getEpisodeInfo(episodeId) as? EpisodeInfoData
+            val episodeData = episodeInfoNetworking.getEpisodeInfo(episodeId)
             if (episodeData == null) {
                 requestCloseActivity()
                 return@launch
@@ -102,7 +100,7 @@ class EpisodeInfoInteractor(
     private fun checkNewAchievements() {
         launch(Dispatchers.IO) {
             val achievementsProgress =
-                profileNetworking.getAchievementsProgress() as? AchievementsProgressData ?: return@launch
+                profileNetworking.getAchievementsProgress() ?: return@launch ?: return@launch
             val earnedAwards = achievementsProgress.completed.map { AchievementItem(it) }
             withContext(Dispatchers.Main) {
                 achievementsProgress.currentStreak?.let { presenter.presentStreakDayCompleted(it) }
@@ -125,7 +123,7 @@ class EpisodeInfoInteractor(
         }
         launch(Dispatchers.IO) {
             val courseCompletedInfo =
-                episodeInfoNetworking.checkCourseIsCompleted(episodeData.courseId) as? CourseCompletedInfo
+                episodeInfoNetworking.checkCourseIsCompleted(episodeData.courseId)
             if (courseCompletedInfo?.coursePassed == true) {
                 localStorage.setCourseUserFeedbackShown(user.id, episodeData.courseId.toString(), true)
                 withContext(Dispatchers.Main) {

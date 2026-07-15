@@ -14,9 +14,7 @@ import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarExerciseType
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarHistoryRequest
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarNextPractice
 import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
-import com.lolaspeak.lolaspeak.networking.model.speak.aicontent.AiGenerateGrammarSpeakingResponse
 import com.lolaspeak.lolaspeak.networking.model.words.practice.GrammarTopicResultRequest
-import com.lolaspeak.lolaspeak.networking.model.words.practice.WordsPracticeDataResponse
 import com.lolaspeak.lolaspeak.networking.model.words.practice.WordsPracticeItem as NetworkWordsPracticeItem
 import com.lolaspeak.lolaspeak.networking.model.words.practice.WordsPracticeRequest
 import com.lolaspeak.lolaspeak.networking.model.words.practice.WordsPracticeResultRequest
@@ -27,7 +25,6 @@ import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
 import com.lolaspeak.lolaspeak.services.grammar.GrammarServiceType
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import com.lolaspeak.lolaspeak.services.recognizer.RecognizerInput
-import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigService
 import com.lolaspeak.lolaspeak.services.remoteconfig.RemoteConfigServiceInput
 import com.lolaspeak.lolaspeak.services.remoteconfig.model.PronunciationSettings
 import com.lolaspeak.lolaspeak.services.user.User
@@ -68,7 +65,7 @@ class WordsPracticeInteractor(
 
     private val user: UserInput = User()
     private val pronunciationSettings: PronunciationSettings =
-        (remoteConfigService as RemoteConfigService).getPronunciationSettings()
+        remoteConfigService.getPronunciationSettings()
     private val practiceSessionId: String = UUID.randomUUID().toString()
     private val nextItemDelay: Long = 800L
 
@@ -116,7 +113,6 @@ class WordsPracticeInteractor(
             val nextPracticeJob = if (grammarTopicId != 0) {
                 async {
                     val response = wordsPracticeNetworking.generateAiGrammarSpeaking(grammarTopicId)
-                        as? AiGenerateGrammarSpeakingResponse
                     nextPractice = response?.data
                 }
             } else {

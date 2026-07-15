@@ -7,22 +7,15 @@ import com.lolaspeak.lolaspeak.modules.grammar.model.GrammarSearchItem
 import com.lolaspeak.lolaspeak.modules.grammar.model.GrammarTopic
 import com.lolaspeak.lolaspeak.modules.grammar.networking.GrammarNetworkingInput
 import com.lolaspeak.lolaspeak.modules.grammar.presenter.GrammarPresenterInput
-import com.lolaspeak.lolaspeak.modules.leaderboard.model.LeaderboardZone
 import com.lolaspeak.lolaspeak.modules.leaderboard.networking.LeaderboardNetworkingInput
 import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultData
-import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultLeague
-import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultUser
 import com.lolaspeak.lolaspeak.modules.profile.networking.ProfileNetworkingInput
-import com.lolaspeak.lolaspeak.networking.model.achievements.AchievementsProgressData
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarExercise
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarExerciseState
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarExerciseType
-import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarLevel as NetworkGrammarLevel
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarNextPractice
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarProgramResponse
 import com.lolaspeak.lolaspeak.networking.model.grammar.GrammarTopic as NetworkGrammarTopic
-import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResultData as NetworkLeaderboardResultData
-import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResultResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.GrammarExerciseSource
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
@@ -82,7 +75,7 @@ class GrammarInteractor(
         if (practice == null) {
             initializationJob?.cancel()
             initializationJob = launch(Dispatchers.IO) {
-                grammarProgram = grammarNetworking.getGrammarProgram() as? GrammarProgramResponse
+                grammarProgram = grammarNetworking.getGrammarProgram()
                 if (!isInitialized) {
                     mixpanelAnalytics.GRAMMAR_TAB_OPEN()
                 }
@@ -168,10 +161,10 @@ class GrammarInteractor(
     private fun checkNewAchievements() {
         launch(Dispatchers.IO) {
             val achievementsProgressDeferred = async {
-                profileNetworking.getAchievementsProgress() as? AchievementsProgressData
+                profileNetworking.getAchievementsProgress()
             }
             val leaderboardResultDeferred = async {
-                leaderboardNetworking.checkLeaderboardResult() as? LeaderboardResultResponse
+                leaderboardNetworking.checkLeaderboardResult()
             }
             val achievementsProgress = achievementsProgressDeferred.await() ?: return@launch
             val leaderboardResult = leaderboardResultDeferred.await()

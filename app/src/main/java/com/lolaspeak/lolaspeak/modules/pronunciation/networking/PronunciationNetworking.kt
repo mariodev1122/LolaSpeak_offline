@@ -10,35 +10,33 @@ class PronunciationNetworking(
 ) : PronunciationNetworkingInput {
 
     override suspend fun getAiPronunciationList(packId: Int): PronunciationPhrasesData? {
-        return (try {
+        return try {
             apiService.getAiPronunciationList(packId)
         } catch (e: Exception) {
             null
-        })
+        }
     }
 
     override suspend fun getPhrasesByEpisode(episodeId: Int): PronunciationPhrasesData? {
-        return (try {
+        return try {
             apiService.getPhrasesByEpisode(episodeId)
         } catch (e: Exception) {
             null
-        })
+        }
     }
 
     override suspend fun getPhrasesByPack(packId: Int): PronunciationPhrasesData? {
-        return (try {
+        return try {
             apiService.getPhrasesByPack(packId, PhrasesPackSource.SPEAK)
         } catch (e: Exception) {
             null
-        })
+        }
     }
 
-    override suspend fun savePhraseProgress(data: PronunciationProgressRequestData): Any {
-        return (try {
+    override suspend fun savePhraseProgress(data: PronunciationProgressRequestData) {
+        return try {
             apiService.savePhraseProgress(data)
-            Unit
         } catch (e: Exception) {
-            Unit
-        }) as Any
+        }
     }
 }

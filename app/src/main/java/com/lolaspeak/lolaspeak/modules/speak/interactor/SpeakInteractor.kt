@@ -6,11 +6,8 @@ import com.lolaspeak.lolaspeak.modules.custompractice.model.AiContentType
 import com.lolaspeak.lolaspeak.modules.custompractice.model.AiTabLayoutItemType
 import com.lolaspeak.lolaspeak.modules.custompractice.model.SearchPromptItem
 import com.lolaspeak.lolaspeak.modules.custompractice.networking.CustomPracticeNetworkingInput
-import com.lolaspeak.lolaspeak.modules.leaderboard.model.LeaderboardZone
 import com.lolaspeak.lolaspeak.modules.leaderboard.networking.LeaderboardNetworkingInput
 import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultData
-import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultLeague
-import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultUser
 import com.lolaspeak.lolaspeak.modules.profile.networking.ProfileNetworkingInput
 import com.lolaspeak.lolaspeak.modules.readingchats.networking.ReadingChatsNetworkingInput
 import com.lolaspeak.lolaspeak.modules.speak.model.SpeakListItem
@@ -19,11 +16,6 @@ import com.lolaspeak.lolaspeak.modules.speak.networking.SpeakNetworkingInput
 import com.lolaspeak.lolaspeak.modules.speak.presenter.SpeakPresenterInput
 import com.lolaspeak.lolaspeak.modules.studybuddy.networking.StudyBuddyNetworkingInput
 import com.lolaspeak.lolaspeak.networking.model.languages.SupportedLanguagesResponse
-import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResultData as NetworkLeaderboardResultData
-import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResultResponse
-import com.lolaspeak.lolaspeak.networking.model.speak.SpeakResponse
-import com.lolaspeak.lolaspeak.networking.model.speak.aicontent.AiContentSearchPromptsResponse
-import com.lolaspeak.lolaspeak.networking.model.speak.aicontent.GeneratedAiContentResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
 import com.lolaspeak.lolaspeak.services.leaderboard.LeaderboardMyXpServiceInput
@@ -95,10 +87,10 @@ class SpeakInteractor(
 
     private suspend fun updateHeaderData(trackSearchResult: Boolean = false) {
         val lastGeneratedAiContentDeferred = async {
-            customPracticeNetworking.getLastGeneratedAiContent() as? GeneratedAiContentResponse
+            customPracticeNetworking.getLastGeneratedAiContent()
         }
         val searchPromptsDeferred = async {
-            customPracticeNetworking.getAiContentSearchPrompts() as? AiContentSearchPromptsResponse
+            customPracticeNetworking.getAiContentSearchPrompts()
         }
         val lastGeneratedAiContentData = lastGeneratedAiContentDeferred.await()
         searchPromptsData = searchPromptsDeferred.await()?.data ?: emptyList()
@@ -197,7 +189,7 @@ class SpeakInteractor(
     override fun requestPreviewImages() {
         launch(Dispatchers.IO) {
             val imagesToPreload = mutableListOf<String>()
-            val readingChatsResponse = readingChatsNetworking.getReadingChats() as? com.lolaspeak.lolaspeak.networking.model.speak.ReadingChatsResponse
+            val readingChatsResponse = readingChatsNetworking.getReadingChats()
             if (readingChatsResponse != null && readingChatsResponse.data.isNotEmpty()) {
                 val covers = readingChatsResponse.data.mapNotNull { it.cover }
                 val previewFrames = readingChatsResponse.data
@@ -359,9 +351,8 @@ class SpeakInteractor(
     }
 
     private suspend fun updateStudyBuddyData() {
-        studyBuddyLanguages = studyBuddyNetworking.getStudyBuddyLanguages() as? SupportedLanguagesResponse
+        studyBuddyLanguages = studyBuddyNetworking.getStudyBuddyLanguages()
         val availability = studyBuddyNetworking.getStudyBuddyIsAvailable()
-            as? com.lolaspeak.lolaspeak.networking.model.studybuddy.StudyBuddyIsAvailableResponse
         studyBuddyIsAvailable = availability?.available ?: false
     }
 

@@ -166,7 +166,7 @@ class WinbackOfferInteractor(
                     winbackOfferPackage,
                     false,
                     paywallSessionId,
-                ) as SubscriptionPurchaseResult
+                )
                 if (purchaseResult.success) {
                     mixpanelAnalytics.PAYWALL_PURCHASE_COMPLETED(
                         activitySource,

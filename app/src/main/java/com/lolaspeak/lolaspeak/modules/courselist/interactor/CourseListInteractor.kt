@@ -4,9 +4,7 @@ import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementItem
 import com.lolaspeak.lolaspeak.modules.courselist.networking.CourseListNetworkingInput
 import com.lolaspeak.lolaspeak.modules.courselist.presenter.CourseListPresenterInput
 import com.lolaspeak.lolaspeak.modules.profile.networking.ProfileNetworkingInput
-import com.lolaspeak.lolaspeak.networking.model.achievements.AchievementsProgressData
 import com.lolaspeak.lolaspeak.networking.model.speak.Course
-import com.lolaspeak.lolaspeak.networking.model.speak.CoursesResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
 import kotlinx.coroutines.CoroutineScope
@@ -28,7 +26,7 @@ class CourseListInteractor(
     private fun initialize() {
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val response = courseListNetworking.getCourses() as? CoursesResponse
+            val response = courseListNetworking.getCourses()
             if (response != null) {
                 withContext(Dispatchers.Main) {
                     presenter.presentCourseList(response.courses)
@@ -48,7 +46,7 @@ class CourseListInteractor(
     private fun checkNewAchievements() {
         launch(Dispatchers.IO) {
             val achievementsProgressData =
-                profileNetworking.getAchievementsProgress() as? AchievementsProgressData ?: return@launch
+                profileNetworking.getAchievementsProgress() ?: return@launch ?: return@launch
             val earnedAwards = achievementsProgressData.completed.map { AchievementItem(it) }
             withContext(Dispatchers.Main) {
                 achievementsProgressData.currentStreak?.let { presenter.presentStreakDayCompleted(it) }

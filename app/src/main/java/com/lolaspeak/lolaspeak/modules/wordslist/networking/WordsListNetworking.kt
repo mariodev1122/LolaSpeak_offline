@@ -14,75 +14,74 @@ class WordsListNetworking(
 ) : WordsListNetworkingInput {
 
     override suspend fun deleteCollection(packId: Int): OkResponse? {
-        return (try {
+        return try {
             apiService.deleteCollection(packId)
         } catch (e: Exception) {
             null
-        })
+        }
     }
 
     override suspend fun deleteWordFromCollection(packId: Int, wordId: Int): OkResponse? {
-        return (try {
+        return try {
             apiService.deleteWordFromCollection(packId, wordId)
         } catch (e: Exception) {
             null
-        })
+        }
     }
 
     override suspend fun deleteWordFromFavorites(wordId: Int): OkResponse? {
-        return (try {
+        return try {
             apiService.deleteWordFromFavorites(wordId)
         } catch (e: Exception) {
             null
-        })
+        }
     }
 
     override suspend fun getBuiltInWordsPack(packId: Int, sort: SortKind): WordsBuiltInPackResponse? {
-        return (try {
+        return try {
             apiService.getBuiltInWordsPack(packId, sort.value)
         } catch (e: Exception) {
             null
-        })
+        }
     }
 
     override suspend fun getCompletedWords(sort: SortKind): WordsCompletedPackResponse? {
-        return (try {
+        return try {
             apiService.getCompletedWords(sort.value)
         } catch (e: Exception) {
             null
-        })
+        }
     }
 
     override suspend fun getFavoriteWordsPack(sort: SortKind): WordsUserPackResponse? {
-        return (try {
+        return try {
             apiService.getFavoriteWordsPack(sort.value)
         } catch (e: Exception) {
             null
-        })
+        }
     }
 
     override suspend fun getInProgressWords(sort: SortKind): WordsInProgressPackResponse? {
-        return (try {
+        return try {
             apiService.getInProgressWords(sort.value)
         } catch (e: Exception) {
             null
-        })
+        }
     }
 
     override suspend fun getUserWordsPack(packId: Int, sort: SortKind): WordsUserPackResponse? {
-        return (try {
+        return try {
             apiService.getUserWordsPack(packId, sort.value)
         } catch (e: Exception) {
             null
-        })
+        }
     }
 
-    override suspend fun sendUnspeakableItemFeedback(data: UnspeakableItemFeedbackRequestData): Any {
-        return (try {
+    override suspend fun sendUnspeakableItemFeedback(data: UnspeakableItemFeedbackRequestData) {
+        try {
             apiService.sendUnspeakableItemFeedback(data)
         } catch (e: Exception) {
-            null
-        }) as Any
+        }
     }
 
 }

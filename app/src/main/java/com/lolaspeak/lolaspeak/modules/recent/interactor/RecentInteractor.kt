@@ -12,7 +12,6 @@ import com.lolaspeak.lolaspeak.networking.model.recent.RecentData
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
 import com.lolaspeak.lolaspeak.services.paywall.PaywallServiceInput
-import com.lolaspeak.lolaspeak.services.paywall.model.PaywallInfo
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -34,7 +33,7 @@ class RecentInteractor(
         mixpanelAnalytics.RECENT_VIEW()
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val recentData = recentNetworking.fetchRecentData() as? RecentData
+            val recentData = recentNetworking.fetchRecentData()
             if (recentData != null) {
                 val recentActivityItems = getRecentActivityItems(recentData)
                 withContext(Dispatchers.Main) {

@@ -8,5 +8,5 @@ interface PronunciationNetworkingInput {
     suspend fun getAiPronunciationList(packId: Int): PronunciationPhrasesData?
     suspend fun getPhrasesByEpisode(episodeId: Int): PronunciationPhrasesData?
     suspend fun getPhrasesByPack(packId: Int): PronunciationPhrasesData?
-    suspend fun savePhraseProgress(data: PronunciationProgressRequestData): Any
+    suspend fun savePhraseProgress(data: PronunciationProgressRequestData)
 }

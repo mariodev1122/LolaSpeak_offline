@@ -9,9 +9,6 @@ import com.lolaspeak.lolaspeak.modules.readingchats.model.ChatPreviewItem
 import com.lolaspeak.lolaspeak.modules.readingchats.networking.ReadingChatsNetworkingInput
 import com.lolaspeak.lolaspeak.modules.readingchats.presenter.ReadingChatsPresenterInput
 import com.lolaspeak.lolaspeak.networking.model.speak.ReadingChatPartner
-import com.lolaspeak.lolaspeak.networking.model.speak.ReadingChatPreview
-import com.lolaspeak.lolaspeak.networking.model.speak.ReadingChatPreviewProgress
-import com.lolaspeak.lolaspeak.networking.model.speak.ReadingChatsResponse
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.leaderboard.LeaderboardMyXpServiceInput
 import com.lolaspeak.lolaspeak.services.localstorage.LocalStorageInput
@@ -53,7 +50,7 @@ class ReadingChatsInteractor(
 
     private fun updateChats() {
         launch(Dispatchers.IO) {
-            val chatsResponse = networking.getReadingChats() as? ReadingChatsResponse
+            val chatsResponse = networking.getReadingChats()
             if (chatsResponse == null) {
                 close()
                 return@launch

@@ -4,7 +4,6 @@ import com.lolaspeak.lolaspeak.modules.freespeakingreward.presenter.FreeSpeaking
 import com.lolaspeak.lolaspeak.modules.paywall.model.PaywallType
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.paywall.PaywallServiceInput
-import com.lolaspeak.lolaspeak.services.paywall.model.SubscriptionData
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
@@ -36,7 +35,7 @@ class FreeSpeakingRewardInteractor(
 
     override fun requestToRepeat() {
         launch(Dispatchers.IO) {
-            val subscriptionData = paywallService.getSubscriptionData() as? SubscriptionData
+            val subscriptionData = paywallService.getSubscriptionData()
             withContext(Dispatchers.Main) {
                 if (subscriptionData?.isSubscribed == true || available) {
                     presenter.presentTryAgain()

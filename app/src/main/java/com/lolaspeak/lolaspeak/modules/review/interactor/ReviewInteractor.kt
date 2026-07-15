@@ -291,8 +291,8 @@ class ReviewInteractor(
     override fun notifyVideoFinished() {
         presenter.close()
         mixpanelAnalytics.REVIEW_FINISHED(
-            episodeInfoData?.name as String,
-            episodeInfoData?.courseTitle as String,
+            episodeInfoData?.name.orEmpty(),
+            episodeInfoData?.courseTitle.orEmpty(),
             episodeMode,
             source,
         )

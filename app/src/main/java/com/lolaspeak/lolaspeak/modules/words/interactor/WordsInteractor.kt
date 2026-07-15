@@ -6,9 +6,6 @@ import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementKind
 import com.lolaspeak.lolaspeak.modules.achievement.model.AchievementState
 import com.lolaspeak.lolaspeak.modules.leaderboard.networking.LeaderboardNetworkingInput
 import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultData
-import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultLeague
-import com.lolaspeak.lolaspeak.modules.leaderboardresult.model.LeaderboardResultUser
-import com.lolaspeak.lolaspeak.modules.leaderboard.model.LeaderboardZone
 import com.lolaspeak.lolaspeak.modules.profile.networking.ProfileNetworkingInput
 import com.lolaspeak.lolaspeak.modules.words.model.WordsCategory
 import com.lolaspeak.lolaspeak.modules.words.model.WordsCollectionKind
@@ -16,17 +13,9 @@ import com.lolaspeak.lolaspeak.modules.words.model.WordsCountItem
 import com.lolaspeak.lolaspeak.modules.words.model.WordsPack
 import com.lolaspeak.lolaspeak.modules.words.networking.WordsNetworkingInput
 import com.lolaspeak.lolaspeak.modules.words.presenter.WordsPresenterInput
-import com.lolaspeak.lolaspeak.networking.model.achievements.AchievementsProgressData
 import com.lolaspeak.lolaspeak.networking.model.feedbacks.UnspeakableItemFeedbackRequestData
-import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResultData as NetworkLeaderboardResultData
-import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardResultResponse
 import com.lolaspeak.lolaspeak.networking.model.words.main.WordsAchievement
-import com.lolaspeak.lolaspeak.networking.model.words.main.WordsBuildInPack
-import com.lolaspeak.lolaspeak.networking.model.words.main.WordsCategory as NetworkWordsCategory
-import com.lolaspeak.lolaspeak.networking.model.words.main.WordsDataResponse
 import com.lolaspeak.lolaspeak.networking.model.words.main.WordsOffset
-import com.lolaspeak.lolaspeak.networking.model.words.main.WordsUpdateDataResponse
-import com.lolaspeak.lolaspeak.networking.model.words.main.WordsUserPack
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.InternalAnalyticsV2Input
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.model.PracticeRateSource
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
@@ -259,7 +248,7 @@ class WordsInteractor(
     }
 
     private suspend fun updateWordsProgress() {
-        val response = wordsNetworking.getWordsUpdateData() as? WordsUpdateDataResponse ?: return
+        val response = wordsNetworking.getWordsUpdateData() ?: return ?: return
         wordsOffsets = response.offsets
         unspeakableWordsCount = response.unspeakableWordsCount
         totalCompleted = response.totalCompleted

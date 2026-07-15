@@ -3,7 +3,6 @@ package com.lolaspeak.lolaspeak.modules.wordscollectiondata.interactor
 import com.lolaspeak.lolaspeak.modules.wordscollectiondata.networking.WordsCollectionDataNetworkingInput
 import com.lolaspeak.lolaspeak.modules.wordscollectiondata.presenter.WordsCollectionDataPresenterInput
 import com.lolaspeak.lolaspeak.networking.model.words.main.WordsUserPackDataRequest
-import com.lolaspeak.lolaspeak.networking.model.words.main.WordsUserPackDataResponse
 import com.lolaspeak.lolaspeak.services.analytics.internal_v2.InternalAnalyticsV2Input
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import java.util.concurrent.atomic.AtomicBoolean
@@ -55,9 +54,9 @@ class WordsCollectionDataInteractor(
         launch(Dispatchers.IO) {
             val request = WordsUserPackDataRequest(emoji, title)
             val response = if (packId != 0) {
-                networking.updateWordsUserPack(packId, request) as? WordsUserPackDataResponse
+                networking.updateWordsUserPack(packId, request)
             } else {
-                networking.createWordsUserPack(request) as? WordsUserPackDataResponse
+                networking.createWordsUserPack(request)
             }
             withContext(Dispatchers.Main) {
                 if (response == null || !response.ok) {
