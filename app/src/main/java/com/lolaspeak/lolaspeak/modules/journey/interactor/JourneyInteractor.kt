@@ -689,8 +689,8 @@ class JourneyInteractor(
             internalAnalyticsV2.practiceRate(
                 PracticeRateSource.JOURNEY,
                 rate,
-                item.unitId,
-                item.type.settingsValue,
+                item.itemId,
+                item.type.name,
             )
         }
     }

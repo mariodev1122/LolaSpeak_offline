@@ -250,7 +250,7 @@ class WordsInteractor(
     }
 
     private suspend fun updateWordsProgress() {
-        val response = wordsNetworking.getWordsUpdateData() ?: return ?: return
+        val response = wordsNetworking.getWordsUpdateData() ?: return
         wordsOffsets = response.offsets
         unspeakableWordsCount = response.unspeakableWordsCount
         totalCompleted = response.totalCompleted

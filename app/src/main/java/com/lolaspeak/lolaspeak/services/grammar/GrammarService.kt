@@ -10,6 +10,7 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.Credentials
@@ -21,7 +22,7 @@ import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.ResponseBody
 
-class GrammarService : GrammarServiceType, CoroutineScope by kotlinx.coroutines.CoroutineScope(Dispatchers.Main) {
+class GrammarService : GrammarServiceType, CoroutineScope by MainScope() {
 
     private var listener: GrammarServiceType.GrammarListener? = null
 

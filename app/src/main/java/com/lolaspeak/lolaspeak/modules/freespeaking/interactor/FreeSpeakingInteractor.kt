@@ -62,14 +62,15 @@ class FreeSpeakingInteractor(
     private fun initialize() {
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val updateTopicsJob = async { updateTopics() }
-            val updateProgramJob = async { updateProgram() }
-            updateTopicsJob.await()
-            updateProgramJob.await()
+            val updateTopicsJob = launch { updateTopics() }
+            val updateProgramJob = launch { updateProgram() }
+            updateTopicsJob.join()
+            updateProgramJob.join()
             withContext(Dispatchers.Main) {
                 presenter.presentLoaderState(false)
                 checkFeedbackNeeded()
             }
+            isFirstLoad.set(false)
         }
     }
 

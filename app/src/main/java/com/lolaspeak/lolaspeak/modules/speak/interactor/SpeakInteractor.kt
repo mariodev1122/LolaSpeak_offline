@@ -63,9 +63,9 @@ class SpeakInteractor(
         }
         initializationJob?.cancel()
         initializationJob = launch(Dispatchers.IO) {
-            val updateSpeakDataJob = async { updateSpeakData() }
-            val updateHeaderDataJob = async { updateHeaderData() }
-            val updateStudyBuddyDataJob = async { updateStudyBuddyData() }
+            val updateSpeakDataJob = launch { updateSpeakData() }
+            val updateHeaderDataJob = launch { updateHeaderData() }
+            val updateStudyBuddyDataJob = launch { updateStudyBuddyData() }
             joinAll(updateSpeakDataJob, updateHeaderDataJob, updateStudyBuddyDataJob)
             withContext(Dispatchers.Main) {
                 presenter.presentLoaderState(false)

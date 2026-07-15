@@ -7,6 +7,7 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import okhttp3.Credentials
@@ -18,7 +19,7 @@ import okhttp3.RequestBody.Companion.asRequestBody
 
 class PronunciationService(
     private var isBeginnerModel: Boolean,
-) : PronunciationServiceType, CoroutineScope by kotlinx.coroutines.MainScope() {
+) : PronunciationServiceType, CoroutineScope by MainScope() {
 
     private var listener: PronunciationServiceType.PronunciationListener? = null
     private var waitingForRecognitionResult = false
@@ -40,54 +41,55 @@ class PronunciationService(
 
     private suspend fun startServerSideRecognition(preparedFilepath: String, target: String) {
         try {
-            val responseResult = withContext(Dispatchers.IO) {
-                val preparedFile = File(preparedFilepath)
-                val staging = File(preparedFile.parentFile, PronunciationServiceType.OUTPUT_FILE_NAME)
-                preparedFile.copyTo(staging, overwrite = true)
-                val audioType = "audio/*".toMediaType()
-                val requestBody = MultipartBody.Builder()
-                    .setType(MultipartBody.FORM)
-                    .addFormDataPart(
-                        "file",
-                        staging.name,
-                        staging.asRequestBody(audioType),
-                    )
-                    .addFormDataPart(
-                        "target",
-                        target,
-                    )
-                    .build()
-                val credential = Credentials.basic(
-                    PronunciationServiceType.SERVICE_USER_NAME,
-                    PronunciationServiceType.SERVICE_PASSWORD,
+            val preparedFile = File(preparedFilepath)
+            val audioType = "audio/*".toMediaType()
+            val requestBody = MultipartBody.Builder()
+                .setType(MultipartBody.FORM)
+                .addFormDataPart(
+                    "file",
+                    preparedFile.name,
+                    preparedFile.asRequestBody(audioType),
                 )
-                val url = if (isBeginnerModel) {
-                    "$serverUrl$BEGINNER_PREDICT_PATH"
-                } else {
-                    "$serverUrl$PREDICT_PATH"
+                .addFormDataPart(
+                    "target",
+                    target,
+                )
+                .addFormDataPart(
+                    "calculate_intonation",
+                    "1",
+                )
+                .addFormDataPart(
+                    "beginner_model",
+                    if (isBeginnerModel) "1" else "0",
+                )
+                .build()
+            val credential = Credentials.basic(
+                PronunciationServiceType.SERVICE_USER_NAME,
+                PronunciationServiceType.SERVICE_PASSWORD,
+            )
+            val okHttpClient = OkHttpClient.Builder()
+                .connectTimeout(2, TimeUnit.MINUTES)
+                .readTimeout(2, TimeUnit.MINUTES)
+                .writeTimeout(2, TimeUnit.MINUTES)
+                .build()
+            val request = Request.Builder()
+                .url(serverUrl)
+                .addHeader(HttpHeaders.AUTHORIZATION, credential)
+                .post(requestBody)
+                .build()
+            val response = okHttpClient.newCall(request).execute()
+            val responseResult = Gson().fromJson(
+                response.body?.string(),
+                PronunciationResponse::class.java,
+            )
+            if (waitingForRecognitionResult) {
+                waitingForRecognitionResult = false
+                withContext(Dispatchers.Main) {
+                    listener?.pronunciationOnRecognized(responseResult, preparedFilepath)
                 }
-                val okHttpClient = OkHttpClient.Builder()
-                    .connectTimeout(2, TimeUnit.MINUTES)
-                    .readTimeout(2, TimeUnit.MINUTES)
-                    .writeTimeout(2, TimeUnit.MINUTES)
-                    .build()
-                val request = Request.Builder()
-                    .url(url)
-                    .addHeader(HttpHeaders.AUTHORIZATION, credential)
-                    .post(requestBody)
-                    .build()
-                val response = okHttpClient.newCall(request).execute()
-                if (!response.isSuccessful) {
-                    throw Exception(response.message)
-                }
-                Gson().fromJson(response.body?.string(), PronunciationResponse::class.java)
-            }
-            if (!waitingForRecognitionResult) return
-            withContext(Dispatchers.Main) {
-                listener?.pronunciationOnRecognized(responseResult, preparedFilepath)
             }
         } catch (e: Exception) {
-            if (!waitingForRecognitionResult) return
+            waitingForRecognitionResult = false
             withContext(Dispatchers.Main) {
                 listener?.pronunciationOnError(e)
             }
@@ -104,11 +106,5 @@ class PronunciationService(
 
     override fun setIsBeginnerModel(value: Boolean) {
         isBeginnerModel = value
-    }
-
-    private companion object {
-        // Inferred from PronunciationResponse.pred field + bytecode coroutine structure.
-        private const val PREDICT_PATH = "/predict"
-        private const val BEGINNER_PREDICT_PATH = "/predict_beginner"
     }
 }

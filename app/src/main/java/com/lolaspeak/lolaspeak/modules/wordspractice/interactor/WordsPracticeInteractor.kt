@@ -37,7 +37,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
-import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -110,26 +109,24 @@ class WordsPracticeInteractor(
         setRecognizerListener()
         initializationJob = launch(Dispatchers.IO) {
             val translationsEnabled = localStorage.currentLanguage != UserLanguageHelper.ENG_LANG_CODE
-            val nextPracticeJob = if (grammarTopicId != 0) {
-                async {
-                    val response = wordsPracticeNetworking.generateAiGrammarSpeaking(grammarTopicId)
-                    nextPractice = response?.data
-                }
-            } else {
-                null
-            }
-
-            if (grammarTopicId != 0) {
-                wordsPracticeNetworking.postGrammarHistory(
-                    GrammarHistoryRequest(grammarProgramId, grammarTopicId, GrammarExerciseType.TOPIC),
-                )
-            }
 
             val wordsPracticeData = when {
-                grammarTopicId != 0 ->
-                    wordsPracticeNetworking.getGrammarTopicPracticeData(grammarTopicId, grammarProgramId)
-                journeyItemId != 0 ->
+                source == Source.JOURNEY && journeyItemId != 0 ->
                     wordsPracticeNetworking.getJourneyWordsPracticeData(journeyItemId)
+                grammarTopicId != 0 -> {
+                    if (source != Source.SPEAK && source != Source.SEARCH_HISTORY) {
+                        wordsPracticeNetworking.postGrammarHistory(
+                            GrammarHistoryRequest(grammarProgramId, grammarTopicId, GrammarExerciseType.TOPIC),
+                        )
+                        wordsPracticeNetworking.getGrammarTopicPracticeData(grammarTopicId, grammarProgramId)
+                    } else {
+                        launch(Dispatchers.IO) {
+                            val response = wordsPracticeNetworking.generateAiGrammarSpeaking(grammarTopicId)
+                            nextPractice = response?.data
+                        }
+                        wordsPracticeNetworking.getAiGrammarExercise(grammarTopicId)
+                    }
+                }
                 else ->
                     wordsPracticeNetworking.getWordsPracticeData(
                         WordsPracticeRequest(
@@ -140,17 +137,13 @@ class WordsPracticeInteractor(
                     )
             }
 
-            nextPracticeJob?.await()
-
             if (wordsPracticeData == null) {
                 withContext(Dispatchers.Main) { close() }
                 return@launch
             }
 
             theoryId = wordsPracticeData.theoryId
-            if (grammarTopicId == 0) {
-                nextPractice = wordsPracticeData.nextPractice
-            }
+            wordsPracticeData.nextPractice?.let { nextPractice = it }
             wordsLearnedBeforePractice = wordsPracticeData.wordsLearnedTotal
             wordsInProgressBeforePractice = wordsPracticeData.wordsInProgressTotal
 

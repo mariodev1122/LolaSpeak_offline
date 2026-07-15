@@ -198,28 +198,28 @@ class PaywallInteractor(
                 isFreeTrialType && isFreeTrialAvailable,
                 paywallSessionId,
             )
-            if (purchaseResult?.success == true) {
+            if (purchaseResult.success) {
                 mixpanelAnalytics.PAYWALL_PURCHASE_COMPLETED(
                     activitySource,
                     paywallType.analyticsName,
                     offerDuration.name,
                 )
+                withContext(Dispatchers.Main) {
+                    presenter.setActivityResult(-1)
+                    presenter.hidePaywallOptions()
+                    presenter.presentSuccessScreen(remoteConfigService.paywallCongratulationUrl)
+                }
                 paywallService.notifyWasSubscribed()
                 internalAnalytics.eventSubscriptionSuccessful(
                     System.currentTimeMillis() - startTimeMillis,
                     paywallActivitiesCount,
                     activitySource.toString(),
                 )
-                if (activitySource == Source.SHORT_ONBOARDING) {
-                    withContext(Dispatchers.Main) {
-                        presenter.presentNormalCloseButtons()
-                    }
-                } else {
-                    withContext(Dispatchers.Main) {
-                        presenter.setActivityResult(-1)
-                        presenter.hidePaywallOptions()
-                        presenter.presentSuccessScreen(remoteConfigService.paywallCongratulationUrl)
-                    }
+            } else if (purchaseResult.userCancelled
+                && (activitySource == Source.FIRST_LAUNCH || activitySource == Source.SHORT_ONBOARDING)
+            ) {
+                withContext(Dispatchers.Main) {
+                    presenter.presentNormalCloseButtons()
                 }
             }
         }
@@ -252,7 +252,7 @@ class PaywallInteractor(
         val annualFreeTrialAvailable = currentPaywallInfo?.annualFreeTrial?.isAvailable == true
         val useThreeMonth = isWeeklyThreeMonthTest && annualFreeTrialAvailable
         if (isDualOptionPaywall && annualFreeTrialAvailable) {
-            if (currentPaywallInfo?.paywallType != PaywallType.SPECIAL_OFFER) {
+            if (currentPaywallInfo.paywallType != PaywallType.SPECIAL_OFFER) {
                 return
             }
         }
