@@ -3,7 +3,6 @@ package com.lolaspeak.lolaspeak.modules.chatpractice.interactor
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import com.danikula.videocache.HttpProxyCacheServer
-import com.google.firebase.auth.FirebaseAuth
 import com.lolaspeak.lolaspeak.extensions.getRecognizedWordsIndices
 import com.lolaspeak.lolaspeak.modules.chatpractice.model.ChatFavoritesSource
 import com.lolaspeak.lolaspeak.modules.chatpractice.model.ChatMessageItem
@@ -21,7 +20,6 @@ import com.lolaspeak.lolaspeak.modules.englishlevel.networking.EnglishLevelNetwo
 import com.lolaspeak.lolaspeak.modules.languages.helpers.UserLanguageHelper
 import com.lolaspeak.lolaspeak.modules.readingchats.model.ChatDifficulty
 import com.lolaspeak.lolaspeak.modules.words.model.WordsCollectionKind
-import com.lolaspeak.lolaspeak.networking.UploadService
 import com.lolaspeak.lolaspeak.networking.model.chatpractice.FreeSpeakingHintRequest
 import com.lolaspeak.lolaspeak.networking.model.practice.WordIndex
 import com.lolaspeak.lolaspeak.networking.model.pronunciation.PronunciationResult
@@ -952,85 +950,56 @@ class ChatPracticeInteractor(
             presenter.presentProgressUpdate(chatMessages.size)
         }
         launch(Dispatchers.IO) {
-            val uid = FirebaseAuth.getInstance().uid
-            val uploadedAudioPath = if (uid != null && recordedAudioPath.isNotEmpty()) {
-                UploadService.uploadFile(
-                    recordedAudioPath,
-                    "audio-files/$uid/chats/$chatId/${nextPhrase.phraseId}.wav",
-                )
-            } else {
-                null
-            } ?: recordedAudioPath
-
             val response = if (isFreeSpeaking) {
                 val params = FreeSpeakingChatProgressRequestParams(
-                    audioPath = uploadedAudioPath,
                     chatId = freeSpeakingChatId,
-                    grammarResult = currentGrammarResult,
+                    audioPath = recordedAudioPath,
                     previewPath = "",
-                    quality = quality,
                     recognizedString = recognizedText,
                     videoPath = "",
+                    grammarResult = currentGrammarResult,
+                    quality = quality,
                 )
                 chatDataService.sendFreeSpeakingProgress(params)
             } else {
                 val params = RegularChatProgressRequestParams(
-                    audioPath = uploadedAudioPath,
-                    challengeId = this@ChatPracticeInteractor.challengeId,
-                    chatDifficulty = chatDifficulty,
-                    grammarResult = currentGrammarResult,
-                    intonationImagePath = currentIntonationResult,
-                    phonemesProbabilities = currentPhonemesProbabilities,
                     phraseId = nextPhrase.id,
-                    previewPath = "",
-                    pronunciationResult = currentPronunciationResult,
-                    quality = quality,
+                    chatDifficulty = chatDifficulty,
                     recognizedString = recognizedText,
+                    quality = quality,
+                    audioPath = recordedAudioPath,
+                    previewPath = "",
                     videoPath = "",
+                    intonationImagePath = currentIntonationResult,
+                    pronunciationResult = currentPronunciationResult,
+                    phonemesProbabilities = currentPhonemesProbabilities,
+                    challengeId = this@ChatPracticeInteractor.challengeId,
+                    grammarResult = currentGrammarResult,
                 )
                 chatDataService.sendRegularChatProgress(params)
             }
 
-            if (isFreeSpeaking) {
+            if (response == null) return@launch
+
+            chatQuality = response.chatQuality
+            nextPhrase = response.nextPhrase
+            freeSpeakingCompleted = response.freeSpeakingCompleted
+            freeSpeakingWordsSpoken = response.freeSpeakingWordsSpoken
+            freeSpeakingNativeness = response.freeSpeakingNativeness
+            freeSpeakingLevel = response.freeSpeakingLevel
+            freeSpeakingAvailable = response.freeSpeakingAvailable
+            freeSpeakingTotalTasks = response.freeSpeakingTotalTasks
+            freeSpeakingCompletedTasks = response.freeSpeakingCompletedTasks
+            if (response.currentFreeSpeakingTaskCompleted) {
                 withContext(Dispatchers.Main) {
                     presenter.presentTasksUpdate(
                         freeSpeakingTotalTasks,
                         freeSpeakingCompletedTasks,
-                        listOfNotNull(currentFreeSpeakingTask),
+                        currentFreeSpeakingTask?.let { listOf(it) } ?: emptyList(),
                     )
                 }
             }
-
-            if (response == null) {
-                withContext(Dispatchers.Main) {
-                    requestStopPlayingAllRecordings()
-                    presenter.bindUserInputControlsView(nextPhrase, currentFreeSpeakingTask)
-                    if (!isFreeSpeaking) {
-                        presenter.presentProgressUpdate(chatMessages.size)
-                    }
-                    requestBottomPanelsHidden(false)
-                    presenter.presentMessagesEnabledState(true)
-                    presenter.presentUserInputControlsView()
-                }
-                return@launch
-            }
-
-            chatQuality = response.chatQuality
-            nextPhrase = response.nextPhrase
-            if (isFreeSpeaking) {
-                freeSpeakingCompleted = response.freeSpeakingCompleted
-                freeSpeakingCompletedTasks = response.freeSpeakingCompletedTasks
-                freeSpeakingTotalTasks = response.freeSpeakingTotalTasks
-                freeSpeakingWordsSpoken = response.freeSpeakingWordsSpoken
-                freeSpeakingNativeness = response.freeSpeakingNativeness
-                freeSpeakingLevel = response.freeSpeakingLevel
-                freeSpeakingAvailable = response.freeSpeakingAvailable
-                currentFreeSpeakingTask = response.freeSpeakingTask
-                if (response.currentFreeSpeakingTaskCompleted) {
-                    freeSpeakingCompletedTasks++
-                }
-            }
-
+            currentFreeSpeakingTask = response.freeSpeakingTask
             val hasNewPartnerPhrases = response.messages.isNotEmpty()
             if (isChatCompleted() && !hasNewPartnerPhrases) {
                 withContext(Dispatchers.Main) {
@@ -1038,7 +1007,7 @@ class ChatPracticeInteractor(
                     presenter.presentMessagesEnabledState(true)
                     presenter.presentFinishView()
                 }
-                return@launch
+                trackChatFinishedEvents()
             }
             if (hasNewPartnerPhrases) {
                 withContext(Dispatchers.Main) {
@@ -1046,13 +1015,14 @@ class ChatPracticeInteractor(
                     createPartnerMessageQueue(response.messages)
                     processPartnerMessageQueue()
                 }
-            } else {
-                withContext(Dispatchers.Main) {
-                    requestStopPlayingAllRecordings()
-                    presenter.bindUserInputControlsView(nextPhrase, currentFreeSpeakingTask)
-                    if (!isFreeSpeaking) {
-                        presenter.presentProgressUpdate(chatMessages.size)
-                    }
+            }
+            withContext(Dispatchers.Main) {
+                requestStopPlayingAllRecordings()
+                presenter.bindUserInputControlsView(nextPhrase, currentFreeSpeakingTask)
+                if (!isFreeSpeaking) {
+                    presenter.presentProgressUpdate(chatMessages.size)
+                }
+                if (!hasNewPartnerPhrases) {
                     requestBottomPanelsHidden(false)
                     presenter.presentMessagesEnabledState(true)
                     presenter.presentUserInputControlsView()
