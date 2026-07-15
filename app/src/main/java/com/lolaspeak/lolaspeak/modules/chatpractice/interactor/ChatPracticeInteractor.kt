@@ -940,7 +940,7 @@ class ChatPracticeInteractor(
             ),
         )
         requestBottomPanelsHidden(false)
-        val isUserPhraseAtIndex = isUserPhraseMap.getOrNull(chatMessages.size)?.let { it } ?: false
+        val isUserPhraseAtIndex = isUserPhraseMap.getOrNull(chatMessages.size) ?: false
         if (isChatCompleted() || isUserPhraseAtIndex || isFreeSpeaking) {
             presenter.presentPartnerIsTyping(false)
         } else {

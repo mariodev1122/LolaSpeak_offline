@@ -1,5 +1,6 @@
 package com.lolaspeak.lolaspeak.modules.chatpractice.model
 
+import com.lolaspeak.lolaspeak.extensions.cleaned
 import com.lolaspeak.lolaspeak.modules.readingchats.model.ChatDifficulty
 import com.lolaspeak.lolaspeak.networking.model.chatpractice.ChatPhrase
 import kotlin.math.ceil
@@ -61,7 +62,7 @@ data class NextPhraseItem(
         phraseId = chatPhrase.pronunciation.id,
         text = chatPhrase.content.textSource ?: "",
         translation = if (translationsEnabled) chatPhrase.content.textLocalized ?: "" else "",
-        transcription = chatPhrase.content.transcription?.cleanTranscription() ?: "",
+        transcription = chatPhrase.content.transcription?.cleaned ?: "",
         targetSymbols = chatPhrase.content.targetSymbols,
         audioSource = chatPhrase.content.audioSource ?: "",
         imageSource = chatPhrase.content.coverSource ?: "",
@@ -110,13 +111,4 @@ data class NextPhraseItem(
             )
         }
     }
-}
-
-private fun String.cleanTranscription(): String {
-    return trim()
-        .replace("ˈ", "")
-        .replace("ˌ", "")
-        .replace("(", "")
-        .replace(")", "")
-        .replace(Regex("\\s{2,}"), " ")
 }

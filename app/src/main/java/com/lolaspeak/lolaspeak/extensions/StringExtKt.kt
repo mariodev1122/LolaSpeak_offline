@@ -101,7 +101,7 @@ val String.cleaned: String
         .replace("ˌ", "")
         .replace("(", "")
         .replace(")", "")
-        .let { Regex("\\s{2,}").replace(it, " ") }
+        .replace(Regex("\\s{2,}"), " ")
         .trim()
 
 fun String.getWordIndices(): List<WordIndex> =
