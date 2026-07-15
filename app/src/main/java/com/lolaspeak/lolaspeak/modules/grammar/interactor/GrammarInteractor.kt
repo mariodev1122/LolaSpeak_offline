@@ -166,22 +166,24 @@ class GrammarInteractor(
             val leaderboardResultDeferred = async {
                 leaderboardNetworking.checkLeaderboardResult()
             }
-            val achievementsProgress = achievementsProgressDeferred.await() ?: return@launch
+            val achievementsProgress = achievementsProgressDeferred.await()
             val leaderboardResult = leaderboardResultDeferred.await()
-            val earnedAwards = achievementsProgress.completed.map { AchievementItem(it) }
-            withContext(Dispatchers.Main) {
-                achievementsProgress.currentStreak?.let { presenter.presentStreakDayCompleted(it) }
-                for (achievementItem in earnedAwards) {
-                    presenter.presentAchievement(achievementItem)
-                    mixpanelAnalytics.ACHIEVEMENTS_VIEW_ACHIEVEMENT(
-                        Source.GRAMMAR,
-                        achievementItem.kind,
-                        achievementItem.level,
-                    )
+            if (achievementsProgress != null) {
+                val earnedAwards = achievementsProgress.completed.map { AchievementItem(it) }
+                withContext(Dispatchers.Main) {
+                    achievementsProgress.currentStreak?.let { presenter.presentStreakDayCompleted(it) }
+                    for (achievementItem in earnedAwards) {
+                        presenter.presentAchievement(achievementItem)
+                        mixpanelAnalytics.ACHIEVEMENTS_VIEW_ACHIEVEMENT(
+                            Source.GRAMMAR,
+                            achievementItem.kind,
+                            achievementItem.level,
+                        )
+                    }
                 }
             }
-            val resultData = leaderboardResult?.data ?: return@launch
-            withContext(Dispatchers.Main) {
+            val resultData = leaderboardResult?.data
+            if (resultData != null) {
                 presenter.presentLeaderboardResult(LeaderboardResultData(resultData))
             }
         }

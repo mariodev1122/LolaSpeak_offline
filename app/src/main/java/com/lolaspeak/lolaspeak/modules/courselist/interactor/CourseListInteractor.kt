@@ -46,7 +46,7 @@ class CourseListInteractor(
     private fun checkNewAchievements() {
         launch(Dispatchers.IO) {
             val achievementsProgressData =
-                profileNetworking.getAchievementsProgress() ?: return@launch ?: return@launch
+                profileNetworking.getAchievementsProgress() ?: return@launch
             val earnedAwards = achievementsProgressData.completed.map { AchievementItem(it) }
             withContext(Dispatchers.Main) {
                 achievementsProgressData.currentStreak?.let { presenter.presentStreakDayCompleted(it) }

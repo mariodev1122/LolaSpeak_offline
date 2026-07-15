@@ -48,7 +48,7 @@ class LanguageTestInteractor(
     override fun initialize() {
         launch(Dispatchers.IO) {
             val vocabularyTestData =
-                vocabularyTestNetworking.getVocabularyTestData() ?: return@launch ?: return@launch
+                vocabularyTestNetworking.getVocabularyTestData() ?: return@launch
             val vocabularyTestPages = listOf(
                 createVocabularyTestPage(VocabularyTestWordsLevel.A1_A2, vocabularyTestData.beginner),
                 createVocabularyTestPage(VocabularyTestWordsLevel.B1_B2, vocabularyTestData.intermediate),

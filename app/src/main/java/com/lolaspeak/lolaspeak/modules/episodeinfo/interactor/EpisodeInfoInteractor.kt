@@ -100,7 +100,7 @@ class EpisodeInfoInteractor(
     private fun checkNewAchievements() {
         launch(Dispatchers.IO) {
             val achievementsProgress =
-                profileNetworking.getAchievementsProgress() ?: return@launch ?: return@launch
+                profileNetworking.getAchievementsProgress() ?: return@launch
             val earnedAwards = achievementsProgress.completed.map { AchievementItem(it) }
             withContext(Dispatchers.Main) {
                 achievementsProgress.currentStreak?.let { presenter.presentStreakDayCompleted(it) }
