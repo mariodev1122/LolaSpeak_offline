@@ -22,8 +22,6 @@ import com.lolaspeak.lolaspeak.modules.profile.networking.ProfileNetworkingInput
 import com.lolaspeak.lolaspeak.modules.readingchats.model.ChatDifficulty
 import com.lolaspeak.lolaspeak.networking.model.feedbacks.JourneyItemFeedbackRequestData
 import com.lolaspeak.lolaspeak.networking.model.feedbacks.NewJourneyItemFeedbackRequestData
-import com.lolaspeak.lolaspeak.networking.model.journey.JourneySection
-import com.lolaspeak.lolaspeak.networking.model.journey.JourneyUnitItem
 import com.lolaspeak.lolaspeak.networking.model.journey.JourneyWordsProgressRequest
 import com.lolaspeak.lolaspeak.networking.model.journey_v4.JourneyItemTypeData
 import com.lolaspeak.lolaspeak.networking.model.leaderboard.LeaderboardMyXpResponse
@@ -305,13 +303,108 @@ class JourneyInteractor(
             else -> FiveStarRateModal.JourneyItemTypeSettingsMode.SETTINGS_BUTTON_ONLY
         }
 
-        val tempJourneyItems = buildJourneyItemsFromData(journeyData, newJourney)
-        applyJourneyItemPostProcessing(tempJourneyItems, journeyData)
+        val tempJourneyItems = mutableListOf<JourneyItem>()
+        journeyData.journeySections.forEachIndexed { sectionIndex, section ->
+            section.units.forEachIndexed { unitIndex, unit ->
+                val unitNumber = unitIndex + 1
+                val sectionNumber = if (newJourney) section.position else sectionIndex + 1
+                val unitName = unit.name.orEmpty()
+                tempJourneyItems.add(
+                    JourneyItem(
+                        type = if (newJourney) JourneyItemType.UNIT_NEW else JourneyItemType.UNIT,
+                        state = JourneyItemState.parse(
+                            unit.items.firstOrNull()?.state.orEmpty(),
+                        ),
+                        unitNumber = unitNumber,
+                        unitName = unitName,
+                        sectionNumber = sectionNumber,
+                        sectionName = section.name,
+                        showChangeFilter = unit.items.isEmpty(),
+                    ),
+                )
+                for (unitItem in unit.items) {
+                    val isGuidedSpeaking = unitItem.isGuidedSpeaking == true
+                    tempJourneyItems.add(
+                        JourneyItem(
+                            type = JourneyItemType.parseFromJourney(
+                                unitItem.type,
+                                isGuidedSpeaking,
+                                newJourney,
+                            ),
+                            state = JourneyItemState.parse(unitItem.state),
+                            coverImage = unitItem.coverImage.orEmpty(),
+                            coverVideo = unitItem.coverVideo.orEmpty(),
+                            largePreviewImage = unitItem.largePreviewImage.orEmpty(),
+                            largePreviewVideo = unitItem.largePreviewVideo.orEmpty(),
+                            id = unitItem.id,
+                            itemId = unitItem.itemId,
+                            unitId = unit.id,
+                            courseId = unitItem.courseId,
+                            unitNumber = unitNumber,
+                            unitName = unitName,
+                            sectionNumber = sectionNumber,
+                            sectionName = section.name,
+                            isLoscarMode = unitItem.isLoscarMode == true,
+                            englishLevel = unitItem.englishLevel
+                                ?: ChatDifficulty.BEGINNER.toString(),
+                            isGuidedSpeaking = isGuidedSpeaking,
+                            started = unitItem.started == true,
+                            useReadAndSpeakMode = unitItem.useReadAndSpeakMode == true,
+                            improveEpisodesPronunciation =
+                                unitItem.improveEpisodesPronunciation == true,
+                        ),
+                    )
+                }
+            }
+        }
+
+        highlightedIndex = 0
+        highlightedItem = null
+        tempJourneyItems.forEachIndexed { index, item ->
+            item.position = index
+            if (item.state == JourneyItemState.CURRENT || item.state == JourneyItemState.LOCKED) {
+                highlightedIndex = index
+                highlightedItem = item
+            }
+        }
+
+        tempJourneyItems
+            .filter { it.type == JourneyItemType.UNIT_NEW && it.state == JourneyItemState.UNDEFINED }
+            .forEach { unitItem ->
+                val nextDefined = tempJourneyItems
+                    .drop(unitItem.position + 1)
+                    .firstOrNull { it.state != JourneyItemState.UNDEFINED }
+                if (nextDefined != null) {
+                    unitItem.state = nextDefined.state
+                } else {
+                    unitItem.state = JourneyItemState.FUTURE
+                }
+            }
+
+        tempJourneyItems.lastOrNull()
+            ?.takeIf { it.type == JourneyItemType.UNIT_NEW }
+            ?.let { it.showChangeFilter = false }
+
+        tempJourneyItems.getOrNull(highlightedIndex)?.trailType = JourneyItemTrailType.TO_LEFT
+        tempJourneyItems.getOrNull(highlightedIndex - 1)?.trailType = JourneyItemTrailType.TO_RIGHT
+
+        tempJourneyItems.lastOrNull()?.let { lastItem ->
+            lastItem.trailType = if (journeyData.nextSection != null) {
+                if (highlightedIndex == tempJourneyItems.lastIndex) {
+                    JourneyItemTrailType.TO_LEFT
+                } else {
+                    JourneyItemTrailType.TO_RIGHT
+                }
+            } else {
+                JourneyItemTrailType.NONE
+            }
+        }
+
         journeyItems = tempJourneyItems
 
         val allItemsCompleted = getAllItemsCompleted(tempJourneyItems)
         nextSectionItem = journeyData.nextSection?.let { nextSection ->
-            JourneyNextSectionItem(nextSection, allItemsCompleted, showViewAllButton = true)
+            JourneyNextSectionItem(nextSection, allItemsCompleted, true)
         }
 
         val imagesToCache = journeyItems.asSequence()
@@ -364,115 +457,6 @@ class JourneyInteractor(
         withContext(Dispatchers.Main) {
             presenter.presentStreakButton(response.streaksCount, response.streakActivated)
         }
-    }
-
-    private fun buildJourneyItemsFromData(journeyData: JourneyData, newJourney: Boolean): MutableList<JourneyItem> {
-        val items = mutableListOf<JourneyItem>()
-        journeyData.journeySections.forEachIndexed { sectionIndex, section ->
-            val sectionNumber = if (newJourney) section.position else sectionIndex + 1
-            section.units.forEachIndexed { unitIndex, unit ->
-                val unitNumber = unitIndex + 1
-                val firstItemState = unit.items.firstOrNull()?.state
-                    ?.let { JourneyItemState.parse(it) }
-                    ?: JourneyItemState.UNDEFINED
-                items.add(
-                    JourneyItem(
-                        sectionName = section.name,
-                        sectionNumber = sectionNumber,
-                        type = if (newJourney) JourneyItemType.UNIT_NEW else JourneyItemType.UNIT,
-                        unitName = unit.name.orEmpty(),
-                        unitNumber = unitNumber,
-                        state = firstItemState,
-                        showChangeFilter = unit.items.isEmpty(),
-                    ),
-                )
-                for (unitItem in unit.items) {
-                    items.add(
-                        unitItem.toJourneyItem(
-                            section = section,
-                            sectionNumber = sectionNumber,
-                            unitNumber = unitNumber,
-                            unitId = unit.id,
-                            unitName = unit.name.orEmpty(),
-                            newJourney = newJourney,
-                        ),
-                    )
-                }
-            }
-        }
-        return items
-    }
-
-    private fun applyJourneyItemPostProcessing(
-        items: MutableList<JourneyItem>,
-        journeyData: JourneyData,
-    ) {
-        highlightedIndex = 0
-        highlightedItem = null
-        items.forEachIndexed { index, item ->
-            item.position = index
-            if (item.state == JourneyItemState.CURRENT || item.state == JourneyItemState.LOCKED) {
-                highlightedIndex = index
-                highlightedItem = item
-            }
-        }
-
-        items.filter { it.type == JourneyItemType.UNIT_NEW && it.state == JourneyItemState.UNDEFINED }
-            .forEach { unitItem ->
-                val nextDefinedState = items.drop(unitItem.position + 1)
-                    .firstOrNull { it.state != JourneyItemState.UNDEFINED }
-                    ?.state
-                unitItem.state = nextDefinedState ?: JourneyItemState.FUTURE
-            }
-
-        items.lastOrNull { it.type == JourneyItemType.UNIT_NEW }?.showChangeFilter = false
-
-        items.getOrNull(highlightedIndex)?.trailType = JourneyItemTrailType.TO_LEFT
-        items.getOrNull(highlightedIndex - 1)?.trailType = JourneyItemTrailType.TO_RIGHT
-
-        val lastItem = items.lastOrNull()
-        if (lastItem != null && journeyData.nextSection != null) {
-            lastItem.trailType = if (highlightedIndex == items.lastIndex) {
-                JourneyItemTrailType.TO_LEFT
-            } else {
-                JourneyItemTrailType.TO_RIGHT
-            }
-        } else if (lastItem != null) {
-            lastItem.trailType = JourneyItemTrailType.NONE
-        }
-    }
-
-    private fun JourneyUnitItem.toJourneyItem(
-        section: JourneySection,
-        sectionNumber: Int,
-        unitNumber: Int,
-        unitId: Int,
-        unitName: String,
-        newJourney: Boolean,
-    ): JourneyItem {
-        val guidedSpeaking = isGuidedSpeaking ?: false
-        return JourneyItem(
-            courseId = courseId,
-            coverImage = coverImage.orEmpty(),
-            coverVideo = coverVideo.orEmpty(),
-            englishLevel = englishLevel ?: ChatDifficulty.BEGINNER.toString(),
-            id = id,
-            improveEpisodesPronunciation = improveEpisodesPronunciation ?: false,
-            isGuidedSpeaking = guidedSpeaking,
-            isLoscarMode = isLoscarMode ?: false,
-            itemId = itemId,
-            largePreviewImage = largePreviewImage.orEmpty(),
-            largePreviewVideo = largePreviewVideo.orEmpty(),
-            sectionName = section.name,
-            sectionNumber = sectionNumber,
-            type = JourneyItemType.parseFromJourney(type, guidedSpeaking, newJourney),
-            unitId = unitId,
-            unitName = unitName,
-            unitNumber = unitNumber,
-            useReadAndSpeakMode = useReadAndSpeakMode ?: false,
-            state = JourneyItemState.parse(state),
-            started = started == true,
-        )
     }
 
     private fun getAllItemsCompleted(items: List<JourneyItem>): Boolean {
