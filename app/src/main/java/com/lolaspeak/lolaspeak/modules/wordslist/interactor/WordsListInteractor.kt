@@ -324,10 +324,10 @@ class WordsListInteractor(
         val currentWordsSortKind = localStorage.currentWordsSortKind
         presenter.presentSortModal(
             listOf(
-                SortKindItem(currentWordsSortKind == SortKind.WORD_AZ, SortKind.WORD_AZ),
-                SortKindItem(currentWordsSortKind == SortKind.WORD_ZA, SortKind.WORD_ZA),
-                SortKindItem(currentWordsSortKind == SortKind.CREATED_DESC, SortKind.CREATED_DESC),
-                SortKindItem(currentWordsSortKind == SortKind.CREATED_ASC, SortKind.CREATED_ASC),
+                SortKindItem(kind = SortKind.WORD_AZ, isSelected = currentWordsSortKind == SortKind.WORD_AZ),
+                SortKindItem(kind = SortKind.WORD_ZA, isSelected = currentWordsSortKind == SortKind.WORD_ZA),
+                SortKindItem(kind = SortKind.CREATED_DESC, isSelected = currentWordsSortKind == SortKind.CREATED_DESC),
+                SortKindItem(kind = SortKind.CREATED_ASC, isSelected = currentWordsSortKind == SortKind.CREATED_ASC),
             ),
         )
     }

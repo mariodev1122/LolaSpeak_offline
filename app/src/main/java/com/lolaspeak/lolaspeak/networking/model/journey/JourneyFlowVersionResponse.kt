@@ -3,8 +3,8 @@ package com.lolaspeak.lolaspeak.networking.model.journey
 import com.google.gson.annotations.SerializedName
 
 data class JourneyFlowVersionResponse(
-    @SerializedName("current_flow")
-    val currentFlow: String?,
     @SerializedName("use_both_flow")
-    val useBothFlows: Boolean
+    val useBothFlows: Boolean,
+    @SerializedName("current_flow")
+    val currentFlow: String?
 )

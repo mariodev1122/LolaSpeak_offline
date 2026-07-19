@@ -3,7 +3,7 @@ package com.lolaspeak.lolaspeak.networking.model.grammar
 
 data class GrammarExercise(
     val id: Int,
-    val started: Boolean,
+    val type: GrammarExerciseType,
     val state: GrammarExerciseState,
-    val type: GrammarExerciseType
+    val started: Boolean
 )

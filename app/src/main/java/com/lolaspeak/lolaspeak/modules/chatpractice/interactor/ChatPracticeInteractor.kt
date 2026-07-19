@@ -165,7 +165,11 @@ class ChatPracticeInteractor(
         get() {
             val lastMessageText = chatMessages.firstOrNull()?.text.orEmpty()
             val taskText = currentFreeSpeakingTask?.text.orEmpty()
-            return FreeSpeakingHintRequest(lastMessageText, taskText, chatId)
+            return FreeSpeakingHintRequest(
+                topicId = chatId,
+                message = lastMessageText,
+                task = taskText,
+            )
         }
 
     override fun checkSecondLanguage() {

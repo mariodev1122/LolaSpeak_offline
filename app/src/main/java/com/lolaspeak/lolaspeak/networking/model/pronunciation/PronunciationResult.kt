@@ -5,6 +5,6 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class PronunciationResult(
-    val probs: List<PronunciationProb>,
-    val word: String
+    val word: String,
+    val probs: List<PronunciationProb>
 ) : Parcelable

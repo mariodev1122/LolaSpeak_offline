@@ -3,7 +3,7 @@ package com.lolaspeak.lolaspeak.networking.model.grammar
 import com.google.gson.annotations.SerializedName
 
 data class GrammarSpeakingProgressRequest(
-    val quality: Int,
     @SerializedName("recognized_string")
-    val recognizedString: String
+    val recognizedString: String,
+    val quality: Int
 )

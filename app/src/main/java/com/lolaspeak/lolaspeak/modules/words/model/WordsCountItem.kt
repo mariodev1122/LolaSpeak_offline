@@ -5,7 +5,7 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class WordsCountItem(
-    val available: Boolean,
     val count: Int,
-    val selected: Boolean
+    val selected: Boolean,
+    val available: Boolean
 ) : Parcelable

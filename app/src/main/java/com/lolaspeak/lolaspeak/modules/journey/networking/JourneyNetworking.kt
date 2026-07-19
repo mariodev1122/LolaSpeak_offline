@@ -39,7 +39,7 @@ class JourneyNetworking(
             val response = apiService.getJourneyFlowVersion()
             JourneyFlowData.parse(response)
         } catch (_: Exception) {
-            JourneyFlowData(JourneyFlowType.UNDEFINED, useBothFlows = true)
+            JourneyFlowData(useBothFlows = true, currentFlow = JourneyFlowType.UNDEFINED)
         }
     }
 

@@ -7,7 +7,7 @@ import kotlinx.parcelize.Parcelize
 @Parcelize
 data class StreakData(
     val date: String,
+    val state: String,
     @SerializedName("is_freeze")
-    val isFreeze: Boolean,
-    val state: String
+    val isFreeze: Boolean = false,
 ) : Parcelable

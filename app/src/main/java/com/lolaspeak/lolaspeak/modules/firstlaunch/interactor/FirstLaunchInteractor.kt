@@ -348,16 +348,16 @@ class FirstLaunchInteractor(
 
     private fun presentSummaryStep(position: Int) {
         val struggleItems = struggles.filter { selectedStruggles.contains(it.id) }.map {
-            FirstLaunchSummaryListItem(it.title, it.image.orEmpty())
+            FirstLaunchSummaryListItem(title = it.title, icon = it.image.orEmpty())
         }
         val whyItems = whys.filter { selectedWhys.contains(it.id) }.map {
-            FirstLaunchSummaryListItem(it.title, it.image.orEmpty())
+            FirstLaunchSummaryListItem(title = it.title, icon = it.image.orEmpty())
         }
         val topicItems = topics.filter { selectedTopics.contains(it.id) }.map {
-            FirstLaunchSummaryListItem(it.title, it.icon.orEmpty())
+            FirstLaunchSummaryListItem(title = it.title, icon = it.icon.orEmpty())
         }
         val howItems = hows.filter { selectedHows.contains(it.id) }.map {
-            FirstLaunchSummaryListItem(it.title, it.image.orEmpty())
+            FirstLaunchSummaryListItem(title = it.title, icon = it.image.orEmpty())
         }
         presenter.presentSummaryStep(
             position,

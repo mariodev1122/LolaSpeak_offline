@@ -189,8 +189,8 @@ class LexicalTestPageAdapter(
                 secondSelectedOption = option
                 binding.secondImageClose.visibility = View.VISIBLE
                 DownloadImageTask(binding.secondImage).execute(option.image, null)
-                val isCorrect = firstSelectedOption?.correctPosition?.toInt() == 0 &&
-                    secondSelectedOption?.correctPosition?.toInt() == 1
+                val isCorrect = firstSelectedOption?.correctPosition == 0 &&
+                    secondSelectedOption?.correctPosition == 1
                 onResultReceived(item.id, isCorrect)
             }
             optionAdapter?.submitList(getOptions(item, firstSelectedOption, secondSelectedOption))

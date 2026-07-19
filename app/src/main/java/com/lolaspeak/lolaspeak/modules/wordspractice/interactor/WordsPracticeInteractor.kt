@@ -147,7 +147,7 @@ class WordsPracticeInteractor(
             wordsLearnedBeforePractice = wordsPracticeData.wordsLearnedTotal
             wordsInProgressBeforePractice = wordsPracticeData.wordsInProgressTotal
 
-            val mainItems = wordsPracticeData.data?.mapNotNull { it.toModel(translationsEnabled) }.orEmpty()
+            val mainItems = wordsPracticeData.data.mapNotNull { it.toModel(translationsEnabled) }
             val repeatItems = wordsPracticeData.repeatData?.mapNotNull { it.toModel(translationsEnabled) }.orEmpty()
             repetitionStartIndex = if (repeatItems.isNotEmpty()) mainItems.size else -1
             practiceItems = mainItems + repeatItems
@@ -288,7 +288,7 @@ class WordsPracticeInteractor(
         lastRecognizedText = ""
         launch(Dispatchers.IO) {
             try {
-                val recognizedText = grammarService.recognizeText(filepath, false) ?: ""
+                val recognizedText = grammarService.recognizeText(filepath, false)
                 lastRecognizedText = recognizedText
                 withContext(Dispatchers.Main) {
                     presenter.presentExtraRecognitionText(currentPracticeItemIndex, recognizedText)

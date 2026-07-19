@@ -10,7 +10,7 @@ data class ContentCategory(
     val image: String = "",
     val position: Int = 0,
     var title: String = "",
-    val titleLocalized: Map<String, String> = emptyMap(),
+    val titleLocalized: Map<String, String> = linkedMapOf(),
 ) : Parcelable {
     fun localize(language: String) {
         title = titleLocalized[language] ?: title

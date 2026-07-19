@@ -6,8 +6,8 @@ import com.lolaspeak.lolaspeak.networking.model.journey.JourneySection
 data class JourneySectionsData(
     @SerializedName("current_section")
     val currentSection: JourneySection,
-    @SerializedName("disable_items_allowed")
-    val itemTypesDisablingAllowed: Boolean,
     @SerializedName("next_section")
-    val nextSection: JourneyNextSection
+    val nextSection: JourneyNextSection,
+    @SerializedName("disable_items_allowed")
+    val itemTypesDisablingAllowed: Boolean
 )

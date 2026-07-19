@@ -49,14 +49,14 @@ data class SearchHistoryItem private constructor(
                         title = content.title,
                         type = contentType,
                         started = item.started,
-                        total = item.progress?.total ?: 0,
-                        completed = item.progress?.completed ?: 0,
+                        total = item.progress.total,
+                        completed = item.progress.completed,
                         available = available,
                     )
                 }
                 AiContentType.GRAMMAR_EXERCISE -> {
                     val item = content.aiGrammarExerciseItem ?: return null
-                    val completed = if (item.started) item.progress?.completed ?: 0 else 0
+                    val completed = if (item.started) item.progress.completed else 0
                     SearchHistoryItem(
                         position = position,
                         page = page,
@@ -66,7 +66,7 @@ data class SearchHistoryItem private constructor(
                         title = content.title,
                         type = contentType,
                         started = item.started,
-                        total = item.progress?.total ?: 0,
+                        total = item.progress.total,
                         completed = completed,
                         available = available,
                     )
@@ -82,14 +82,14 @@ data class SearchHistoryItem private constructor(
                         title = content.title,
                         type = contentType,
                         started = item.started,
-                        total = item.progress?.total ?: 0,
-                        completed = item.progress?.completed ?: 0,
+                        total = item.progress.total,
+                        completed = item.progress.completed,
                         available = available,
                     )
                 }
                 AiContentType.WORDS -> {
                     val item = content.aiWordsItem ?: return null
-                    val completed = if (item.started) item.progress?.completed ?: 0 else 0
+                    val completed = if (item.started) item.progress.completed else 0
                     SearchHistoryItem(
                         position = position,
                         page = page,
@@ -99,7 +99,7 @@ data class SearchHistoryItem private constructor(
                         title = content.title,
                         type = contentType,
                         started = item.started,
-                        total = item.progress?.total ?: 0,
+                        total = item.progress.total,
                         completed = completed,
                         available = available,
                     )

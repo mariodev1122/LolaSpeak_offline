@@ -45,7 +45,12 @@ class FavoritesAddNetworking(
     override suspend fun sentenceToWords(sentence: String, phraseId: Int?, engLevel: String?): SentenceToWordsResponse? {
         return try {
              apiService.sentenceToWords(
-                SentenceToWordsRequest(engLevel, phraseId, sentence))
+                SentenceToWordsRequest(
+                    sentence = sentence,
+                    phraseId = phraseId,
+                    englishLevel = engLevel,
+                ),
+            )
         } catch (_: Exception) {
             null
         }

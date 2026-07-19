@@ -5,6 +5,6 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class StudyBuddyResultItem(
-    val isCorrect: Boolean,
-    val text: String
+    val text: String,
+    val isCorrect: Boolean
 ) : Parcelable

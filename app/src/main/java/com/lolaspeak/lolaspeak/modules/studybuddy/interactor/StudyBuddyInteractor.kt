@@ -401,7 +401,7 @@ class StudyBuddyInteractor(
                 withContext(Dispatchers.Main) {
                     val results = steps.filter {
                         it.isAnswered && (it is StudyBuddyWordStep || it is StudyBuddyPhraseStep)
-                    }.map { StudyBuddyResultItem(it.isCorrect, it.answerText) }
+                    }.map { StudyBuddyResultItem(text = it.answerText, isCorrect = it.isCorrect) }
                     presenter.presentRewardScreen(results)
                 }
             }

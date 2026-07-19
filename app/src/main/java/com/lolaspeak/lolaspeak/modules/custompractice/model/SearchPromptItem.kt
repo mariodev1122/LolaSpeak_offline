@@ -1,7 +1,7 @@
 package com.lolaspeak.lolaspeak.modules.custompractice.model
 
 data class SearchPromptItem(
-    val contentDisplayData: AiContentDisplayData?,
+    val promptText: String,
     val isContentItem: Boolean,
-    val promptText: String
+    val contentDisplayData: AiContentDisplayData?
 )

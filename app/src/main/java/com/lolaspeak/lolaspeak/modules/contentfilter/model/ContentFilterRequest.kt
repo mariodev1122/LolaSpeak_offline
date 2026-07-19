@@ -5,6 +5,6 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class ContentFilterRequest(
-    val categories: List<ContentCategory>?,
-    val kind: ContentFilterKind
+    val kind: ContentFilterKind,
+    val categories: List<ContentCategory>?
 ) : Parcelable

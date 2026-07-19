@@ -2,7 +2,7 @@ package com.lolaspeak.lolaspeak.services.remoteconfig.model
 
 
 data class PronunciationModelSettings(
-    val downloadUrl: String = "",
+    val version: Int = 0,
     val key: String = "",
-    val version: Int = 0
+    val downloadUrl: String = ""
 )

@@ -3,14 +3,14 @@ package com.lolaspeak.lolaspeak.modules.journeysectionslist.model
 import com.lolaspeak.lolaspeak.networking.model.journey_v4.JourneySectionsItem
 
 data class JourneySectionsListItem(
-    val completedLessons: Int,
-    val description: String,
     val id: Int,
-    val image: String,
     val name: String,
+    val image: String,
     val position: Int,
-    val state: State,
+    val description: String,
     val totalLessons: Int,
+    val completedLessons: Int,
+    val state: State = State.LOCKED,
 ) {
     enum class State {
         COMPLETED,

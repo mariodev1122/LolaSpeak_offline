@@ -5,6 +5,6 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class SortKindItem(
-    val isSelected: Boolean,
-    val kind: SortKind
+    val kind: SortKind,
+    val isSelected: Boolean
 ) : Parcelable

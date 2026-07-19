@@ -125,7 +125,9 @@ class PhrasePackListInteractor(
                 title = category.title.orEmpty(),
             )
         }
-        presenter.presentContentFilterPicker(ContentFilterRequest(categoryItems, contentFilterKind))
+        presenter.presentContentFilterPicker(
+            ContentFilterRequest(kind = contentFilterKind, categories = categoryItems),
+        )
         when (contentFilterKind) {
             ContentFilterKind.LEVEL -> mixpanelAnalytics.SPEAK_PRONUNCIATION_LEVEL_FILTER_VIEW()
             ContentFilterKind.CATEGORY -> mixpanelAnalytics.SPEAK_PRONUNCIATION_TOPIC_FILTER_VIEW()

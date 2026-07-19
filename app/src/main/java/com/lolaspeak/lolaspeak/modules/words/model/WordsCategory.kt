@@ -4,8 +4,8 @@ import com.lolaspeak.lolaspeak.networking.model.words.main.WordsCategory as Netw
 
 data class WordsCategory(
     val id: Int,
-    val packs: List<WordsPack>,
-    val title: String
+    val title: String,
+    val packs: List<WordsPack>
 ) {
     constructor(model: NetworkWordsCategory, isSubscribed: Boolean) : this(
         id = model.id,

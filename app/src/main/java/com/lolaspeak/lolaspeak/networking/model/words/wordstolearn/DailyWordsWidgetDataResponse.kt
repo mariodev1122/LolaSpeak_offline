@@ -3,9 +3,9 @@ package com.lolaspeak.lolaspeak.networking.model.words.wordstolearn
 import com.google.gson.annotations.SerializedName
 
 data class DailyWordsWidgetDataResponse(
+    val word: WordsToLearnItem,
     @SerializedName("streaks_count")
     val streaksCount: Int,
     @SerializedName("today_streak_activated")
-    val todayStreakActivated: Boolean,
-    val word: WordsToLearnItem
+    val todayStreakActivated: Boolean
 )

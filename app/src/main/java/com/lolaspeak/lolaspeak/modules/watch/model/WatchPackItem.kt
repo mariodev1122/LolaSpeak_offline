@@ -57,7 +57,7 @@ data class WatchPackItem(
         ): WatchPackItemVideo = WatchPackItemVideo(
             tipId = id,
             packId = packId,
-            name = name.orEmpty(),
+            name = name,
             coverImage = coverImage.orEmpty(),
             coverShape = coverShape,
             duration = duration.toString(),

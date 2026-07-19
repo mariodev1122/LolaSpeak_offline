@@ -5,6 +5,6 @@ data class AiContentDisplayData(
     val title: String,
     val type: AiContentType,
     val started: Boolean = false,
-    val completed: Int = 0,
     val total: Int = 0,
+    val completed: Int = 0,
 )

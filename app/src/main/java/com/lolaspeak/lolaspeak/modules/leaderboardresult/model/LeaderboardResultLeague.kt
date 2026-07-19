@@ -6,8 +6,8 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class LeaderboardResultLeague(
-    val image: String,
-    val name: String
+    val name: String,
+    val image: String
 ) : Parcelable {
     constructor(model: LeaderboardLeague) : this(
         name = model.name,

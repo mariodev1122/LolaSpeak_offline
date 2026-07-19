@@ -5,6 +5,6 @@ import com.google.gson.annotations.SerializedName
 data class CourseFeedbackRequestData(
     @SerializedName("course")
     val courseId: Int,
-    val rate: Int?,
-    val text: String?
+    val text: String?,
+    val rate: Int?
 )

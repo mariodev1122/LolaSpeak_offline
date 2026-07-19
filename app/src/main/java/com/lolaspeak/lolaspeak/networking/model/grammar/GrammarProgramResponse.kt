@@ -3,7 +3,7 @@ package com.lolaspeak.lolaspeak.networking.model.grammar
 import com.google.gson.annotations.SerializedName
 
 data class GrammarProgramResponse(
-    val data: List<GrammarLevel>,
     @SerializedName("last_level")
-    val lastLevel: Int?
+    val lastLevel: Int?,
+    val data: List<GrammarLevel>
 )

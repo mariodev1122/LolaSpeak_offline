@@ -3,9 +3,9 @@ package com.lolaspeak.lolaspeak.services.analytics.internal_v2.model
 import com.google.gson.annotations.SerializedName
 
 data class WatchVideoStartProperties(
-    @SerializedName("from_journey")
-    val fromJourney: Boolean,
     val id: Int,
     @SerializedName("practice_session_id")
-    val practiceSessionId: String
+    val practiceSessionId: String,
+    @SerializedName("from_journey")
+    val fromJourney: Boolean
 )
