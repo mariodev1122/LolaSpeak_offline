@@ -16,6 +16,7 @@ import com.lolaspeak.lolaspeak.modules.speak.networking.SpeakNetworkingInput
 import com.lolaspeak.lolaspeak.modules.speak.presenter.SpeakPresenterInput
 import com.lolaspeak.lolaspeak.modules.studybuddy.networking.StudyBuddyNetworkingInput
 import com.lolaspeak.lolaspeak.networking.model.languages.SupportedLanguagesResponse
+import com.lolaspeak.lolaspeak.networking.model.speak.aicontent.GeneratedAiContent
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.MixpanelAnalyticsInput
 import com.lolaspeak.lolaspeak.services.analytics.mixpanel.model.Source
 import com.lolaspeak.lolaspeak.services.leaderboard.LeaderboardMyXpServiceInput
@@ -49,7 +50,7 @@ class SpeakInteractor(
     private var isInitialized = false
     private var lastGeneratedAiContentType: AiContentType = AiContentType.UNKNOWN
     private var selectedTabItem: AiTabLayoutItemType = AiTabLayoutItemType.AI_CHAT
-    private var lastGeneratedAiContent: com.lolaspeak.lolaspeak.networking.model.speak.aicontent.GeneratedAiContent? = null
+    private var lastGeneratedAiContent: GeneratedAiContent? = null
     private var lastGeneratedAiContentAvailable = false
     private var generationLimitExceeded = false
     private var searchPromptsData: List<String> = emptyList()
